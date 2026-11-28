@@ -1,272 +1,296 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type {
   FootprintEntry,
-  FootprintListPage,
   FootprintMapData,
   FootprintMapLocation,
+  Journal,
+  PublicUser,
 } from '@travel/shared';
-import { ApiError, type ApiClient } from '../../lib/api-client';
+import type { ApiClient } from '../../lib/api-client';
 import AtlasMap, { NATIONAL_ADCODE } from './AtlasMap';
+import FootprintList from './FootprintList';
+import FootprintEntryForm from './FootprintEntryForm';
+import { featureAt, featureContains, type AtlasFeature } from './atlas-geo';
+import { readMemoryTitle } from './memory-title';
+import countries from './countries.json';
 
-function mapErrorMessage(error: unknown): string {
-  if (error instanceof ApiError) {
-    if (error.code === 'UNAUTHENTICATED' || error.status === 401) return '登录已过期，请重新登录。';
-    return error.message;
+async function readAll<T>(client: ApiClient, path: string, signal: AbortSignal) {
+  const items: T[] = [];
+  for (let page = 1; ; page++) {
+    const result = await client.request<{ items: T[]; total: number }>(
+      `${path}?page=${page}&pageSize=100`,
+      { signal },
+    );
+    items.push(...result.items);
+    if (!result.items.length || items.length >= result.total) return items;
   }
-  if (error instanceof TypeError) return '无法连接服务器，请检查后端是否启动。';
-  return error instanceof Error ? error.message : '足迹数据加载失败，请重试。';
 }
-
-interface SelectedProvince {
-  adcode: string;
-  name: string;
-}
-
-export interface FootprintMapViewProps {
+type Selection = { name: string; matches: (entry: FootprintEntry) => boolean };
+export default function FootprintMapView({
+  client,
+  user,
+  onProfile,
+}: {
   client: ApiClient;
-  /** 足迹增删后由宿主递增，触发重新拉取。 */
-  refreshToken: number;
-}
-
-/**
- * 足迹地图视图：行政区地图（DataV 自绘）+ 点亮统计 + 省份/城市清单 + 年份筛选。
- * 全国视图拉 `GET /footprints/map?includeLocations=true`；下钻到省时再拉该省数据。
- */
-export default function FootprintMapView({ client, refreshToken }: FootprintMapViewProps) {
-  const [data, setData] = useState<FootprintMapData | null>(null);
-  const [provinceData, setProvinceData] = useState<FootprintMapData | null>(null);
-  const [province, setProvince] = useState<SelectedProvince | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  user: PublicUser;
+  onProfile: () => void;
+}) {
+  const [data, setData] = useState<{
+    map: FootprintMapData;
+    entries: FootprintEntry[];
+    journals: Journal[];
+  } | null>(null);
+  const [version, setVersion] = useState(0);
+  const [error, setError] = useState('');
+  const [scope, setScope] = useState(NATIONAL_ADCODE);
+  const [selection, setSelection] = useState<Selection | null>(null);
   const [year, setYear] = useState('');
-  const [reloadToken, setReloadToken] = useState(0);
-  const [selectedLocation, setSelectedLocation] = useState<FootprintMapLocation | null>(null);
-  const [footprints, setFootprints] = useState<FootprintEntry[]>([]);
-  const [footprintsLoading, setFootprintsLoading] = useState(false);
-
+  const [editing, setEditing] = useState<FootprintEntry | null | undefined>(undefined);
+  const [height, setHeight] = useState(19);
+  const container = useRef<HTMLElement>(null);
+  const drag = useRef<{ y: number; height: number; moved: boolean } | null>(null);
+  const changed = () => setVersion((v) => v + 1);
   useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(null);
-    const query = new URLSearchParams({ includeLocations: 'true' });
-    if (year) query.set('year', year);
-    client
-      .request<FootprintMapData>(`/footprints/map?${query.toString()}`)
-      .then((result) => {
-        if (active) setData(result);
+    const controller = new AbortController();
+    setError('');
+    Promise.all([
+      client.request<FootprintMapData>('/footprints/map?includeLocations=true', {
+        signal: controller.signal,
+      }),
+      readAll<FootprintEntry>(client, '/footprints', controller.signal),
+      readAll<Journal>(client, '/journals', controller.signal),
+    ])
+      .then(([map, entries, journals]) => {
+        if (!controller.signal.aborted)
+          setData({
+            map,
+            entries: entries
+              .map(readMemoryTitle)
+              .sort(
+                (a, b) =>
+                  b.recordedOn.localeCompare(a.recordedOn) ||
+                  b.createdAt.localeCompare(a.createdAt),
+              ),
+            journals,
+          });
       })
-      .catch((failure: unknown) => {
-        if (active) setError(mapErrorMessage(failure));
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+      .catch((e: Error) => {
+        if (!controller.signal.aborted) setError(e.message);
       });
-    return () => {
-      active = false;
-    };
-  }, [client, refreshToken, year, reloadToken]);
-
-  useEffect(() => {
-    if (!province) {
-      setProvinceData(null);
-      return;
-    }
-    let active = true;
-    const query = new URLSearchParams({
-      provinceAdcode: province.adcode,
-      includeLocations: 'true',
-    });
-    if (year) query.set('year', year);
-    client
-      .request<FootprintMapData>(`/footprints/map?${query.toString()}`)
-      .then((result) => {
-        if (active) setProvinceData(result);
-      })
-      .catch(() => {
-        if (active) setProvinceData(null);
-      });
-    return () => {
-      active = false;
-    };
-  }, [client, province, year, refreshToken, reloadToken]);
-
-  const reload = useCallback(() => setReloadToken((value) => value + 1), []);
-
-  const openLocation = useCallback(
-    (location: FootprintMapLocation) => {
-      setSelectedLocation(location);
-      setFootprintsLoading(true);
-      client
-        .request<FootprintListPage>('/footprints?page=1&pageSize=100')
-        .then((page) =>
-          setFootprints([...page.items].sort((a, b) => b.createdAt.localeCompare(a.createdAt))),
-        )
-        .catch(() => setFootprints([]))
-        .finally(() => setFootprintsLoading(false));
-    },
-    [client],
+    return () => controller.abort();
+  }, [client, version]);
+  const countryCount = useMemo(
+    () =>
+      new Set(
+        data?.map.locations
+          .map((l) =>
+            l.provinceAdcode
+              ? 'CHN'
+              : featureAt(countries.features, l.longitude, l.latitude)?.properties.adcode,
+          )
+          .filter(Boolean),
+      ).size,
+    [data],
   );
-
-  const matchedFootprints = selectedLocation
-    ? footprints.filter((footprint) => {
-        if (selectedLocation.poiId && footprint.poiId === selectedLocation.poiId) return true;
-        return (
-          Math.abs(footprint.longitude - selectedLocation.longitude) < 0.001 &&
-          Math.abs(footprint.latitude - selectedLocation.latitude) < 0.001
-        );
-      })
-    : [];
-  const locations = data?.locations ?? [];
-  const summary = data?.summary;
-  const litProvinces = data?.provinces ?? [];
-  const litCities = provinceData?.cities ?? [];
-  const currentYear = new Date().getFullYear();
-  const yearOptions = Array.from({ length: 11 }, (_, index) => currentYear - index);
-
+  const entries =
+    data?.entries.filter(
+      (e) => (!selection || selection.matches(e)) && e.recordedOn.startsWith(year),
+    ) ?? [];
+  function select(value: Selection) {
+    setSelection(value);
+    setYear('');
+    setHeight(46);
+    setEditing(undefined);
+  }
+  function openLocation(l: FootprintMapLocation) {
+    const ids = new Set(l.entryIds);
+    select({
+      name: l.placeName || l.cityName || '此地点',
+      matches: (e) => {
+        if (ids.size) return ids.has(e.id);
+        if (e.poiId) return e.poiId === l.poiId;
+        const dx =
+          ((e.mapLongitude ?? e.longitude) - l.longitude) * Math.cos((l.latitude * Math.PI) / 180);
+        return Math.hypot(dx, (e.mapLatitude ?? e.latitude) - l.latitude) * 111195 <= 50;
+      },
+    });
+  }
+  function openRegion(code: string, name: string, feature: AtlasFeature) {
+    select({
+      name,
+      matches: (e) =>
+        e.provinceAdcode === code ||
+        e.cityAdcode === code ||
+        featureContains(feature, e.mapLongitude ?? e.longitude, e.mapLatitude ?? e.latitude),
+    });
+    if (scope === NATIONAL_ADCODE) {
+      setScope(code);
+      setHeight(19);
+    }
+  }
+  function switchMap(next: string) {
+    setScope(next);
+    setSelection(null);
+    setYear('');
+    setHeight(19);
+  }
+  const name = user.displayName || '旅行者';
   return (
-    <>
-      <div className="footprint-toolbar">
-        <div className="footprint-year">
-          <label htmlFor="footprint-year">年份</label>
-          <select
-            id="footprint-year"
-            value={year}
-            onChange={(event) => {
-              setProvince(null);
-              setYear(event.target.value);
-            }}
-          >
-            <option value="">全部年份</option>
-            {yearOptions.map((item) => (
-              <option key={item} value={String(item)}>
-                {item}
-              </option>
-            ))}
-          </select>
-        </div>
-        <button type="button" className="secondary-button" disabled={loading} onClick={reload}>
-          {loading ? '读取中…' : '刷新'}
+    <main className="memory-atlas" ref={container}>
+      <header className="memory-header">
+        <button className="memory-profile" onClick={onProfile} aria-label={`${name}的个人资料`}>
+          <span>{Array.from(name)[0]}</span>
+          <strong>{name}</strong>
         </button>
-      </div>
-
-      {error && (
-        <p role="alert" className="profile-alert">
-          {error}
-        </p>
+        <dl>
+          {[
+            ['国家', countryCount],
+            ['城市', data?.map.summary.cityCount],
+            ['回忆', data?.entries.length],
+          ].map(([label, count]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{data ? count : '—'}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+      {scope !== NATIONAL_ADCODE && scope !== 'world' && (
+        <button
+          type="button"
+          className="memory-map-back"
+          onClick={() => switchMap(NATIONAL_ADCODE)}
+        >
+          ← 返回全国地图
+        </button>
       )}
-
-      {province && (
-        <div className="footprint-breadcrumb">
-          <button type="button" onClick={() => setProvince(null)}>
-            ← 全国
+      <nav className="memory-scope" aria-label="地图范围">
+        {[
+          ['world', '世界'],
+          [NATIONAL_ADCODE, '中国'],
+        ].map(([id, label]) => (
+          <button
+            key={id}
+            aria-pressed={id === 'world' ? scope === id : scope !== 'world'}
+            onClick={() => switchMap(id)}
+          >
+            {label}
           </button>
-          <strong>{province.name}</strong>
-        </div>
-      )}
-
-      {summary && (
-        <div className="footprint-stats" role="status">
-          <div>
-            <strong>{summary.checkInCount}</strong>
-            <span>打卡次数</span>
-          </div>
-          <div>
-            <strong>{summary.provinceCount}</strong>
-            <span>点亮省份</span>
-          </div>
-          <div>
-            <strong>{summary.cityCount}</strong>
-            <span>点亮城市</span>
-          </div>
-          <div>
-            <strong>{summary.locationCount}</strong>
-            <span>位置数</span>
-          </div>
-        </div>
-      )}
-
-      <p className="footprint-page-summary">
-        {loading
-          ? '正在读取足迹…'
-          : `共 ${summary?.checkInCount ?? 0} 次打卡 · ${locations.length} 个位置`}
-      </p>
-
+        ))}
+      </nav>
       <AtlasMap
-        adcode={province?.adcode ?? NATIONAL_ADCODE}
-        locations={locations}
-        onSelectRegion={province ? undefined : (adcode, name) => setProvince({ adcode, name })}
+        key={scope}
+        adcode={scope}
+        locations={data?.map.locations ?? []}
         onSelectLocation={openLocation}
+        onSelectRegion={openRegion}
       />
-
-      {selectedLocation && (
-        <div className="location-panel" aria-label="该地点的到访记录">
-          <div className="location-panel-head">
-            <strong>{selectedLocation.placeName ?? selectedLocation.cityName ?? '足迹'}</strong>
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => setSelectedLocation(null)}
-            >
-              关闭
-            </button>
+      <section className="memory-drawer" style={{ height: `${height}%` }} aria-label="回忆录">
+        <button
+          className="memory-grip"
+          aria-label="展开或收起回忆录"
+          aria-expanded={height > 25}
+          onPointerDown={(e) => {
+            drag.current = { y: e.clientY, height, moved: false };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const start = drag.current;
+            if (!start || !container.current) return;
+            const delta = start.y - e.clientY;
+            if (Math.abs(delta) > 4) start.moved = true;
+            if (start.moved)
+              setHeight(
+                Math.max(
+                  19,
+                  Math.min(89, start.height + (100 * delta) / container.current.clientHeight),
+                ),
+              );
+          }}
+          onPointerCancel={() => {
+            drag.current = null;
+          }}
+          onPointerUp={() => {
+            if (drag.current && !drag.current.moved) setHeight(height > 25 ? 19 : 72);
+            drag.current = null;
+          }}
+          onClick={(e) => {
+            if (e.detail === 0) setHeight(height > 25 ? 19 : 72);
+          }}
+        >
+          <span />
+        </button>
+        <div className="memory-drawer-title">
+          <div>
+            <h1>{editing === undefined ? '回忆录' : editing ? '编辑回忆' : '写回忆'}</h1>
+            {editing === undefined && selection && <small>{selection.name}</small>}
           </div>
-          {footprintsLoading ? (
-            <p className="footprint-page-summary">正在读取到访记录…</p>
-          ) : matchedFootprints.length === 0 ? (
-            <p className="footprint-page-note">这里还没有到访记录。</p>
-          ) : (
-            <ul className="location-footprints">
-              {matchedFootprints.map((footprint) => (
-                <li key={footprint.id}>
-                  <span className="footprint-entry-date">{footprint.recordedOn}</span>
-                  {footprint.text && <p>{footprint.text}</p>}
-                </li>
-              ))}
-            </ul>
+          {editing === undefined && (
+            <button
+              className="primary-button memory-compose"
+              onClick={() => {
+                setEditing(null);
+                setHeight(89);
+              }}
+            >
+              ＋ 写回忆
+            </button>
           )}
         </div>
-      )}
-
-      {!province && litProvinces.length > 0 && (
-        <div className="lit-list" aria-label="已点亮省份">
-          <p className="lit-title">已点亮省份</p>
-          <div className="lit-chips">
-            {litProvinces.map((item) => (
-              <span key={item.provinceAdcode} className="lit-chip">
-                {item.provinceName}
-                <em>{item.cityCount} 城</em>
-              </span>
-            ))}
-          </div>
+        <div className="memory-scroll" key={editing === undefined ? 'list' : 'editor'}>
+          {editing !== undefined ? (
+            <FootprintEntryForm
+              key={editing?.id ?? 'new'}
+              client={client}
+              initialEntry={editing}
+              onMediaChanged={changed}
+              onCancel={() => setEditing(undefined)}
+              onSaved={() => {
+                changed();
+                setSelection(null);
+                setYear('');
+                setEditing(undefined);
+              }}
+            />
+          ) : (
+            <>
+              {error && (
+                <p role="alert">
+                  {error} <button onClick={changed}>重试</button>
+                </p>
+              )}
+              {!data && !error && <p role="status">正在读取回忆…</p>}
+              {data && (
+                <>
+                  <div className="memory-filter">
+                    <select
+                      aria-label="按到访年份筛选"
+                      value={year}
+                      onChange={(e) => setYear(e.target.value)}
+                    >
+                      <option value="">全部年份</option>
+                      {[...new Set(data.entries.map((e) => e.recordedOn.slice(0, 4)))].map((y) => (
+                        <option key={y}>{y}</option>
+                      ))}
+                    </select>
+                    {selection && <button onClick={() => setSelection(null)}>查看全部地点</button>}
+                  </div>
+                  <FootprintList
+                    items={entries}
+                    journals={data.journals}
+                    client={client}
+                    onChanged={changed}
+                    onEdit={(e) => {
+                      setEditing(e);
+                      setHeight(89);
+                    }}
+                  />
+                </>
+              )}
+            </>
+          )}
         </div>
-      )}
-
-      {province && litCities.length > 0 && (
-        <div className="lit-list" aria-label="已点亮城市">
-          <p className="lit-title">{province.name} · 已点亮城市</p>
-          <div className="lit-chips">
-            {litCities.map((item) => (
-              <span key={item.cityAdcode} className="lit-chip">
-                {item.cityName}
-                <em>{item.checkInCount} 次</em>
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {!loading && locations.length === 0 && (
-        <p className="footprint-page-note">
-          {year
-            ? `${year} 年还没有足迹记录。`
-            : '还没有足迹记录，所以地图上没有点位。点击「记录足迹」添加第一条。'}
-        </p>
-      )}
-
-      <p className="footprint-page-note">
-        地图数据来自
-        DataV.GeoAtlas，按坐标在前端判断所属行政区；点亮统计与省市清单来自服务端高德逆地理。
-      </p>
-    </>
+      </section>
+    </main>
   );
 }

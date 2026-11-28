@@ -63,11 +63,10 @@ export function patchInput(value: Record<string, unknown>): UpdateTripRequest {
       if (
         !Array.isArray(p.themes) ||
         p.themes.length > 6 ||
-        p.themes.some((t) => typeof t !== 'string' || !options.includes(t)) ||
-        new Set(p.themes).size !== p.themes.length
+        p.themes.some((t) => typeof t !== 'string' || !options.includes(t))
       )
         bad('themes');
-      input.themes = [...(p.themes as Theme[])].sort();
+      input.themes = [...new Set(p.themes as Theme[])].sort();
     }
     if ('pace' in p) {
       if (!['relaxed', 'standard', 'intensive'].includes(p.pace as string)) bad('pace');

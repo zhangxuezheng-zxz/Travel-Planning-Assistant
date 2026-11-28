@@ -136,7 +136,7 @@
   margin: 0;
   color: #294333;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 /* 向导第一步：城市搜索 + 定位 */
@@ -158,4 +158,34 @@
   color: var(--green-dark);
   font-size: 11px;
   cursor: pointer;
+}
+
+.prep-field {
+  display: grid;
+  gap: 5px;
+  color: var(--trip-muted, #56685a);
+  font-size: 12px;
+}
+.prep-field input,
+.prep-field select {
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--trip-line, #dce4d3);
+  border-radius: 8px;
+  background: var(--trip-surface, #fff);
+  color: var(--trip-text, #263b30);
+  font: inherit;
+}
+.trip-preparation .prep-block {
+  display: grid;
+  gap: 10px;
+}
+.trip-preparation .prep-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.trip-preparation .prep-list {
+  margin-top: 2px;
 }

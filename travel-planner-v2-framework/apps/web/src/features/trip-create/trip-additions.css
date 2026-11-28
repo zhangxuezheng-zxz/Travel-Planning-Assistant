@@ -29,7 +29,7 @@
 .trip-add-header h2 {
   margin: 10px 0;
   font-size: 25px;
-  font-family: 'Songti SC', 'SimSun', serif;
+  font-family: var(--app-font);
 }
 .trip-add-header p {
   font-size: 12px;
@@ -79,7 +79,7 @@
 }
 .trip-add-kind-grid strong {
   font-size: 19px;
-  font-family: 'Songti SC', 'SimSun', serif;
+  font-family: var(--app-font);
 }
 .trip-add-kind-grid button > span:not(.trip-add-kind-icon) {
   font-size: 12px;
@@ -131,7 +131,7 @@
   display: grid;
   gap: 8px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .trip-add-fields input,
 .trip-add-fields select,
@@ -478,4 +478,18 @@
   .trip-add-footer > span {
     max-width: none;
   }
+}
+
+.trip-detail .trip-add-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  line-height: 1;
+}
+.trip-detail .trip-add-close svg {
+  width: 18px;
+  height: 18px;
 }

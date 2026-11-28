@@ -4,7 +4,11 @@ import AppShell from './features/shell/AppShell';
 import AuthPage from './features/profile/AuthPage';
 import { createApiClient } from './lib/api-client';
 import { createSessionClient } from './features/trip-create/session-client';
-import { tripEntryFromPath, tripEntryPath, type TripEntry } from './features/trip-create';
+import {
+  tripEntryFromPath,
+  tripEntryPath,
+  type TripEntry,
+} from './features/trip-create/host-integration';
 
 const auth = createSessionClient();
 const PreferenceOnboarding = lazy(() => import('./features/profile/PreferenceOnboarding'));

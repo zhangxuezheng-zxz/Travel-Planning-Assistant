@@ -1,17 +1,17 @@
 .suixin-trips,
 .trip-login {
-  --sx-paper: #f8f9f3;
-  --sx-accent: #62846c;
-  --sx-ink: #283b30;
-  --sx-border: #e6eadf;
-  --sx-soft: #edf2e6;
+  --sx-paper: var(--color-background, #f8f9f3);
+  --sx-accent: var(--color-brand, #62846c);
+  --sx-ink: var(--color-text, #283b30);
+  --sx-border: var(--color-border, #e6eadf);
+  --sx-soft: var(--color-brand-soft, #edf2e6);
 }
 .suixin-trips {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   container: suixin / inline-size;
-  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-family: var(--app-font);
 }
 .suixin-trips *,
 .suixin-trips *::before,
@@ -20,12 +20,12 @@
 }
 .trip-workspace {
   min-height: 100vh;
-  background: #f8f9f3;
+  background: var(--color-background, #f8f9f3);
   padding: 36px 24px;
   max-width: 808px;
   margin: 0 auto;
-  color: #283b30;
-  font-family: Inter, 'Microsoft YaHei', sans-serif;
+  color: var(--color-text, #283b30);
+  font-family: var(--app-font);
 }
 .trip-workspace header,
 .suixin-trips .workspace-toolbar,
@@ -50,9 +50,9 @@
 .trip-login button {
   font: inherit;
   cursor: pointer;
-  border: 1px solid #e6eadf;
+  border: 1px solid var(--color-border, #e6eadf);
   border-radius: 12px;
-  background: white;
+  background: var(--color-surface);
   padding: 10px 16px;
   color: inherit;
 }
@@ -79,8 +79,8 @@
 }
 .trip-workspace .workspace-primary,
 .trip-login .workspace-primary {
-  background: var(--sx-accent, #62846c);
-  border-color: var(--sx-accent, #62846c);
+  background: var(--sx-accent, var(--color-brand, #62846c));
+  border-color: var(--sx-accent, var(--color-brand, #62846c));
   color: white;
 }
 .suixin-trips .workspace-list {
@@ -92,10 +92,10 @@
   display: block;
   min-width: 0;
   text-align: left;
-  background: white;
+  background: var(--color-surface);
   padding: 24px;
   border-radius: 18px;
-  border: 1px solid var(--sx-border, #e6eadf);
+  border: 1px solid var(--sx-border, var(--color-border, #e6eadf));
 }
 .suixin-trips .workspace-trip h2 {
   font-size: 22px;
@@ -113,8 +113,8 @@
   display: inline-block;
   border-radius: 20px;
   padding: 5px 10px;
-  background: #edf2e6;
-  color: #62846c;
+  background: var(--color-brand-soft, #edf2e6);
+  color: var(--color-brand, #62846c);
 }
 .suixin-trips .workspace-trip.draft .workspace-status {
   background: #eef0f2;
@@ -122,7 +122,7 @@
 }
 .suixin-trips .workspace-edit {
   float: right;
-  color: #62846c;
+  color: var(--color-brand, #62846c);
 }
 .suixin-trips .workspace-card-actions {
   display: flex;
@@ -132,8 +132,8 @@
 }
 .suixin-trips .workspace-delete {
   padding: 24px;
-  background: white;
-  border: 1px solid #e6eadf;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, #e6eadf);
   border-radius: 16px;
   margin-bottom: 20px;
 }
@@ -153,7 +153,7 @@
   border-color: #9c433b;
 }
 .suixin-trips .workspace-empty {
-  background: white;
+  background: var(--color-surface);
   padding: 48px 24px;
   text-align: center;
   border-radius: 18px;
@@ -175,15 +175,15 @@
   width: min(420px, calc(100% - 40px));
   margin: 10vh auto;
   padding: 30px;
-  background: white;
-  border: 1px solid #e6eadf;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, #e6eadf);
   border-radius: 20px;
-  color: #283b30;
+  color: var(--color-text, #283b30);
   box-shadow: 0 18px 60px #34472e08;
 }
 .trip-workspace header .workspace-brand {
   color: var(--sx-ink);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 17px;
   margin-bottom: 28px;
 }
@@ -257,7 +257,7 @@
   width: 100%;
   margin-top: 8px;
   padding: 12px;
-  border: 1px solid #e6eadf;
+  border: 1px solid var(--color-border, #e6eadf);
   border-radius: 10px;
   font: inherit;
 }
@@ -294,4 +294,132 @@
   .suixin-trips .workspace-toolbar p {
     max-width: 150px;
   }
+}
+
+/* 我的行程列表 */
+.suixin-trips:has(.journeys),
+.suixin-trips .trip-workspace.journeys {
+  background: var(--color-background, #f7f7f3);
+  color: var(--color-text, #25302b);
+}
+.suixin-trips .trip-workspace.journeys {
+  padding: 20px var(--page-gutter);
+}
+.journeys header {
+  margin-bottom: 16px;
+}
+.journeys h1 {
+  font-size: 25px;
+  line-height: 1.25;
+  margin: 0;
+}
+.journeys header .workspace-primary {
+  background: var(--color-brand, #35644f);
+  border-color: var(--color-brand, #35644f);
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.journey-list {
+  border-block: 1px solid var(--color-border, #dee2dc);
+}
+.journey-list:empty {
+  display: none;
+}
+.journey-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.journey-row + .journey-row {
+  border-top: 1px solid var(--color-border, #dee2dc);
+}
+.journeys .journey-body {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 15px 6px 15px 0;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  border-radius: 6px;
+}
+.journey-title {
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.journey-title small {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted, #606963);
+  font-weight: 400;
+}
+.journey-meta,
+.journey-preview {
+  font-size: 13px;
+  color: var(--color-text-muted, #606963);
+  line-height: 1.55;
+}
+.journey-preview {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.journey-actions {
+  position: relative;
+  display: flex;
+  margin-top: 6px;
+}
+.journey-actions button {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  padding: 6px;
+  font-size: 14px;
+  color: var(--color-brand, #35644f);
+  border-radius: 8px;
+}
+.journeys button:enabled:hover {
+  filter: brightness(0.95);
+}
+.journeys .journey-body:enabled:hover,
+.journey-actions button:enabled:hover,
+.journeys .journey-body:active,
+.journey-actions button:active {
+  background: var(--color-brand-soft, #eaf0e9);
+}
+.journeys button:enabled:active {
+  filter: brightness(0.91);
+}
+.journey-menu {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  z-index: 2;
+  padding: 2px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, #dee2dc);
+  border-radius: 10px;
+}
+.journey-menu button {
+  color: #943f38;
+  padding-inline: 16px;
+  white-space: nowrap;
+}
+.journey-confirm {
+  grid-column: 1 / -1;
+  padding: 0 0 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.journey-confirm p {
+  margin: 0 0 10px;
+}
+.journey-confirm button + button {
+  margin-left: 8px;
 }

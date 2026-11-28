@@ -227,6 +227,7 @@ test('footprint save writes coordinates, date, and media metadata in one transac
       coordinateSystem: 'WGS-84',
       recordedOn: today,
       text: 'A visit',
+      title: '外滩夜景',
     },
     [
       {
@@ -254,6 +255,7 @@ test('footprint save writes coordinates, date, and media metadata in one transac
     null,
     null,
     null,
+    '外滩夜景',
   ]);
   assert.equal(statements[1].values[4], 'photo');
   assert.equal(statements[1].values[8], 0);
@@ -475,6 +477,7 @@ test('footprint list applies owner/year filters, ordering, and pagination', asyn
     items: [
       {
         id: 'listed-entry',
+        title: null,
         text: 'A visit',
         placeName: '上海地点',
         placeAddress: null,
@@ -558,6 +561,9 @@ test('footprint updates preserve omitted fields and validate media and coordinat
     removeMediaIds: [],
     locationChanged: false,
   });
+  assert.equal(validateFootprintUpdate({ title: ' 夜游 ' }, false, existing).input.title, '夜游');
+  assert.equal(validateFootprintUpdate({ title: '' }, false, existing).input.title, null);
+  assert.throws(() => validateFootprintUpdate({ title: '长'.repeat(121) }, false, existing), /120/);
   assert.throws(() => validateFootprintUpdate({ longitude: 120 }, false, existing), /必须同时更新/);
   assert.throws(
     () => validateFootprintUpdate({ text: null, removeMedia: true }, false, existing),

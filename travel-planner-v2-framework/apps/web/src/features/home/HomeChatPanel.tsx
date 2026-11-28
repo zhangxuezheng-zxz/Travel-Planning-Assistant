@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ChatMessage, ChatNotice, Place } from '@travel/shared';
+import type { ChatMessage, ChatNotice, Place, Trip } from '@travel/shared';
 import { ApiError, type ApiClient } from '../../lib/api-client';
 import { isModelUnavailable, isRateLimited, sendChatMessage } from './chat-client';
+import ChatTripPicker from './ChatTripPicker';
+import { tripEntryPath } from '../trip-create/host-integration';
 import { FALLBACK_NOTE, fallbackReply } from './chat-fallback';
 
 interface Bubble {
@@ -18,12 +20,37 @@ export interface HomeChatPanelProps {
   cityId?: string;
   cityName?: string;
   places: Place[];
+  nearbyNames?: string[];
+  cityNames: ReadonlyMap<string, string>;
 }
 
 /** 首页「旅行灵感」对话：请求服务端模型，失败时才退回本地目录提示。 */
-export default function HomeChatPanel({ client, cityId, cityName, places }: HomeChatPanelProps) {
+export default function HomeChatPanel(props: HomeChatPanelProps) {
+  const [trip, setTrip] = useState<Trip | null>(null);
+  return (
+    <Conversation
+      key={trip?.id ?? props.cityId ?? 'home'}
+      {...props}
+      trip={trip}
+      setTrip={setTrip}
+    />
+  );
+}
+function Conversation({
+  client,
+  cityId,
+  cityName,
+  places,
+  nearbyNames,
+  cityNames,
+  trip,
+  setTrip,
+}: HomeChatPanelProps & { trip: Trip | null; setTrip: (trip: Trip | null) => void }) {
   const [messages, setMessages] = useState<Bubble[]>([]);
   const [input, setInput] = useState('');
+  const quickPrompts = trip
+    ? ['帮我优化景点之间的路线', '推荐行程沿途的美食', '哪些天的安排可以放宽松？']
+    : ['请告诉我附近的好吃的', '推荐附近值得去的景点', '帮我看看当前行程怎么安排'];
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
@@ -54,18 +81,28 @@ export default function HomeChatPanel({ client, cityId, cityName, places }: Home
     abortRef.current = controller;
     try {
       const reply = await sendChatMessage(client, history, {
-        context: {
-          cityId,
-          cityName: cityName ?? undefined,
-          placeNames: places.map((place) => place.name),
-        },
+        context: trip
+          ? { tripId: trip.id }
+          : {
+              cityId,
+              cityName: cityName ?? undefined,
+              placeNames: [
+                ...new Set([...(nearbyNames ?? []), ...places.map((place) => place.name)]),
+              ].slice(0, 20),
+            },
         signal: controller.signal,
       });
+      if (controller.signal.aborted) return;
       setMessages((current) => [
         ...current,
         { role: 'assistant', text: reply.reply, notices: reply.notices },
       ]);
     } catch (failure) {
+      if (controller.signal.aborted) return;
+      if (trip && isModelUnavailable(failure)) {
+        setError('AI 暂时无法分析此行程，请稍后重试。');
+        return;
+      }
       if (failure instanceof DOMException && failure.name === 'AbortError') return;
       if (isModelUnavailable(failure)) {
         setMessages((current) => [
@@ -91,7 +128,11 @@ export default function HomeChatPanel({ client, cityId, cityName, places }: Home
     <div className="chat-panel" aria-label="旅行灵感对话">
       <div className="chat-messages" ref={listRef} aria-live="polite">
         {messages.length === 0 ? (
-          <p className="chat-hint">问我「景点推荐」「美食推荐」，聊聊想去的地方。</p>
+          <p className="chat-hint">
+            {trip
+              ? '可以问我哪天安排较紧，或在哪一站附近吃饭。'
+              : '问我「景点推荐」「美食推荐」，聊聊想去的地方。'}
+          </p>
         ) : (
           messages.map((message, index) => (
             <div
@@ -120,6 +161,19 @@ export default function HomeChatPanel({ client, cityId, cityName, places }: Home
         <p className="chat-error" role="alert">
           {error}
         </p>
+      )}
+      <div className="chat-quick-prompts" aria-label="快捷提问">
+        {quickPrompts.map((prompt) => (
+          <button key={prompt} type="button" disabled={pending} onClick={() => setInput(prompt)}>
+            {prompt}
+          </button>
+        ))}
+      </div>
+      <ChatTripPicker client={client} selected={trip} onSelect={setTrip} cityNames={cityNames} />
+      {trip && messages.some((m) => m.role === 'assistant' && !m.degraded) && (
+        <a className="chat-trip-edit" href={tripEntryPath({ view: 'edit', tripId: trip.id })}>
+          查看行程并手动调整
+        </a>
       )}
       <div className="chat-input-row">
         <input

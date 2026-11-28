@@ -89,6 +89,27 @@ export interface TripPackingItem {
   packed: boolean;
 }
 
+export interface StayLocation {
+  /** 高德 POI id；手动输入住宿信息时可以为 null。 */
+  poiId: string | null;
+  name: string;
+  address: string;
+  longitude: number;
+  latitude: number;
+}
+
+export interface ReminderSettings {
+  enabled: boolean;
+  train: boolean;
+  flight: boolean;
+  saleTime: string;
+  departureTime: string;
+  departureLeadHours: number;
+  flightTicketLeadDays: number;
+  checkInLeadMinutes: number;
+  completed: string[];
+}
+
 export interface TripStateDocument {
   /** `${date}:${placeId}`，行程里勾选过的“去过”。 */
   visited: string[];
@@ -96,6 +117,9 @@ export interface TripStateDocument {
   footprints: Record<string, string>;
   bookings: Record<string, TripBookingStatus>;
   stay: { name: string; address: string };
+  /** 住宿地图坐标；未选择时为 null。 */
+  stayLocation: StayLocation | null;
   packing: TripPackingItem[];
-  reminders: Record<string, unknown>;
+  /** 出发提醒设置；尚未配置时为 null。 */
+  reminders: ReminderSettings | null;
 }

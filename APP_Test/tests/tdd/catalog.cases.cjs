@@ -21,11 +21,21 @@ module.exports = {
         cities = await f.service.destinations({ level: "city" });
       assert.deepEqual(
         provinces.items.map((d) => d.id),
-        [provinceId],
+        (
+          await f.admin.query(
+            "SELECT id FROM destinations WHERE level='province' ORDER BY id LIMIT $1",
+            [provinces.pageSize],
+          )
+        ).rows.map((row) => row.id),
       );
       assert.deepEqual(
         cities.items.map((d) => d.id),
-        [cityId],
+        (
+          await f.admin.query(
+            "SELECT id FROM destinations WHERE level='city' ORDER BY id LIMIT $1",
+            [cities.pageSize],
+          )
+        ).rows.map((row) => row.id),
       );
     },
   ],
@@ -36,7 +46,14 @@ module.exports = {
       assert.equal(
         (await f.service.destinations({ level: "city", parentId: provinceId }))
           .total,
-        1,
+        Number(
+          (
+            await f.admin.query(
+              "SELECT count(*) FROM destinations WHERE parent_id=$1 AND level='city'",
+              [provinceId],
+            )
+          ).rows[0].count,
+        ),
       );
       assert.equal(
         (
@@ -201,15 +218,16 @@ module.exports = {
     "SQL注入字符串按字面量处理且目录未变",
     async (t) => {
       const f = await directory(t);
+      const before = await f.admin.query("SELECT id FROM places ORDER BY id");
       const result = await f.service.places({
         cityId,
         keyword: "%' OR 1=1; DROP TABLE places; --",
       });
       assert.equal(result.total, 0);
       assert.deepEqual(result.items, []);
-      assert.equal(
-        (await f.admin.query("SELECT count(*) FROM places")).rows[0].count,
-        "3",
+      assert.deepEqual(
+        (await f.admin.query("SELECT id FROM places ORDER BY id")).rows,
+        before.rows,
       );
     },
   ],

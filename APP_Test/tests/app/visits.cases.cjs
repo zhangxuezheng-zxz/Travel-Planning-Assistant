@@ -133,7 +133,7 @@ module.exports = {
           "POST",
           "/journals",
           {
-            visitedPlaceId: visit.id,
+            footprintId: visit.id,
             title: "越权",
             body: "text",
             mediaIds: [],

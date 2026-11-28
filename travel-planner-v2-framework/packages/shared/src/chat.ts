@@ -14,6 +14,7 @@ export interface ChatMessage {
 
 /** 前端从目录接口读到的上下文；服务端据此提示模型只谈真实城市与景点。 */
 export interface ChatContext {
+  tripId?: string;
   cityId?: string;
   cityName?: string;
   /** 当前城市的景点名，最多 30 个，服务端按不可信数据截断后使用。 */

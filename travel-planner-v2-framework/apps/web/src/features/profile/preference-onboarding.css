@@ -7,7 +7,7 @@
   grid-template-columns: minmax(320px, 36%) 1fr;
   background: #f9f7f1;
   color: var(--onboard-ink);
-  font-family: Inter, 'Microsoft YaHei', sans-serif;
+  font-family: var(--app-font);
 }
 .onboarding-story {
   position: sticky;
@@ -60,7 +60,7 @@
   border: 1px solid #dbc79890;
   border-radius: 50%;
   color: #e0cca2;
-  font-family: 'STKaiti', 'KaiTi', serif;
+  font-family: var(--app-font);
   font-size: 22px;
 }
 .onboarding-brand strong {
@@ -84,7 +84,7 @@
   color: #e4cda0;
 }
 .onboarding-story h1 {
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  font-family: var(--app-font);
   font-weight: 500;
   font-size: clamp(32px, 3.1vw, 54px);
   line-height: 1.55;
@@ -203,7 +203,7 @@
   color: #fcf8ed;
 }
 .onboarding-progress li[aria-current] {
-  font-weight: 600;
+  font-weight: 500;
 }
 .onboarding-heading {
   animation: onboarding-arrive 280ms ease both;
@@ -221,8 +221,8 @@
 }
 .onboarding-heading h2 {
   font-size: clamp(23px, 2.2vw, 34px);
-  font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
-  font-weight: 600;
+  font-family: var(--app-font);
+  font-weight: 500;
   letter-spacing: 0.025em;
   line-height: 1.5;
   margin: 14px 0 10px;
@@ -330,7 +330,7 @@
 }
 .onboarding-theme-name {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   color: #3d4d39;
 }
 .onboarding-theme-caption {
@@ -438,9 +438,9 @@
   color: #b5b5a5;
 }
 .onboarding-option-text > strong {
-  font-family: 'Songti SC', 'SimSun', serif;
+  font-family: var(--app-font);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 500;
   color: #3e4e3a;
 }
 .onboarding-option-text > span:last-child {

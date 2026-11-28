@@ -3,14 +3,14 @@
 }
 
 .trip-workspace.trip-detail {
-  --trip-text: #252f27;
-  --trip-muted: #555b50;
-  --trip-line: #e3d8c7;
-  --trip-action: #20594c;
-  --trip-selection: #e9f0e8;
-  --trip-surface: #fffdf8;
+  --trip-text: var(--color-text);
+  --trip-muted: var(--color-text-muted);
+  --trip-line: var(--color-border);
+  --trip-action: var(--color-brand);
+  --trip-selection: var(--color-brand-soft);
+  --trip-surface: var(--color-surface);
   --trip-rail: #223c33;
-  --trip-display: 'Baskervville', Georgia, 'Songti SC', SimSun, serif;
+
   --trip-map-height: clamp(400px, calc(100dvh - 355px), 680px);
   max-width: 1360px;
   padding: clamp(16px, 2.4vw, 32px);
@@ -25,7 +25,7 @@
   background: var(--trip-action);
   color: white;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .trip-workspace.trip-detail .workspace-primary:hover:not(:disabled) {
@@ -58,6 +58,30 @@
   grid-area: map;
 }
 
+.trip-detail-layout:not(.has-tools) {
+  grid-template-areas: 'agenda map';
+  grid-template-columns: minmax(265px, 320px) minmax(0, 1fr);
+}
+
+.trip-map-tools-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--trip-line);
+  border-radius: 8px;
+  background: var(--trip-surface);
+  color: var(--trip-action);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.trip-map-tools-toggle:hover {
+  background: var(--trip-selection);
+}
+
 .trip-detail .trip-detail-section-header {
   flex-wrap: wrap;
   min-height: 53px;
@@ -68,9 +92,9 @@
 
 .trip-detail-section-header h2 {
   margin: 0;
-  font-family: var(--trip-display);
+  font-family: var(--app-font);
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .trip-detail .trip-view-all,
@@ -80,7 +104,7 @@
   border-radius: 6px;
   color: var(--trip-action);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .trip-detail .trip-view-all {
@@ -168,9 +192,9 @@
 .trip-detail .trip-day-button {
   align-items: center;
   background: #f7f0e5;
-  font-family: var(--trip-display);
+  font-family: var(--app-font);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .trip-day-button time {
@@ -229,7 +253,7 @@
   border-radius: 50%;
   color: white;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -385,7 +409,7 @@
   color: var(--trip-action);
   box-shadow: 0 2px 8px #203a2b26;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .trip-map-info {
@@ -425,7 +449,7 @@
   margin-top: 7px;
   color: var(--trip-action);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   text-underline-offset: 3px;
 }
 
@@ -461,7 +485,7 @@
 }
 
 .trip-place-card-header h3 {
-  font-family: var(--trip-display);
+  font-family: var(--app-font);
   font-size: 22px;
   line-height: 1.35;
 }
@@ -503,7 +527,7 @@
   background: transparent;
   color: var(--trip-action);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -576,7 +600,7 @@
 }
 
 .trip-place-card-body dt {
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .trip-place-card-body dd {
@@ -591,7 +615,7 @@
   background: #fff0df;
   color: #79421c;
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -626,7 +650,7 @@
 
 .trip-place-actions summary {
   color: var(--trip-action);
-  font-weight: 650;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -741,7 +765,7 @@
 
 .trip-place-other-hours summary {
   color: var(--trip-action);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -795,7 +819,7 @@
   border-radius: 6px;
   color: var(--trip-action);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   text-align: start;
 }
 
@@ -871,9 +895,15 @@
     padding: 16px 12px 24px;
   }
 
-  .trip-detail-layout {
+  .trip-detail-layout,
+  .trip-detail-layout:not(.has-tools) {
     grid-template-areas: 'map tools' 'agenda agenda';
     grid-template-columns: minmax(0, 1fr) 48px;
+  }
+
+  .trip-detail-layout:not(.has-tools) {
+    grid-template-areas: 'map' 'agenda';
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .trip-detail-agenda {
@@ -894,4 +924,504 @@
   .trip-detail .trip-place-card-neighbors button {
     min-height: 44px;
   }
+}
+
+/* 沉浸式地图与信息层共享同一个可视区域。 */
+body:has(.app-shell .trip-detail) {
+  display: flow-root;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.suixin-trips:has(> .trip-detail) {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+.suixin-trips .trip-workspace.trip-detail {
+  position: relative;
+  height: 100dvh;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--color-background);
+}
+.app-shell .suixin-trips .trip-workspace.trip-detail {
+  height: 100%;
+}
+.trip-detail .trip-detail-layout,
+.trip-detail .trip-detail-layout:not(.has-tools) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.trip-detail .trip-detail-map {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  background: var(--color-brand-soft);
+}
+.trip-detail .trip-map-stage,
+.trip-detail .trip-map-stage:has(.trip-place-card):has(.trip-map-canvas:not([hidden])) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  height: 100%;
+}
+.trip-detail .trip-map-shell,
+.trip-detail .trip-map-canvas {
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+}
+.trip-detail .trip-map-shell {
+  z-index: 0;
+}
+.trip-detail .trip-cover {
+  position: absolute;
+  z-index: 25;
+  inset: max(12px, env(safe-area-inset-top)) 68px auto 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--trip-text);
+  box-shadow: var(--shadow-soft);
+}
+.trip-detail .trip-cover-photo,
+.trip-detail .trip-cover::before,
+.trip-detail .trip-cover-city,
+.trip-detail .trip-cover-dates,
+.trip-detail .trip-cover-summary,
+.trip-detail .trip-cover-credit,
+.trip-detail .trip-cover-edit,
+.trip-detail .trip-cover-overview {
+  display: none;
+}
+.trip-detail .trip-cover-toolbar {
+  flex: 0 0 44px;
+}
+.trip-detail .trip-detail-back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--trip-action);
+}
+.trip-detail .trip-detail-back:hover {
+  background: var(--trip-selection);
+}
+.trip-detail .trip-cover-body {
+  display: block;
+  min-width: 0;
+  padding: 0 12px 0 0;
+}
+.trip-detail .trip-cover h1 {
+  overflow: hidden;
+  margin: 0;
+  font:
+    650 17px/1.4 Inter,
+    'Microsoft YaHei',
+    sans-serif;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trip-detail .trip-cover-context {
+  margin: 1px 0 0;
+  overflow: hidden;
+  color: var(--trip-muted);
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trip-detail .trip-map-tools-toggle {
+  position: absolute;
+  z-index: 50;
+  inset: max(12px, env(safe-area-inset-top)) 12px auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--trip-line);
+  border-radius: var(--radius-md);
+  background: var(--trip-surface);
+  color: var(--trip-action);
+  box-shadow: var(--shadow-soft);
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+.trip-detail .trip-map-tools-toggle[aria-expanded='true'] {
+  border-color: var(--color-brand-strong);
+  background: var(--color-brand-strong);
+  color: var(--color-surface);
+}
+.trip-detail .trip-map-tools-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+.trip-detail .trip-map-dates {
+  position: absolute;
+  z-index: 12;
+  inset: max(68px, calc(env(safe-area-inset-top) + 56px)) 12px auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 0 0 4px;
+}
+.trip-detail .trip-date-track {
+  display: flex;
+  flex: 1 1 0;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-faint) transparent;
+  scroll-behavior: smooth;
+}
+.trip-detail .trip-date-track button {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid var(--trip-line);
+  border-radius: var(--radius-pill);
+  background: var(--trip-surface);
+  color: var(--trip-text);
+  font-size: 13px;
+}
+.trip-detail .trip-map-dates .trip-date-scroll {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  width: 26px;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--trip-surface);
+  color: var(--trip-action);
+  box-shadow: var(--shadow-soft);
+}
+.trip-date-scroll svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trip-detail .trip-map-dates button[aria-pressed='true'] {
+  border-color: var(--trip-action);
+  background: var(--trip-action);
+  color: var(--color-surface);
+}
+.trip-detail .trip-map-overview {
+  z-index: 10;
+  inset: max(116px, calc(env(safe-area-inset-top) + 104px)) 12px auto auto;
+  box-shadow: var(--shadow-soft);
+}
+.trip-detail .trip-detail-agenda {
+  position: absolute;
+  z-index: 20;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: calc(100% - max(112px, env(safe-area-inset-top) + 100px));
+  border: 0;
+  border-radius: 22px 22px 0 0;
+  background: var(--trip-surface);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  transition: height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.trip-detail .trip-detail-agenda.is-dragging {
+  transition: none;
+}
+.trip-sheet-grip {
+  flex: 0 0 auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.trip-sheet-grip:active {
+  cursor: grabbing;
+}
+.trip-sheet-handle {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  outline-offset: -4px;
+}
+.trip-sheet-handle > span {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-text-faint);
+}
+.trip-detail-agenda .trip-detail-section-header {
+  min-height: 60px;
+  padding: 0 18px 10px;
+  border-bottom: 1px solid var(--trip-line);
+}
+.trip-sheet-summary {
+  margin: 3px 0 0;
+  color: var(--trip-muted);
+  font-size: 11px;
+}
+.trip-detail-agenda .trip-order-controls {
+  flex: 0 0 auto;
+}
+.trip-detail-agenda .trip-agenda-days {
+  flex: 1 1 0;
+  min-height: 0;
+  max-block-size: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+.trip-detail .trip-traffic-summary {
+  padding: 10px;
+  background: var(--color-surface-muted);
+}
+.trip-detail .trip-day-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 9px 12px;
+}
+.trip-day-start label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--trip-muted);
+  font-size: 12px;
+}
+.trip-detail .trip-day-start input {
+  max-width: 120px;
+  padding: 5px 7px;
+  border: 1px solid var(--trip-line);
+  border-radius: var(--radius-sm);
+  color: var(--trip-text);
+  background: var(--trip-surface);
+  font: inherit;
+}
+.trip-detail .trip-day-start button {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+.trip-detail .trip-detail-tools {
+  position: absolute;
+  z-index: 45;
+  inset: max(64px, calc(env(safe-area-inset-top) + 52px)) 12px auto auto;
+  width: 56px;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  box-shadow: none;
+}
+.trip-detail .trip-tools-rail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--trip-line);
+  border-radius: var(--radius-md);
+  background: var(--trip-surface);
+  box-shadow: var(--shadow-soft);
+}
+.trip-detail .trip-tools-rail button {
+  min-height: 48px;
+  padding: 5px 2px;
+  color: var(--trip-action);
+}
+.trip-detail .trip-tools-rail button[aria-expanded='true'] {
+  background: var(--color-brand-strong);
+  color: var(--color-surface);
+}
+.trip-detail .trip-tools-panel {
+  position: absolute;
+  inset: 0 calc(100% + 8px) auto auto;
+  width: min(322px, calc(100cqw - 88px));
+  max-height: calc(100dvh - 200px);
+  margin: 0;
+  border-radius: var(--radius-md);
+  background: var(--trip-surface);
+  box-shadow: var(--shadow-float);
+  overscroll-behavior: contain;
+}
+.trip-detail .trip-preparation {
+  margin: 14px 0 0;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--trip-line);
+  border-radius: 0;
+  background: transparent;
+}
+.trip-detail .trip-map-stage .trip-map-info.trip-place-card,
+.trip-detail .trip-map-stage .trip-map-info.trip-route-card {
+  --trip-inline-card: 0;
+  position: absolute;
+  z-index: 40;
+  inset: auto 12px 12px;
+  width: auto;
+  max-width: none;
+  max-height: calc(100% - max(116px, env(safe-area-inset-top) + 104px));
+  margin: 0;
+  border: 1px solid var(--trip-line);
+  border-radius: var(--radius-lg);
+  background: var(--trip-surface);
+  box-shadow: var(--shadow-float);
+}
+.trip-detail .trip-place-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.trip-detail .trip-place-card-header,
+.trip-detail .trip-place-card > footer {
+  flex: 0 0 auto;
+}
+.trip-detail .trip-place-card-body {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.trip-place-card-body > * + * {
+  margin-top: 14px;
+}
+.trip-detail .trip-activity-card,
+.trip-detail .trip-route-card {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.trip-route-details {
+  margin-top: 8px;
+}
+.trip-route-details summary {
+  color: var(--trip-action);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+}
+.trip-route-details > p {
+  margin-top: 7px;
+}
+.trip-detail .trip-detail-map-footer:not(:empty) {
+  position: absolute;
+  z-index: 9;
+  inset: auto 12px 96px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--trip-surface);
+  font-size: 11px;
+}
+.trip-detail .trip-map-saved {
+  display: none;
+}
+.trip-detail > .workspace-error,
+.trip-detail > p {
+  position: relative;
+  z-index: 30;
+  margin: 116px 16px 0;
+  padding: 12px;
+  background: var(--trip-surface);
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-detail .trip-detail-agenda,
+  .trip-detail .trip-map-tools-toggle {
+    transition: none;
+  }
+}
+
+.trip-detail .trip-map-empty {
+  position: absolute;
+  z-index: 10;
+  inset: auto 12px 100px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--trip-surface);
+  color: var(--trip-muted);
+  font-size: 12px;
+}
+
+/* 地点预览嵌套在全屏地图布局内，恢复为弹窗内的普通地图块。 */
+.trip-detail .trip-add-map .trip-map-stage,
+.trip-detail .trip-add-map .trip-map-stage:has(.trip-map-canvas:not([hidden])) {
+  position: relative;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: 190px;
+}
+.trip-detail .trip-add-map .trip-map-shell,
+.trip-detail .trip-add-map .trip-map-canvas {
+  width: 100%;
+  height: 190px;
+  min-height: 190px;
+}
+.trip-detail .trip-add-map .trip-map-overview {
+  z-index: 2;
+  inset: 8px 8px auto auto;
+}
+
+.trip-detail .trip-map-pin[aria-label^='住宿'] {
+  border-radius: 10px 10px 10px 2px;
+  background-color: #574f83 !important;
+}
+.trip-stay-map-card {
+  z-index: 42;
+}
+
+.trip-mode-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-block: 0.5rem;
+}
+.trip-mode-picker button {
+  border: 1px solid #b7cdc2;
+  background: white;
+  border-radius: 1rem;
+  padding: 0.35rem 0.75rem;
+  color: #25493b;
+  cursor: pointer;
+}
+.trip-mode-picker button[aria-pressed='true'] {
+  background: #205d46;
+  color: white;
 }

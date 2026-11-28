@@ -69,7 +69,9 @@ export default function TripPlaceCard({
     if (getComputedStyle(element).getPropertyValue('--trip-inline-card').trim() === '1') {
       element.scrollIntoView({ block: 'start' });
     }
-  }, []);
+    const body = element.querySelector('.trip-place-card-body');
+    if (body) body.scrollTop = 0;
+  }, [place.id]);
 
   async function copyAddress() {
     try {

@@ -17,14 +17,14 @@
  */
 
 .app-shell {
-  --green: #587d65;
-  --green-dark: #345a43;
-  --green-light: #e8f0e6;
-  --cream: #f8f8f2;
-  --text: #263b30;
-  --muted: #89968b;
-  --line: #e9eee7;
-  font-family: 'Noto Sans SC', 'Microsoft YaHei', 'DM Sans', sans-serif;
+  --green: var(--color-brand);
+  --green-dark: var(--color-brand-strong);
+  --green-light: var(--color-brand-soft);
+  --cream: var(--color-background);
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --line: var(--color-border);
+  font-family: var(--app-font);
   color: var(--text);
 }
 
@@ -63,7 +63,7 @@
   gap: 9px;
   color: var(--green-dark);
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: 0.03em;
 }
 
@@ -77,7 +77,7 @@
   margin-top: 1px;
   color: #9aa897;
   font-size: 8px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.19em;
 }
 
@@ -116,7 +116,7 @@
   margin: 0 0 12px;
   color: #8b9d87;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.16em;
 }
 
@@ -124,7 +124,7 @@
   margin: 0;
   color: #294333;
   font-size: 34px;
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.045em;
 }
@@ -342,7 +342,7 @@
   bottom: 9px;
   color: #829580;
   font-size: 7px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.15em;
 }
 
@@ -398,7 +398,7 @@
   margin: 0;
   color: #304b39;
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .assistant-flower {
@@ -521,7 +521,6 @@
   justify-content: space-around;
   border-top: 1px solid #edf0e8;
   background: #fffefaed;
-  backdrop-filter: blur(14px);
   transform: translateX(-50%);
 }
 
@@ -534,14 +533,15 @@
   gap: 4px;
   border: 0;
   background: transparent;
-  color: #a2aca0;
-  font-size: 9px;
+  flex: 1;
+  color: var(--color-text-muted);
+  font-size: max(11px, calc(var(--text-caption) - 2px));
 }
 
 .nav-icon {
   display: grid;
-  width: 29px;
-  height: 27px;
+  width: 40px;
+  height: 28px;
   place-items: center;
   border-radius: 10px;
   font-size: 22px;
@@ -549,12 +549,12 @@
 
 .nav-item.active {
   color: var(--green-dark);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .nav-item.active .nav-icon {
-  background: #e8f0e5;
-  color: #557b5c;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
 }
 
 .sub-page {
@@ -574,7 +574,7 @@
   margin: 0;
   color: #294333;
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 500;
 }
 
 .sub-page-title p {
@@ -590,7 +590,7 @@
   background: var(--green);
   color: white;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -693,7 +693,7 @@
   left: 50%;
   color: #59765c;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.7;
   text-align: center;
   transform: translate(-50%, -50%);
@@ -899,7 +899,7 @@
   color: #81977f;
   font-size: 11px;
   letter-spacing: 0.15em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .planner-heading h1 {
@@ -948,7 +948,7 @@
 .planner-field label {
   color: #304b3b;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   margin-top: 10px;
 }
 
@@ -996,7 +996,7 @@
   border: 1px solid #64866c;
   background: #eaf0e6;
   color: #456b50;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .planner-actions {
@@ -1218,4 +1218,143 @@
   margin-top: 20px;
   color: #a0aaa0;
   font-size: 12px;
+}
+
+/* 详情页的地图和抽屉共用导航上方的全部空间。 */
+.app-shell:has(.trip-detail) {
+  --trip-bottom-height: calc(68px + max(8px, env(safe-area-inset-bottom)));
+  height: 100dvh;
+  min-height: 0;
+  padding-bottom: 0;
+}
+.app-shell:has(.trip-detail) > .suixin-trips {
+  height: calc(100% - var(--trip-bottom-height));
+  padding-bottom: 0;
+}
+.app-shell:has(.trip-detail) > .bottom-nav {
+  position: absolute;
+  height: var(--trip-bottom-height);
+  inset: auto 0 0;
+  width: 100%;
+  transform: none;
+}
+@media (min-width: 600px) {
+  .app-shell:has(.trip-detail) {
+    height: calc(100dvh - 48px);
+  }
+}
+.trip-save-notification {
+  position: fixed;
+  z-index: 15;
+  bottom: calc(100px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-brand, #35644f);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  max-width: 85vw;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.app-shell {
+  font-size: var(--text-body);
+  background: var(--color-background);
+}
+.app-shell > .bottom-nav {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.app-shell .nav-item.active {
+  color: var(--color-brand-strong);
+}
+/* Shared type roles for the four main destinations. */
+.app-shell :is(.explore-header, .journeys, .memory-drawer-title, .wizard-header, .daily-nav) h1,
+.app-shell .me-page .profile-title,
+.app-shell .trip-detail .trip-cover h1 {
+  font-family: var(--app-font);
+  font-size: var(--text-page);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.app-shell .explore-home h2,
+.app-shell .me-page .profile-card h2,
+.app-shell .journeys .journey-title {
+  font-size: var(--text-section);
+  font-weight: 500;
+}
+.app-shell .explore-list strong,
+.app-shell .me-page .me-label,
+.app-shell .trip-view .schedule-name strong {
+  font-size: var(--text-body);
+}
+.app-shell .journeys .journey-meta,
+.app-shell .journeys .journey-preview,
+.app-shell .explore-home small,
+.app-shell .me-page .profile-card p,
+.app-shell .memory-header dt {
+  font-size: var(--text-caption);
+  font-weight: 400;
+}
+.app-shell .memory-header dd,
+.app-shell .me-page .profile-stats strong {
+  font-size: calc(var(--text-section) + 2px);
+  font-weight: 500;
+}
+
+/* Shared interaction states for the four main tabs. */
+.app-shell details > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  list-style: none;
+  cursor: pointer;
+}
+.app-shell details > summary::-webkit-details-marker {
+  display: none;
+}
+.app-shell details > summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 0.46rem;
+  height: 0.46rem;
+  margin-inline: auto 0.35rem;
+  border: solid var(--color-text-muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  transition: transform 160ms ease-out;
+}
+.app-shell details[open] > summary::after {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell details > summary::after {
+    transition: none;
+  }
+}
+.app-shell :is(button, summary, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.app-shell
+  :is(
+    .chat-input-row,
+    .explore-city-picker,
+    .explore-module,
+    .me-add,
+    .profile-form,
+    .coordinate-fields
+  )
+  :is(
+    select,
+    textarea,
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'])
+  ) {
+  background-color: var(--color-surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+.app-shell .me-group:last-child > .me-row:last-child {
+  border-bottom: 0;
 }

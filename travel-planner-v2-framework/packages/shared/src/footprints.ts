@@ -11,6 +11,8 @@ export interface FootprintMedia {
 }
 
 export interface FootprintEntry {
+  places?: FootprintPlaceSearchResult[];
+  title?: string | null;
   id: string;
   text: string | null;
   placeName: string | null;
@@ -33,6 +35,7 @@ export interface FootprintEntry {
 }
 
 export interface CreateFootprintInput {
+  title?: string | null;
   text?: string;
   poiId?: string;
   longitude: number;
@@ -63,6 +66,7 @@ export interface FootprintPlaceSearchResult {
 
 export interface FootprintMapLocation {
   locationId: string;
+  entryIds?: string[];
   poiId: string | null;
   placeName: string | null;
   longitude: number;

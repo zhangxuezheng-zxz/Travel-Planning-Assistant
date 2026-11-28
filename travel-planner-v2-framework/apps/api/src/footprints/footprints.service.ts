@@ -25,6 +25,7 @@ const logger = new Logger('FootprintsService');
 
 interface EntryRow {
   id: string;
+  title: string | null;
   text_content: string | null;
   longitude: number;
   latitude: number;
@@ -162,7 +163,7 @@ export class FootprintsService {
 
   async getById(ownerId: string, entryId: string): Promise<FootprintEntry> {
     const result = await this.database.query<EntryRow>(
-      `SELECT id, text_content, longitude, latitude, coordinate_system,
+      `SELECT id, title, text_content, longitude, latitude, coordinate_system,
               place_name, place_address, poi_id, map_longitude, map_latitude,
               province_name, province_adcode, city_name, city_adcode,
               recorded_on::text AS recorded_on, created_at, updated_at
@@ -208,13 +209,19 @@ export class FootprintsService {
     try {
       const updated = await this.database.transaction(async (client) => {
         const ownedEntry = await client.query<EntryRow>(
-          `SELECT id, text_content, longitude, latitude, coordinate_system,
+          `SELECT id, title, text_content, longitude, latitude, coordinate_system,
                   place_name, place_address, poi_id, map_longitude, map_latitude,
                   province_name, province_adcode, city_name, city_adcode,
                   recorded_on::text AS recorded_on, created_at, updated_at
            FROM footprint_entries WHERE id = $1 AND owner_id = $2 FOR UPDATE`,
           [entryId, ownerId],
         );
+        if (resolvedLocation) {
+          await client.query(
+            'UPDATE footprint_entries SET catalog_place_id=NULL WHERE id=$1 AND owner_id=$2 AND catalog_place_id IS NOT NULL',
+            [entryId, ownerId],
+          );
+        }
         const currentEntry = ownedEntry.rows[0];
         if (!currentEntry) {
           throw new NotFoundException({ code: 'NOT_FOUND', message: 'Footprint not found' });
@@ -255,7 +262,7 @@ export class FootprintsService {
           client,
           entryId,
           ownerId,
-          input,
+          { ...input, title: input.title === undefined ? currentEntry.title : input.title },
           resolvedLocation ?? resolvedLocationFromEntry(currentEntry),
         );
 
@@ -322,7 +329,7 @@ export class FootprintsService {
     includeLocations = false,
   ): Promise<FootprintMapData> {
     const result = await this.database.query<EntryRow>(
-      `SELECT id, text_content, longitude, latitude, coordinate_system,
+      `SELECT id, title, text_content, longitude, latitude, coordinate_system,
               place_name, place_address, poi_id, map_longitude, map_latitude,
               province_name, province_adcode, city_name, city_adcode,
               recorded_on::text AS recorded_on, created_at, updated_at
@@ -402,9 +409,9 @@ export class FootprintsService {
       `INSERT INTO footprint_entries
          (id, owner_id, text_content, longitude, latitude, coordinate_system, recorded_on,
           place_name, place_address, poi_id, map_longitude, map_latitude,
-          province_name, province_adcode, city_name, city_adcode)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
-       RETURNING id, text_content, longitude, latitude, coordinate_system,
+          province_name, province_adcode, city_name, city_adcode, title)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+       RETURNING id, title, text_content, longitude, latitude, coordinate_system,
                  place_name, place_address, poi_id, map_longitude, map_latitude,
                  province_name, province_adcode, city_name, city_adcode,
                  recorded_on::text AS recorded_on, created_at, updated_at`,
@@ -425,6 +432,7 @@ export class FootprintsService {
         location.provinceAdcode,
         location.cityName,
         location.cityAdcode,
+        input.title ?? null,
       ],
     );
     return result.rows[0];
@@ -442,10 +450,10 @@ export class FootprintsService {
        SET text_content = $3, longitude = $4, latitude = $5, coordinate_system = $6,
            recorded_on = $7, place_name = $8, place_address = $9, poi_id = $10,
            map_longitude = $11, map_latitude = $12, province_name = $13,
-           province_adcode = $14, city_name = $15, city_adcode = $16,
+           province_adcode = $14, city_name = $15, city_adcode = $16, title = $17,
            updated_at = CURRENT_TIMESTAMP
        WHERE id = $1 AND owner_id = $2
-       RETURNING id, text_content, longitude, latitude, coordinate_system,
+       RETURNING id, title, text_content, longitude, latitude, coordinate_system,
                  place_name, place_address, poi_id, map_longitude, map_latitude,
                  province_name, province_adcode, city_name, city_adcode,
                  recorded_on::text AS recorded_on, created_at, updated_at`,
@@ -466,6 +474,7 @@ export class FootprintsService {
         location.provinceAdcode,
         location.cityName,
         location.cityAdcode,
+        input.title ?? null,
       ],
     );
     const entry = result.rows[0];
@@ -564,7 +573,7 @@ export class FootprintsService {
   }
 }
 
-const entrySelect = `SELECT e.id, e.text_content, e.longitude, e.latitude, e.coordinate_system,
+const entrySelect = `SELECT e.id, e.title, e.text_content, e.longitude, e.latitude, e.coordinate_system,
        e.place_name, e.place_address, e.poi_id, e.map_longitude, e.map_latitude,
        e.province_name, e.province_adcode, e.city_name, e.city_adcode,
        e.recorded_on::text AS recorded_on, e.created_at, e.updated_at
@@ -598,6 +607,7 @@ function toFootprintEntry(entry: EntryRow, media: MediaRow[]): FootprintEntry {
   }));
   return {
     id: entry.id,
+    title: entry.title ?? null,
     text: entry.text_content,
     placeName: entry.place_name,
     placeAddress: entry.place_address,
@@ -722,6 +732,7 @@ function toMapLocation(group: LocationGroup): FootprintMapLocation {
   const position = mapPosition(anchor);
   return {
     locationId: group.id,
+    entryIds: group.rows.map((row) => row.id),
     poiId: group.poiId,
     placeName: anchor.place_name,
     longitude: position.longitude,

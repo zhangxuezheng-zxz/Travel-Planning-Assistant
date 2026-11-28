@@ -11,21 +11,31 @@ const fail = async (route, status, code) =>
 async function preview(t, options = {}) {
   const u = await browser(t, options);
   await u.open(`/trips/${TRIP_ID}/edit`);
-  await u.page.getByTestId("generate-itinerary").click();
-  await u.expect(u.page.getByTestId("proposal-preview")).toBeVisible();
+  await u.page.getByRole("button", { name: "生成行程", exact: true }).click();
+  await u
+    .expect(u.page.getByRole("heading", { name: "每日安排", exact: true }))
+    .toBeVisible();
   return u;
 }
 module.exports = {
   UI01: [
-    "注册页面提交约定字段并引导真实登录入口",
+    "验证码注册提交约定字段并进入已登录页面",
     async (t) => {
       const u = await browser(t);
-      await u.page.goto(u.url + "/register");
-      await u.page.getByTestId("auth-email").fill("ui@tdd.invalid");
-      await u.page.getByTestId("auth-password").fill("UI-fixture-password");
-      await u.page.getByTestId("auth-display-name").fill("UI测试用户");
-      await u.page.getByTestId("auth-register-submit").click();
-      await u.expect(u.page.getByTestId("auth-login-submit")).toBeVisible();
+      await u.page.goto(u.url);
+      await u.page.getByRole("button", { name: "注册账号" }).click();
+      await u.page.getByLabel("邮箱", { exact: true }).fill("ui@tdd.invalid");
+      await u.page.getByLabel("昵称").fill("UI测试用户");
+      await u.page.getByRole("button", { name: "获取验证码" }).click();
+      await u.page.getByLabel("验证码", { exact: true }).fill("123456");
+      await u.page
+        .getByLabel("密码", { exact: true })
+        .fill("UI-fixture-password");
+      await u.page.getByLabel("再次输入密码").fill("UI-fixture-password");
+      await u.page.getByRole("button", { name: "验证并注册" }).click();
+      await u
+        .expect(u.page.getByRole("navigation", { name: "主导航" }))
+        .toBeVisible();
       assert.equal(
         u.requests.filter(
           (r) => r.endpoint === "/auth/register" && r.method === "POST",
@@ -48,8 +58,11 @@ module.exports = {
         },
       });
       await u.login();
-      await u.expect(u.page.getByTestId("trips-empty")).toBeVisible();
-      await u.expect(u.page.getByTestId("error-banner")).toHaveCount(0);
+      await u.page.getByRole("button", { name: "行程", exact: true }).click();
+      await u
+        .expect(u.page.getByText("还没有行程，创建你的第一份旅行计划。"))
+        .toBeVisible();
+      await u.expect(u.page.getByRole("alert")).toHaveCount(0);
     },
   ],
   UI03: [
@@ -57,18 +70,18 @@ module.exports = {
     async (t) => {
       const u = await browser(t);
       await u.open(`/trips/${TRIP_ID}/edit`);
-      await u.page.getByTestId("trip-start-date").fill("2026-11-03");
-      await u.page.getByTestId("trip-end-date").fill("2026-11-01");
-      await u.expect(u.page.getByTestId("date-error")).toBeVisible();
-      await u.expect(u.page.getByTestId("generate-itinerary")).toBeDisabled();
+      await u.page.getByLabel("出发日期").fill("2026-11-03");
+      await u.page.getByLabel("返程日期").fill("2026-11-01");
+      await u.page
+        .getByRole("button", { name: "生成行程", exact: true })
+        .click();
+      await u.expect(u.page.getByRole("alert")).toBeVisible();
       assert.equal(
         u.requests.filter((r) => r.endpoint === "/recommendations/itinerary")
           .length,
         0,
       );
-      await u
-        .expect(u.page.getByTestId("trip-start-date"))
-        .toHaveValue("2026-11-03");
+      await u.expect(u.page.getByLabel("出发日期")).toHaveValue("2026-11-03");
     },
   ],
   UI04: [
@@ -83,43 +96,50 @@ module.exports = {
         },
       });
       await u.open(`/trips/${TRIP_ID}/edit`);
-      await u.page.getByTestId("trip-start-date").fill("2026-11-02");
-      await u.page.getByTestId("save-dates").click();
-      await u.expect(u.page.getByTestId("error-banner")).toBeVisible();
+      await u.page.getByLabel("出发日期").fill("2026-11-02");
+      await u.page
+        .getByRole("button", { name: "保存草稿", exact: true })
+        .click();
+      await u.expect(u.page.getByText(/测试错误/)).toBeVisible();
+      await u.expect(u.page.getByLabel("出发日期")).toHaveValue("2026-11-02");
       await u
-        .expect(u.page.getByTestId("trip-start-date"))
-        .toHaveValue("2026-11-02");
-      await u.expect(u.page.getByTestId("save-dates")).toBeEnabled();
+        .expect(u.page.getByRole("button", { name: "保存草稿", exact: true }))
+        .toBeEnabled();
     },
   ],
   UI05: [
     "推荐预览展示估算与开放时间未核实警告",
     async (t) => {
       const u = await preview(t);
+      await u.page.getByText("时间为参考，开放及预约信息请行前确认").click();
       await u
-        .expect(u.page.getByTestId("warning-ROUTE_ESTIMATED"))
+        .expect(u.page.getByText("测试步行估算，需核实路线", { exact: true }))
         .toBeVisible();
       await u
-        .expect(u.page.getByTestId("warning-OPENING_HOURS_UNVERIFIED"))
+        .expect(u.page.getByText("开放时间未核实", { exact: true }))
         .toBeVisible();
       await u
-        .expect(u.page.getByTestId("proposal-source"))
+        .expect(u.page.getByText("规则规划", { exact: true }))
         .toHaveText(/rule|规则/);
     },
   ],
   UI06: [
     "存在未安排景点时展示名单并禁用完整确认",
     async (t) => {
-      const u = await preview(t, {
+      const u = await browser(t, {
         fixture: (f) => {
           f.proposal.unassignedPlaceIds = [f.places[1].id];
           f.proposal.days[1].items = [];
         },
       });
+      await u.open(`/trips/${TRIP_ID}/edit`);
+      await u.page
+        .getByRole("button", { name: "生成行程", exact: true })
+        .click();
+      await u.expect(u.page.getByRole("alert")).toContainText("灵隐");
       await u
-        .expect(u.page.getByTestId("unassigned-places"))
-        .toContainText(/灵隐/);
-      await u.expect(u.page.getByTestId("confirm-proposal")).toBeDisabled();
+        .expect(u.page.getByRole("button", { name: "保存行程", exact: true }))
+        .toHaveCount(0);
     },
   ],
   UI07: [
@@ -133,8 +153,10 @@ module.exports = {
           }
         },
       });
-      await u.page.getByTestId("confirm-proposal").click();
-      await u.expect(u.page.getByTestId("revision-conflict")).toBeVisible();
+      await u.page
+        .getByRole("button", { name: "保存行程", exact: true })
+        .click();
+      await u.expect(u.page.getByText(/返回列表重新读取/)).toBeVisible();
       assert.equal(
         u.requests.filter((r) => r.endpoint.endsWith("/apply-proposal")).length,
         1,
@@ -152,10 +174,16 @@ module.exports = {
           }
         },
       });
-      await u.page.getByTestId("confirm-proposal").click();
-      await u.expect(u.page.getByTestId("proposal-expired")).toBeVisible();
-      await u.expect(u.page.getByTestId("regenerate-itinerary")).toBeEnabled();
-      await u.expect(u.page.getByTestId("proposal-preview")).toBeVisible();
+      await u.page
+        .getByRole("button", { name: "保存行程", exact: true })
+        .click();
+      await u.expect(u.page.getByText(/推荐方案已过期/)).toBeVisible();
+      await u
+        .expect(u.page.getByRole("button", { name: "修改规划条件" }))
+        .toBeEnabled();
+      await u
+        .expect(u.page.getByRole("heading", { name: "每日安排", exact: true }))
+        .toBeVisible();
     },
   ],
   UI09: [
@@ -170,9 +198,15 @@ module.exports = {
         },
       });
       await u.open(`/trips/${TRIP_ID}/edit`);
-      await u.page.getByTestId("save-dates").click();
-      await u.expect(u.page.getByTestId("auth-login-submit")).toBeVisible();
-      await u.expect(u.page.getByTestId("trips-empty")).toHaveCount(0);
+      await u.page
+        .getByRole("button", { name: "保存草稿", exact: true })
+        .click();
+      await u
+        .expect(u.page.getByRole("button", { name: "登录", exact: true }))
+        .toBeVisible();
+      await u
+        .expect(u.page.getByText("还没有行程，创建你的第一份旅行计划。"))
+        .toHaveCount(0);
     },
   ],
   UI10: [
@@ -194,12 +228,18 @@ module.exports = {
           }
         },
       });
-      await u.page.getByTestId("confirm-proposal").evaluate((button) => {
-        button.click();
-        button.click();
-      });
-      await u.expect(u.page.getByTestId("confirm-proposal")).toBeDisabled();
-      await u.expect(u.page.getByTestId("daily-schedule")).toBeVisible();
+      await u.page
+        .getByRole("button", { name: "保存行程", exact: true })
+        .evaluate((button) => {
+          button.click();
+          button.click();
+        });
+      await u
+        .expect(u.page.getByRole("button", { name: "正在保存…", exact: true }))
+        .toBeDisabled();
+      await u
+        .expect(u.page.getByRole("heading", { name: "我的行程" }))
+        .toBeVisible();
       assert.equal(
         u.requests.filter((r) => r.endpoint.endsWith("/apply-proposal")).length,
         1,
@@ -210,40 +250,38 @@ module.exports = {
     "景点搜索后返回的旧请求不能覆盖新关键词结果",
     async (t) => {
       const u = await browser(t, {
-        handle: async ({ route, req, endpoint, fixture: f }) => {
-          const keyword = new URL(req.url()).searchParams.get("keyword");
-          if (endpoint === "/places" && keyword) {
-            await delay(keyword === "旧查询" ? 350 : 10);
-            await route.fulfill({
-              json: {
-                items: [{ ...f.places[0], name: keyword + "结果" }],
-                page: 1,
-                pageSize: 20,
-                total: 1,
+        handle: async ({ route, endpoint, body, fixture }) => {
+          if (endpoint !== "/places/search-online") return;
+          if (body.keyword === "旧查询") await delay(350);
+          await route.fulfill({
+            json: [
+              {
+                ...fixture.places[0],
+                id: body.keyword === "旧查询" ? "old-result" : "new-result",
+                name: body.keyword + "结果",
               },
-            });
-            return true;
-          }
+            ],
+          });
+          return true;
         },
       });
       await u.open(`/trips/${TRIP_ID}/edit`);
-      const oldRequest = u.page.waitForRequest(
-        (r) => new URL(r.url()).searchParams.get("keyword") === "旧查询",
-      );
-      const oldResponse = u.page.waitForResponse(
-        (r) => new URL(r.url()).searchParams.get("keyword") === "旧查询",
-      );
-      const search = u.page.getByTestId("place-search");
+      const search = u.page.getByPlaceholder(/搜索.*的景点/);
+      const old = (request) =>
+        request.url().endsWith("/places/search-online") &&
+        request.postDataJSON().keyword === "旧查询";
       await search.fill("旧查询");
-      await oldRequest;
+      const response = u.page.waitForResponse((r) => old(r.request()));
+      await Promise.all([u.page.waitForRequest(old), search.press("Enter")]);
       await search.fill("新查询");
-      await oldResponse;
+      await search.press("Enter");
+      await response;
       await u
-        .expect(u.page.getByTestId("place-results"))
-        .toContainText("新查询结果");
+        .expect(u.page.getByRole("button", { name: /新查询结果/ }).last())
+        .toBeVisible();
       await u
-        .expect(u.page.getByTestId("place-results"))
-        .not.toContainText("旧查询结果");
+        .expect(u.page.getByRole("button", { name: /旧查询结果/ }))
+        .toHaveCount(0);
     },
   ],
   UI12: [
@@ -251,25 +289,29 @@ module.exports = {
     async (t) => {
       const u = await browser(t, {
         handle: async ({ route, endpoint, method }) => {
-          if (endpoint === "/media" && method === "POST") {
+          if (endpoint.startsWith("/footprints/") && method === "PATCH") {
             await fail(route, 503, "DEPENDENCY_UNAVAILABLE");
             return true;
           }
         },
       });
       await u.open(`/journals/${JOURNAL_ID}`);
-      await u.page.getByTestId("edit-journal").click();
-      await u.page.getByTestId("journal-body").fill("上传失败也要保留的正文");
+      await u.page.getByRole("button", { name: "编辑", exact: true }).click();
       await u.page
-        .getByTestId("journal-media-input")
-        .setInputFiles({
-          name: "fixture.png",
-          mimeType: "image/png",
-          buffer: image(),
-        });
-      await u.expect(u.page.getByTestId("media-upload-error")).toBeVisible();
+        .getByLabel("回忆正文（可选）")
+        .fill("上传失败也要保留的正文");
+      await u.page.locator('input[type="file"]').setInputFiles({
+        name: "fixture.png",
+        mimeType: "image/png",
+        buffer: image(),
+      });
+      await u.page.getByRole("button", { name: "保存修改" }).click();
+      await u.expect(u.page.getByText(/测试错误/)).toBeVisible();
       await u
-        .expect(u.page.getByTestId("journal-body"))
+        .expect(u.page.getByRole("img", { name: "fixture.png" }))
+        .toBeVisible();
+      await u
+        .expect(u.page.getByLabel("回忆正文（可选）"))
         .toHaveValue("上传失败也要保留的正文");
     },
   ],
@@ -284,10 +326,11 @@ module.exports = {
         },
       });
       await u.open(`/journals/${JOURNAL_ID}`);
-      await u.expect(u.page.getByTestId("journal-body-text")).toHaveText(text);
+      await u.page.getByRole("button", { name: "展开", exact: true }).click();
+      await u.expect(u.page.getByText(text, { exact: true })).toHaveText(text);
       assert.equal(await u.page.evaluate(() => window.__tpaXss), undefined);
       await u
-        .expect(u.page.getByTestId("journal-body-text").locator("script,img"))
+        .expect(u.page.getByText(text, { exact: true }).locator("script,img"))
         .toHaveCount(0);
     },
   ],
@@ -311,7 +354,7 @@ module.exports = {
         },
       });
       await u.open(`/journals/${JOURNAL_ID}`);
-      const img = u.page.getByTestId("journal-media-" + id);
+      const img = u.page.getByRole("img", { name: "手账图片", exact: true });
       await u.expect(img).toBeVisible();
       assert.ok(fetched);
       assert.match(await img.getAttribute("src"), /^blob:/);
@@ -322,8 +365,10 @@ module.exports = {
     async (t) => {
       const u = await browser(t, { viewport: { width: 390, height: 844 } });
       await u.open(`/trips/${TRIP_ID}/edit`);
-      await u.expect(u.page.getByTestId("trip-start-date")).toBeVisible();
-      await u.expect(u.page.getByTestId("generate-itinerary")).toBeVisible();
+      await u.expect(u.page.getByLabel("出发日期")).toBeVisible();
+      await u
+        .expect(u.page.getByRole("button", { name: "生成行程", exact: true }))
+        .toBeVisible();
       await u.noOverflow();
     },
   ],
@@ -331,13 +376,42 @@ module.exports = {
     "1280像素足迹页面展示标记点亮与随笔入口",
     async (t) => {
       const u = await browser(t);
+      await u.page.route("**/areas_v3/bound/**", (route) =>
+        route.fulfill({
+          json: {
+            type: "FeatureCollection",
+            features: [
+              {
+                type: "Feature",
+                properties: { name: "浙江省", exact: true, adcode: 330000 },
+                geometry: {
+                  type: "Polygon",
+                  coordinates: [
+                    [
+                      [118, 28],
+                      [123, 28],
+                      [123, 32],
+                      [118, 32],
+                      [118, 28],
+                    ],
+                  ],
+                },
+              },
+            ],
+          },
+        }),
+      );
       await u.open("/footprints");
       await u
-        .expect(u.page.getByTestId("visit-marker-" + u.fixture.visit.id))
+        .expect(
+          u.page
+            .getByRole("group", { name: "全国足迹分布图" })
+            .getByRole("button", { name: "西湖" }),
+        )
         .toBeVisible();
       await u
-        .expect(u.page.getByTestId("city-lit-" + u.fixture.visit.cityId))
-        .toBeVisible();
+        .expect(u.page.getByRole("button", { name: "浙江省", exact: true }))
+        .toHaveClass(/visited/);
       await u.noOverflow();
     },
   ],
@@ -345,12 +419,14 @@ module.exports = {
     "地图SDK加载失败仍可读取手账文字列表",
     async (t) => {
       const u = await browser(t);
-      await u.page.route("**://webapi.amap.com/**", (route) => route.abort());
+      await u.page.route("**/areas_v3/bound/**", (route) => route.abort());
       await u.open("/footprints");
-      await u.expect(u.page.getByTestId("map-unavailable")).toBeVisible();
       await u
-        .expect(u.page.getByTestId("journal-list"))
-        .toContainText("西湖随笔");
+        .expect(u.page.locator(".atlas-panel").getByRole("alert"))
+        .toBeVisible();
+      await u
+        .expect(u.page.getByRole("region", { name: "足迹列表" }))
+        .toContainText("西湖回忆");
       assert.deepEqual(u.errors, []);
     },
   ],
@@ -359,26 +435,24 @@ module.exports = {
     async (t) => {
       const city = "20000000-0000-4000-8000-000000000099";
       const u = await browser(t, {
-        fixture: (f) => {
+        fixture: (f) =>
           f.destinations.push({
             ...f.destinations[1],
             id: city,
             name: "另一城市",
-            adcode: "999999",
-          });
-        },
-        handle: async ({ route, endpoint, method, fixture: f }) => {
-          if (endpoint.startsWith("/trips/") && method === "PATCH") {
+          }),
+        handle: async ({ route, method, endpoint, fixture: f, body }) => {
+          if (endpoint === `/trips/${TRIP_ID}` && method === "PATCH") {
+            assert.equal(body.planningInput.cityId, city);
             await route.fulfill({
               json: {
                 ...f.trip,
-                revision: 4,
+                revision: f.trip.revision + 1,
                 planningInput: {
                   ...f.trip.planningInput,
                   cityId: city,
                   selectedPlaceIds: [],
                 },
-                days: [],
               },
             });
             return true;
@@ -386,10 +460,21 @@ module.exports = {
         },
       });
       await u.open(`/trips/${TRIP_ID}/edit`);
-      await u.page.getByTestId("trip-city").selectOption(city);
-      await u.expect(u.page.getByTestId("city-change-confirm")).toBeVisible();
-      await u.page.getByTestId("confirm-city-change").click();
-      await u.expect(u.page.getByTestId("selected-places")).toBeEmpty();
+      await u.page.getByLabel("目的地").fill("另一城市");
+      const [dialog] = await Promise.all([
+        u.page.waitForEvent("dialog"),
+        u.page.getByRole("button", { name: "另一城市", exact: true }).click(),
+      ]);
+      assert.match(dialog.message(), /清空已选景点/);
+      await u.expect(u.page.getByLabel("目的地")).toHaveValue("另一城市");
+      await u
+        .expect(u.page.getByRole("button", { name: /^移除/ }))
+        .toHaveCount(0);
+      assert.ok(
+        u.requests.some(
+          (r) => r.method === "PATCH" && r.body?.planningInput?.cityId === city,
+        ),
+      );
     },
   ],
   UI19: [
@@ -398,13 +483,18 @@ module.exports = {
       const u = await browser(t);
       await u.open(`/trips/${TRIP_ID}/edit`);
       await u.page.reload();
-      await u.open(`/trips/${TRIP_ID}/edit`);
       await u
-        .expect(u.page.getByTestId("trip-start-date"))
+        .expect(u.page.getByLabel("出发日期"))
         .toHaveValue(u.fixture.input.startDate);
       for (const id of u.fixture.trip.planningInput.selectedPlaceIds)
         await u
-          .expect(u.page.getByTestId("selected-place-" + id))
+          .expect(
+            u.page.getByRole("button", {
+              name:
+                "移除" + u.fixture.places.find((place) => place.id === id).name,
+              exact: true,
+            }),
+          )
           .toBeVisible();
     },
   ],
@@ -412,14 +502,18 @@ module.exports = {
     "确认仅提交proposalId和expectedRevision不提交可信日程JSON",
     async (t) => {
       const u = await preview(t);
-      await u.page.getByTestId("confirm-proposal").click();
-      await u.expect(u.page.getByTestId("daily-schedule")).toBeVisible();
+      await u.page
+        .getByRole("button", { name: "保存行程", exact: true })
+        .click();
+      await u
+        .expect(u.page.getByRole("heading", { name: "我的行程" }))
+        .toBeVisible();
       const req = u.requests.find((r) =>
         r.endpoint.endsWith("/apply-proposal"),
       );
       assert.deepEqual(req.body, {
         proposalId: u.fixture.proposal.proposalId,
-        expectedRevision: u.fixture.trip.revision,
+        expectedRevision: u.fixture.trip.revision + 1,
       });
     },
   ],
