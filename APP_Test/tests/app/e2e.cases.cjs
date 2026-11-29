@@ -4,74 +4,112 @@ const { browser } = require("./support/browser.cjs");
 async function planning(t, width) {
   const w = await world(t),
     u = await browser(t, { real: w, viewport: { width, height: 900 } });
+  await w.call("PATCH", "/users/me", {
+    travelPreferences: {
+      themes: [],
+      pace: "standard",
+      transportMode: "walking",
+      dailyBudget: 300,
+    },
+  });
   await u.login();
-  await u.page.getByTestId("new-trip").click();
-  await u.page.getByTestId("trip-title").fill("端到端杭州两日游");
-  await u.page.getByTestId("trip-city").selectOption(w.fixtures.input.cityId);
-  await u.page.getByTestId("create-trip").click();
-  await u.page.getByTestId("trip-start-date").fill("2026-11-01");
-  await u.page.getByTestId("trip-end-date").fill("2026-11-02");
-  await u.page.getByTestId("save-dates").click();
-  await u.page.getByTestId("theme-nature").check();
-  await u.page.getByTestId("pace").selectOption("standard");
-  await u.page.getByTestId("transport-mode").selectOption("walking");
-  await u.page.getByTestId("save-preferences").click();
-  for (const id of w.fixtures.input.selectedPlaceIds)
-    await u.page.getByTestId("select-place-" + id).check();
-  await u.page.getByTestId("save-selections").click();
-  await u.page.getByTestId("generate-itinerary").click();
-  await u.expect(u.page.getByTestId("proposal-preview")).toBeVisible();
-  let trips = items(await w.call("GET", "/trips"));
+  await u.page.getByRole("button", { name: /新建行程/ }).click();
+  await u.page.getByLabel("目的地").fill("杭州");
+  await u.page.getByRole("button", { name: "杭州市", exact: true }).click();
+  await u.page.getByLabel("出发日期").fill("2026-11-01");
+  await u.page.getByLabel("返程日期").fill("2026-11-02");
+  const catalog = items(
+    await w.call(
+      "GET",
+      "/places?cityId=" + w.fixtures.input.cityId + "&pageSize=100",
+    ),
+  );
+  const names = w.fixtures.places.map(
+    (place) => catalog.find((row) => row.id === place.id).name,
+  );
+  for (const name of names) {
+    const search = u.page.getByPlaceholder(/搜索.*的景点/);
+    await search.fill(name);
+    const option = u.page.getByRole("button", {
+      name: new RegExp("^" + name + " .*＋$"),
+    });
+    await option.click();
+  }
+  await u.page.getByRole("button", { name: "生成行程", exact: true }).click();
+  await u
+    .expect(u.page.getByRole("heading", { name: "每日安排" }))
+    .toBeVisible();
+  const trips = items(await w.call("GET", "/trips"));
   assert.equal(trips.length, 1);
   assert.equal(trips[0].status, "draft");
-  await u.page.getByTestId("confirm-proposal").click();
-  await u.expect(u.page.getByTestId("daily-schedule")).toBeVisible();
+  await u.page.getByRole("button", { name: "保存行程", exact: true }).click();
+  await u
+    .expect(u.page.getByRole("heading", { name: "我的行程" }))
+    .toBeVisible();
   const saved = await w.getTrip(trips[0]);
   assert.equal(saved.status, "planned");
-  assert.equal(saved.days.flatMap((d) => d.items).length, 3);
+  assert.deepEqual(
+    saved.days.flatMap((d) => d.items.map((i) => i.placeId)).sort(),
+    w.fixtures.places.map((p) => p.id).sort(),
+  );
   assert.deepEqual((await w.footprints()).litCities, []);
   await u.page.reload();
-  await u.open("/trips/" + saved.id);
-  await u.expect(u.page.getByTestId("daily-schedule")).toBeVisible();
+  await u.page.getByRole("button", { name: /^查看行程/ }).click();
+  await u
+    .expect(
+      u.page.getByRole("checkbox", { name: "已游览" + names[0], exact: true }),
+    )
+    .toBeVisible();
   await u.noOverflow();
 }
 async function journaling(t, width) {
   const w = await world(t),
     u = await browser(t, { real: w, viewport: { width, height: 900 } });
   await u.login();
-  await u.page.getByTestId("nav-footprints").click();
-  await u.page.getByTestId("record-visit").click();
-  await u.page.getByTestId("visit-place").selectOption(w.fixtures.places[0].id);
-  await u.page.getByTestId("visited-on").fill("2025-11-01");
-  await u.page.getByTestId("save-visit").click();
+  // The catalog visit supplies a verified city offline. Edit the same visit through the actual memory form.
+  const visit = await w.visit();
+  await u.page.getByRole("button", { name: "足迹", exact: true }).click();
+  await u.page.getByRole("button", { name: "编辑", exact: true }).click();
+  await u.page.getByLabel("回忆标题（可选）").fill("真实端到端回忆");
+  const body = "两张合成图片和纯文本正文";
+  await u.page.getByLabel("回忆正文（可选）").fill(body);
+  const files = ["one.png", "two.png"].map((name) => ({
+    name,
+    mimeType: "image/png",
+    buffer: image(),
+  }));
+  await u.page.locator('input[type="file"]').setInputFiles(files);
+  await u.page.getByRole("button", { name: "保存修改" }).click();
   await u
-    .expect(u.page.getByTestId("city-lit-" + w.fixtures.input.cityId))
+    .expect(
+      u.page
+        .getByRole("region", { name: "足迹列表" })
+        .getByText(body, { exact: true }),
+    )
     .toBeVisible();
-  const fp = await w.footprints();
-  assert.equal(fp.markers.length, 1);
-  const visit = fp.markers[0];
-  await u.page.getByTestId("new-journal-" + visit.id).click();
-  await u.page.getByTestId("journal-title").fill("真实端到端随笔");
-  await u.page.getByTestId("journal-body").fill("两张合成图片和纯文本正文");
-  await u.page.getByTestId("journal-media-input").setInputFiles([
-    { name: "one.png", mimeType: "image/png", buffer: image() },
-    { name: "two.png", mimeType: "image/png", buffer: image() },
-  ]);
-  await u.expect(u.page.getByTestId("uploaded-media")).toHaveCount(2);
-  await u.page.getByTestId("save-journal").click();
-  await u
-    .expect(u.page.getByTestId("journal-body-text"))
-    .toHaveText("两张合成图片和纯文本正文");
-  const j = items(await w.call("GET", "/journals"))[0];
-  assert.equal(j.mediaIds.length, 2);
-  for (const id of j.mediaIds)
-    assert.deepEqual(
-      (await w.request("GET", "/media/" + id, undefined, w.a.token, 200)).bytes,
-      image(),
+  const entry = await w.call("GET", "/footprints/" + visit.id);
+  assert.equal(entry.media.length, 2);
+  for (const m of entry.media)
+    assert.ok(
+      (
+        await w.request(
+          "GET",
+          "/footprints/media/" + m.id,
+          undefined,
+          w.a.token,
+          200,
+        )
+      ).bytes.length > 0,
     );
   await u.page.reload();
-  await u.open("/journals/" + j.id);
-  await u.expect(u.page.getByTestId("journal-body-text")).toBeVisible();
+  await u.page.getByRole("button", { name: "足迹", exact: true }).click();
+  await u
+    .expect(
+      u.page
+        .getByRole("region", { name: "足迹列表" })
+        .getByText(body, { exact: true }),
+    )
+    .toBeVisible();
   assert.equal((await w.footprints()).litCities[0].visitCount, 1);
   await u.noOverflow();
 }

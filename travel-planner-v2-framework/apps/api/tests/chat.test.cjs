@@ -343,6 +343,7 @@ async function httpFixture(env) {
     controllers: [ChatController],
     providers: [
       ChatService,
+      { provide: require('../dist/chat/chat-trip-reader.js').ChatTripReader, useValue: {} },
       { provide: ChatConfig, useValue: { values: readChatConfig(env) } },
       { provide: CHAT_FETCH, useValue: transport },
       { provide: CHAT_CLOCK, useValue: () => 0 },
@@ -414,4 +415,63 @@ test('HTTP endpoint reports 503 when the model is not configured, without faking
   } finally {
     await f.close();
   }
+});
+
+test('import resolves an owned trip for every question and keeps homepage places out of the model context', async () => {
+  const { ChatTripReader } = require('../dist/chat/chat-trip-reader.js');
+  const reader = new ChatTripReader(
+    {
+      get: async (owner, id) => {
+        assert.equal(id, OTHER);
+        if (owner !== USER) throw new Error('unavailable');
+        return {
+          title: '周末散步',
+          status: 'planned',
+          planningInput: {
+            cityId: 'city',
+            startDate: '2026-11-29',
+            endDate: '2026-11-29',
+            selectedPlaceIds: ['park'],
+            transportMode: 'walking',
+          },
+          days: [
+            {
+              date: '2026-11-29',
+              items: [
+                {
+                  placeId: 'park',
+                  startTime: '09:00',
+                  durationMinutes: 60,
+                  travelMinutesFromPrevious: 15,
+                  travelTimeSource: 'estimate',
+                },
+              ],
+            },
+          ],
+        };
+      },
+    },
+    {
+      getCity: async () => ({ name: '北京' }),
+      getPlaces: async () => [{ id: 'park', name: '北海公园' }],
+    },
+  );
+  const prompts = [];
+  const chatService = new ChatService(
+    config(),
+    async (_, init) => {
+      prompts.push(JSON.parse(init.body).messages[0].content);
+      return respond(completion('建议上午游览北海公园。'));
+    },
+    () => 0,
+    () => 'req',
+    reader,
+  );
+  const body = { ...chat(), context: { tripId: OTHER, cityName: '杭州', placeNames: ['西湖'] } };
+  await chatService.reply(body, USER);
+  for (const text of ['周末散步', '2026-11-29', '北海公园', '09:00', 'walking', 'estimate', '15'])
+    assert.ok(prompts[0].includes(text));
+  assert.ok(!prompts[0].includes('西湖'));
+  await assert.rejects(chatService.reply(body, OTHER), /unavailable/);
+  assert.equal(prompts.length, 1);
 });

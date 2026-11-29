@@ -1,7 +1,6 @@
 import type { Destination, Trip } from '@travel/shared';
 import beijingPhoto from '../../assets/beijing-cover.jpg';
 import hangzhouPhoto from '../../assets/hangzhou-cover.jpg';
-import { transportNames } from './trip-map-routes';
 import './trip-cover.css';
 
 const photos: Record<string, { src: string; title: string; author: string; source: string }> = {
@@ -35,14 +34,37 @@ export default function TripCover({
   const coverCode = city?.adcode === '110100' ? '110000' : city?.adcode;
   const photo = coverCode && photos[coverCode];
   const { startDate, endDate } = trip?.planningInput ?? {};
+  const shortDate = (value: string) =>
+    `${Number(value.slice(5, 7))}月${Number(value.slice(8, 10))}日`;
+  const dateSummary = startDate
+    ? `${shortDate(startDate)}${endDate && endDate !== startDate ? `–${shortDate(endDate)}` : ''}`
+    : '';
+  const tripContext = [city?.name, dateSummary].filter(Boolean).join(' · ');
 
   return (
     <>
       <header className="trip-cover" data-city={city?.adcode}>
         {photo && <img className="trip-cover-photo" src={photo.src} alt="" fetchPriority="high" />}
         <div className="trip-cover-toolbar">
-          <button className="trip-detail-back" type="button" onClick={onBack}>
-            <span aria-hidden="true">‹</span> 我的行程
+          <button
+            className="trip-detail-back"
+            type="button"
+            aria-label="返回我的行程"
+            onClick={onBack}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m14 5-7 7 7 7" />
+            </svg>
           </button>
           {trip && (
             <button
@@ -59,6 +81,7 @@ export default function TripCover({
           <div>
             {city && <p className="trip-cover-city">{city.name}</p>}
             <h1>{trip?.title ?? '行程详情'}</h1>
+            {tripContext && <p className="trip-cover-context">{tripContext}</p>}
             {startDate && (
               <p className="trip-cover-dates">
                 <time dateTime={startDate}>{startDate}</time>
@@ -68,6 +91,11 @@ export default function TripCover({
                     — <time dateTime={endDate}>{endDate}</time>
                   </>
                 )}
+              </p>
+            )}
+            {trip?.status === 'planned' && (
+              <p className="trip-cover-summary">
+                {trip.days.length} 天 · {trip.planningInput.selectedPlaceIds.length} 个地点
               </p>
             )}
           </div>
@@ -103,8 +131,8 @@ export default function TripCover({
             </dd>
           </div>
           <div>
-            <dt>出行方式</dt>
-            <dd>{transportNames[trip.planningInput.transportMode]}</dd>
+            <dt>路线方式</dt>
+            <dd>查看路线时选择</dd>
           </div>
         </dl>
       )}

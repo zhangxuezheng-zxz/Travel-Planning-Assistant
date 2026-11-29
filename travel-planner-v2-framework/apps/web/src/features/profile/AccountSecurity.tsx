@@ -8,10 +8,12 @@ export default function AccountSecurity({
   user,
   client,
   onSignOut,
+  onBack,
 }: {
   user: PublicUser;
   client: ApiClient;
   onSignOut: () => void;
+  onBack: () => void;
 }) {
   const [operation, setOperation] = useState<Operation | null>(null);
   const [target, setTarget] = useState('');
@@ -70,44 +72,60 @@ export default function AccountSecurity({
   }
   const phone = user.phone ? user.phone.replace(/(\d{3})\d{4}(\d{4})$/, '$1****$2') : '未绑定';
   return (
-    <div className="settings-card account-security">
-      <h3>账号安全</h3>
-      <div className="security-status">
-        <span>邮箱 · {user.emailVerified ? '已验证' : '未验证'}</span>
-        <span>{user.email}</span>
-      </div>
-      <div className="security-status">
-        <span>手机 · {user.phoneVerified ? '已验证' : '未绑定'}</span>
-        <span>{phone}</span>
-      </div>
-      <div className="security-buttons">
-        <button type="button" disabled={busy} onClick={() => open('email')}>
-          更换邮箱
+    <section className="sub-page me-page account-security security-page">
+      <header className="security-header">
+        <button
+          type="button"
+          disabled={busy}
+          aria-label={operation ? '返回账号安全' : '返回我的'}
+          onClick={() => (operation ? open(null) : onBack())}
+        >
+          ‹
         </button>
-        <button type="button" disabled={busy} onClick={() => open('phone')}>
-          {user.phone ? '更换手机' : '绑定手机'}
-        </button>
-        <button type="button" disabled={busy} onClick={() => open('password')}>
-          修改密码
-        </button>
-        {user.phone && (
-          <button type="button" disabled={busy} onClick={() => open('remove-phone')}>
-            解绑手机
-          </button>
-        )}
-      </div>
-      {operation && (
-        <form className="profile-form" onSubmit={(event) => void save(event)}>
-          <h4>
-            {
-              {
-                email: '更换并验证邮箱',
-                phone: '绑定并验证手机',
+        <h1>
+          {operation
+            ? {
+                email: '更换邮箱',
+                phone: user.phone ? '更换手机' : '绑定手机',
                 password: '修改登录密码',
                 'remove-phone': '解绑手机号',
               }[operation]
-            }
-          </h4>
+            : '账号安全'}
+        </h1>
+      </header>
+      {!operation && (
+        <div className="me-group">
+          <button className="me-row" onClick={() => open('email')}>
+            <span>
+              邮箱
+              <small>
+                {user.email} · {user.emailVerified ? '已验证' : '未验证'}
+              </small>
+            </span>
+            <span>更换 ›</span>
+          </button>
+          <button className="me-row" onClick={() => open('phone')}>
+            <span>
+              手机号
+              <small>
+                {phone}
+                {user.phone && (user.phoneVerified ? ' · 已验证' : ' · 未验证')}
+              </small>
+            </span>
+            <span>{user.phone ? '更换' : '绑定'} ›</span>
+          </button>
+          <button className="me-row" onClick={() => open('password')}>
+            登录密码<span>修改 ›</span>
+          </button>
+          {user.phone && (
+            <button className="me-row" onClick={() => open('remove-phone')}>
+              解绑手机号<span>›</span>
+            </button>
+          )}
+        </div>
+      )}
+      {operation && (
+        <form className="profile-form" onSubmit={(event) => void save(event)}>
           <p className="profile-hint">
             {operation === 'remove-phone'
               ? '解绑后只能使用邮箱登录和找回账号。'
@@ -119,6 +137,7 @@ export default function AccountSecurity({
                 <label>
                   {operation === 'email' ? '新邮箱' : '手机号'}
                   <input
+                    autoFocus
                     type={operation === 'email' ? 'email' : 'tel'}
                     required
                     maxLength={320}
@@ -143,6 +162,7 @@ export default function AccountSecurity({
               <input
                 type="password"
                 required
+                autoFocus={operation === 'password' || operation === 'remove-phone'}
                 autoComplete="current-password"
                 maxLength={128}
                 value={password}
@@ -193,6 +213,6 @@ export default function AccountSecurity({
           </div>
         </form>
       )}
-    </div>
+    </section>
   );
 }

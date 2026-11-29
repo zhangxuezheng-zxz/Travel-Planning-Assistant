@@ -28,7 +28,7 @@
   background: transparent;
   color: #f0e5cf;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.1;
 }
 
@@ -96,7 +96,21 @@
   display: grid;
   gap: 4px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
+}
+
+/* 出发提醒的勾选框：覆盖 .trip-tools-form label 的 grid，让文字与勾选框同一行、勾选框跟在文字后面。 */
+.trip-tools-form label.prep-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.trip-tools-form label.prep-check input[type='checkbox'] {
+  flex: 0 0 auto;
+  margin: 0;
 }
 
 .trip-tools-form :is(input:not([type='checkbox']), textarea) {
@@ -135,7 +149,7 @@
 
 .trip-tool-total,
 .trip-tools-feedback {
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .trip-tools-feedback {
@@ -176,7 +190,7 @@
   padding: 7px 9px;
   color: var(--trip-action);
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -236,4 +250,49 @@
     width: 18px;
     height: 18px;
   }
+}
+
+.trip-packing-section-title {
+  margin: 12px 0 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--trip-line);
+  color: var(--trip-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.trip-packing-section-title:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.trip-packing-item label {
+  align-items: flex-start;
+  padding-block: 5px;
+}
+.trip-packing-item input {
+  margin-top: 3px;
+}
+.trip-packing-item label small {
+  display: block;
+  margin-top: 3px;
+  color: var(--trip-muted);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.trip-stay-results button {
+  display: grid;
+  width: 100%;
+  gap: 3px;
+  text-align: left;
+}
+.trip-stay-results small {
+  color: var(--trip-muted);
+  line-height: 1.5;
+}
+.trip-stay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }

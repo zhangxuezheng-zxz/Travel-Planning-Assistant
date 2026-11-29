@@ -3,6 +3,9 @@ import type { ValidatedFootprintInput } from '../footprints/footprints.dto';
 import { FootprintsService } from '../footprints/footprints.service';
 import { ApiError } from '../common/api-error';
 import { DatabaseService } from '../database/database.service';
+import type { ReminderSettings, StayLocation } from '@travel/shared' with {
+  'resolution-mode': 'import',
+};
 
 /**
  * 行程的“用户附加状态”：勾选去过、预约状态、住宿与行李、提醒设置。
@@ -28,8 +31,11 @@ export interface TripState {
   /** placeId → 预约状态。 */
   bookings: Record<string, BookingStatus>;
   stay: { name: string; address: string };
+  /** 住宿地图坐标；未选择时为 null。 */
+  stayLocation: StayLocation | null;
   packing: TripPackingItem[];
-  reminders: Record<string, unknown>;
+  /** 出发提醒设置；尚未配置时为 null。 */
+  reminders: ReminderSettings | null;
 }
 
 const VISIT_KEY =
@@ -38,6 +44,19 @@ const BOOKING_VALUES = new Set<BookingStatus>(['pending', 'booked', 'unnecessary
 const MAX_VISITED = 200;
 const MAX_PACKING = 50;
 const MAX_REMINDERS_BYTES = 4000;
+const MAX_STAY_POI_ID = 120;
+const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+const REMINDER_FIELDS = [
+  'enabled',
+  'train',
+  'flight',
+  'saleTime',
+  'departureTime',
+  'departureLeadHours',
+  'flightTicketLeadDays',
+  'checkInLeadMinutes',
+  'completed',
+] as const;
 
 function emptyState(): TripState {
   return {
@@ -45,8 +64,9 @@ function emptyState(): TripState {
     footprints: {},
     bookings: {},
     stay: { name: '', address: '' },
+    stayLocation: null,
     packing: [],
-    reminders: {},
+    reminders: null,
   };
 }
 
@@ -83,17 +103,30 @@ export class TripStateService {
 
   async save(ownerId: string, tripId: string, body: unknown): Promise<TripState> {
     await this.assertOwned(ownerId, tripId);
-    const current = await this.get(ownerId, tripId);
-    const next = merge(current, body);
-    await this.syncFootprints(ownerId, next);
-    await this.database.query(
-      `INSERT INTO trip_state (trip_id, owner_id, state)
-       VALUES ($1, $2, $3::jsonb)
-       ON CONFLICT (trip_id)
-       DO UPDATE SET state = EXCLUDED.state, owner_id = EXCLUDED.owner_id, updated_at = current_timestamp`,
-      [tripId, ownerId, JSON.stringify(next)],
-    );
-    return next;
+    return this.database.transaction(async (client) => {
+      // 先确保行存在，再对行加锁，串行化同一行程的并发状态更新，
+      // 避免两个请求修改不同字段时互相覆盖（丢失更新）。
+      await client.query(
+        `INSERT INTO trip_state (trip_id, owner_id, state)
+         VALUES ($1, $2, '{}'::jsonb)
+         ON CONFLICT (trip_id) DO NOTHING`,
+        [tripId, ownerId],
+      );
+      const result = await client.query<{ state: unknown }>(
+        'SELECT state FROM trip_state WHERE trip_id = $1 AND owner_id = $2 FOR UPDATE',
+        [tripId, ownerId],
+      );
+      const current = normalize(result.rows[0]?.state);
+      const next = merge(current, body);
+      await this.syncFootprints(ownerId, next);
+      await client.query(
+        `UPDATE trip_state
+         SET state = $3::jsonb, owner_id = $2, updated_at = current_timestamp
+         WHERE trip_id = $1`,
+        [tripId, ownerId, JSON.stringify(next)],
+      );
+      return next;
+    });
   }
 
   private async assertOwned(ownerId: string, tripId: string): Promise<void> {
@@ -190,6 +223,13 @@ export function normalize(raw: unknown): TripState {
       address: typeof stay.address === 'string' ? stay.address.slice(0, 255) : '',
     };
   }
+  state.stayLocation = readStayLocation(value.stayLocation, false);
+  if (!state.stayLocation && isRecord(value.reminders)) {
+    state.stayLocation = readStayLocation(
+      (value.reminders as Record<string, unknown>).stayLocation,
+      false,
+    );
+  }
   if (Array.isArray(value.packing)) {
     for (const item of value.packing.slice(0, MAX_PACKING)) {
       if (!item || typeof item !== 'object') continue;
@@ -202,12 +242,7 @@ export function normalize(raw: unknown): TripState {
       });
     }
   }
-  if (value.reminders && typeof value.reminders === 'object' && !Array.isArray(value.reminders)) {
-    const serialized = JSON.stringify(value.reminders);
-    if (serialized.length <= MAX_REMINDERS_BYTES) {
-      state.reminders = value.reminders as Record<string, unknown>;
-    }
-  }
+  state.reminders = readReminders(value.reminders, false);
   return state;
 }
 
@@ -222,8 +257,9 @@ export function merge(current: TripState, body: unknown): TripState {
     footprints: { ...current.footprints },
     bookings: { ...current.bookings },
     stay: { ...current.stay },
+    stayLocation: current.stayLocation,
     packing: [...current.packing],
-    reminders: { ...current.reminders },
+    reminders: current.reminders,
   };
 
   if ('visited' in patch) {
@@ -264,6 +300,10 @@ export function merge(current: TripState, body: unknown): TripState {
     };
   }
 
+  if ('stayLocation' in patch) {
+    next.stayLocation = readStayLocation(patch.stayLocation, true);
+  }
+
   if ('packing' in patch) {
     if (!Array.isArray(patch.packing) || patch.packing.length > MAX_PACKING) {
       bad('packing', `packing 必须是数组，且不超过 ${MAX_PACKING} 项`);
@@ -283,14 +323,7 @@ export function merge(current: TripState, body: unknown): TripState {
   }
 
   if ('reminders' in patch) {
-    const reminders = patch.reminders;
-    if (!reminders || typeof reminders !== 'object' || Array.isArray(reminders)) {
-      bad('reminders', 'reminders 必须是对象');
-    }
-    if (JSON.stringify(reminders).length > MAX_REMINDERS_BYTES) {
-      bad('reminders', '提醒设置内容过大');
-    }
-    next.reminders = reminders as Record<string, unknown>;
+    next.reminders = readReminders(patch.reminders, true);
   }
 
   return next;
@@ -301,4 +334,80 @@ function readText(value: unknown, field: string, max: number): string {
   if (typeof value !== 'string') bad(field, `${field} 必须是字符串`);
   if (value.length > max) bad(field, `${field} 最多 ${max} 字`);
   return value;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** 校验住宿坐标；宽松模式下非法值回退 null，严格模式下直接 400。 */
+function readStayLocation(value: unknown, strict: boolean): StayLocation | null {
+  if (value === null || value === undefined) return null;
+  if (!isRecord(value)) {
+    if (strict) bad('stayLocation', 'stayLocation 必须是对象或 null');
+    return null;
+  }
+  const raw = value as Record<string, unknown>;
+  const longitude = Number(raw.longitude);
+  const latitude = Number(raw.latitude);
+  if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    if (strict) bad('stayLocation.longitude', '经度必须在 -180 到 180 之间');
+    return null;
+  }
+  if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90) {
+    if (strict) bad('stayLocation.latitude', '纬度必须在 -90 到 90 之间');
+    return null;
+  }
+  return {
+    poiId: typeof raw.poiId === 'string' ? raw.poiId.slice(0, MAX_STAY_POI_ID) : null,
+    name: typeof raw.name === 'string' ? raw.name.trim().slice(0, 120) : '',
+    address: typeof raw.address === 'string' ? raw.address.trim().slice(0, 255) : '',
+    longitude,
+    latitude,
+  };
+}
+
+/** 校验提醒设置；只有对象里存在提醒字段时才视为有效提醒，否则返回 null（兼容旧的 {stayLocation}）。 */
+function readReminders(value: unknown, strict: boolean): ReminderSettings | null {
+  if (value === null || value === undefined) return null;
+  if (!isRecord(value)) {
+    if (strict) bad('reminders', 'reminders 必须是对象或 null');
+    return null;
+  }
+  const raw = value as Record<string, unknown>;
+  if (!REMINDER_FIELDS.some((field) => field in raw)) return null;
+  if (JSON.stringify(raw).length > MAX_REMINDERS_BYTES) {
+    if (strict) bad('reminders', '提醒设置内容过大');
+    return null;
+  }
+  return {
+    enabled: raw.enabled === true,
+    train: raw.train === true,
+    flight: raw.flight === true,
+    saleTime:
+      typeof raw.saleTime === 'string' && TIME_PATTERN.test(raw.saleTime) ? raw.saleTime : '08:00',
+    departureTime:
+      typeof raw.departureTime === 'string' && TIME_PATTERN.test(raw.departureTime)
+        ? raw.departureTime
+        : '09:00',
+    departureLeadHours:
+      typeof raw.departureLeadHours === 'number' && [1, 2, 3, 4].includes(raw.departureLeadHours)
+        ? raw.departureLeadHours
+        : 2,
+    flightTicketLeadDays:
+      typeof raw.flightTicketLeadDays === 'number' &&
+      Number.isInteger(raw.flightTicketLeadDays) &&
+      raw.flightTicketLeadDays >= 1 &&
+      raw.flightTicketLeadDays <= 180
+        ? raw.flightTicketLeadDays
+        : 30,
+    checkInLeadMinutes:
+      typeof raw.checkInLeadMinutes === 'number' &&
+      [60, 90, 120, 180, 240].includes(raw.checkInLeadMinutes)
+        ? raw.checkInLeadMinutes
+        : 120,
+    completed: Array.isArray(raw.completed)
+      ? raw.completed.filter((item): item is string => typeof item === 'string').slice(0, 500)
+      : [],
+  };
 }

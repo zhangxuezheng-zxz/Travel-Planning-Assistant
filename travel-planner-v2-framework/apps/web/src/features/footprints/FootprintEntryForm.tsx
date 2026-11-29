@@ -1,8 +1,10 @@
+import { locateDevice, allowMedia } from '../../lib/device-preferences';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import type { FootprintEntry, FootprintMedia, FootprintPlaceSearchResult } from '@travel/shared';
+import type { FootprintEntry, FootprintPlaceSearchResult } from '@travel/shared';
 import { ApiError, type ApiClient } from '../../lib/api-client';
 import { compressImageFile, ImageCompressError } from '../../lib/compress-image';
+import { saveMemory } from './memory-title';
 import { describeGeolocationError } from '../../lib/geo-error';
 
 /** 与服务端 MAX_FOOTPRINT_MEDIA 一致：一条足迹最多 100 个附件。 */
@@ -26,38 +28,12 @@ function todayInShanghai(): string {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
-/** 显示足迹已有的媒体（图片/视频）。 */
-function ExistingMedia({ client, media }: { client: ApiClient; media: FootprintMedia }) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    let active = true;
-    let objectUrl: string | null = null;
-    client
-      .blob(`/footprints/media/${media.id}`)
-      .then((blob) => {
-        objectUrl = URL.createObjectURL(blob);
-        if (active) setUrl(objectUrl);
-      })
-      .catch(() => {
-        /* 读取失败静默降级。 */
-      });
-    return () => {
-      active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [client, media.id]);
-
-  if (!url) return <span className="footprint-media-pending">媒体加载中…</span>;
-  return media.kind === 'video' ? (
-    <video src={url} controls className="footprint-media" />
-  ) : (
-    <img src={url} alt={media.originalName} className="footprint-media" />
-  );
-}
+import { FootprintMediaView, LocalPreview, RemoveAttachment } from './MediaPreview';
 
 export interface FootprintEntryFormProps {
   client: ApiClient;
   /** 保存成功后通知宿主刷新列表与地图。 */
+  onMediaChanged?: () => void;
   onSaved?: () => void;
   /** 传入则为编辑模式（预填该足迹），不传为新建。 */
   initialEntry?: FootprintEntry | null;
@@ -67,6 +43,7 @@ export interface FootprintEntryFormProps {
 export default function FootprintEntryForm({
   client,
   onSaved,
+  onMediaChanged,
   initialEntry,
   onCancel,
 }: FootprintEntryFormProps) {
@@ -84,7 +61,25 @@ export default function FootprintEntryForm({
   const [placeKeyword, setPlaceKeyword] = useState('');
   const [places, setPlaces] = useState<FootprintPlaceSearchResult[]>([]);
   const [placeSearchMessage, setPlaceSearchMessage] = useState('');
-  const [selectedPlace, setSelectedPlace] = useState<FootprintPlaceSearchResult | null>(null);
+  const [selectedPlaces, setSelectedPlaces] = useState<FootprintPlaceSearchResult[]>(() => {
+    if (editing?.places?.length) return editing.places;
+    if (!editing?.poiId) return [];
+    return [
+      {
+        poiId: editing.poiId,
+        name: editing.placeName || editing.placeAddress || '原地点',
+        address: editing.placeAddress || '',
+        longitude: editing.mapLongitude ?? editing.longitude,
+        latitude: editing.mapLatitude ?? editing.latitude,
+        coordinateSystem: 'GCJ-02',
+        provinceName: editing.provinceName,
+        cityName: editing.cityName,
+        provinceAdcode: editing.provinceAdcode,
+        cityAdcode: editing.cityAdcode,
+      },
+    ];
+  });
+  const selectedPlace = selectedPlaces[0];
   const [locationMessage, setLocationMessage] = useState(
     editing
       ? editing.placeName
@@ -94,6 +89,7 @@ export default function FootprintEntryForm({
           : '正在编辑已保存的足迹。'
       : '正在获取当前位置…',
   );
+  const [title, setTitle] = useState(editing?.title ?? '');
   const [text, setText] = useState(editing?.text ?? '');
   const [files, setFiles] = useState<File[]>([]);
   const [removedMediaIds, setRemovedMediaIds] = useState<string[]>([]);
@@ -106,15 +102,15 @@ export default function FootprintEntryForm({
       setLocationMessage('浏览器不支持自动定位，请手动填写经纬度或搜索地点。');
       return;
     }
-    navigator.geolocation.getCurrentPosition(
+    locateDevice(
       ({ coords }) => {
         if (locationOverridden.current) return;
         setLongitude(String(coords.longitude));
         setLatitude(String(coords.latitude));
         setCoordinateSystem('WGS-84');
         setLocationSource('automatic');
-        setSelectedPlace(null);
-        setLocationMessage('已获取当前位置（WGS-84）。');
+        setSelectedPlaces([]);
+        setLocationMessage('已使用当前位置。');
       },
       (error) => setLocationMessage(describeGeolocationError(error)),
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 },
@@ -137,16 +133,47 @@ export default function FootprintEntryForm({
     }
   }
 
-  function choosePlace(place: FootprintPlaceSearchResult) {
+  function updatePlaces(next: FootprintPlaceSearchResult[]) {
     locationOverridden.current = true;
-    setSelectedPlace(place);
-    setLongitude(String(place.longitude));
-    setLatitude(String(place.latitude));
-    setCoordinateSystem('GCJ-02');
-    setLocationSource('searched');
-    setLocationMessage(`已选择：${place.name}`);
+    setSelectedPlaces(next);
+    const first = next[0];
+    if (first) {
+      setLongitude(String(first.longitude));
+      setLatitude(String(first.latitude));
+      setCoordinateSystem('GCJ-02');
+      setLocationSource('searched');
+      setLocationMessage(`地图定位：${first.name}`);
+    } else {
+      setLocationSource('manual');
+      setLocationMessage('可继续搜索景点或手动填写坐标。');
+    }
+  }
+
+  function choosePlace(place: FootprintPlaceSearchResult) {
+    if (!selectedPlaces.some((item) => item.poiId === place.poiId))
+      updatePlaces([...selectedPlaces, place]);
     setPlaces([]);
+    setPlaceKeyword('');
     setPlaceSearchMessage('');
+  }
+
+  async function removeSaved(id: string) {
+    if (!editing || busy) return;
+    setBusy(true);
+    setMessage('');
+    setRemovedMediaIds((current) => [...current, id]);
+    try {
+      await client.request(`/footprints/${editing.id}`, {
+        method: 'PATCH',
+        body: { removeMediaIds: [id] },
+      });
+      onMediaChanged?.();
+    } catch (error) {
+      setRemovedMediaIds((current) => current.filter((item) => item !== id));
+      setMessage(error instanceof ApiError ? error.message : '移除失败，请重试。');
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -165,7 +192,7 @@ export default function FootprintEntryForm({
           (files.length === 0 ? (selectedPlace ? `打卡：${selectedPlace.name}` : '到此一游') : ''),
       );
       // 编辑时若没有重新搜索地点，保留原 poiId，避免位置（地点名）丢失。
-      const poiId = selectedPlace?.poiId ?? editing?.poiId ?? null;
+      const poiId = selectedPlace?.poiId;
       if (poiId) body.set('poiId', poiId);
       let totalBytes = 0;
       for (const item of files) {
@@ -180,17 +207,8 @@ export default function FootprintEntryForm({
         );
         return;
       }
-      if (editing && removedMediaIds.length > 0) {
-        body.set('removeMediaIds', removedMediaIds.join(','));
-      }
-
-      if (editing) {
-        await client.request(`/footprints/${editing.id}`, { method: 'PATCH', body });
-        setMessage('足迹已更新。');
-      } else {
-        await client.request<FootprintEntry>('/footprints', { body });
-        setMessage('足迹已保存。');
-      }
+      await saveMemory(client, body, title.trim(), editing, selectedPlaces);
+      setMessage(editing ? '足迹已更新。' : '足迹已保存。');
       onSaved?.();
     } catch (error) {
       setMessage(
@@ -204,14 +222,91 @@ export default function FootprintEntryForm({
   }
 
   return (
-    <section className="footprint-card" aria-labelledby="footprint-title">
-      <h2 id="footprint-title">{editing ? '编辑足迹' : '记录一条足迹'}</h2>
-      <p className="footprint-description">
-        每条记录都会保存日期和位置；可以写文字，也可以附最多 {MAX_FOOTPRINT_FILES} 张照片或视频。
-      </p>
+    <section className="memory-editor" aria-label="回忆内容">
       <form className="footprint-form" onSubmit={submit}>
+        <div className="memory-writing">
+          <input
+            aria-label="回忆标题（可选）"
+            placeholder="标题（可选）"
+            value={title}
+            maxLength={120}
+            onChange={(event) => setTitle(event.target.value)}
+          />
+          <textarea
+            aria-label="回忆正文（可选）"
+            placeholder="写下旅途中想记住的事……"
+            rows={4}
+            maxLength={10000}
+            value={text}
+            onChange={(event) => setText(event.target.value)}
+          />
+        </div>
+        <section className="memory-attachments" aria-label="照片与视频">
+          <div className="memory-attachment-heading">
+            <h2>照片与视频</h2>
+            <small>
+              {(editing?.media.length ?? 0) - removedMediaIds.length + files.length} /{' '}
+              {MAX_FOOTPRINT_FILES}
+            </small>
+          </div>{' '}
+          {(editing?.media.length ?? 0) > 0 && (
+            <div className="footprint-existing-media">
+              {editing?.media
+                .filter((media) => !removedMediaIds.includes(media.id))
+                .map((media) => (
+                  <div key={media.id} className="media-edit-tile">
+                    <FootprintMediaView client={client} media={media} />
+                    <RemoveAttachment
+                      name={media.originalName}
+                      disabled={busy}
+                      onRemove={() => void removeSaved(media.id)}
+                    />
+                  </div>
+                ))}
+            </div>
+          )}
+          <label className="memory-upload">
+            <span>＋ 添加照片或视频</span>
+            <input
+              type="file"
+              onClick={(event) => {
+                if (!allowMedia()) event.preventDefault();
+              }}
+              disabled={busy}
+              multiple
+              accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+              onChange={(event) => {
+                const picked = Array.from(event.target.files ?? []);
+                const kept = (editing?.media.length ?? 0) - removedMediaIds.length;
+                const room = Math.max(0, MAX_FOOTPRINT_FILES - kept - files.length);
+                const accepted = picked.slice(0, room);
+                setFiles((current) => [...current, ...accepted]);
+                setMessage(
+                  picked.length > accepted.length
+                    ? `最多 ${MAX_FOOTPRINT_FILES} 个附件，已忽略多余的 ${picked.length - accepted.length} 个。`
+                    : '',
+                );
+                event.target.value = '';
+              }}
+            />
+          </label>
+          {files.length > 0 && (
+            <div className="footprint-existing-media">
+              {files.map((file, index) => (
+                <div key={`${file.name}-${file.lastModified}-${index}`} className="media-edit-tile">
+                  <LocalPreview file={file} />
+                  <RemoveAttachment
+                    name={file.name}
+                    disabled={busy}
+                    onRemove={() => setFiles((current) => current.filter((_, i) => i !== index))}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+        </section>{' '}
         <label>
-          日期
+          到访日期
           <input
             type="date"
             required
@@ -223,10 +318,34 @@ export default function FootprintEntryForm({
         <fieldset className="coordinate-fields">
           <legend>位置（必填）</legend>
           <div className="place-search">
+            {selectedPlaces.length > 0 && (
+              <ul className="selected-memory-places" aria-label="已选景点">
+                {selectedPlaces.map((place) => (
+                  <li key={place.poiId}>
+                    {place.name}
+                    <button
+                      type="button"
+                      aria-label={`移除${place.name}`}
+                      onClick={() =>
+                        updatePlaces(selectedPlaces.filter((item) => item.poiId !== place.poiId))
+                      }
+                    >
+                      ×
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
             <label>
-              搜索景点或目的地
+              搜索并添加景点（可多选）
               <input
                 type="search"
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+                    event.preventDefault();
+                    if (placeKeyword.trim()) void searchPlaces();
+                  }
+                }}
                 maxLength={80}
                 value={placeKeyword}
                 onChange={(event) => setPlaceKeyword(event.target.value)}
@@ -258,119 +377,66 @@ export default function FootprintEntryForm({
               </ul>
             )}
           </div>
-          <p>{locationMessage}</p>
-          <div>
-            <label>
-              经度
-              <input
-                type="number"
-                required
-                min="-180"
-                max="180"
-                step="any"
-                value={longitude}
-                onChange={(event) => {
-                  locationOverridden.current = true;
-                  setLocationSource('manual');
-                  setSelectedPlace(null);
-                  setCoordinateSystem('WGS-84');
-                  setLocationMessage('使用手动填写的位置。');
-                  setLongitude(event.target.value);
-                }}
-              />
-            </label>
-            <label>
-              纬度
-              <input
-                type="number"
-                required
-                min="-90"
-                max="90"
-                step="any"
-                value={latitude}
-                onChange={(event) => {
-                  locationOverridden.current = true;
-                  setLocationSource('manual');
-                  setSelectedPlace(null);
-                  setCoordinateSystem('WGS-84');
-                  setLocationMessage('使用手动填写的位置。');
-                  setLatitude(event.target.value);
-                }}
-              />
-            </label>
-          </div>
-          <small>
-            {locationSource === 'searched'
-              ? '已按地图坐标记录该地点，无需手动填写坐标。'
-              : locationSource === 'automatic'
-                ? '已按当前位置（GPS）记录，服务端会自动转换地图坐标。'
-                : '手动填写的经纬度按 GPS 原始坐标保存。'}
-          </small>
+          <p role="status">{locationMessage}</p>
+          <details className="memory-coordinates">
+            <summary>手动填写坐标</summary>
+            <div>
+              <label>
+                经度
+                <input
+                  onInvalid={(event) => {
+                    const panel = event.currentTarget.closest('details');
+                    if (panel) panel.open = true;
+                  }}
+                  type="number"
+                  required
+                  min="-180"
+                  max="180"
+                  step="any"
+                  value={longitude}
+                  onChange={(event) => {
+                    locationOverridden.current = true;
+                    setLocationSource('manual');
+                    setSelectedPlaces([]);
+                    setCoordinateSystem('WGS-84');
+                    setLocationMessage('使用手动填写的位置。');
+                    setLongitude(event.target.value);
+                  }}
+                />
+              </label>
+              <label>
+                纬度
+                <input
+                  onInvalid={(event) => {
+                    const panel = event.currentTarget.closest('details');
+                    if (panel) panel.open = true;
+                  }}
+                  type="number"
+                  required
+                  min="-90"
+                  max="90"
+                  step="any"
+                  value={latitude}
+                  onChange={(event) => {
+                    locationOverridden.current = true;
+                    setLocationSource('manual');
+                    setSelectedPlaces([]);
+                    setCoordinateSystem('WGS-84');
+                    setLocationMessage('使用手动填写的位置。');
+                    setLatitude(event.target.value);
+                  }}
+                />
+              </label>
+            </div>
+            <small>
+              {locationSource === 'searched'
+                ? '已按地图坐标记录该地点，无需手动填写坐标。'
+                : locationSource === 'automatic'
+                  ? '已按当前位置（GPS）记录，服务端会自动转换地图坐标。'
+                  : '手动填写的经纬度按 GPS 原始坐标保存。'}
+            </small>
+          </details>
         </fieldset>
-        <label>
-          文字（可选）
-          <textarea
-            rows={4}
-            maxLength={10000}
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-            placeholder="写下此刻的见闻……"
-          />
-        </label>
-
-        {(editing?.media.length ?? 0) > 0 && (
-          <div className="footprint-existing-media">
-            {editing?.media.map((media) => {
-              const removed = removedMediaIds.includes(media.id);
-              return (
-                <div key={media.id} className="footprint-media-item">
-                  <ExistingMedia client={client} media={media} />
-                  <button
-                    type="button"
-                    className="secondary-button"
-                    disabled={busy}
-                    onClick={() =>
-                      setRemovedMediaIds((current) =>
-                        removed ? current.filter((id) => id !== media.id) : [...current, media.id],
-                      )
-                    }
-                  >
-                    {removed ? '恢复' : '移除'}
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        )}
-
-        <label>
-          {(editing?.media.length ?? 0) > 0
-            ? `追加照片或视频（可选，最多补到 ${MAX_FOOTPRINT_FILES} 个）`
-            : `照片或视频（可选，最多 ${MAX_FOOTPRINT_FILES} 个）`}
-          <input
-            type="file"
-            multiple
-            accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
-            onChange={(event) => {
-              const picked = Array.from(event.target.files ?? []);
-              // 与后端 FilesInterceptor('files', 9) 保持一致，避免选多了到服务端才报错。
-              const kept = (editing?.media.length ?? 0) - removedMediaIds.length;
-              const room = Math.max(0, MAX_FOOTPRINT_FILES - Math.max(0, kept));
-              const accepted = picked.slice(0, room);
-              setFiles(accepted);
-              setMessage(
-                picked.length > accepted.length
-                  ? `最多 ${MAX_FOOTPRINT_FILES} 个附件，已忽略多余的 ${picked.length - accepted.length} 个。`
-                  : '',
-              );
-              event.target.value = '';
-            }}
-          />
-        </label>
-        {files.length > 0 && (
-          <p className="selected-file">{files.map((item) => item.name).join('、')}</p>
-        )}
-
         <div className="footprint-actions">
           {onCancel && (
             <button type="button" className="secondary-button" disabled={busy} onClick={onCancel}>
@@ -378,7 +444,7 @@ export default function FootprintEntryForm({
             </button>
           )}
           <button type="submit" className="primary-button" disabled={busy}>
-            {busy ? '正在保存…' : editing ? '保存修改' : '保存足迹'}
+            {busy ? '正在保存…' : editing ? '保存修改' : '保存回忆'}
           </button>
         </div>
         {message && (

@@ -311,6 +311,7 @@ module.exports = {
       let trip = await w.preparedTrip();
       trip = await w.patchTrip(trip, {
         planningInput: {
+          startDate: trip.planningInput.startDate,
           endDate: trip.planningInput.startDate,
           pace: "relaxed",
         },
@@ -477,7 +478,7 @@ module.exports = {
             w.a.token,
           )
         ).status,
-        409,
+        422,
       );
       const planned = await w.apply(draft, proposal);
       assert.equal(

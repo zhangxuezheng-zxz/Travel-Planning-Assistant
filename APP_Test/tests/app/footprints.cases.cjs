@@ -47,19 +47,20 @@ module.exports = {
     },
   ],
   F04: [
-    "城市与年份组合筛选及空结果结构正确",
+    "省份与年份组合筛选保留所属城市及空结果",
     async (t) => {
       const w = await world(t);
       await w.visit();
       assert.equal(
-        (await w.footprints(`?cityId=${w.fixtures.input.cityId}&year=2025`))
-          .markers.length,
+        (await w.footprints("?year=2025&provinceAdcode=330000")).markers.filter(
+          (mark) => mark.cityAdcode === "330100",
+        ).length,
         1,
       );
-      assert.deepEqual(
-        await w.footprints(`?cityId=${w.fixtures.input.cityId}&year=2024`),
-        { markers: [], litCities: [] },
-      );
+      assert.deepEqual(await w.footprints("?year=2024&provinceAdcode=330000"), {
+        markers: [],
+        litCities: [],
+      });
     },
   ],
   F05: [
@@ -100,18 +101,24 @@ module.exports = {
     },
   ],
   F07: [
-    "非法年份城市UUID与未知参数被拒绝",
+    "地图拒绝非法年份、省份编码和位置标记参数",
     async (t) => {
       const w = await world(t);
       for (const query of [
         "?year=not-a-year",
         "?year=2025.5",
-        "?cityId=bad-id",
-        "?ownerId=other",
+        "?provinceAdcode=bad-code",
+        "?includeLocations=invalid",
       ])
         assert.equal(
-          (await w.request("GET", "/footprints" + query, undefined, w.a.token))
-            .status,
+          (
+            await w.request(
+              "GET",
+              "/footprints/map" + query,
+              undefined,
+              w.a.token,
+            )
+          ).status,
           400,
         );
     },

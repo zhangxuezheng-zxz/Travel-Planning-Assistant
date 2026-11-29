@@ -2,7 +2,41 @@
   box-sizing: border-box;
 }
 :root {
-  font-family: Inter, 'Microsoft YaHei', sans-serif;
+  --app-font: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --text-body: 15px;
+  --text-page: calc(var(--text-body) + 7px);
+  --text-section: calc(var(--text-body) + 2px);
+  --text-caption: calc(var(--text-body) - 2px);
+  --color-brand: #356b52;
+  --color-brand-strong: #24503d;
+  --color-brand-soft: #e7f0e7;
+  --color-surface: #fffdf8;
+  --color-surface-muted: #f4f1e8;
+  --color-background: #f7f6f0;
+  --color-text: #24342b;
+  --color-text-muted: #616e65;
+  --color-text-faint: #9ba59d;
+  --color-border: #e3e8df;
+  --color-danger: #b34f43;
+  --color-warning: #b78643;
+  --color-success: #4f8964;
+  --page-gutter: clamp(20px, 6vw, 26px);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 2px 8px rgb(36 52 43 / 5%);
+  --control-border: color-mix(in srgb, var(--color-text-muted) 30%, var(--color-surface));
+  --shadow-float: 0 5px 18px rgb(36 52 43 / 10%);
+  font-family: var(--app-font);
   color: #24332b;
   background: #f5f7f2;
   font-synthesis: none;
@@ -19,7 +53,7 @@ body {
 .eyebrow {
   color: #63806e;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.14em;
 }
 h1 {
@@ -96,7 +130,7 @@ h1 {
   display: grid;
   gap: 7px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .footprint-form input,
 .footprint-form textarea,
@@ -122,7 +156,7 @@ h1 {
 .coordinate-fields legend {
   padding: 0 5px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .coordinate-fields p {
   margin: 0 0 12px;
@@ -171,7 +205,7 @@ h1 {
   font-size: 13px;
   font-weight: 400;
 }
-.footprint-form button {
+.footprint-form button:where(:not(.memory-photo, .media-cross)) {
   justify-self: start;
   padding: 11px 20px;
   border: 0;
@@ -179,7 +213,7 @@ h1 {
   background: #2e7650;
   color: white;
   font: inherit;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
 }
 .footprint-form button:disabled {
@@ -196,4 +230,75 @@ h1 {
   .coordinate-fields > div {
     grid-template-columns: 1fr;
   }
+}
+
+:root[data-font='small'] {
+  --text-body: 14px;
+}
+:root[data-font='large'] {
+  --text-body: 17px;
+}
+body {
+  font-size: var(--text-body);
+  font-weight: 400;
+}
+button,
+input,
+select,
+textarea {
+  font-family: var(--app-font);
+}
+h1 {
+  font-size: var(--text-page);
+  font-weight: 600;
+}
+h2,
+h3 {
+  font-size: var(--text-section);
+  font-weight: 500;
+}
+strong,
+b,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+}
+
+:root[data-theme='blue'] {
+  --color-brand: #406986;
+  --color-brand-strong: #284d68;
+  --color-brand-soft: #e1edf5;
+  --color-background: #eff4f8;
+  --color-surface: #fbfdff;
+  --color-surface-muted: #e3ebf2;
+  --color-text: #253846;
+  --color-text-muted: #536877;
+  --color-border: #cbdbe6;
+}
+:root[data-theme='orange'] {
+  --color-brand: #905b30;
+  --color-brand-strong: #75431f;
+  --color-brand-soft: #f6e7d6;
+  --color-background: #fbf3e9;
+  --color-surface: #fffcf6;
+  --color-surface-muted: #f1e5d7;
+  --color-text: #423326;
+  --color-text-muted: #72604e;
+  --color-border: #e4d6c5;
+}
+:root[data-theme='pink'] {
+  --color-brand: #995975;
+  --color-brand-strong: #754055;
+  --color-brand-soft: #f6e4eb;
+  --color-background: #faf1f5;
+  --color-surface: #fffbfd;
+  --color-surface-muted: #f2e4eb;
+  --color-text: #432e39;
+  --color-text-muted: #735d69;
+  --color-border: #e7d3de;
+}
+:root[data-theme] body {
+  background: var(--color-background);
+  color: var(--color-text);
 }

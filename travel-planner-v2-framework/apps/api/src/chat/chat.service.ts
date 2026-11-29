@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import type { ChatNotice, ChatReply } from '@travel/shared' with { 'resolution-mode': 'import' };
 import { ApiError } from '../common/api-error';
 import { ChatConfig } from './chat.config';
+import { ChatTripReader } from './chat-trip-reader';
 import { validateChatRequest } from './chat.dto';
 import { buildSystemPrompt } from './chat.prompt';
 import { DEFAULT_ACCURACY_POLICY, inspectReply } from './chat-accuracy';
@@ -81,6 +82,7 @@ export class ChatService {
     @Inject(CHAT_FETCH) private readonly transport: ChatFetcher,
     @Inject(CHAT_CLOCK) private readonly now: () => number,
     @Inject(CHAT_REQUEST_ID) private readonly nextRequestId: () => string,
+    private readonly tripReader: ChatTripReader,
   ) {}
 
   async reply(body: unknown, userId: string): Promise<ChatReply> {
@@ -92,19 +94,24 @@ export class ChatService {
     const request = validateChatRequest(body, settings);
     this.assertWithinRate(userId);
 
+    const imported = request.context.tripId
+      ? await this.tripReader.read(userId, request.context.tripId)
+      : undefined;
+    const context = imported ?? request.context;
     const messages: OutgoingMessage[] = [
       {
         role: 'system',
         content: buildSystemPrompt({
           today: todayInShanghai(this.now()),
-          context: request.context,
+          context,
+          trip: imported?.itinerary,
         }),
       },
       ...request.messages,
     ];
 
     let completion = await this.complete(messages, settings);
-    let report = this.inspect(completion.reply, request.context.placeNames, settings);
+    let report = this.inspect(completion.reply, context.placeNames, settings);
 
     for (
       let attempt = 0;
@@ -123,7 +130,7 @@ export class ChatService {
         { role: 'user', content: buildCorrection(report) },
       );
       completion = await this.complete(messages, settings);
-      report = this.inspect(completion.reply, request.context.placeNames, settings);
+      report = this.inspect(completion.reply, context.placeNames, settings);
     }
 
     if (settings.accuracyMode === 'enforce' && report.blocking) {

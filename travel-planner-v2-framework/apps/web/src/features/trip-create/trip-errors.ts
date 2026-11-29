@@ -15,6 +15,20 @@ export function tripErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : '请求未完成，请重试。';
 }
 
+export function tripAddErrorMessage(
+  error: unknown,
+  operation: 'activity-search' | 'activity-save' | 'scenic-save',
+): string {
+  if (error instanceof TripApiError && error.status === 404) {
+    if (operation === 'activity-search')
+      return '活动地点搜索暂不可用：当前行程服务没有提供地点搜索接口。请更新后端服务后重试。';
+    if (operation === 'scenic-save')
+      return '景点尚未保存：当前行程服务没有提供添加景点接口。你的选择仍保留在窗口中，请更新后端服务后重试。';
+    return '活动尚未保存：当前行程服务没有提供活动保存接口。你的输入仍保留在窗口中，请更新后端服务后重试。';
+  }
+  return tripErrorMessage(error);
+}
+
 /**
  * 生成推荐行程时的错误提示。
  *
@@ -29,7 +43,7 @@ export function planningErrorMessage(error: unknown, transport: TransportMode): 
     (transport === 'driving' || transport === 'transit')
   ) {
     const label = transport === 'driving' ? '自驾' : '公交';
-    return `当前出行方式是「${label}」，需要地图服务计算站点之间的路程，但服务器还没有配置高德 Key。请把出行方式改成「步行」再生成，或先配置 AMAP_WEB_SERVICE_KEY。`;
+    return `当前出行方式是「${label}」，站间路程暂时无法计算。请稍后重试，或检查地图服务配置。`;
   }
   return tripErrorMessage(error);
 }

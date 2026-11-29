@@ -250,3 +250,36 @@ test('B config validates timeouts, caps and TTL without requiring optional API k
   ])
     assert.throws(() => readBConfig(env));
 });
+test('步行、自驾与骑行详情请求导航字段，返回各自路段的指令、米数和分钟数', async () => {
+  for (const [mode, path] of [
+    ['walking', 'walking'],
+    ['driving', 'driving'],
+    ['cycling', 'bicycling'],
+  ]) {
+    const { client, calls } = clientWith({
+      status: '1',
+      route: {
+        paths: [
+          {
+            distance: '180',
+            cost: { duration: '95' },
+            steps: [
+              {
+                instruction: '沿西残路向北',
+                road_name: '西残路',
+                step_distance: '180',
+                cost: { duration: '95' },
+              },
+            ],
+          },
+        ],
+      },
+    });
+    const route = await client.routeDetails(from, to, mode, undefined, undefined, true);
+    assert.equal(calls[0].pathname, `/v5/direction/${path}`);
+    assert.ok(calls[0].searchParams.get('show_fields').split(',').includes('navi'));
+    assert.deepEqual(route.steps, [
+      { instruction: '沿西残路向北', road: '西残路', distanceMeters: 180, durationMinutes: 2 },
+    ]);
+  }
+});

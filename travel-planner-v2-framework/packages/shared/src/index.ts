@@ -47,6 +47,8 @@ export type {
   TripList,
   TripBookingStatus,
   TripPackingItem,
+  StayLocation,
+  ReminderSettings,
   TripStateDocument,
 } from './trips.js';
 

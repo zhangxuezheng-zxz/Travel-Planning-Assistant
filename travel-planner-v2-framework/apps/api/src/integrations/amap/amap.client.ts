@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { BConfig } from '../../b/config';
 import { unavailable } from '../../b/errors';
-import type { Coordinates, TransportMode } from '../../b/types';
+import type { Coordinates } from '../../b/types';
 import type { BPlaces } from '@travel/shared' with { 'resolution-mode': 'import' };
 
 export const B_FETCH = Symbol('B_FETCH');
@@ -20,7 +20,7 @@ function records(value: unknown) {
   return Array.isArray(value) ? value.map(record) : [];
 }
 
-function routePaths(choice: Record<string, unknown>, mode: TransportMode) {
+function routePaths(choice: Record<string, unknown>, mode: BPlaces.RouteMode) {
   const steps =
     mode === 'transit'
       ? records(choice.segments).flatMap((segment) => [
@@ -100,6 +100,24 @@ function transitSteps(choice: Record<string, unknown>): BPlaces.TransitStep[] {
   });
 }
 
+/** 步行/自驾的逐段指引；instruction 缺失的步骤直接跳过，不虚构道路或时间。 */
+export function routeSteps(choice: Record<string, unknown>): BPlaces.RouteStep[] {
+  return records(choice.steps).flatMap((step) => {
+    const instruction = nonempty(step.instruction);
+    if (!instruction) return [];
+    const distanceMeters = nonnegativeNumber(step.step_distance ?? step.distance);
+    const seconds = nonnegativeNumber(record(step.cost).duration ?? step.duration);
+    return [
+      {
+        instruction,
+        road: nonempty(step.road_name) ?? nonempty(step.road) ?? '',
+        ...(distanceMeters !== undefined ? { distanceMeters } : {}),
+        ...(seconds !== undefined ? { durationMinutes: Math.ceil(seconds / 60) } : {}),
+      },
+    ];
+  });
+}
+
 @Injectable()
 export class AmapClient {
   constructor(
@@ -129,10 +147,72 @@ export class AmapClient {
       unavailable();
     }
   }
+  async cityCenter(adcode: string) {
+    const result = await this.request('/v3/config/district', {
+      keywords: adcode,
+      subdistrict: '0',
+    });
+    const city = records(result.districts).find((row) => row.adcode === adcode);
+    const center = nonempty(city?.center)?.split(',').map(Number);
+    if (!center || center.length !== 2 || !center.every(Number.isFinite))
+      unavailable('未能取得城市中心位置');
+    return { longitude: center[0], latitude: center[1] };
+  }
+  async nearby(center: Coordinates) {
+    const categories = { 景点: '110000', 美食: '050000', 住宿: '100000', 车站: '150500|150700' };
+    const groups = await Promise.allSettled(
+      Object.entries(categories).map(async ([kind, types], index) => {
+        // Space category requests across the provider quota window.
+        if (index) await new Promise((resolve) => setTimeout(resolve, index * 450));
+        const data = await this.request('/v3/place/around', {
+          location: point(center),
+          types,
+          radius: '3000',
+          offset: '8',
+          page: '1',
+          sortrule: 'distance',
+        });
+        return records(data.pois).flatMap((p) => {
+          const position = nonempty(p.location)?.split(',').map(Number);
+          const distance = Number(p.distance);
+          if (
+            !position ||
+            position.length !== 2 ||
+            !position.every(Number.isFinite) ||
+            !nonempty(p.name) ||
+            !nonempty(p.id) ||
+            !Number.isFinite(distance) ||
+            distance > 3000
+          )
+            return [];
+          return [
+            {
+              id: String(p.id),
+              name: String(p.name),
+              longitude: position[0],
+              latitude: position[1],
+              distance,
+              kind,
+              intro: nonempty(p.type)?.split(';').at(-1) || kind,
+              address: nonempty(p.address) || '',
+            },
+          ];
+        });
+      }),
+    );
+    if (groups.every((g) => g.status === 'rejected')) unavailable('周边搜索暂时不可用');
+    const rows = groups.flatMap((g) => (g.status === 'fulfilled' ? g.value : []));
+    return {
+      items: [...new Map(rows.map((p) => [p.id, p])).values()].sort(
+        (a, b) => a.distance - b.distance,
+      ),
+      failed: groups.some((g) => g.status === 'rejected'),
+    };
+  }
   async route(
     from: Coordinates,
     to: Coordinates,
-    mode: TransportMode,
+    mode: BPlaces.RouteMode,
     cityCode?: string,
     signal?: AbortSignal,
   ): Promise<number> {
@@ -142,7 +222,7 @@ export class AmapClient {
   async routeDetails(
     from: Coordinates,
     to: Coordinates,
-    mode: TransportMode,
+    mode: BPlaces.RouteMode,
     cityCode?: string,
     signal?: AbortSignal,
     includePaths = false,
@@ -150,6 +230,7 @@ export class AmapClient {
     const paths = {
       walking: '/v5/direction/walking',
       driving: '/v5/direction/driving',
+      cycling: '/v5/direction/bicycling',
       transit: '/v5/direction/transit/integrated',
     };
     let city1 = cityCode,
@@ -164,7 +245,11 @@ export class AmapClient {
       {
         origin: point(from),
         destination: point(to),
-        show_fields: includePaths ? 'cost,polyline' : 'cost',
+        show_fields: includePaths
+          ? mode === 'transit'
+            ? 'cost,polyline'
+            : 'cost,navi,polyline'
+          : 'cost',
         ...(mode === 'transit' ? { city1: city1!, city2: city2! } : {}),
       },
       signal,
@@ -172,16 +257,24 @@ export class AmapClient {
     const route = record(data.route);
     const choices = mode === 'transit' ? route.transits : route.paths;
     const first = Array.isArray(choices) ? record(choices[0]) : {};
-    const raw = record(first.cost).duration;
+    const raw = record(first.cost).duration ?? first.duration;
     if ((typeof raw !== 'string' && typeof raw !== 'number') || String(raw).trim() === '')
       unavailable('地图服务未返回有效路线耗时');
     const seconds = Number(raw);
     if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 7 * 86400)
       unavailable('地图服务未返回有效路线耗时');
+    const distanceMeters = nonnegativeNumber(first.distance);
     return {
       durationMinutes: Math.ceil(seconds / 60),
-      ...(includePaths ? { paths: routePaths(first, mode) } : {}),
-      ...(includePaths && mode === 'transit' ? { transitSteps: transitSteps(first) } : {}),
+      ...(includePaths
+        ? {
+            ...(distanceMeters !== undefined ? { distanceMeters } : {}),
+            paths: routePaths(first, mode),
+            ...(mode === 'transit'
+              ? { transitSteps: transitSteps(first) }
+              : { steps: routeSteps(first) }),
+          }
+        : {}),
     };
   }
   async reverse(p: Coordinates, signal?: AbortSignal) {

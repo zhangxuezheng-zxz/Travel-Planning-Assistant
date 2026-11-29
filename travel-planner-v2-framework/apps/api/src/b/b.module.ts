@@ -14,6 +14,7 @@ import {
   RecommendationsService,
   systemId,
 } from '../recommendations/recommendations.service';
+import { AmapLocationService } from '../footprints/amap-location.service';
 import { BController } from './controllers';
 import { B_AUTHENTICATOR, BIdentityGuard } from './identity';
 import { BConfig } from './config';
@@ -23,6 +24,7 @@ import { LlmAdvisor } from '../integrations/llm/llm.advisor';
   imports: [ConfigModule, DatabaseModule],
   controllers: [BController],
   providers: [
+    AmapLocationService,
     PlacesRepository,
     PlacesService,
     AmapClient,

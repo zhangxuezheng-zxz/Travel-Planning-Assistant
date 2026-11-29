@@ -15,6 +15,7 @@ new Function('module', 'exports', compiled)(mod, mod.exports);
 const {
   buildDays,
   canCompareRoutes,
+  formatDistanceMeters,
   formatRouteSummary,
   navigationUrl,
   savedOrder,
@@ -197,4 +198,15 @@ test('路段跳转高德带上明确的起终点，公交摘要包含所选换�
   );
   assert.equal(transitSummary('unavailable'), '');
   assert.equal(transitSummary({ durationMinutes: 10 }), '');
+});
+
+test('距离单位转换：≥1000 米显示公里，否则显示米，非法值返回空', () => {
+  assert.equal(formatDistanceMeters(2700), '2.7 公里');
+  assert.equal(formatDistanceMeters(1000), '1.0 公里');
+  assert.equal(formatDistanceMeters(730), '730 米');
+  assert.equal(formatDistanceMeters(0), '0 米');
+  assert.equal(formatDistanceMeters(null), '');
+  assert.equal(formatDistanceMeters(undefined), '');
+  assert.equal(formatDistanceMeters(Number.NaN), '');
+  assert.equal(formatDistanceMeters(-5), '');
 });

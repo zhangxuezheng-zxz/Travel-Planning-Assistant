@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FootprintMapLocation } from '@travel/shared';
 import {
-  ATLAS_SHADES,
   atlasShade,
   buildProjection,
   countByFeature,
   featureAt,
+  featurePolygons,
   type AtlasGeo,
+  type AtlasFeature,
 } from './atlas-geo';
 import { loadAtlasRegions } from './region-loader';
 import './atlas-map.css';
@@ -14,19 +15,18 @@ import './atlas-map.css';
 /** 全国视图的 adcode。 */
 export const NATIONAL_ADCODE = '100000';
 
-const LEGEND_LABELS = ['未点亮', '1–2', '3–5', '6–9', '10+'];
 const PIN_PATH = 'M0 0 C-6 -9 -13 -15 -13 -23 A13 13 0 1 1 13 -23 C13 -15 6 -9 0 0Z';
 const VIEW_W = 1000;
 const VIEW_H = 620;
 const MIN_SCALE = 1;
-const MAX_SCALE = 10;
+const MAX_SCALE = 128;
 
 export interface AtlasMapProps {
   /** `100000` 显示全国省级行政区；传省级 adcode 显示该省下级行政区。 */
   adcode: string;
   locations: FootprintMapLocation[];
   /** 传了才可点击行政区（全国视图用来下钻）。 */
-  onSelectRegion?: (adcode: string, name: string) => void;
+  onSelectRegion?: (adcode: string, name: string, feature: AtlasFeature) => void;
   /** 点击足迹点位时回调。 */
   onSelectLocation?: (location: FootprintMapLocation) => void;
   /** 行政区名称标签数量多时会挤，省级视图可以关掉。 */
@@ -48,7 +48,7 @@ export default function AtlasMap({
   locations,
   onSelectRegion,
   onSelectLocation,
-  showLabels = adcode === NATIONAL_ADCODE,
+  showLabels = adcode !== 'world',
 }: AtlasMapProps) {
   const [geo, setGeo] = useState<AtlasGeo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -95,18 +95,56 @@ export default function AtlasMap({
     [geo, visibleLocations],
   );
 
-  /** 被点亮的行政区（按数量降序），用于统计行与省级视图的芯片。 */
-  const lit = useMemo(() => {
-    if (!geo) return [] as { code: string; name: string; count: number }[];
+  const [pixelScale, setPixelScale] = useState(0.48);
+  const candidates = useMemo(() => {
+    if (!geo || !projection || !showLabels) return [];
     return geo.features
-      .map((feature) => ({
-        code: String(feature.properties.adcode),
-        name: feature.properties.name,
-        count: counts.get(String(feature.properties.adcode)) ?? 0,
-      }))
-      .filter((item) => item.count > 0)
-      .sort((left, right) => right.count - left.count);
-  }, [geo, counts]);
+      .flatMap((feature) => {
+        const point = feature.properties.centroid ?? feature.properties.center;
+        if (!point || !feature.properties.name) return [];
+        let area = 0;
+        for (const [ring] of featurePolygons(feature)) {
+          const points = ring.map(projection.position);
+          let twiceArea = 0;
+          points.forEach(([x, y], index) => {
+            const [nx, ny] = points[(index + 1) % points.length];
+            twiceArea += x * ny - y * nx;
+          });
+          area += Math.abs(twiceArea) / 2;
+        }
+        return [
+          {
+            code: String(feature.properties.adcode),
+            name: feature.properties.name,
+            point: projection.position(point),
+            area,
+          },
+        ];
+      })
+      .sort((a, b) => b.area - a.area);
+  }, [geo, projection, showLabels]);
+  const unitsPerPixel = 1 / (view.scale * pixelScale);
+  const font = Math.min(16, 11 + Math.log2(view.scale)) * unitsPerPixel;
+  const labels = useMemo(() => {
+    const occupied = visibleLocations.map((location) => {
+      const [x, y] = projection!.position([location.longitude, location.latitude]);
+      const width =
+        Math.max(14, (location.placeName ?? location.cityName ?? '足迹').length * 6) / view.scale;
+      return { x, y: y - 8 / view.scale, w: width, h: 30 / view.scale };
+    });
+    return candidates.filter((label) => {
+      const [x, y] = label.point;
+      const w = ((label.name.length + 0.5) * font) / 2,
+        h = font * 0.72;
+      if (
+        label.area < 4 * w * h ||
+        occupied.some((box) => Math.abs(x - box.x) < w + box.w && Math.abs(y - box.y) < h + box.h)
+      )
+        return false;
+      occupied.push({ x, y, w, h });
+      return true;
+    });
+  }, [candidates, font, projection, view.scale, visibleLocations]);
   const retry = useCallback(() => setRetryToken((value) => value + 1), []);
 
   const zoomBy = useCallback((factor: number, cx = 0.5, cy = 0.5) => {
@@ -123,21 +161,49 @@ export default function AtlasMap({
     });
   }, []);
 
-  const resetView = useCallback(() => setView({ x: 0, y: 0, scale: 1 }), []);
-
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
+    const measure = () => {
+      const r = svg.getBoundingClientRect();
+      if (r.width && r.height) setPixelScale(Math.min(r.width / VIEW_W, r.height / VIEW_H));
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(svg);
+    function zoomAt(factor: number, x: number, y: number) {
+      const matrix = svg!.getScreenCTM();
+      if (!matrix) return;
+      const point = new DOMPoint(x, y).matrixTransform(matrix.inverse());
+      const box = svg!.viewBox.baseVal;
+      zoomBy(factor, (point.x - box.x) / box.width, (point.y - box.y) / box.height);
+    }
+    let distance = 0;
+    const pinch = (event: TouchEvent) => {
+      if (event.touches.length !== 2) {
+        distance = 0;
+        return;
+      }
+      event.preventDefault();
+      dragRef.current = null;
+      const [a, b] = Array.from(event.touches);
+      const next = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+      if (distance && next)
+        zoomAt(next / distance, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2);
+      distance = next;
+    };
+    const gestures = ['touchstart', 'touchmove', 'touchend', 'touchcancel'] as const;
+    gestures.forEach((type) => svg.addEventListener(type, pinch, { passive: false }));
     const onWheel = (event: WheelEvent) => {
       event.preventDefault();
-      const rect = svg.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) return;
-      const cx = (event.clientX - rect.left) / rect.width;
-      const cy = (event.clientY - rect.top) / rect.height;
-      zoomBy(event.deltaY < 0 ? 1.3 : 0.77, cx, cy);
+      zoomAt(event.deltaY < 0 ? 1.3 : 0.77, event.clientX, event.clientY);
     };
     svg.addEventListener('wheel', onWheel, { passive: false });
-    return () => svg.removeEventListener('wheel', onWheel);
+    return () => {
+      observer.disconnect();
+      gestures.forEach((type) => svg.removeEventListener(type, pinch));
+      svg.removeEventListener('wheel', onWheel);
+    };
   }, [zoomBy, geo, loading]);
 
   function onPointerDown(event: React.PointerEvent<SVGSVGElement>) {
@@ -157,10 +223,8 @@ export default function AtlasMap({
       drag.captured = true;
       event.currentTarget.setPointerCapture?.(event.pointerId);
     }
-    const worldW = VIEW_W / view.scale;
-    const worldH = VIEW_H / view.scale;
-    const dx = (moveX / rect.width) * worldW;
-    const dy = (moveY / rect.height) * worldH;
+    const dx = moveX * unitsPerPixel;
+    const dy = moveY * unitsPerPixel;
     dragRef.current = { x: event.clientX, y: event.clientY, captured: true };
     setView((v) => ({ ...v, x: v.x - dx, y: v.y - dy }));
   }
@@ -194,23 +258,25 @@ export default function AtlasMap({
 
   return (
     <section className="atlas-panel">
-      <div className="atlas-zoom-toolbar">
-        <button type="button" onClick={() => zoomBy(1.5)} aria-label="放大">
-          ＋
-        </button>
-        <button type="button" onClick={() => zoomBy(0.67)} aria-label="缩小">
-          －
-        </button>
-        <button type="button" onClick={resetView} aria-label="重置视图">
-          重置
-        </button>
-      </div>
       <svg
         ref={svgRef}
         className="atlas-svg"
         viewBox={`${view.x} ${view.y} ${VIEW_W / view.scale} ${VIEW_H / view.scale}`}
-        role="img"
-        aria-label={adcode === NATIONAL_ADCODE ? '全国足迹分布图' : '省级足迹分布图'}
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (['+', '=', '-'].includes(e.key)) {
+            e.preventDefault();
+            zoomBy(e.key === '-' ? 0.5 : 2);
+          }
+        }}
+        role="group"
+        aria-label={
+          adcode === NATIONAL_ADCODE
+            ? '全国足迹分布图'
+            : adcode === 'world'
+              ? '世界足迹分布图'
+              : '省级足迹分布图'
+        }
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
@@ -220,8 +286,7 @@ export default function AtlasMap({
           const code = String(feature.properties.adcode);
           const name = feature.properties.name;
           const count = counts.get(code) ?? 0;
-          const select = onSelectRegion ? () => onSelectRegion(code, name) : undefined;
-          const labelPoint = feature.properties.centroid ?? feature.properties.center;
+          const select = onSelectRegion ? () => onSelectRegion(code, name, feature) : undefined;
           return (
             <g key={code}>
               <path
@@ -246,30 +311,39 @@ export default function AtlasMap({
               >
                 <title>{count > 0 ? `${name} · ${count} 个足迹` : name}</title>
               </path>
-              {showLabels && labelPoint && labelPoint.length >= 2 && (
-                <text
-                  className="atlas-label"
-                  x={projection.position(labelPoint)[0]}
-                  y={projection.position(labelPoint)[1]}
-                >
-                  {name}
-                </text>
-              )}
             </g>
           );
         })}
 
+        {labels.map(({ code, name, point: [x, y] }) => (
+          <text
+            key={code}
+            className="atlas-label"
+            x={x}
+            y={y}
+            dominantBaseline="central"
+            style={{ fontSize: font }}
+          >
+            {name}
+          </text>
+        ))}
         {visibleLocations.map((location) => {
           const [x, y] = projection.position([location.longitude, location.latitude]);
           return (
             <g
               key={location.locationId}
               className="atlas-pin"
-              transform={`translate(${x},${y})`}
+              transform={`translate(${x},${y}) scale(${1 / view.scale})`}
               aria-label={location.placeName ?? location.cityName ?? '足迹'}
               role={onSelectLocation ? 'button' : undefined}
               tabIndex={onSelectLocation ? 0 : undefined}
               style={onSelectLocation ? { cursor: 'pointer' } : undefined}
+              onKeyDown={(event) => {
+                if (['Enter', ' '].includes(event.key)) {
+                  event.preventDefault();
+                  onSelectLocation?.(location);
+                }
+              }}
               onClick={onSelectLocation ? () => onSelectLocation(location) : undefined}
             >
               <path d={PIN_PATH} />
@@ -279,34 +353,6 @@ export default function AtlasMap({
           );
         })}
       </svg>
-
-      <div className="atlas-legend">
-        {LEGEND_LABELS.map((label, index) => (
-          <span key={label}>
-            <i style={{ background: ATLAS_SHADES[index] }} />
-            {label}
-          </span>
-        ))}
-      </div>
-
-      {onSelectRegion && <p className="atlas-credit">点击省份，查看该省的城市与点位。</p>}
-
-      <p className="atlas-summary" role="status">
-        {lit.length === 0
-          ? '还没有被点亮的行政区'
-          : `已点亮 ${lit.length} 个行政区 · 共 ${visibleLocations.length} 个点位`}
-      </p>
-
-      {adcode !== NATIONAL_ADCODE && lit.length > 0 && (
-        <div className="atlas-chips">
-          {lit.map((item) => (
-            <span key={item.code} className="atlas-chip">
-              {item.name}
-              <em>{item.count}</em>
-            </span>
-          ))}
-        </div>
-      )}
     </section>
   );
 }

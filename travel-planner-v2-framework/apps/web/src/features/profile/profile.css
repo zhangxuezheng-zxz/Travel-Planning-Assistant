@@ -65,7 +65,7 @@
   border-color: #8ca087;
 }
 .profile-theme-options input {
-  accent-color: #587d65;
+  accent-color: var(--color-brand, #587d65);
   padding: 0;
   width: 15px;
   height: 15px;
@@ -265,30 +265,247 @@
   border-color: #263b30;
 }
 
-/* 主题颜色：覆盖外壳的 --green 等强调色变量 */
-:root[data-theme='blue'] .app-shell {
-  --green: #4a7ba6;
-  --green-dark: #2f4d66;
-  --green-light: #e8f0f5;
+.me-page {
+  padding: 22px var(--page-gutter) calc(100px + env(safe-area-inset-bottom));
+  background: var(--color-background, #f7f7f3);
+  color: var(--color-text, #25302b);
+  font-family: var(--app-font);
 }
-
-:root[data-theme='orange'] .app-shell {
-  --green: #c88a4a;
-  --green-dark: #7a5230;
-  --green-light: #f5ecdf;
+.me-page .profile-title {
+  margin: 0 0 16px;
+  font-size: 24px;
 }
-
-:root[data-theme='pink'] .app-shell {
-  --green: #b56a8c;
-  --green-dark: #6f3f56;
-  --green-light: #f5e6ec;
+.me-page .profile-card {
+  padding: 2px 0 16px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
 }
-
-/* 字号：小/大档缩放外壳基础字号（按钮与输入框用 font:inherit 会跟随） */
-:root[data-font='small'] .app-shell {
-  font-size: 14px;
+.me-page .avatar {
+  background: var(--green-light, #e5ede4);
+  color: var(--green, var(--color-brand, #35644f));
+  font-size: 24px;
 }
-
-:root[data-font='large'] .app-shell {
-  font-size: 17px;
+.me-page .profile-card h2 {
+  font-size: 1.2em;
+  overflow-wrap: anywhere;
+}
+.me-page .profile-card p {
+  color: var(--color-text-muted, #606963);
+  font-size: 0.84em;
+  overflow-wrap: anywhere;
+}
+.me-page .profile-edit {
+  font-size: 0.85em;
+  min-height: 44px;
+  color: var(--green-dark, var(--color-brand, #35644f));
+}
+.me-page .profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 12px 0;
+  background: transparent;
+  border: 0;
+  border-block: 1px solid var(--color-border, #dee2dc);
+  border-radius: 0;
+}
+.me-page .profile-stats span {
+  font-size: 0.8em;
+  color: var(--color-text-muted, #606963);
+}
+.me-group {
+  margin: 22px 0 0;
+}
+.me-group h3 {
+  margin: 0 0 5px;
+  color: var(--color-text-muted, #606963);
+  font-size: 0.8em;
+  font-weight: 500;
+}
+.me-row,
+.me-group > details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 46px;
+  width: 100%;
+  padding: 6px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border, #dee2dc);
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.me-label,
+.me-setting {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.me-label svg {
+  color: var(--green-dark, var(--color-brand, #35644f));
+}
+.me-setting,
+.me-row small,
+.me-group p {
+  font-size: 0.84em;
+  color: var(--color-text-muted, #606963);
+  line-height: 1.55;
+}
+.me-group select,
+.me-add input,
+.me-add button,
+.me-group li button {
+  font: inherit;
+  border: 1px solid var(--color-border, #dee2dc);
+  border-radius: 8px;
+  background: var(--color-surface);
+  padding: 6px 8px;
+  color: var(--green-dark, var(--color-brand, #35644f));
+}
+.me-group input[type='checkbox'] {
+  accent-color: var(--green);
+  width: 18px;
+  height: 18px;
+}
+.me-add,
+.me-group li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.me-add input {
+  min-width: 0;
+  flex: 1;
+}
+.me-group ul {
+  list-style: none;
+  padding: 0;
+}
+.me-group li {
+  overflow-wrap: anywhere;
+  padding: 4px 0;
+}
+.me-page button:focus-visible,
+.me-page summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.me-font-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 56%;
+}
+.me-font-slider input {
+  min-width: 0;
+  width: clamp(72px, 23vw, 140px);
+  accent-color: var(--green);
+}
+.me-font-slider output {
+  font-size: 13px;
+  min-width: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.favorite-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+.favorite-toolbar button {
+  border: 0;
+  background: transparent;
+  color: var(--green-dark);
+  min-height: 42px;
+  cursor: pointer;
+}
+.me-group .favorite-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 3px 0 10px;
+}
+.me-group .favorite-chips li {
+  position: relative;
+  max-width: 100%;
+  border-radius: 9px;
+  background: var(--color-brand-soft);
+  padding: 8px 28px 8px 11px;
+  font-size: 0.9em;
+}
+.me-group .favorite-chips button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0;
+  width: 25px;
+  height: 25px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.me-options > .me-row,
+.me-options > p {
+  padding-inline: 30px 4px;
+}
+.security-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.security-header h1 {
+  margin: 0;
+  font-size: var(--text-page);
+}
+.security-header button {
+  border: 0;
+  background: transparent;
+  color: var(--color-brand-strong);
+  font: inherit;
+  font-size: 26px;
+  width: 40px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.security-page .me-row {
+  min-height: 58px;
+}
+.security-page .me-row > span:first-child {
+  min-width: 0;
+}
+.security-page .me-row small {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.security-page .me-row > span:last-child {
+  color: var(--color-brand-strong);
+  white-space: nowrap;
+  font-size: var(--text-caption);
+}
+.security-page .profile-form {
+  margin-top: 18px;
+}
+.security-page .profile-form fieldset {
+  min-width: 0;
+}
+.security-page .profile-form label {
+  display: block;
+  margin: 10px 0;
+}
+.security-page .profile-form input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  font: inherit;
 }

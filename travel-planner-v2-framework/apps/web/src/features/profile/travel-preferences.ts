@@ -23,18 +23,19 @@ export function defaultPreferences(value?: TravelPreferences): TravelPreferences
   };
 }
 
+export const plannerThemeLabels = {
+  history: '历史文化',
+  nature: '园林自然',
+  landmark: '城市地标',
+  art: '艺术设计',
+  family: '亲子体验',
+  local: '老街与在地体验',
+};
+
 export function tripPreferenceDefaults(value?: TravelPreferences) {
   const prefs = defaultPreferences(value);
-  const labels = {
-    history: '历史文化',
-    nature: '园林自然',
-    landmark: '城市地标',
-    art: '艺术设计',
-    family: '亲子体验',
-    local: '老街与在地体验',
-  };
   return {
-    themes: prefs.themes.map((item) => labels[item]),
+    themes: prefs.themes.map((item) => plannerThemeLabels[item]),
     pace: prefs.pace,
     transport: prefs.transportMode,
   };

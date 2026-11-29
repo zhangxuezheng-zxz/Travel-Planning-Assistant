@@ -9,7 +9,7 @@
   width: fit-content;
   color: var(--trip-action);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .trip-timeline-range {
@@ -162,7 +162,7 @@
   background: white;
   color: var(--trip-action);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .trip-outing-actions a {

@@ -64,14 +64,14 @@
 
 .city-postcard-name {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 500;
   color: #39483e;
 }
 
 .city-postcard-tagline {
   margin-top: 4px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: #53665a;
 }
 
@@ -93,9 +93,8 @@
 
 .place-item {
   padding: 12px 14px;
-  border: 1px solid #e9ecdf;
-  border-radius: 14px;
-  background: #fff;
+  border: 0;
+  background: transparent;
 }
 
 .place-item strong {
@@ -129,7 +128,7 @@
   margin: 12px 0 0;
   color: #304b39;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .located-map {
@@ -138,9 +137,8 @@
 
 .chat-panel {
   margin-top: 12px;
-  border: 1px solid #e9ecdf;
-  border-radius: 14px;
-  background: #fff;
+  border: 0;
+  background: transparent;
   overflow: hidden;
 }
 
@@ -220,7 +218,7 @@
   display: flex;
   gap: 8px;
   padding: 8px;
-  border-top: 1px solid #f1f4ee;
+  border-top: 0;
 }
 
 .chat-input-row input {
@@ -247,4 +245,296 @@
 .chat-input-row input:disabled {
   opacity: 0.6;
   cursor: default;
+}
+
+.chat-quick-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px 0;
+}
+
+.chat-quick-prompts button {
+  padding: 6px 9px;
+  border: 1px solid #e5ebdf;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  color: #526548;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.explore-home {
+  background: var(--color-background, #f7f7f3);
+  color: var(--color-text, #25302b);
+  padding: 24px var(--page-gutter) calc(100px + env(safe-area-inset-bottom));
+  font-family: var(--app-font);
+}
+.explore-home * {
+  box-sizing: border-box;
+}
+.explore-home button,
+.explore-home select {
+  font: inherit;
+  cursor: pointer;
+}
+.explore-header,
+.explore-heading,
+.explore-selection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.explore-header h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0;
+}
+.explore-header button,
+.explore-selection button,
+.explore-section p button {
+  color: var(--color-brand, #35644f);
+  background: transparent;
+  border: 0;
+  padding: 8px;
+  font-size: 14px;
+  min-height: 44px;
+}
+.explore-header button {
+  max-width: 55%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.explore-filters {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0 8px;
+}
+.explore-filters button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  min-height: 40px;
+  background: transparent;
+  color: #526159;
+  font-size: 14px;
+}
+.explore-filters [aria-pressed='true'] {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+}
+.explore-map {
+  position: relative;
+  isolation: isolate;
+  height: clamp(210px, 29svh, 290px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--color-surface-muted, #e9ede5);
+}
+.explore-canvas,
+.explore-map-status {
+  position: absolute;
+  inset: 0;
+}
+.explore-map-status {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  color: #536458;
+}
+.explore-map-status button {
+  border: 1px solid #cad5cb;
+  border-radius: 8px;
+  background: white;
+  padding: 8px 12px;
+}
+.explore-position {
+  display: block;
+  width: 17px;
+  height: 17px;
+  background: #285a9b;
+  border: 3px solid white;
+  outline: 3px solid #aec8e4;
+  border-radius: 50%;
+}
+.explore-pin {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #38684e;
+  color: white;
+}
+.explore-pin[data-kind='美食'] {
+  background: #8a583b;
+}
+.explore-pin[data-kind='住宿'] {
+  background: #67594e;
+}
+.explore-pin[aria-pressed='true'] {
+  outline: 3px solid var(--color-text, #25302b);
+}
+.explore-selection {
+  flex-wrap: wrap;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--color-border, #dee2dc);
+}
+.explore-selection h3,
+.explore-home h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.explore-home p,
+.explore-home small {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-muted, #606963);
+}
+.explore-selection p {
+  margin: 3px 0;
+}
+.explore-address {
+  flex-basis: 100%;
+}
+.explore-home a {
+  color: var(--color-brand, #35644f);
+}
+.explore-section {
+  margin: 22px 0 12px;
+}
+.explore-list {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+.explore-list button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border, #dee2dc);
+  padding: 8px 2px;
+  background: transparent;
+  color: var(--color-brand, #35644f);
+  text-align: left;
+}
+.explore-list button[aria-pressed='true'] {
+  background: var(--color-brand-soft);
+}
+.explore-list strong,
+.explore-list small {
+  display: block;
+}
+.explore-list strong {
+  font-size: 15px;
+  color: var(--color-text, #25302b);
+}
+.explore-module {
+  border-top: 1px solid var(--color-border, #dee2dc);
+  padding: 4px 0;
+}
+.explore-module > summary {
+  padding: 14px 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+.explore-module select {
+  max-width: 68%;
+  padding: 6px;
+}
+.explore-catalog {
+  margin: 8px 0;
+}
+.explore-more {
+  border: 0;
+  padding: 10px 0;
+  color: var(--color-brand, #35644f);
+  background: transparent;
+}
+
+.explore-city-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-brand, #35644f);
+}
+.explore-city-picker select {
+  min-height: 44px;
+  max-width: 70%;
+  border: 1px solid var(--color-border, #dee2dc);
+  border-radius: 8px;
+  background: white;
+}
+.explore-chat {
+  margin-top: 8px;
+  border-top: 1px solid var(--color-border, #dee2dc);
+  padding-top: 14px;
+}
+.explore-chat .chat-panel {
+  margin-top: 10px;
+}
+.explore-chat .chat-input-row input {
+  min-width: 0;
+  font-size: 16px;
+}
+.explore-chat .chat-input-row {
+  scroll-margin-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+.explore-chat .chat-messages:has(.chat-hint) {
+  display: none;
+}
+.chat-trip-picker {
+  margin: 8px 0;
+}
+.chat-trip-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.chat-trip-toolbar span {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+.chat-trip-picker button,
+.chat-trip-edit {
+  border: 0;
+  background: transparent;
+  color: var(--color-brand-strong);
+  font: inherit;
+  font-size: var(--text-caption);
+  padding: 7px 0;
+}
+.chat-trip-list {
+  max-height: 15rem;
+  overflow: auto;
+  border-block: 1px solid var(--color-border);
+  padding: 4px 0;
+}
+.chat-trip-list > button {
+  display: grid;
+  gap: 3px;
+  text-align: start;
+  width: 100%;
+}
+.chat-trip-list strong {
+  font-weight: 500;
+}
+.chat-trip-list small {
+  color: var(--color-text-muted);
+}
+.chat-trip-list button[aria-pressed='true'] {
+  background: var(--color-brand-soft);
+}
+.chat-trip-edit {
+  display: inline-block;
 }

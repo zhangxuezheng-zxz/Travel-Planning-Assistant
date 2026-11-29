@@ -1780,7 +1780,7 @@
     },
     {
       "id": "F04",
-      "title": "城市与年份组合筛选及空结果结构正确",
+      "title": "省份与年份组合筛选保留所属城市及空结果",
       "stage": "T6",
       "layer": "http-database-integration",
       "method": "aggregation-oracle; filter-combinations; lifecycle",
@@ -1813,7 +1813,7 @@
     },
     {
       "id": "F07",
-      "title": "非法年份城市UUID与未知参数被拒绝",
+      "title": "地图拒绝非法年份、省份编码和位置标记参数",
       "stage": "T6",
       "layer": "http-database-integration",
       "method": "aggregation-oracle; filter-combinations; lifecycle",
@@ -2253,7 +2253,7 @@
     },
     {
       "id": "UI01",
-      "title": "注册页面提交约定字段并引导真实登录入口",
+      "title": "验证码注册提交约定字段并进入已登录页面",
       "stage": "T9",
       "layer": "browser-controlled-api",
       "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",

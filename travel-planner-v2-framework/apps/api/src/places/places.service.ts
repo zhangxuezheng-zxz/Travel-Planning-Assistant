@@ -16,6 +16,17 @@ export class PlacesService {
       keyword: q.keyword === undefined ? undefined : text(q.keyword),
     });
   }
+  async cacheSearchResults(
+    city: import('../b/types').Destination,
+    results: import('@travel/shared', {
+      with: { 'resolution-mode': 'import' },
+    }).FootprintPlaceSearchResult[],
+  ) {
+    const local = results.filter((p) => p.cityAdcode === city.adcode || p.cityName === city.name);
+    return (
+      await Promise.all(local.map((p) => this.repository.cacheProviderPlace(city.id, p)))
+    ).filter((p) => p !== null);
+  }
   async places(value: unknown) {
     const q = object(value, ['cityId', 'keyword', 'category', 'themes', 'page', 'pageSize']);
     const cityId = uuid(q.cityId);

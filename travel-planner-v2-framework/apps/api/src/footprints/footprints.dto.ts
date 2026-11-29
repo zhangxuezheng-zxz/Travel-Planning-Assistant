@@ -60,6 +60,7 @@ export function validateFootprintInput(
   now = new Date(),
 ): ValidatedFootprintInput {
   const allowedFields = new Set([
+    'title',
     'text',
     'longitude',
     'latitude',
@@ -83,6 +84,10 @@ export function validateFootprintInput(
   const coordinateSystem = body.coordinateSystem;
   const recordedOn = body.recordedOn;
   const poiId = typeof body.poiId === 'string' ? body.poiId.trim() : '';
+  if (body.title != null && typeof body.title !== 'string')
+    throw new BadRequestException('标题必须是文字');
+  const title = typeof body.title === 'string' ? body.title.trim() : '';
+  if (title.length > 120) throw new BadRequestException('标题最多 120 字');
   const text = typeof body.text === 'string' ? body.text.trim() : '';
 
   if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
@@ -117,6 +122,7 @@ export function validateFootprintInput(
     latitude,
     coordinateSystem: coordinateSystem as CoordinateSystem,
     recordedOn,
+    ...(body.title !== undefined ? { title: title || null } : {}),
     text: text || null,
     ...(poiId ? { poiId } : {}),
   };
@@ -129,6 +135,7 @@ export function validateFootprintUpdate(
   now = new Date(),
 ): ValidatedFootprintUpdate {
   const allowedFields = new Set([
+    'title',
     'text',
     'longitude',
     'latitude',
@@ -177,7 +184,11 @@ export function validateFootprintUpdate(
     recordedOn: existing.recordedOn,
     text: existing.text ?? '',
   };
-  const coordinatesChanged = hasLongitude || hasLatitude || hasCoordinateSystem;
+  const coordinatesChanged =
+    hasLongitude &&
+    (Number(body.longitude) !== existing.longitude ||
+      Number(body.latitude) !== existing.latitude ||
+      body.coordinateSystem !== existing.coordinateSystem);
   if (body.poiId === undefined && !coordinatesChanged) {
     if (existing.poiId) merged.poiId = existing.poiId;
   } else if (body.poiId !== null && body.poiId !== '') {
@@ -188,6 +199,7 @@ export function validateFootprintUpdate(
     'latitude',
     'coordinateSystem',
     'recordedOn',
+    'title',
     'text',
   ] as const) {
     if (body[field] !== undefined) merged[field] = body[field];
@@ -201,7 +213,8 @@ export function validateFootprintUpdate(
     ),
     removeMedia,
     removeMediaIds,
-    locationChanged: coordinatesChanged || body.poiId !== undefined,
+    locationChanged:
+      coordinatesChanged || (body.poiId !== undefined && (body.poiId || null) !== existing.poiId),
   };
 }
 
@@ -236,7 +249,7 @@ export function assertUploadTotalSize(files: UploadedMedia[]): void {
   }
 }
 
-function isValidDate(value: string): boolean {
+export function isValidDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [year, month, day] = value.split('-').map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));

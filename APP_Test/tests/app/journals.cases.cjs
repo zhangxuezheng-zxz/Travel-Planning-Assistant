@@ -7,7 +7,7 @@ module.exports = {
       const w = await world(t),
         visit = await w.visit(),
         j = await w.journal(visit);
-      assert.equal(j.visitedPlaceId, visit.id);
+      assert.equal(j.footprintId, visit.id);
       assert.equal((await w.call("GET", "/journals/" + j.id)).body, j.body);
       assert.deepEqual(
         page(await w.call("GET", "/journals")).map((x) => x.id),
@@ -24,7 +24,7 @@ module.exports = {
         b = await w.journal(v, { title: "第二篇" });
       assert.notEqual(a.id, b.id);
       sameSet(
-        page(await w.call("GET", "/journals?visitedPlaceId=" + v.id)).map(
+        page(await w.call("GET", "/journals?footprintId=" + v.id)).map(
           (j) => j.id,
         ),
         [a.id, b.id],
@@ -71,7 +71,7 @@ module.exports = {
       await w.journal(await w.visit());
       const list = await w.call(
         "GET",
-        `/journals?cityId=${w.fixtures.input.cityId}&year=2024&page=1&pageSize=1`,
+        `/journals?footprintId=${old.footprintId}&year=2024&page=1&pageSize=1`,
       );
       assert.equal(list.total, 1);
       assert.equal(page(list)[0].id, old.id);
@@ -124,7 +124,7 @@ module.exports = {
           await w.request(
             "POST",
             "/journals",
-            { visitedPlaceId: id, title: "测试", body: "正文", mediaIds: [] },
+            { footprintId: id, title: "测试", body: "正文", mediaIds: [] },
             w.a.token,
           ),
           404,
@@ -139,7 +139,7 @@ module.exports = {
       const w = await world(t),
         j = await w.journal(await w.visit());
       for (const body of [
-        { visitedPlaceId: (await w.visit()).id },
+        { footprintId: (await w.visit()).id },
         { ownerId: w.b.user.id },
         { unknown: "field" },
       ])
@@ -156,13 +156,13 @@ module.exports = {
       const w = await world(t),
         v = await w.visit(),
         media = await w.upload();
-      await w.failInsert("journals");
+      await w.failInsert("journal_entries");
       error(
         await w.request(
           "POST",
           "/journals",
           {
-            visitedPlaceId: v.id,
+            footprintId: v.id,
             title: "失败",
             body: "正文",
             mediaIds: [media.id],

@@ -18,7 +18,7 @@ import { createRecommendationFlow } from './recommendation-flow';
 import { createTripDraftApi, fromServerTrip, type TripDraftApi } from './trip-draft-client';
 import { tripErrorMessage } from './trip-errors';
 import './trip-workspace.css';
-import { APP_NAME } from './branding';
+import TripListRow from './TripListRow';
 import { notifyHost, tripEntryKey, type TripEntry, type TripHostEvents } from './host-integration';
 
 // 正式软件只需注入当前用户和取 token 的函数；登录页、导航仍由宿主负责。
@@ -88,7 +88,9 @@ function TripEditor({
   api,
   resource,
   readOnly = false,
+  initialStep = 0,
   ownerId,
+  locationAttempted,
   preferences,
   onBack,
   places,
@@ -101,6 +103,8 @@ function TripEditor({
   api: TripDraftApi;
   resource: Trip | null;
   readOnly?: boolean;
+  initialStep?: number;
+  locationAttempted: { current: boolean };
   ownerId: string;
   preferences?: TravelPreferences;
   onBack: () => void;
@@ -108,15 +112,24 @@ function TripEditor({
   city: Destination;
   cities: Destination[];
   provinces: Destination[];
-  onCityChange: (city: Destination) => void;
+  onCityChange: (city: Destination, resource?: Trip | null) => void;
   events: TripHostEvents;
 }) {
-  const [allowReset, setAllowReset] = useState(false);
-  const allowed = useRef(false);
+  const [allowReset, setAllowReset] = useState(initialStep === 3);
+  const allowed = useRef(initialStep === 3);
+  const [added, setAdded] = useState<Place[]>([]);
+  const catalog = useMemo(
+    () => [...new Map([...places, ...added].map((p) => [p.id, p])).values()],
+    [places, added],
+  );
+  const currentCatalog = useRef(catalog);
+  currentCatalog.current = catalog;
   const [flow] = useState(() =>
     createRecommendationFlow(api, resource, {
       acknowledgeScheduleReset: () => allowed.current,
-      places,
+      get places() {
+        return currentCatalog.current;
+      },
     }),
   );
   const [initial] = useState(() => {
@@ -126,6 +139,20 @@ function TripEditor({
       const cached = JSON.parse(
         sessionStorage.getItem(`travel:editing:${ownerId}:${resource?.id ?? 'new'}`) ?? 'null',
       );
+      if (!resource && cached?.state?.draft && cached.state.draft.cityId !== city.id) {
+        const previous = cached.state.draft;
+        const carried = {
+          ...serverState,
+          draft: {
+            ...serverState.draft,
+            startDate: previous.startDate,
+            endDate: previous.endDate,
+            pace: previous.pace,
+            themes: previous.themes,
+          },
+        };
+        if (validCachedState(carried, places, city.id)) return carried;
+      }
       if (
         cached &&
         cached.revision === (resource?.revision ?? null) &&
@@ -156,7 +183,18 @@ function TripEditor({
   }));
   return (
     <NewTripPage
-      catalogPlaces={places}
+      locationAttempted={locationAttempted}
+      catalogPlaces={catalog}
+      onOnlineSearch={
+        api.searchOnline &&
+        (async (keyword) => {
+          const results = await api.searchOnline!(city.id, keyword);
+          setAdded((current) => [
+            ...new Map([...current, ...results].map((place) => [place.id, place])).values(),
+          ]);
+          return results;
+        })
+      }
       city={{ id: city.id, name: city.name }}
       initialState={initial}
       initialTitle={resource?.title}
@@ -164,9 +202,14 @@ function TripEditor({
       readOnly={readOnly}
       cities={cities}
       provinces={provinces}
-      onCityChange={onCityChange}
-      reverseGeocode={api.reverseGeocode}
-      initialView="wizard"
+      onCityChange={
+        readOnly || resource?.status === 'planned'
+          ? undefined
+          : (next) => onCityChange(next, flow.getCurrentTrip())
+      }
+      reverseGeocode={resource ? undefined : api.reverseGeocode}
+      initialView={resource?.status === 'planned' && initialStep === 0 ? 'trip' : 'wizard'}
+      initialStep={initialStep}
       initialSchedule={
         resource &&
         initial.trip &&
@@ -250,6 +293,7 @@ export default function TripWorkspace({
     [suppliedApi, getAccessToken],
   );
   const [list, setList] = useState<TripList | null>(null);
+  const locationAttempted = useRef(false);
   const [places, setPlaces] = useState<Place[] | null>(null);
   const [city, setCity] = useState<Destination | null>(null);
   const [cities, setCities] = useState<Destination[]>([]);
@@ -259,7 +303,11 @@ export default function TripWorkspace({
   const [deleting, setDeleting] = useState(false);
   const [page, setPage] = useState(1);
   const [refresh, setRefresh] = useState(0);
-  const [editor, setEditor] = useState<{ resource: Trip | null; readOnly?: boolean } | null>(null);
+  const [editor, setEditor] = useState<{
+    resource: Trip | null;
+    readOnly?: boolean;
+    initialStep?: number;
+  } | null>(null);
   const [detailId, setDetailId] = useState<string | null>(null);
   const routeCache = useRef({ tripId: '', results: new Map<string, BPlaces.RoutePreview>() });
   const [loading, setLoading] = useState(false);
@@ -277,7 +325,7 @@ export default function TripWorkspace({
         if (!active) return;
         setCities(cityList);
         setProvinces(provinceList);
-        if (cityList[0]) setCity(cityList[0]);
+        if (cityList[0]) setCity(cityList.find((item) => item.adcode === '110100') ?? cityList[0]);
         else setCityError('当前没有可用的城市目录，请先运行 npm run db:seed:b');
       })
       .catch((error) => {
@@ -313,10 +361,16 @@ export default function TripWorkspace({
     setEditor(null);
     setDetailId(null);
     const tripId = externalEntryKey.startsWith('edit:') ? externalEntryKey.slice(5) : null;
-    Promise.all([api.getPlaces(city.id), tripId ? api.get(tripId) : Promise.resolve(null)])
+    (tripId ? api.get(tripId) : Promise.resolve(null))
+      .then(
+        async (resource) =>
+          [await api.getPlaces(resource?.planningInput.cityId ?? city.id), resource] as const,
+      )
       .then(([catalog, resource]) => {
         if (!active || request !== requestId.current) return;
         if (resource) {
+          const destination = cities.find((item) => item.id === resource.planningInput.cityId);
+          if (destination) setCity(destination);
           fromServerTrip(resource);
           if (
             resource.planningInput.selectedPlaceIds.some((id) => !catalog.some((p) => p.id === id))
@@ -363,7 +417,31 @@ export default function TripWorkspace({
       active = false;
     };
   }, [api, page, refresh, editor, opening, city]);
+  const [otherPlaces, setOtherPlaces] = useState<Place[]>([]);
+  useEffect(() => {
+    let active = true;
+    const cityIds = new Set(
+      list?.items
+        .filter(
+          (trip) =>
+            trip.planningInput.selectedPlaceIds.length || trip.days.some((day) => day.items.length),
+        )
+        .map((trip) => trip.planningInput.cityId),
+    );
+    if (city) cityIds.delete(city.id);
+    Promise.all(Array.from(cityIds, (id) => api.getPlaces(id).catch(() => []))).then((groups) => {
+      if (active) setOtherPlaces(groups.flat());
+    });
+    return () => {
+      active = false;
+    };
+  }, [api, list, city]);
+  const placeNames = useMemo(
+    () => new Map([...otherPlaces, ...(places ?? [])].map((place) => [place.id, place.name])),
+    [places, otherPlaces],
+  );
   const back = useCallback(() => {
+    locationAttempted.current = false;
     requestId.current++;
     setEditor(null);
     setDetailId(null);
@@ -381,17 +459,21 @@ export default function TripWorkspace({
     requestedEntry.current = `detail:${id}`;
     notifyHost(onNavigate, { view: 'detail', tripId: id });
   }
-  async function open(id: string, readOnly = false) {
+  async function open(id: string, readOnly = false, initialStep = 0) {
     const request = ++requestId.current;
     setOpening(true);
     setError('');
     try {
       const resource = await api.get(id);
       fromServerTrip(resource); // 不支持的城市应在列表提示，不让编辑器崩溃。
-      if (resource.planningInput.selectedPlaceIds.some((id) => !places?.some((p) => p.id === id)))
+      const catalog = await api.getPlaces(resource.planningInput.cityId);
+      if (resource.planningInput.selectedPlaceIds.some((id) => !catalog.some((p) => p.id === id)))
         throw new Error('行程包含当前目录中不存在的景点，请先与景点数据负责人核对。');
       if (request === requestId.current) {
-        setEditor({ resource, readOnly });
+        setDetailId(null);
+        setPlaces(catalog);
+        setCity(cities.find((item) => item.id === resource.planningInput.cityId) ?? city);
+        setEditor({ resource, readOnly, initialStep });
         requestedEntry.current = `edit:${id}`;
         notifyHost(onNavigate, { view: 'edit', tripId: id });
       }
@@ -422,23 +504,33 @@ export default function TripWorkspace({
     }
   }
   const onCityChange = useCallback(
-    (next: Destination) => {
-      setCity(next);
-      setPlaces(null);
+    (next: Destination, resource?: Trip | null) => {
+      const request = ++requestId.current;
       setOpening(true);
       setError('');
       api
         .getPlaces(next.id)
-        .then((catalog) => {
+        .then(async (catalog) => {
+          if (request !== requestId.current) return;
+          if (resource) {
+            const updated = await api.update(resource.id, {
+              expectedRevision: resource.revision,
+              planningInput: { cityId: next.id },
+            });
+            if (request !== requestId.current) return;
+            setEditor({ resource: updated });
+          }
+          setCity(next);
           setPlaces(catalog);
           setOpening(false);
         })
         .catch((failure) => {
+          if (request !== requestId.current) return;
           setError(tripErrorMessage(failure));
           setOpening(false);
         });
     },
-    [api],
+    [api, externalEntryKey],
   );
 
   if (opening)
@@ -468,7 +560,7 @@ export default function TripWorkspace({
           routeCache={routeCache}
           onBack={back}
           onEdit={() => void open(detailId)}
-          editDisabled={!city || !places}
+          editDisabled={!city}
           editError={error}
           onSaved={onSaved}
         />
@@ -477,11 +569,14 @@ export default function TripWorkspace({
   if (editor && places && city)
     return (
       <section className={`suixin-trips${embedded ? ' is-embedded' : ''}`}>
+        {error && <p role="alert">{error}</p>}
         <TripEditor
           key={`${editor.resource?.id ?? 'new'}:${city.id}`}
           api={api}
           resource={editor.resource}
           readOnly={editor.readOnly}
+          initialStep={editor.initialStep}
+          locationAttempted={locationAttempted}
           ownerId={user.id}
           preferences={user.travelPreferences}
           onBack={back}
@@ -496,21 +591,9 @@ export default function TripWorkspace({
     );
   return (
     <section className={`suixin-trips${embedded ? ' is-embedded' : ''}`}>
-      <main className="trip-workspace">
+      <main className="trip-workspace journeys">
         <header>
-          <div>
-            <p className="workspace-brand">{APP_NAME}</p>
-            <p className="workspace-eyebrow">YOUR JOURNEYS</p>
-            <h1>我的行程</h1>
-          </div>
-          <div className="workspace-actions">
-            <span>{user.displayName ?? user.email}</span>
-            {onOpenProfile && <button onClick={onOpenProfile}>我的资料</button>}
-            {onSignOut && <button onClick={onSignOut}>退出登录</button>}
-          </div>
-        </header>
-        <div className="workspace-toolbar">
-          <p>从一座城市开始，记录每一程。</p>
+          <h1>我的行程</h1>
           <button
             className="workspace-primary"
             disabled={opening || loading || !places || !city || !!deletion}
@@ -522,7 +605,14 @@ export default function TripWorkspace({
           >
             ＋ 新建行程
           </button>
-        </div>
+        </header>
+        {!embedded && (onOpenProfile || onSignOut) && (
+          <div className="workspace-actions">
+            <span>{user.displayName ?? user.email}</span>
+            {onOpenProfile && <button onClick={onOpenProfile}>我的资料</button>}
+            {onSignOut && <button onClick={onSignOut}>退出登录</button>}
+          </div>
+        )}
         {(error || listError || cityError) && (
           <p role="alert" className="workspace-error">
             {[error, listError, cityError].filter(Boolean).join(' ')}
@@ -541,18 +631,6 @@ export default function TripWorkspace({
             </button>
           </p>
         )}
-        {deletion && (
-          <section role="region" aria-labelledby="delete-heading" className="workspace-delete">
-            <h2 id="delete-heading">删除“{deletion.title}”？</h2>
-            <p>将删除这份行程的选择和每日安排，无法恢复。真实到访记录和手账不会删除。</p>
-            <button disabled={deleting} onClick={() => setDeletion(null)}>
-              取消
-            </button>
-            <button className="workspace-danger" disabled={deleting} onClick={() => void remove()}>
-              {deleting ? '正在删除…' : '确认删除行程'}
-            </button>
-          </section>
-        )}
         {loading ? (
           <p role="status">正在读取行程…</p>
         ) : (
@@ -560,48 +638,37 @@ export default function TripWorkspace({
             {list?.items.length === 0 && (
               <section className="workspace-empty">还没有行程，创建你的第一份旅行计划。</section>
             )}
-            <div className="workspace-list">
+            <div className="journey-list">
               {list?.items.map((trip) => (
-                <article key={trip.id} className={`workspace-trip ${trip.status}`}>
-                  <span className="workspace-status">
-                    {trip.status === 'draft' ? '草稿' : '已规划'} ·{' '}
-                    {trip.planningInput.cityId === city?.id ? city?.name : '其他城市'}
-                  </span>
-                  <h2>{trip.title}</h2>
-                  <p>
-                    {trip.planningInput.startDate ?? '日期待定'}
-                    {trip.planningInput.endDate ? ` — ${trip.planningInput.endDate}` : ''}
-                  </p>
-                  <span>{trip.planningInput.selectedPlaceIds.length} 个景点</span>
-                  <div className="workspace-card-actions">
-                    <button
-                      disabled={opening || !!deletion}
-                      onClick={() => setDeletion(trip)}
-                      aria-label={`删除行程${trip.title}`}
-                    >
-                      删除
-                    </button>
-                    <button
-                      disabled={opening || !!deletion}
-                      onClick={() => openDetails(trip.id)}
-                      aria-label={`查看行程${trip.title}`}
-                    >
-                      查看
-                    </button>
-                  </div>
-                </article>
+                <TripListRow
+                  key={trip.id}
+                  trip={trip}
+                  city={cities.find((item) => item.id === trip.planningInput.cityId)?.name}
+                  names={placeNames}
+                  disabled={opening || !!deletion}
+                  confirming={deletion?.id === trip.id}
+                  deleting={deleting}
+                  onView={() => openDetails(trip.id)}
+                  onEdit={() => void open(trip.id)}
+                  onDelete={() => setDeletion(trip)}
+                  onCancel={() => setDeletion(null)}
+                  onConfirm={() => void remove()}
+                />
               ))}
             </div>
             {list && list.total > list.pageSize && (
               <nav className="workspace-pagination" aria-label="行程分页">
-                <button disabled={page === 1 || opening} onClick={() => setPage(page - 1)}>
+                <button
+                  disabled={page === 1 || opening || !!deletion}
+                  onClick={() => setPage(page - 1)}
+                >
                   上一页
                 </button>
                 <span>
                   第 {page} 页 / 共 {Math.ceil(list.total / list.pageSize)} 页
                 </span>
                 <button
-                  disabled={page * list.pageSize >= list.total || opening}
+                  disabled={page * list.pageSize >= list.total || opening || !!deletion}
                   onClick={() => setPage(page + 1)}
                 >
                   下一页
