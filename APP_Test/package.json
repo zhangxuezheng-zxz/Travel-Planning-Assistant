@@ -1,8 +1,8 @@
 {
   "name": "travel-planner-application-tdd-tests",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "完整旅行规划软件的固定集合 TDD 测试；已编写、未执行",
+  "description": "与 main 并行维护的全软件 TDD 测试 v2；286 项已编写未执行",
   "type": "commonjs",
   "engines": {
     "node": ">=22.12.0"

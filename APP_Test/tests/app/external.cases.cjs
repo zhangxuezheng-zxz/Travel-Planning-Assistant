@@ -50,6 +50,56 @@ function recordedModel(records) {
   };
 }
 module.exports = {
+  EX06: [
+    "真实对话助手完成中文prompt到模型回复并保存证据",
+    async () => {
+      const values = model().values,
+        records = [];
+      const settings = {
+        values: sut("chat/chat.config.js").readChatConfig({
+          CHAT_LLM_ENABLED: "true",
+          LLM_API_BASE_URL: values.llmBaseUrl,
+          LLM_API_KEY: values.llmKey,
+          LLM_MODEL: values.llmModel,
+          CHAT_LLM_TIMEOUT_MS: "60000",
+          CHAT_ACCURACY_MODE: "warn",
+        }),
+      };
+      const service = new (sut("chat/chat.service.js").ChatService)(
+        settings,
+        recordedModel(records),
+        Date.now,
+        () => "real-chat-test-request",
+        {
+          read: async () => {
+            throw new Error("Unexpected trip context access");
+          },
+        },
+      );
+      try {
+        const result = await service.reply(
+          {
+            messages: [
+              {
+                role: "user",
+                content:
+                  "请根据提供的杭州景点给出简短慢游建议，未知票价和开放时间请提醒我核实。",
+              },
+            ],
+            context: { cityName: "杭州市", placeNames: ["西湖", "灵隐"] },
+          },
+          "synthetic-user",
+        );
+        assert.equal(records.length, 1);
+        assert.equal(records[0].httpStatus, 200);
+        assert.equal(result.source, "llm");
+        assert.ok(result.reply.trim().length > 0);
+        records.push({ validatedReply: result });
+      } finally {
+        evidence("real-chat-prompt-response", { caseId: "EX06", records });
+      }
+    },
+  ],
   EX01: [
     "真实开源兼容模型接收prompt并返回完整有效景点排列",
     async () => {

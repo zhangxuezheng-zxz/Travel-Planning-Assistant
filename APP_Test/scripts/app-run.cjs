@@ -7,7 +7,7 @@ const { execFileSync, spawn } = require("node:child_process");
 const { once } = require("node:events");
 const { pathToFileURL } = require("node:url");
 const root = path.resolve(__dirname, ".."),
-  manifest = require("../cases/app-core.v1.json");
+  manifest = require("../cases/app-core.v2.json");
 const argv = process.argv.slice(2);
 function option(key) {
   const i = argv.indexOf(key);
@@ -72,6 +72,7 @@ async function main() {
     "node-pg-migrate",
     "dotenv",
     "reflect-metadata",
+    "typescript",
   ])
     dependency.resolve(name);
   require.resolve("@playwright/test");
@@ -141,6 +142,9 @@ async function main() {
     "integrations/amap/amap.client.js": ["AmapClient"],
     "integrations/amap/geo.service.js": ["GeoService"],
     "integrations/llm/llm.advisor.js": ["LlmAdvisor"],
+    "chat/chat.service.js": ["ChatService"],
+    "chat/chat.dto.js": ["validateChatRequest"],
+    "trips/trip-activity-validation.js": ["activityInput"],
   };
   for (const [file, names] of Object.entries(skeleton)) {
     let loaded;
@@ -170,6 +174,36 @@ async function main() {
     );
   } catch {}
   if (!revision) throw new Error("非 Git 目标需 --revision 声明真实来源版本");
+  const expectedRevision = option("--expected-revision");
+  if (expectedRevision && revision !== expectedRevision)
+    throw new Error(
+      "被测提交与 --expected-revision 不一致，请确认 main 检出版本",
+    );
+  let testCheckout, subjectCheckout;
+  try {
+    const gitRoot = (cwd) =>
+      path.resolve(
+        execFileSync("git", ["rev-parse", "--show-toplevel"], {
+          cwd,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+        }).trim(),
+      );
+    testCheckout = gitRoot(root);
+    subjectCheckout = gitRoot(subject);
+  } catch {
+    /* Copied standalone bundles need only their explicit target path and file hashes. */
+  }
+  const canonical = (value) =>
+    process.platform === "win32" ? value.toLowerCase() : value;
+  if (
+    testCheckout &&
+    subjectCheckout &&
+    canonical(testCheckout) === canonical(subjectCheckout)
+  )
+    throw new Error(
+      "test 与被测业务必须使用独立检出目录；请通过 --subject 指向 main 的独立 worktree",
+    );
   const report = path.join(
     root,
     "reports/app",
@@ -193,11 +227,14 @@ async function main() {
     phase,
     subject,
     revision,
+    expectedRevision: expectedRevision || null,
+    testCheckout: testCheckout || null,
+    subjectCheckout: subjectCheckout || null,
     subjectDirty: dirty,
     startedAt: new Date().toISOString(),
     timeZone: "Asia/Shanghai",
     command: [process.execPath, ...args],
-    manifestSha256: hash(path.join(root, "cases/app-core.v1.json")),
+    manifestSha256: hash(path.join(root, "cases/app-core.v2.json")),
     testFileHashes: {
       ...hashes(path.join(root, "tests"), root, (f) => f.endsWith(".cjs")),
       ...hashes(path.join(root, "scripts"), root, (f) => f.endsWith(".cjs")),
@@ -209,6 +246,7 @@ async function main() {
         "apps/api/src",
         "apps/web/src",
         "packages/shared/src",
+        "packages/shared/data",
         "apps/api/migrations",
       ].map((dir) => hashes(path.join(subject, dir), subject)),
     ),
@@ -218,7 +256,7 @@ async function main() {
       (f) => f.endsWith(".js"),
     ),
     scope:
-      "Entire application contract v1.1: auth, planning, trips, visits, footprints, journals, media, security, database, UI, real E2E and external providers",
+      "Application v2: preserved full-app core, verified email auth and sessions, preferences/onboarding, chat, activities, reminders, real UI/E2E and real providers; maintained independently on test",
   };
   const save = () =>
     fs.writeFileSync(

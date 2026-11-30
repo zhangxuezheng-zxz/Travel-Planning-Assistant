@@ -1,0 +1,13 @@
+{
+  "recordedOn": "2026-11-30",
+  "repository": "https://github.com/zhangxuezheng-zxz/Travel-Planning-Assistant",
+  "testBranch": "test",
+  "implementationBranch": "main",
+  "referenceMainCommit": "54d659030009222d33461f0066cc31816c9efefa",
+  "suite": "app-core.v2",
+  "originalSuite": "app-core.v1",
+  "executionStatus": "not-executed",
+  "initialObservedPassRate": null,
+  "workflow": "Keep test files on test, check out main separately, choose the target explicitly, record actual commit and hashes. Do not merge or change main automatically.",
+  "caseCount": 286
+}

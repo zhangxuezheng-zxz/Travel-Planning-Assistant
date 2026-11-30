@@ -6,10 +6,13 @@ module.exports = {
     "真实签发令牌到期后必须重新登录",
     async (t) => {
       const w = await world(t, { users: false, tokenTtlSeconds: 1 });
-      const start = Date.now(),
-        a = await w.newUser("expiry");
+      const a = await w.newUser("expiry");
+      assert.ok(
+        Date.parse(a.expiresAt) - Date.now() <= 1500,
+        "The isolated short token TTL must be active",
+      );
       await w.request("GET", "/users/me", undefined, a.token, 200);
-      await delay(Math.max(0, start + 2100 - Date.now()));
+      await delay(Math.max(0, Date.parse(a.expiresAt) + 100 - Date.now()));
       error(
         await w.request("GET", "/users/me", undefined, a.token),
         401,
@@ -32,7 +35,7 @@ module.exports = {
     },
   ],
   A02: [
-    "同邮箱重复注册拒绝且不创建第二个用户",
+    "已消费的注册验证码不能重用且不新增账号",
     async (t) => {
       const w = await world(t, { users: false }),
         a = actor();
@@ -171,7 +174,7 @@ module.exports = {
     },
   ],
   A11: [
-    "并发同邮箱注册恰好一次成功另一次冲突",
+    "同一验证码并发注册仅成功一次且不新增重复账号",
     async (t) => {
       const w = await world(t, { users: false }),
         a = actor();

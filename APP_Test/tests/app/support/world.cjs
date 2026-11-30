@@ -120,6 +120,7 @@ async function world(t, options = {}) {
     DATABASE_URL: db.url,
     AMAP_WEB_SERVICE_KEY: "",
     B_LLM_ENABLED: "false",
+    CHAT_LLM_ENABLED: "false",
     B_PROPOSAL_TTL_MINUTES: "30",
     PORT: "3000",
     CORS_ORIGIN: "http://127.0.0.1:4179",
@@ -193,6 +194,39 @@ async function world(t, options = {}) {
     };
   }
   const w = { db, app, url, request, mediaRoot, fixtures: fixtures() };
+  w.code = async (channel, target, purpose) => {
+    const response = await request(
+      "POST",
+      "/auth/code",
+      { channel, target, purpose },
+      undefined,
+      200,
+    );
+    assert.match(response.body.developmentCode, /^\d{6}$/);
+    return response.body.developmentCode;
+  };
+  w.useActivityLocations = () => {
+    // Substitute only the external POI resolver; HTTP, ownership, SQL and transactions remain real.
+    const { AmapLocationService } = base.sut(
+      "footprints/amap-location.service.js",
+    );
+    const locations = app.get(AmapLocationService);
+    const location = {
+      poiId: "TEST_POI_HZ",
+      placeName: "合成活动地点",
+      placeAddress: "合成测试地址",
+      longitude: 120.148,
+      latitude: 30.245,
+      coordinateSystem: "GCJ-02",
+      cityAdcode: "330100",
+      provinceAdcode: "330000",
+      cityName: "杭州市",
+      provinceName: "浙江省",
+    };
+    locations.resolve = async () => structuredClone(location);
+    locations.searchPlaces = async () => [structuredClone(location)];
+    return location;
+  };
   w.restart = async () => {
     await app.close();
     const saved = Object.fromEntries(
@@ -252,6 +286,7 @@ async function world(t, options = {}) {
       ...identity,
       user: response.body.user,
       token: response.body.accessToken,
+      expiresAt: response.body.expiresAt,
     };
   };
   w.newUser = async (label) => w.login(await w.register(actor(label)));

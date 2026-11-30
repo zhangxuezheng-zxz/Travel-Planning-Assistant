@@ -27,7 +27,7 @@ for (const file of javascript) {
 for (const file of all.filter((f) => f.endsWith(".json")))
   JSON.parse(fs.readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
 const manifest = JSON.parse(
-  fs.readFileSync(path.join(root, "cases/app-core.v1.json"), "utf8"),
+  fs.readFileSync(path.join(root, "cases/app-core.v2.json"), "utf8"),
 );
 const ids = manifest.cases.map((c) => c.id);
 assert.equal(ids.length, manifest.total);

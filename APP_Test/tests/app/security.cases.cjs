@@ -19,6 +19,17 @@ module.exports = {
             401,
             "UNAUTHENTICATED",
           );
+      for (const token of [undefined, "fake-token"])
+        error(
+          await w.request(
+            "POST",
+            "/chat/messages",
+            { messages: [{ role: "user", content: "你好" }] },
+            token,
+          ),
+          401,
+          "UNAUTHENTICATED",
+        );
     },
   ],
   SEC02: [

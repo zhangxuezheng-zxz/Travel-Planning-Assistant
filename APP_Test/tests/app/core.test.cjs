@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const path = require("node:path");
-const manifest = require("../../cases/app-core.v1.json");
+const manifest = require("../../cases/app-core.v2.json");
 const root = path.resolve(__dirname, "../.."),
   definitions = new Map();
 for (const entry of manifest.cases) {

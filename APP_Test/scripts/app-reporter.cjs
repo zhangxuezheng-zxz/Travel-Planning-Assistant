@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const manifest = require("../cases/app-core.v1.json");
+const manifest = require("../cases/app-core.v2.json");
 function redact(value) {
   let text = String(value || "");
   for (const [key, secret] of Object.entries(process.env))
