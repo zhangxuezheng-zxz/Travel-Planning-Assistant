@@ -1,4 +1,4 @@
-import type { Coordinates, FootprintMapLocation } from '@travel/shared';
+import type { Coordinates, FootprintMapLocation, FootprintPlaceSearchResult } from '@travel/shared';
 
 const SCRIPT_BASE = 'https://webapi.amap.com/maps';
 const LOAD_TIMEOUT_MS = 10_000;
@@ -29,6 +29,50 @@ interface AmapPolyline {
   on(event: 'click', handler: () => void): void;
 }
 
+interface AmapPoi {
+  type?: string;
+  typecode?: string;
+  distance?: number | string;
+  id?: string;
+  name?: string;
+  address?: string | string[];
+  location?: AmapLngLat;
+  pname?: string;
+  cityname?: string;
+  adcode?: string;
+}
+interface AmapPlaceSearchResponse {
+  poiList?: { pois?: AmapPoi[] };
+}
+interface AmapPlaceSearch {
+  searchNearBy(
+    keywords: string,
+    center: [number, number],
+    radius: number,
+    callback: (status: string, result: AmapPlaceSearchResponse | string) => void,
+  ): void;
+  search(
+    keywords: string,
+    callback: (status: string, result: AmapPlaceSearchResponse | string) => void,
+  ): void;
+}
+interface AmapRouteStep {
+  instruction?: string;
+  road?: string;
+  distance?: number;
+  time?: number;
+}
+interface AmapRouteResult {
+  routes?: { steps?: AmapRouteStep[]; rides?: AmapRouteStep[] }[];
+}
+interface AmapRouteService {
+  search(
+    origin: [number, number],
+    destination: [number, number],
+    callback: (status: string, result: AmapRouteResult | string) => void,
+  ): void;
+}
+
 interface AmapMap {
   on(event: 'click', handler: (event: AmapClickEvent) => void): void;
   off(event: 'click', handler: (event: AmapClickEvent) => void): void;
@@ -48,6 +92,11 @@ interface AmapNamespace {
   Map: new (container: HTMLElement, options: Record<string, unknown>) => AmapMap;
   Marker: new (options: Record<string, unknown>) => AmapMarker;
   Polyline: new (options: Record<string, unknown>) => AmapPolyline;
+  PlaceSearch: new (options: Record<string, unknown>) => AmapPlaceSearch;
+  Riding: new (options?: Record<string, unknown>) => AmapRouteService;
+  Walking: new (options?: Record<string, unknown>) => AmapRouteService;
+  Driving: new (options?: Record<string, unknown>) => AmapRouteService;
+  plugin(plugins: string[], callback: () => void): void;
 }
 
 declare global {
@@ -258,4 +307,116 @@ export async function createMapAdapter(
   }
 
   return { render, destroy };
+}
+
+/** Search for a hotel or address using the existing browser-side JS API key. */
+export async function searchAmapPlaces(
+  keywords: string,
+  city: string,
+): Promise<FootprintPlaceSearchResult[]> {
+  const AMap = await loadAmap();
+  await new Promise<void>((resolve, reject) => {
+    const timer = window.setTimeout(
+      () => reject(new Error('PLACE_SEARCH_PLUGIN_TIMEOUT')),
+      LOAD_TIMEOUT_MS,
+    );
+    AMap.plugin(['AMap.PlaceSearch'], () => {
+      window.clearTimeout(timer);
+      resolve();
+    });
+  });
+
+  return new Promise((resolve, reject) => {
+    const search = new AMap.PlaceSearch({
+      city,
+      citylimit: false,
+      pageIndex: 1,
+      pageSize: 8,
+      autoFitView: false,
+    });
+    search.search(keywords, (status, result) => {
+      if (status === 'error' || typeof result === 'string') {
+        reject(new Error(typeof result === 'string' ? result : 'PLACE_SEARCH_FAILED'));
+        return;
+      }
+      const pois = result.poiList?.pois ?? [];
+      resolve(
+        pois.flatMap((poi, index) => {
+          const longitude = poi.location?.getLng();
+          const latitude = poi.location?.getLat();
+          if (!poi.name || !Number.isFinite(longitude) || !Number.isFinite(latitude)) return [];
+          return [
+            {
+              poiId: poi.id || 'amap-' + index + '-' + longitude + '-' + latitude,
+              name: poi.name,
+              address: Array.isArray(poi.address) ? poi.address.join('') : (poi.address ?? ''),
+              longitude: Number(longitude),
+              latitude: Number(latitude),
+              provinceName: poi.pname ?? null,
+              provinceAdcode: null,
+              cityName: poi.cityname ?? city,
+              cityAdcode: poi.adcode ?? null,
+              coordinateSystem: 'GCJ-02' as const,
+            },
+          ];
+        }),
+      );
+    });
+  });
+}
+
+export interface AmapRouteInstruction {
+  instruction: string;
+  road: string;
+  distanceMeters: number | null;
+  durationSeconds: number | null;
+}
+
+/** Returns turn-by-turn walking or driving instructions without modifying the trip record. */
+export async function searchAmapRouteInstructions(
+  mode: 'walking' | 'driving' | 'cycling',
+  origin: Coordinates,
+  destination: Coordinates,
+): Promise<AmapRouteInstruction[]> {
+  const AMap = await loadAmap();
+  const serviceName = { walking: 'Walking', driving: 'Driving', cycling: 'Riding' } as const;
+  const plugin = `AMap.${serviceName[mode]}`;
+  await new Promise<void>((resolve, reject) => {
+    const timer = window.setTimeout(
+      () => reject(new Error('ROUTE_PLUGIN_TIMEOUT')),
+      LOAD_TIMEOUT_MS,
+    );
+    AMap.plugin([plugin], () => {
+      window.clearTimeout(timer);
+      resolve();
+    });
+  });
+  return new Promise((resolve, reject) => {
+    const service = new AMap[serviceName[mode]]({ extensions: 'all' });
+    service.search(
+      [origin.longitude, origin.latitude],
+      [destination.longitude, destination.latitude],
+      (status, result) => {
+        if (status !== 'complete' || typeof result === 'string') {
+          reject(new Error(typeof result === 'string' ? result : 'ROUTE_NOT_FOUND'));
+          return;
+        }
+        const steps = result.routes?.[0]?.steps ?? result.routes?.[0]?.rides ?? [];
+        resolve(
+          steps.flatMap((step) => {
+            const instruction = step.instruction?.trim();
+            if (!instruction) return [];
+            return [
+              {
+                instruction,
+                road: step.road?.trim() ?? '',
+                distanceMeters: Number.isFinite(step.distance) ? Number(step.distance) : null,
+                durationSeconds: Number.isFinite(step.time) ? Number(step.time) : null,
+              },
+            ];
+          }),
+        );
+      },
+    );
+  });
 }

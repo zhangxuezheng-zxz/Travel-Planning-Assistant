@@ -1,27 +1,39 @@
-import { rankPlaces, generatePlan, scheduleGroups } from '@travel/shared/recommendation-engine';
+import { locateDevice } from '../../lib/device-preferences';
+import { generatePlan, scheduleGroups } from '@travel/shared/recommendation-engine';
 import type { Destination, PlanningInput, Proposal, ScheduleDay } from '@travel/shared';
-import { toDraftPlanningInput } from './trip-draft-client';
+import { TripApiError, toDraftPlanningInput } from './trip-draft-client';
 import { planningErrorMessage, tripErrorMessage } from './trip-errors';
 import { useEffect, useRef, useState } from 'react';
 import { beijing, listPlaces, type Attraction } from '../../data/beijing';
 import {
   dateError,
-  dateRange,
   movePlace,
   paceOptions,
   reorderPlace,
   type LocalTrip,
   type PlanningDraft,
 } from '../../data/planner';
-import { loadPlanner, savePlanner, themes, type PlannerState } from '../../data/planner-storage';
+import { loadPlanner, savePlanner, type PlannerState } from '../../data/planner-storage';
 import { wgs84ToGcj02 } from '../../lib/coords';
 import './trip-create.css';
-import { APP_NAME } from './branding';
-import TripPreparation from './TripPreparation';
+import { plannerThemeLabels, themeLabels, transportLabels } from '../profile/travel-preferences';
 
 const defaultPlaces = listPlaces(beijing.id);
-const steps = ['目的地', '旅行日期', '旅行偏好', '挑选景点'];
-const transports = { walking: '步行', transit: '公共交通', driving: '自驾' };
+const dayDate = new Intl.DateTimeFormat('zh-CN', {
+  month: 'long',
+  day: 'numeric',
+  weekday: 'short',
+  timeZone: 'UTC',
+});
+function scheduleDateRange(start: string, end: string) {
+  const [year, month, day] = start.split('-').map(Number);
+  const [endYear, endMonth, endDay] = end.split('-').map(Number);
+  const first = `${month}月${day}日`;
+  const last = `${endMonth}月${endDay}日`;
+  if (year !== endYear) return `${year}年${first}—${endYear}年${last}`;
+  if (start === end) return first;
+  return `${first}—${month === endMonth ? `${endDay}日` : last}`;
+}
 function Icon({
   name,
   size = 20,
@@ -70,12 +82,15 @@ export interface TripDraftStorage {
   save: (state: PlannerState) => boolean;
 }
 export interface NewTripPageProps {
+  locationAttempted?: { current: boolean };
+  onOnlineSearch?: (keyword: string) => Promise<Attraction[]>;
   onBack: () => void;
   onSaveDraft?: (input: { title: string; draft: PlanningDraft }) => void | Promise<void>;
   onGenerateProposal?: (draft: PlanningDraft) => Promise<Proposal>;
   onComplete?: (result: TripCreateResult) => void | Promise<void>;
   initialState?: PlannerState;
   initialView?: 'wizard' | 'trip';
+  initialStep?: number;
   storage?: TripDraftStorage;
   initialSchedule?: ScheduleDay[];
   initialTitle?: string;
@@ -99,12 +114,15 @@ export interface NewTripPageProps {
 }
 const browserDraftStorage: TripDraftStorage = { load: loadPlanner, save: savePlanner };
 export default function NewTripPage({
+  locationAttempted,
+  onOnlineSearch,
   onBack,
   onSaveDraft,
   onGenerateProposal,
   onComplete,
   initialState,
   initialView = 'wizard',
+
   storage = browserDraftStorage,
   initialSchedule,
   initialTitle = '我的旅行',
@@ -114,7 +132,7 @@ export default function NewTripPage({
   resetControl,
   readOnly = false,
   cities = [],
-  provinces = [],
+
   onCityChange,
   reverseGeocode,
 }: NewTripPageProps) {
@@ -126,53 +144,84 @@ export default function NewTripPage({
   const [view, setView] = useState<'wizard' | 'trip'>(
     initialView === 'trip' && initial.trip ? 'trip' : 'wizard',
   );
-  const [step, setStep] = useState(0);
+
+  const [daySearch, setDaySearch] = useState<{ date: string; query: string } | null>(null);
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('全部');
-  const [cityQuery, setCityQuery] = useState('');
+  const [onlineIds, setOnlineIds] = useState<string[]>([]);
+  const [searchStatus, setSearchStatus] = useState('');
+  const sequence = useRef(0);
+  const [searching, setSearching] = useState(false);
+  async function searchOnline() {
+    if (!onOnlineSearch || !query.trim()) return;
+    const n = ++sequence.current;
+    setSearching(true);
+    setSearchStatus('');
+    try {
+      const results = await onOnlineSearch(query.trim());
+      if (sequence.current !== n) return;
+      setOnlineIds(results.map((p) => p.id));
+      setSearchStatus(results.length ? '' : '当前城市没有找到匹配的地点。');
+    } catch (failure) {
+      if (sequence.current === n)
+        setSearchStatus(
+          failure instanceof TripApiError && failure.status === 404
+            ? '当前服务尚未开通联网景点搜索。'
+            : '联网搜索失败，请稍后重试。',
+        );
+    } finally {
+      if (sequence.current === n) setSearching(false);
+    }
+  }
+  const [cityQuery, setCityQuery] = useState(city.name);
   const [locationMsg, setLocationMsg] = useState('');
 
-  function locateCity() {
-    if (!navigator.geolocation) {
-      setLocationMsg('浏览器不支持定位，请手动搜索城市。');
+  const cityTouched = useRef(false);
+  const [cityFocused, setCityFocused] = useState(false);
+  useEffect(() => {
+    if (!onCityChange || !reverseGeocode || locationAttempted?.current || !navigator.geolocation)
       return;
-    }
-    setLocationMsg('正在定位…');
-    navigator.geolocation.getCurrentPosition(
-      async ({ coords }) => {
-        const gcj = wgs84ToGcj02(coords.longitude, coords.latitude);
-        try {
-          const result = await reverseGeocode?.(gcj.longitude, gcj.latitude);
-          if (result?.cityId) {
-            const matched = cities.find((c) => c.id === result.cityId);
-            if (matched) {
-              setLocationMsg(`已定位到：${matched.name}，已为你选中。`);
-              onCityChange?.(matched);
-            } else {
-              setLocationMsg(`已定位到：${result.placeName}，但该城市不在目录中，请手动选择。`);
-            }
-          } else {
-            setLocationMsg(
-              `当前位置：${coords.longitude.toFixed(4)}, ${coords.latitude.toFixed(4)}（未能确认所在城市）。`,
-            );
+    let active = true;
+    const timer = window.setTimeout(() => {
+      if (locationAttempted) locationAttempted.current = true;
+      const failed = () => {
+        if (active && !cityTouched.current) setLocationMsg('未能定位，可手动选择目的地。');
+      };
+      locateDevice(
+        async ({ coords }) => {
+          if (!active || cityTouched.current) return;
+          try {
+            const point = wgs84ToGcj02(coords.longitude, coords.latitude);
+            const result = await reverseGeocode(point.longitude, point.latitude);
+            if (!active || cityTouched.current) return;
+            const match = cities.find((c) => c.id === result.cityId);
+            if (!match) return failed();
+            setCityQuery(match.name);
+            if (match.id !== city.id) onCityChange(match);
+          } catch {
+            failed();
           }
-        } catch {
-          setLocationMsg(
-            `当前位置：${coords.longitude.toFixed(4)}, ${coords.latitude.toFixed(4)}。`,
-          );
-        }
-      },
-      () => setLocationMsg('定位失败，请允许定位权限或手动搜索城市。'),
-      { enableHighAccuracy: true, timeout: 10000 },
-    );
-  }
+        },
+        failed,
+        { timeout: 10000, maximumAge: 300000 },
+      );
+    }, 0);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [cities, city.id, locationAttempted, onCityChange, reverseGeocode]);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(true);
+  const saveInFlight = useRef(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [editingTitle, setEditingTitle] = useState(false);
   const [titleError, setTitleError] = useState('');
   const [generating, setGenerating] = useState(false);
+  const [previewInfo, setPreviewInfo] = useState<Pick<Proposal, 'warnings' | 'source'> | null>(
+    null,
+  );
   const [savingDraft, setSavingDraft] = useState(false);
   const [draftSaveMessage, setDraftSaveMessage] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -187,8 +236,8 @@ export default function NewTripPage({
   }, [draft, trip, storage]);
   useEffect(() => {
     heading.current?.focus();
-  }, [step, view]);
-  const dates = dateRange(draft.startDate, draft.endDate);
+  }, [view]);
+
   async function saveRemoteDraft() {
     if (!onSaveDraft || savingDraft) return;
     setSavingDraft(true);
@@ -207,42 +256,24 @@ export default function NewTripPage({
   }
   const pace = paceOptions.find((option) => option.value === draft.pace)!;
   const selected = draft.selectedPlaceIds.flatMap((id) => (byId.has(id) ? [byId.get(id)!] : []));
-  const totalMinutes = selected.reduce((sum, place) => sum + place.suggestedDurationMinutes, 0);
+
   const input = {
     ...toDraftPlanningInput(draft),
     startDate: draft.startDate,
     endDate: draft.endDate,
     selectedPlaceIds: draft.selectedPlaceIds,
   } as PlanningInput;
-  const rankings = rankPlaces(places, input);
-  const rankMap = new Map(rankings.map((item) => [item.placeId, item]));
-  const visible = places
-    .filter(
-      (place) =>
-        (category === '全部' || category === place.category) &&
-        `${place.name}${place.category}${place.district}${place.address}`.includes(query.trim()),
-    )
-    .sort(
-      (a, b) =>
-        (rankMap.get(b.id)?.score ?? 0) - (rankMap.get(a.id)?.score ?? 0) ||
-        a.id.localeCompare(b.id),
-    );
-  function suggestPlaces() {
-    if (!dates.length) {
-      setError('请先选择有效日期。');
-      return;
-    }
-    const ids = [...draft.selectedPlaceIds];
-    for (const candidate of rankings) {
-      if (ids.includes(candidate.placeId)) continue;
-      const trial = generatePlan(places, {
-        ...input,
-        selectedPlaceIds: [...ids, candidate.placeId],
-      });
-      if (!trial.unassignedPlaceIds.length) ids.push(candidate.placeId);
-    }
-    patch({ selectedPlaceIds: ids });
-  }
+  const matchCount = (place: Attraction) =>
+    place.categories.filter((theme) => input.themes.includes(theme)).length;
+  const visible = query.trim()
+    ? places.filter(
+        (place) =>
+          onlineIds.includes(place.id) ||
+          `${place.name}${place.district}${place.address}`.includes(query.trim()),
+      )
+    : places
+        .filter((place) => !input.themes.length || matchCount(place) > 0)
+        .sort((a, b) => matchCount(b) - matchCount(a));
   function patch(value: Partial<PlanningDraft>) {
     inputRevision.current += 1;
     setDraft((previous) => ({ ...previous, ...value }));
@@ -255,21 +286,10 @@ export default function NewTripPage({
         : [...draft.selectedPlaceIds, id],
     });
   }
-  function navigate(next: number) {
-    setError('');
-    setStep(next);
-  }
   async function next() {
     if (generating) return;
-    if (step === 1) {
-      const message = dateError(draft.startDate, draft.endDate);
-      if (message) {
-        setError(message);
-        return;
-      }
-    }
-    if (step < 3) {
-      navigate(step + 1);
+    if (cityQuery.trim() !== city.name) {
+      setError('请从搜索结果选择目的地城市。');
       return;
     }
     const message = dateError(draft.startDate, draft.endDate);
@@ -300,6 +320,7 @@ export default function NewTripPage({
         );
         return;
       }
+      setPreviewInfo({ warnings: plan.warnings, source: plan.source });
       setTrip({
         title: trip?.title ?? initialTitle,
         themes: [...draft.themes],
@@ -327,7 +348,7 @@ export default function NewTripPage({
     onBack();
   }
   async function complete() {
-    if (!trip || submitting) return;
+    if (!trip || saveInFlight.current) return;
     if (!trip.title.trim()) {
       setSubmitError('请填写行程名称。');
       return;
@@ -340,6 +361,7 @@ export default function NewTripPage({
       setSubmitError('编辑后的安排超出每日容量，请移动或减少景点后保存。');
       return;
     }
+    saveInFlight.current = true;
     setSubmitting(true);
     setSubmitError('');
     setSubmitSuccess(false);
@@ -363,6 +385,7 @@ export default function NewTripPage({
     } catch (error) {
       setSubmitError(tripErrorMessage(error));
     } finally {
+      saveInFlight.current = false;
       setSubmitting(false);
     }
   }
@@ -384,6 +407,14 @@ export default function NewTripPage({
         trip.days,
       )
     : null;
+  const previewWarnings = [
+    ...new Map(
+      [...(tripPlan?.warnings ?? []), ...(previewInfo?.warnings ?? [])].map((warning) => [
+        warning.code + ':' + warning.message,
+        warning,
+      ]),
+    ).values(),
+  ];
   const timing = new Map(
     (initialSchedule &&
     initial.trip &&
@@ -397,6 +428,21 @@ export default function NewTripPage({
   );
   const allocated = new Set(trip?.days.flatMap((day) => day.placeIds) ?? []);
   const tripPace = paceOptions.find((option) => option.value === trip?.pace) ?? pace;
+  const replanOption = resetControl && !readOnly && (
+    <label className="replan-option">
+      <input
+        type="checkbox"
+        checked={resetControl.allowed}
+        onChange={(event) => resetControl.onChange(event.target.checked)}
+      />
+      <span>
+        <strong>允许重新规划</strong>
+        <small>
+          修改规划条件或景点会替换每日安排，并清空已添加的活动。仅改名称或顺序无需勾选。
+        </small>
+      </span>
+    </label>
+  );
   return (
     <div className="trip-create-page">
       <main
@@ -404,389 +450,206 @@ export default function NewTripPage({
         inert={submitting || savingDraft || generating}
         aria-busy={submitting || savingDraft || generating}
       >
-        {resetControl && (
-          <label className="notice reset-control">
-            <input
-              type="checkbox"
-              checked={resetControl.allowed}
-              onChange={(event) => resetControl.onChange(event.target.checked)}
-            />
-            允许重新规划：更改日期、偏好或景点时，保存会替换原每日安排并清空活动。仅调整顺序无需勾选。
-          </label>
-        )}
-        {view === 'trip' && (
-          <header className="page-nav">
-            <button className="icon-button page-return" aria-label="返回行程列表" onClick={leave}>
-              <span aria-hidden="true">‹</span>
-            </button>
-            <div>
-              <span className="page-context">{APP_NAME} / 行程</span>
-              <h1>{pageTitle}</h1>
-            </div>
-            <span className="page-badge">
-              {city.name} · {places.length} 个景点
-            </span>
-          </header>
-        )}
-
         {view === 'wizard' ? (
           <section className="planner" aria-label={`创建${city.name}行程`}>
             <div className="wizard-main">
               <header className="wizard-header">
-                <div>
-                  <small className="wizard-brand">{APP_NAME} · PLAN YOUR JOURNEY</small>
-                  <span>{pageTitle}</span>
-                </div>
+                <h1>{pageTitle}</h1>
                 <button className="icon-button" aria-label="关闭创建流程并保留草稿" onClick={leave}>
                   <Icon name="close" />
                 </button>
               </header>
-              <nav className="wizard-steps" aria-label="创建步骤">
-                <ol className="step-list">
-                  {steps.map((label, index) => (
-                    <li
-                      key={label}
-                      className={`${index === step ? 'current' : ''} ${index < step ? 'complete' : ''}`}
-                      aria-current={index === step ? 'step' : undefined}
-                    >
-                      <span className="step-number">
-                        {index < step ? <Icon name="check" size={16} /> : index + 1}
-                      </span>
-                      <div>{label}</div>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-              <div className="wizard-body">
-                <h2 ref={heading} tabIndex={-1}>
-                  {['想去哪里？', '什么时候出发？', '这次，想怎样旅行？', '挑几处心动的风景'][step]}
-                </h2>
-                <p className="lead">
-                  {
-                    [
-                      '选择城市，查看当地可加入行程的景点。',
-                      '按日期建立每日安排，包含出发和返程当天。',
-                      '选择兴趣与节奏，让景点清单更贴近你的期待。',
-                      '按兴趣优先展示匹配项，你也可以自由探索全部景点。',
-                    ][step]
-                  }
-                </p>
-                {step === 0 && (
-                  <>
-                    <label className="field-label" htmlFor="city">
-                      目的地城市
-                    </label>
-                    <div className="city-field">
-                      <Icon name="pin" />
-                      <input
-                        type="search"
-                        placeholder="搜索城市"
-                        value={cityQuery}
-                        onChange={(event) => setCityQuery(event.target.value)}
-                      />
-                      <button type="button" className="locate-button" onClick={locateCity}>
-                        定位
-                      </button>
-                    </div>
-                    {locationMsg && <p className="city-choice">{locationMsg}</p>}
-                    <select
-                      id="city"
-                      value={city.id}
-                      onChange={(event) => {
-                        const selected = cities.find((c) => c.id === event.target.value);
-                        if (selected) onCityChange?.(selected);
-                      }}
-                    >
-                      {cities.length === 0 ? (
-                        <option value={city.id}>{city.name}</option>
-                      ) : (
-                        provinces.map((province) => {
-                          const groupCities = cities.filter(
-                            (c) =>
-                              c.parentId === province.id &&
-                              (cityQuery.trim() === '' || c.name.includes(cityQuery.trim())),
-                          );
-                          if (groupCities.length === 0) return null;
-                          return (
-                            <optgroup key={province.id} label={province.name}>
-                              {groupCities.map((c) => (
-                                <option key={c.id} value={c.id}>
-                                  {c.name}
-                                </option>
-                              ))}
-                            </optgroup>
-                          );
-                        })
-                      )}
-                    </select>
-                    <span className="pill">{places.length} 个景点</span>
-                    <p className="city-choice">
-                      <Icon name="check" size={15} />
-                      {city.name} · {places.length} 个精选景点
-                    </p>
-                    <div className="notice">
-                      景点地址与行政区来自当前城市目录，可在详情中核对来源。
-                    </div>
-                  </>
-                )}
-                {step === 1 && (
-                  <>
-                    <div className="date-fields">
-                      <label className="field-label">
-                        <span>
-                          <Icon name="calendar" size={18} /> 出发日期
-                        </span>
-                        <input
-                          type="date"
-                          value={draft.startDate}
-                          aria-invalid={!!error}
-                          aria-describedby={error ? 'wizard-error' : undefined}
-                          onChange={(event) => patch({ startDate: event.target.value })}
-                          onInput={(event) => patch({ startDate: event.currentTarget.value })}
-                        />
-                      </label>
-                      <label className="field-label">
-                        <span>
-                          <Icon name="calendar" size={18} /> 返程日期
-                        </span>
-                        <input
-                          type="date"
-                          value={draft.endDate}
-                          min={draft.startDate || undefined}
-                          aria-invalid={!!error}
-                          aria-describedby={error ? 'wizard-error' : undefined}
-                          onChange={(event) => patch({ endDate: event.target.value })}
-                          onInput={(event) => patch({ endDate: event.currentTarget.value })}
-                        />
-                      </label>
-                    </div>
-                    <div className="date-summary">
-                      <span className="summary-number">
-                        {dates.length ? String(dates.length).padStart(2, '0') : '—'}
-                      </span>
-                      <div>
-                        <strong>
-                          {dates.length ? `天，留给${city.name}和自己` : '选一个适合出发的日子'}
-                        </strong>
-                        <p>包含出发及返程当天，单次最多 30 天。</p>
-                      </div>
-                    </div>
-                    <div className="notice">
-                      生成后会为日期范围中的每一天建立安排；你可以随时移动、增减景点。
-                    </div>
-                  </>
-                )}
-                {step === 2 && (
-                  <>
-                    <fieldset>
-                      <legend>
-                        你感兴趣的主题 <small>可多选，也可以暂不选择</small>
-                      </legend>
-                      <div className="theme-options">
-                        {themes.map((theme) => (
-                          <button
-                            key={theme}
-                            className={draft.themes.includes(theme) ? 'theme selected' : 'theme'}
-                            aria-pressed={draft.themes.includes(theme)}
-                            onClick={() =>
-                              patch({
-                                themes: draft.themes.includes(theme)
-                                  ? draft.themes.filter((value) => value !== theme)
-                                  : [...draft.themes, theme],
-                              })
-                            }
-                          >
-                            {draft.themes.includes(theme) && <Icon name="check" size={16} />}
-                            {theme}
-                          </button>
-                        ))}
-                      </div>
-                    </fieldset>
-                    <fieldset>
-                      <legend>喜欢怎样的旅行节奏？</legend>
-                      <div className="pace-options" role="group" aria-label="旅行节奏">
-                        {paceOptions.map((option) => (
-                          <button
-                            key={option.value}
-                            aria-pressed={draft.pace === option.value}
-                            className={`pace-card ${draft.pace === option.value ? 'selected' : ''}`}
-                            onClick={() => patch({ pace: option.value })}
-                          >
-                            <strong>{option.name}</strong>
-                            <span>{option.description}</span>
-                            <small>建议每天约 {option.count} 处</small>
-                          </button>
-                        ))}
-                      </div>
-                    </fieldset>
-                    <div className="notice">
-                      主题影响景点推荐与排序；节奏决定每日数量、出发时间和时间预算。交通预留不代表实时路线。
-                    </div>
-                  </>
-                )}
-                {step === 3 && (
-                  <>
-                    <div className="search">
-                      <Icon name="search" />
-                      <input
-                        type="search"
-                        aria-label="搜索景点、分类或行政区"
-                        placeholder="搜索景点、分类或行政区…"
-                        value={query}
-                        onChange={(event) => setQuery(event.target.value)}
-                      />
-                      <span>{visible.length} 个</span>
-                    </div>
-                    <div className="recommend-actions">
-                      <button className="secondary" onClick={suggestPlaces}>
-                        按兴趣与天数补充推荐景点
-                      </button>
-                      <span className="subtle">会保留你已选的景点</span>
-                    </div>
-                    <div className="filter-row">
-                      {['全部', ...new Set(places.map((place) => place.category))].map((value) => (
+              <div className="wizard-body quick-create">
+                <label className="field-label" htmlFor="city">
+                  目的地
+                </label>
+                <input
+                  id="city"
+                  className={cityTouched.current ? '' : 'located-city'}
+                  type="search"
+                  disabled={!onCityChange}
+                  placeholder="输入城市名称"
+                  value={cityQuery}
+                  onFocus={(event) => {
+                    cityTouched.current = true;
+                    setCityFocused(true);
+                    event.target.select();
+                  }}
+                  onChange={(event) => {
+                    setCityQuery(event.target.value);
+                    setCityFocused(true);
+                    setLocationMsg('');
+                  }}
+                />
+                {cityFocused && (
+                  <div className="city-results">
+                    {cities
+                      .filter((c) => cityQuery === city.name || c.name.includes(cityQuery.trim()))
+                      .map((c) => (
                         <button
-                          key={value}
-                          aria-pressed={category === value}
-                          className={category === value ? 'filter active' : 'filter'}
-                          onClick={() => setCategory(value)}
+                          key={c.id}
+                          type="button"
+                          onClick={() => {
+                            if (
+                              c.id !== city.id &&
+                              selected.length &&
+                              !window.confirm('更换目的地会清空已选景点，确认更换吗？')
+                            ) {
+                              setCityQuery(city.name);
+                              setCityFocused(false);
+                              return;
+                            }
+                            setCityQuery(c.name);
+                            setCityFocused(false);
+                            if (c.id !== city.id) onCityChange?.(c);
+                          }}
                         >
-                          {value}
+                          {c.name}
                         </button>
                       ))}
-                    </div>
-                    <div className="attraction-layout">
-                      <div
-                        className="attraction-list"
-                        role="region"
-                        aria-label="景点列表"
-                        tabIndex={0}
-                      >
-                        {visible.map((place) => (
-                          <article
-                            className={`attraction ${draft.selectedPlaceIds.includes(place.id) ? 'selected' : ''}`}
-                            key={place.id}
-                          >
-                            <div className="attraction-top">
-                              <div>
-                                <span className="category-label">
-                                  {place.category} · {place.district}
-                                </span>
-                                <h3>{place.name}</h3>
-                              </div>
-                              <button
-                                className="pick-button"
-                                aria-pressed={draft.selectedPlaceIds.includes(place.id)}
-                                aria-label={`${draft.selectedPlaceIds.includes(place.id) ? '移除' : '选择'}${place.name}`}
-                                onClick={() => toggle(place.id)}
-                              >
-                                {draft.selectedPlaceIds.includes(place.id) ? (
-                                  <Icon name="check" size={18} />
-                                ) : (
-                                  '+'
-                                )}
-                              </button>
-                            </div>
-                            <p className="address">{place.address}</p>
-                            <p className="match">{rankMap.get(place.id)?.reasons.join('；')}</p>
-                            <div className="attraction-meta">
-                              <span>建议 {place.suggestedDurationMinutes} 分钟</span>
-                              <a href={place.sourceUrl} target="_blank" rel="noreferrer">
-                                官方资料 ↗
-                              </a>
-                            </div>
-                          </article>
-                        ))}
-                        {!visible.length && (
-                          <div className="empty">
-                            <h3>暂时没有匹配的景点</h3>
-                            <p>换个关键词，或看看全部景点。</p>
-                            <button
-                              className="secondary"
-                              onClick={() => {
-                                setQuery('');
-                                setCategory('全部');
-                              }}
-                            >
-                              重置筛选
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                      <aside className="wish-panel">
-                        <h3>
-                          想去清单 <span>{selected.length}</span>
-                        </h3>
-                        <label className="field-label" htmlFor="transport">
-                          出行方式
-                          <select
-                            id="transport"
-                            value={draft.transport}
-                            onChange={(event) =>
-                              patch({ transport: event.target.value as PlanningDraft['transport'] })
-                            }
-                          >
-                            {Object.entries(transports).map(([value, name]) => (
-                              <option key={value} value={value}>
-                                {name}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        <p className="subtle">
-                          {dates.length} 天 · {pace.name}
-                          <br />
-                          已选景点游玩合计约 {Math.round((totalMinutes / 60) * 10) / 10} 小时
-                        </p>
-                        {selected.length ? (
-                          <>
-                            <ol className="wish-list">
-                              {selected.map((place) => (
-                                <li key={place.id}>
-                                  <span>
-                                    {place.name}
-                                    <small>{place.suggestedDurationMinutes} 分钟</small>
-                                  </span>
-                                  <button
-                                    className="icon-button"
-                                    aria-label={`从清单移除${place.name}`}
-                                    onClick={() => toggle(place.id)}
-                                  >
-                                    <Icon name="close" size={15} />
-                                  </button>
-                                </li>
-                              ))}
-                            </ol>
-                            <button
-                              className="text-button"
-                              onClick={() => patch({ selectedPlaceIds: [] })}
-                            >
-                              清空选择
-                            </button>
-                          </>
-                        ) : (
-                          <div className="empty compact">
-                            你的清单，等待第一份心动。
-                            <br />
-                            点击景点右侧的 + 添加。
-                          </div>
-                        )}
-                        <p className="subtle">
-                          按兴趣、行政区与每日容量安排；远郊长城单独安排一天，交通为规则预留。
-                        </p>
-                        {(selected.length > dates.length * pace.count ||
-                          totalMinutes > dates.length * pace.minutes) && (
-                          <p className="warning">当前安排可能较满，建议减少景点或增加天数。</p>
-                        )}
-                      </aside>
-                    </div>
-                    <p className="source-note">
-                      名称与地址来源于官方名录，部分资料较早；游玩时长为规划估计。出行前请核实开放、预约与入口信息。资料核对：2026-10-30。
-                    </p>
-                  </>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCityQuery(city.name);
+                        setCityFocused(false);
+                      }}
+                    >
+                      收起
+                    </button>
+                  </div>
                 )}
-                {trip && (
-                  <p className="notice">重新生成会替换当前每日安排；关闭向导可保留原安排。</p>
+                {locationMsg && <small role="status">{locationMsg}</small>}
+                <div className="date-fields">
+                  <label className="field-label">
+                    出发日期
+                    <input
+                      type="date"
+                      value={draft.startDate}
+                      onChange={(e) => patch({ startDate: e.target.value })}
+                    />
+                  </label>
+                  <span className="date-separator" aria-hidden="true">
+                    —
+                  </span>
+                  <label className="field-label">
+                    返程日期
+                    <input
+                      type="date"
+                      value={draft.endDate}
+                      min={draft.startDate || undefined}
+                      onChange={(e) => patch({ endDate: e.target.value })}
+                    />
+                  </label>
+                </div>
+                <fieldset>
+                  <legend>行程节奏</legend>
+                  <div className="theme-options">
+                    {paceOptions.map((option) => (
+                      <button
+                        key={option.value}
+                        className={draft.pace === option.value ? 'theme selected' : 'theme'}
+                        aria-pressed={draft.pace === option.value}
+                        onClick={() => patch({ pace: option.value })}
+                      >
+                        {option.name}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>旅行偏好（可多选）</legend>
+                  <div className="theme-options">
+                    {(Object.keys(themeLabels) as (keyof typeof themeLabels)[]).map((key) => {
+                      const value = plannerThemeLabels[key];
+                      const active = draft.themes.includes(value);
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          aria-pressed={active}
+                          className={active ? 'theme selected' : 'theme'}
+                          onClick={() =>
+                            patch({
+                              themes: active
+                                ? draft.themes.filter((theme) => theme !== value)
+                                : [...draft.themes, value],
+                            })
+                          }
+                        >
+                          {themeLabels[key]}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+                <label className="field-label" htmlFor="place-query">
+                  {query.trim() ? '搜索景点' : '推荐景点'}
+                </label>
+                <div className="search">
+                  <input
+                    id="place-query"
+                    type="search"
+                    placeholder={`搜索${city.name}的景点`}
+                    value={query}
+                    onChange={(e) => {
+                      sequence.current++;
+                      setQuery(e.target.value);
+                      setOnlineIds([]);
+                      setSearching(false);
+                      setSearchStatus('');
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.nativeEvent.isComposing) void searchOnline();
+                    }}
+                  />
+                  {onOnlineSearch && (
+                    <button
+                      className="secondary"
+                      disabled={!query.trim() || searching}
+                      onClick={() => void searchOnline()}
+                    >
+                      {searching ? '搜索中…' : '联网搜索'}
+                    </button>
+                  )}
+                </div>
+                {searchStatus && <small role="status">{searchStatus}</small>}
+                {selected.length > 0 && (
+                  <div className="theme-options" aria-label="已选景点">
+                    {selected.map((p) => (
+                      <button
+                        className="theme selected"
+                        key={p.id}
+                        onClick={() => toggle(p.id)}
+                        aria-label={`移除${p.name}`}
+                      >
+                        {p.name} ×
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <div className="quick-places">
+                  {visible.map((p) => (
+                    <button
+                      key={p.id}
+                      aria-pressed={draft.selectedPlaceIds.includes(p.id)}
+                      onClick={() => toggle(p.id)}
+                    >
+                      <span>
+                        {p.name}
+                        <small>{p.address}</small>
+                      </span>
+                      <b>{draft.selectedPlaceIds.includes(p.id) ? '✓' : '＋'}</b>
+                    </button>
+                  ))}
+                </div>
+                {!visible.length && !searchStatus && (
+                  <small>
+                    {query
+                      ? '本地目录未找到，可点击联网搜索。'
+                      : input.themes.length
+                        ? '暂无匹配偏好的景点，可调整偏好或直接搜索。'
+                        : '输入想去的景点名称进行搜索。'}
+                  </small>
                 )}
                 {error && (
                   <p id="wizard-error" className="error" role="alert">
@@ -800,12 +663,7 @@ export default function NewTripPage({
                 )}
               </div>
               <footer className="wizard-footer">
-                <button
-                  className="back-button"
-                  onClick={() => (step === 0 ? leave() : navigate(step - 1))}
-                >
-                  {step === 0 ? '稍后再说' : '← 上一步'}
-                </button>
+                {replanOption}
                 <span className={saved ? 'save-status' : 'save-status error'} role="status">
                   {saved ? '草稿已保存至本浏览器' : '本地保存失败，请勿关闭页面'}
                 </span>
@@ -819,17 +677,7 @@ export default function NewTripPage({
                   </button>
                 )}
                 <button className="primary" disabled={generating} onClick={() => void next()}>
-                  {step === 3 ? (
-                    <>
-                      <Icon name="check" size={18} />
-                      {generating ? '正在生成…' : '生成推荐行程'}
-                    </>
-                  ) : (
-                    <>
-                      下一步
-                      <Icon name="arrow" size={18} />
-                    </>
-                  )}
+                  {generating ? '正在生成…' : '生成行程'}
                 </button>
               </footer>
             </div>
@@ -837,22 +685,22 @@ export default function NewTripPage({
         ) : (
           trip && (
             <section className="trip-view">
-              <header className="trip-header">
-                <div>
-                  <p className="eyebrow">{APP_NAME} · YOUR JOURNEY</p>
-                  <h2 ref={heading} tabIndex={-1}>
-                    旅程已展开，留点空间给变化。
-                  </h2>
-                  <p>
-                    {trip.days[0]?.date} — {trip.days.at(-1)?.date} · {trip.days.length} 天 ·{' '}
-                    {transports[trip.transport]}
-                  </p>
-                </div>
+              <header className="daily-nav">
+                <button
+                  className="icon-button page-return"
+                  aria-label="返回行程列表"
+                  onClick={leave}
+                >
+                  ‹
+                </button>
+                <h1 ref={heading} tabIndex={-1}>
+                  每日安排
+                </h1>
                 {!readOnly && (
                   <button
                     className="secondary"
                     onClick={() => {
-                      navigate(0);
+                      setError('');
                       setView('wizard');
                     }}
                   >
@@ -860,46 +708,76 @@ export default function NewTripPage({
                   </button>
                 )}
               </header>
-              {readOnly ? (
-                <h3 className="trip-view-title">{trip.title}</h3>
-              ) : (
-                <label className="field-label title-field">
-                  行程名称
-                  <input
-                    value={trip.title}
-                    maxLength={80}
-                    onChange={(event) => {
-                      setTrip({
-                        ...trip,
-                        title: event.target.value,
-                        updatedAt: new Date().toISOString(),
-                      });
-                      setTitleError('');
-                    }}
-                    onBlur={() => {
-                      if (!trip.title.trim()) {
+              <div className="daily-title">
+                {editingTitle && !readOnly ? (
+                  <label className="field-label">
+                    行程名称
+                    <input
+                      autoFocus
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' && !event.nativeEvent.isComposing)
+                          event.currentTarget.blur();
+                      }}
+                      value={trip.title}
+                      maxLength={80}
+                      onChange={(event) => {
                         setTrip({
                           ...trip,
-                          title: `我的${city.name}之旅`,
+                          title: event.target.value,
                           updatedAt: new Date().toISOString(),
                         });
-                        setTitleError('名称不能为空，已恢复默认名称。');
-                      }
-                    }}
-                  />
-                </label>
-              )}
-              {!readOnly && titleError && <p role="status">{titleError}</p>}
-              <div className="notice">
-                可移动日期、调整顺序和增减景点；参考时间会随修改重新计算。
-                {onComplete ? '点击保存行程后同步到服务器。' : '更改保存在当前浏览器。'}
+                        setTitleError('');
+                      }}
+                      onBlur={() => {
+                        setEditingTitle(false);
+                        if (!trip.title.trim()) {
+                          setTrip({
+                            ...trip,
+                            title: `我的${city.name}之旅`,
+                            updatedAt: new Date().toISOString(),
+                          });
+                          setTitleError('名称不能为空，已恢复默认名称。');
+                        }
+                      }}
+                    />
+                  </label>
+                ) : (
+                  <>
+                    <h2>
+                      {trip.title === '我的旅行'
+                        ? `${city.name.replace(/市$/, '')} ${trip.days.length} 日游`
+                        : trip.title}
+                    </h2>
+                    {!readOnly && (
+                      <button className="daily-link" onClick={() => setEditingTitle(true)}>
+                        改名
+                      </button>
+                    )}
+                  </>
+                )}
               </div>
+              <p className="daily-context">
+                {trip.title !== '我的旅行' &&
+                  !trip.title.includes(city.name.replace(/市$/, '')) &&
+                  `${city.name} · `}
+                {scheduleDateRange(trip.days[0].date, trip.days[trip.days.length - 1].date)} ·{' '}
+                {trip.days.length}天
+              </p>
+              {!readOnly && titleError && <p role="status">{titleError}</p>}
               <div className="recommendation-warnings">
-                {tripPlan?.warnings.map((warning) => (
-                  <p className="notice" key={warning.code}>
-                    {warning.message}
-                  </p>
-                ))}
+                {!!previewWarnings.length && (
+                  <details className="daily-note">
+                    <summary>时间为参考，开放及预约信息请行前确认</summary>
+                    <ul>
+                      {previewInfo && (
+                        <li>{previewInfo.source === 'rule' ? '规则规划' : 'AI 辅助规划'}</li>
+                      )}
+                      {previewWarnings.map((warning) => (
+                        <li key={warning.code + ':' + warning.message}>{warning.message}</li>
+                      ))}
+                    </ul>
+                  </details>
+                )}
                 {tripPlan?.unassignedPlaceIds.length ? (
                   <p className="warning" role="alert">
                     待调整景点：
@@ -909,22 +787,47 @@ export default function NewTripPage({
               </div>
               <div className="days-grid">
                 {trip.days.map((day, dayIndex) => {
+                  const candidates =
+                    daySearch?.date === day.date
+                      ? places.filter(
+                          (place) =>
+                            !allocated.has(place.id) &&
+                            `${place.name} ${place.address} ${place.category}`
+                              .toLowerCase()
+                              .includes(daySearch.query.trim().toLowerCase()),
+                        )
+                      : [];
                   const minutes = day.placeIds.reduce(
-                    (sum, id) => sum + (byId.get(id)?.suggestedDurationMinutes ?? 0),
+                    (sum, id) =>
+                      sum +
+                      (timing.get(id)?.durationMinutes ??
+                        byId.get(id)?.suggestedDurationMinutes ??
+                        0),
                     0,
                   );
                   return (
                     <section className="day-card" key={day.date}>
                       <header>
-                        <div>
-                          <span className="eyebrow">
-                            DAY {String(dayIndex + 1).padStart(2, '0')}
-                          </span>
-                          <h3>{day.date}</h3>
+                        <div className="day-heading">
+                          <h3>第 {dayIndex + 1} 天</h3>
+                          <time dateTime={day.date}>{dayDate.format(new Date(day.date))}</time>
                         </div>
-                        <span className="pill">
-                          {day.placeIds.length} 处 · {minutes} 分钟
-                        </span>
+                        {!readOnly && daySearch?.date !== day.date && (
+                          <button
+                            type="button"
+                            className="add-place"
+                            aria-label={`搜索并添加景点到第 ${dayIndex + 1} 天`}
+                            disabled={allocated.size === places.length}
+                            onClick={() => setDaySearch({ date: day.date, query: '' })}
+                          >
+                            {allocated.size === places.length ? '全部景点已安排' : '＋ 添加景点'}
+                          </button>
+                        )}
+                        {day.placeIds.length > 0 && (
+                          <span className="day-total">
+                            {day.placeIds.length}个景点 · 约{Math.round(minutes / 6) / 10}小时
+                          </span>
+                        )}
                       </header>
                       {(day.placeIds.length > tripPace.count || minutes > tripPace.minutes) && (
                         <p className="warning">这一天比较满，可将部分景点移到其他日期。</p>
@@ -932,119 +835,146 @@ export default function NewTripPage({
                       <ol className="schedule-list">
                         {day.placeIds.map((id, index) => {
                           const place = byId.get(id)!;
+                          const leg = timing.get(id);
                           return (
                             <li key={id}>
+                              <span className="schedule-time">
+                                {timing.get(id)?.startTime ?? '待调整'}
+                              </span>
                               <div className="schedule-name">
                                 <strong>{place.name}</strong>
                                 <span>
-                                  {timing.get(id)?.startTime ?? '待调整'} · {place.district} ·{' '}
-                                  {place.suggestedDurationMinutes} 分钟
+                                  游览 {leg?.durationMinutes ?? place.suggestedDurationMinutes} 分钟
                                 </span>
+                                {index > 0 &&
+                                  leg?.travelTimeSource === 'provider' &&
+                                  leg.travelMinutesFromPrevious > 0 && (
+                                    <details className="daily-leg">
+                                      <summary>
+                                        查看路线 · {transportLabels[trip.transport]}
+                                        {leg.travelMinutesFromPrevious}分钟
+                                      </summary>
+                                      <p>
+                                        {byId.get(day.placeIds[index - 1])?.name} → {place.name}
+                                      </p>
+                                    </details>
+                                  )}
                               </div>
                               {!readOnly && (
-                                <div className="schedule-actions">
-                                  <select
-                                    aria-label={`移动${place.name}到日期`}
-                                    value={day.date}
-                                    onChange={(event) =>
-                                      changeDays(movePlace(trip.days, id, event.target.value))
-                                    }
-                                  >
-                                    {trip.days.map((target) => (
-                                      <option key={target.date} value={target.date}>
-                                        {target.date}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <button
-                                    aria-label={`上移${place.name}`}
-                                    disabled={index === 0}
-                                    onClick={() => changeDays(reorderPlace(trip.days, id, -1))}
-                                  >
-                                    ↑
-                                  </button>
-                                  <button
-                                    aria-label={`下移${place.name}`}
-                                    disabled={index === day.placeIds.length - 1}
-                                    onClick={() => changeDays(reorderPlace(trip.days, id, 1))}
-                                  >
-                                    ↓
-                                  </button>
-                                  <button
-                                    aria-label={`删除${place.name}`}
-                                    onClick={() => {
-                                      changeDays(
-                                        trip.days.map((value) => ({
-                                          ...value,
-                                          placeIds: value.placeIds.filter(
-                                            (placeId) => placeId !== id,
+                                <details className="schedule-edit">
+                                  <summary aria-label={`调整${place.name}`}>调整</summary>
+                                  <div className="schedule-actions">
+                                    <select
+                                      aria-label={`移动${place.name}到日期`}
+                                      value={day.date}
+                                      onChange={(event) =>
+                                        changeDays(movePlace(trip.days, id, event.target.value))
+                                      }
+                                    >
+                                      {trip.days.map((target, targetIndex) => (
+                                        <option key={target.date} value={target.date}>
+                                          第 {targetIndex + 1} 天 · {target.date.slice(5)}
+                                        </option>
+                                      ))}
+                                    </select>
+                                    <button
+                                      aria-label={`上移${place.name}`}
+                                      disabled={index === 0}
+                                      onClick={() => changeDays(reorderPlace(trip.days, id, -1))}
+                                    >
+                                      上移
+                                    </button>
+                                    <button
+                                      aria-label={`下移${place.name}`}
+                                      disabled={index === day.placeIds.length - 1}
+                                      onClick={() => changeDays(reorderPlace(trip.days, id, 1))}
+                                    >
+                                      下移
+                                    </button>
+                                    <button
+                                      aria-label={`删除${place.name}`}
+                                      onClick={() => {
+                                        changeDays(
+                                          trip.days.map((value) => ({
+                                            ...value,
+                                            placeIds: value.placeIds.filter(
+                                              (placeId) => placeId !== id,
+                                            ),
+                                          })),
+                                        );
+                                        patch({
+                                          selectedPlaceIds: draft.selectedPlaceIds.filter(
+                                            (value) => value !== id,
                                           ),
-                                        })),
-                                      );
-                                      patch({
-                                        selectedPlaceIds: draft.selectedPlaceIds.filter(
-                                          (value) => value !== id,
-                                        ),
-                                      });
-                                    }}
-                                  >
-                                    移除
-                                  </button>
-                                </div>
+                                        });
+                                      }}
+                                    >
+                                      移除
+                                    </button>
+                                  </div>
+                                </details>
                               )}
                             </li>
                           );
                         })}
                       </ol>
-                      {!day.placeIds.length && (
-                        <p className="empty compact">留白的一天，也可以很精彩。</p>
-                      )}
-                      {!readOnly && (
-                        <select
-                          className="add-place"
-                          aria-label={`为${day.date}添加景点`}
-                          value=""
-                          disabled={allocated.size === places.length}
-                          onChange={(event) => {
-                            const id = event.target.value;
-                            if (!byId.has(id)) return;
-                            changeDays(
-                              trip.days.map((value) =>
-                                value.date === day.date
-                                  ? { ...value, placeIds: [...value.placeIds, id] }
-                                  : value,
-                              ),
-                            );
-                            patch({
-                              selectedPlaceIds: [...new Set([...draft.selectedPlaceIds, id])],
-                            });
-                          }}
-                        >
-                          <option value="">
-                            {allocated.size === places.length
-                              ? '全部景点已安排'
-                              : '＋ 添加一个景点'}
-                          </option>
-                          {places
-                            .filter((place) => !allocated.has(place.id))
-                            .map((place) => (
-                              <option key={place.id} value={place.id}>
-                                {place.name}
-                              </option>
-                            ))}
-                        </select>
+                      {!day.placeIds.length && <p className="empty compact">当天还没有景点</p>}
+                      {!readOnly && daySearch?.date === day.date && (
+                        <div className="day-place-search">
+                          <label>
+                            搜索第 {dayIndex + 1} 天的景点
+                            <input
+                              type="search"
+                              autoFocus
+                              value={daySearch.query}
+                              placeholder="输入景点名、地址或类别"
+                              onChange={(e) =>
+                                setDaySearch({ date: day.date, query: e.target.value })
+                              }
+                            />
+                          </label>
+                          <button type="button" onClick={() => setDaySearch(null)}>
+                            收起搜索
+                          </button>
+                          <div className="quick-places">
+                            {candidates.length ? (
+                              candidates.map((place) => (
+                                <button
+                                  type="button"
+                                  key={place.id}
+                                  onClick={() => {
+                                    changeDays(
+                                      trip.days.map((value) =>
+                                        value.date === day.date
+                                          ? { ...value, placeIds: [...value.placeIds, place.id] }
+                                          : value,
+                                      ),
+                                    );
+                                    patch({
+                                      selectedPlaceIds: [
+                                        ...new Set([...draft.selectedPlaceIds, place.id]),
+                                      ],
+                                    });
+                                    setDaySearch(null);
+                                  }}
+                                >
+                                  <span>
+                                    {place.name}
+                                    <small>{place.address}</small>
+                                  </span>
+                                  <b aria-hidden="true">＋</b>
+                                </button>
+                              ))
+                            ) : (
+                              <p role="status">没有匹配的未安排景点。</p>
+                            )}
+                          </div>
+                        </div>
                       )}
                     </section>
                   );
                 })}
               </div>
-              <TripPreparation
-                destination={city.name}
-                startDate={trip.days[0]?.date ?? ''}
-                endDate={trip.days.at(-1)?.date ?? ''}
-                themes={trip.themes}
-                transport={trip.transport}
-              />
               <div className="submit-feedback" aria-live="polite">
                 {submitError && (
                   <p className="error" role="alert">
@@ -1062,11 +992,12 @@ export default function NewTripPage({
                   <span className="save-status">查看模式 · 返回列表可继续编辑</span>
                 ) : (
                   <>
+                    {replanOption}
                     <span className={saved ? 'save-status' : 'error'} role="status">
                       {saved
                         ? onComplete
-                          ? '✓ 编辑内容已暂存，点击保存后同步服务器'
-                          : '✓ 更改已保存在本浏览器 · 不跨设备同步'
+                          ? '已暂存，保存后同步'
+                          : '已保存在当前浏览器'
                         : '暂存失败，请保留页面'}
                     </span>
                     <button
@@ -1082,10 +1013,6 @@ export default function NewTripPage({
             </section>
           )
         )}
-        <footer className="page-footer">
-          <span>{APP_NAME} · 行程</span>
-          <span>一起出发，记录每一程。</span>
-        </footer>
       </main>
     </div>
   );

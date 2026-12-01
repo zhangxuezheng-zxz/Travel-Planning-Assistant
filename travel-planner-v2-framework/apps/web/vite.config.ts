@@ -1,3 +1,4 @@
+import { localRoutePreview } from './dev-route-preview';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +14,10 @@ export default defineConfig(({ mode }) => {
   return {
     root: appDir,
     envDir,
-    plugins: [react()],
+    plugins: [
+      react(),
+      localRoutePreview(apiTarget.startsWith('https://') ? env.AMAP_WEB_SERVICE_KEY : undefined),
+    ],
     // 工作区CJS引擎更新后，旧预编译缓存曾导致页面白屏；开发启动时重新生成。
     optimizeDeps: {
       include: ['@travel/shared/recommendation-engine'],

@@ -414,7 +414,7 @@ test('HTTP 接入鉴权、校验、创建、保存、读取、分页和错误格
   }
 });
 
-test('临时后端目录与前端399个可规划景点ID一致，待补坐标景点不能进入规划', async () => {
+test('各城市临时后端目录与前端一致，待补坐标与跨城市景点不能进入规划', async () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const ts = require('typescript');
@@ -427,7 +427,7 @@ test('临时后端目录与前端399个可规划景点ID一致，待补坐标景
   const city = frontend.exports.beijing;
   const places = frontend.exports.listPlaces(city.id);
   assert.equal(city.id, BEIJING_CITY_ID);
-  assert.equal(places.length, 399);
+  assert.equal(places.length, 444);
   const backend = new CuratedBeijingCatalog();
   assert.deepEqual(
     (await backend.getCityPlaces(city.id)).map((place) => place.id).sort(),
@@ -440,5 +440,13 @@ test('临时后端目录与前端399个可规划景点ID一致，待补坐标景
   const excluded = require('../../../packages/shared/data/beijing.json').excludedPlaces;
   for (const place of excluded) {
     await assert.rejects(backend.assertPlacesBelongToCity(city.id, [place.id]));
+  }
+  assert.equal(frontend.exports.listCities().length, 37);
+  for (const other of frontend.exports.listCities().filter((c) => c.id !== city.id)) {
+    const local = frontend.exports.listPlaces(other.id);
+    assert.ok(local.length);
+    assert.deepEqual(await backend.getCityPlaces(other.id), local);
+    await assert.rejects(backend.assertPlacesBelongToCity(city.id, [local[0].id]));
+    await assert.rejects(backend.assertPlacesBelongToCity(other.id, [places[0].id]));
   }
 });

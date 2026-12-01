@@ -21,7 +21,7 @@ export interface Attraction {
 }
 export const beijing: City = catalog.city;
 export function listCities(): City[] {
-  return [beijing];
+  return catalog.cities;
 }
 export function listPlaces(cityId: string): Attraction[] {
   return catalog.places.filter((place) => place.cityId === cityId) as Attraction[];

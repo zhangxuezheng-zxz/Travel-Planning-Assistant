@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { Coordinates, ReverseLocation, RoutePreview, TransportMode } from '../../b/types';
+import type { Coordinates, ReverseLocation, RoutePreview } from '../../b/types';
 import { unavailable } from '../../b/errors';
 import { coordinates } from '../../b/validation';
 import { PlacesService } from '../../places/places.service';
@@ -29,13 +29,13 @@ export function walkingEstimate(from: Coordinates, to: Coordinates): RoutePrevie
 @Injectable()
 export class GeoService {
   constructor(
-    private readonly amap: AmapClient,
+    readonly mapClient: AmapClient,
     private readonly places: PlacesService,
   ) {}
   async route(
     from: Coordinates,
     to: Coordinates,
-    mode: TransportMode,
+    mode: import('@travel/shared', { with: { 'resolution-mode': 'import' } }).BPlaces.RouteMode,
     cityCode?: string,
     signal?: AbortSignal,
     includePaths = false,
@@ -45,8 +45,8 @@ export class GeoService {
     if (signal?.aborted) unavailable('推荐计算超时');
     try {
       const details = includePaths
-        ? await this.amap.routeDetails(from, to, mode, cityCode, signal, true)
-        : { durationMinutes: await this.amap.route(from, to, mode, cityCode, signal) };
+        ? await this.mapClient.routeDetails(from, to, mode, cityCode, signal, true)
+        : { durationMinutes: await this.mapClient.route(from, to, mode, cityCode, signal) };
       return {
         ...details,
         source: 'provider',
@@ -61,7 +61,7 @@ export class GeoService {
   }
   async reverse(point: Coordinates): Promise<ReverseLocation> {
     coordinates(point);
-    const parsed = await this.amap.reverse(point);
+    const parsed = await this.mapClient.reverse(point);
     const city = parsed.adcode ? await this.places.cityForAdminCode(parsed.adcode) : null;
     return {
       placeName: parsed.placeName,

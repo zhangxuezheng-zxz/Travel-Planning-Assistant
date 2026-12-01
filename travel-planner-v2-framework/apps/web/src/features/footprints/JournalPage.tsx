@@ -1,47 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
-import type {
-  FootprintEntry,
-  FootprintListPage,
-  Journal,
-  JournalListPage,
-  MediaAsset,
-} from '@travel/shared';
+import { allowMedia } from '../../lib/device-preferences';
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import type { Journal, MediaAsset } from '@travel/shared';
 import { ApiError, type ApiClient } from '../../lib/api-client';
 import { compressImageFile, ImageCompressError } from '../../lib/compress-image';
 
-function journalErrorMessage(error: unknown): string {
-  if (error instanceof ApiError) {
-    if (error.code === 'UNAUTHENTICATED' || error.status === 401) return '登录已过期，请重新登录。';
-    return error.message;
-  }
-  return error instanceof Error ? error.message : '手账加载失败，请重试。';
-}
-
-/** 认证后读取手账图片（`GET /media/:id`）并显示。 */
-function JournalMediaView({ client, mediaId }: { client: ApiClient; mediaId: string }) {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    let active = true;
-    let objectUrl: string | null = null;
-    client
-      .blob(`/media/${mediaId}`)
-      .then((blob) => {
-        objectUrl = URL.createObjectURL(blob);
-        if (active) setUrl(objectUrl);
-      })
-      .catch(() => {
-        /* 读取失败静默降级。 */
-      });
-    return () => {
-      active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [client, mediaId]);
-
-  if (!url) return <span className="journal-media-pending">图片加载中…</span>;
-  return <img src={url} alt="手账图片" className="journal-media" />;
-}
+import { JournalMediaView, LocalPreview, RemoveAttachment } from './MediaPreview';
 
 interface JournalDraft {
   footprintId: string;
@@ -50,16 +14,15 @@ interface JournalDraft {
   mediaIds: string[];
 }
 
-export interface JournalPageProps {
+export default function JournalPage({
+  client,
+  journals,
+  onChanged,
+}: {
   client: ApiClient;
-  refreshToken: number;
-}
-
-export default function JournalPage({ client, refreshToken }: JournalPageProps) {
-  const [journals, setJournals] = useState<Journal[]>([]);
-  const [footprints, setFootprints] = useState<FootprintEntry[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  journals: Journal[];
+  onChanged: () => void;
+}) {
   const [message, setMessage] = useState('');
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Journal | null>(null);
@@ -70,45 +33,13 @@ export default function JournalPage({ client, refreshToken }: JournalPageProps) 
     mediaIds: [],
   });
   const [busy, setBusy] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const load = useCallback(() => {
-    setLoading(true);
-    setError(null);
-    Promise.all([
-      client.request<JournalListPage>('/journals?page=1&pageSize=100'),
-      client.request<FootprintListPage>('/footprints?page=1&pageSize=100'),
-    ])
-      .then(([journalPage, footprintPage]) => {
-        setJournals([...journalPage.items].sort((a, b) => b.createdAt.localeCompare(a.createdAt)));
-        setFootprints(footprintPage.items);
-      })
-      .catch((failure: unknown) => setError(journalErrorMessage(failure)))
-      .finally(() => setLoading(false));
-  }, [client]);
-
-  useEffect(() => {
-    load();
-  }, [load, refreshToken]);
-
-  function footprintLabel(id: string): string {
-    const footprint = footprints.find((item) => item.id === id);
-    return footprint
-      ? `${footprint.recordedOn} · ${footprint.placeName ?? '未命名位置'}`
-      : '已删除的足迹';
-  }
-
-  function openNew() {
-    setEditing(null);
-    setDraft({ footprintId: footprints[0]?.id ?? '', title: '', body: '', mediaIds: [] });
-    setMessage('');
-    setOpen(true);
-  }
-
   function openEdit(journal: Journal) {
     setEditing(journal);
+    setFiles([]);
     setDraft({
       footprintId: journal.footprintId,
       title: journal.title ?? '',
@@ -125,35 +56,32 @@ export default function JournalPage({ client, refreshToken }: JournalPageProps) 
     setMessage('');
   }
 
-  async function handleImages(event: ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(event.target.files ?? []);
-    event.target.value = '';
-    if (files.length === 0) return;
-    setMessage('');
-    setUploading(true);
-    try {
-      const ids: string[] = [];
-      for (const file of files) {
-        if (draft.mediaIds.length + ids.length >= 9) break;
-        const compressed = await compressImageFile(file);
-        const formData = new FormData();
-        formData.set('file', compressed);
-        const asset = await client.request<MediaAsset>('/media', { body: formData });
-        ids.push(asset.id);
-      }
+  async function removeImage(id: string) {
+    if (!editing || busy) return;
+    if (!editing.mediaIds.includes(id)) {
       setDraft((current) => ({
         ...current,
-        mediaIds: [...current.mediaIds, ...ids].slice(0, 9),
+        mediaIds: current.mediaIds.filter((item) => item !== id),
       }));
-      setMessage(ids.length ? `已上传 ${ids.length} 张图片。` : '已达最多 9 张图片。');
-    } catch (failure) {
-      setMessage(
-        failure instanceof ImageCompressError || failure instanceof ApiError
-          ? failure.message
-          : '图片上传失败，请重试。',
-      );
+      return;
+    }
+    const previous = draft.mediaIds;
+    const remaining = previous.filter((item) => item !== id);
+    setDraft((current) => ({ ...current, mediaIds: remaining }));
+    setBusy(true);
+    setMessage('');
+    try {
+      await client.request(`/journals/${editing.id}`, {
+        method: 'PATCH',
+        body: { mediaIds: editing.mediaIds.filter((item) => item !== id) },
+      });
+      setEditing({ ...editing, mediaIds: editing.mediaIds.filter((item) => item !== id) });
+      onChanged();
+    } catch (error) {
+      setDraft((current) => ({ ...current, mediaIds: previous }));
+      setMessage(error instanceof ApiError ? error.message : '移除失败，请重试。');
     } finally {
-      setUploading(false);
+      setBusy(false);
     }
   }
 
@@ -170,31 +98,34 @@ export default function JournalPage({ client, refreshToken }: JournalPageProps) 
     setBusy(true);
     setMessage('');
     try {
-      if (editing) {
-        await client.request(`/journals/${editing.id}`, {
-          method: 'PATCH',
-          body: {
-            title: draft.title.trim() || null,
-            body: draft.body.trim(),
-            mediaIds: draft.mediaIds,
-          },
-        });
-      } else {
-        await client.request('/journals', {
-          body: {
-            footprintId: draft.footprintId,
-            title: draft.title.trim() || undefined,
-            body: draft.body.trim(),
-            mediaIds: draft.mediaIds,
-          },
-        });
+      if (!editing) return;
+      const mediaIds = [...draft.mediaIds];
+      for (const file of files) {
+        const data = new FormData();
+        data.set('file', await compressImageFile(file));
+        const asset = await client.request<MediaAsset>('/media', { body: data });
+        mediaIds.push(asset.id);
+        setDraft((current) => ({ ...current, mediaIds: [...current.mediaIds, asset.id] }));
+        setFiles((current) => current.slice(1));
       }
+      await client.request(`/journals/${editing.id}`, {
+        method: 'PATCH',
+        body: {
+          title: draft.title.trim() || null,
+          body: draft.body.trim(),
+          mediaIds,
+        },
+      });
       setOpen(false);
       setEditing(null);
       setMessage('手账已保存。');
-      load();
+      onChanged();
     } catch (failure) {
-      setMessage(failure instanceof ApiError ? failure.message : '保存失败，请稍后重试。');
+      setMessage(
+        failure instanceof ApiError || failure instanceof ImageCompressError
+          ? failure.message
+          : '保存失败，请稍后重试。',
+      );
     } finally {
       setBusy(false);
     }
@@ -207,7 +138,7 @@ export default function JournalPage({ client, refreshToken }: JournalPageProps) 
     try {
       await client.request(`/journals/${journal.id}`, { method: 'DELETE' });
       setMessage('手账已删除。');
-      load();
+      onChanged();
     } catch (failure) {
       setMessage(failure instanceof ApiError ? failure.message : '删除失败，请稍后重试。');
     } finally {
@@ -217,18 +148,6 @@ export default function JournalPage({ client, refreshToken }: JournalPageProps) 
 
   return (
     <section className="journal-page" aria-label="旅行手账">
-      <div className="journal-heading">
-        <p className="footprint-page-summary">把沿途的风景，和当时的心情一起收藏。</p>
-        <button type="button" className="primary-button" disabled={open} onClick={openNew}>
-          ＋ 写一篇手账
-        </button>
-      </div>
-
-      {error && (
-        <p role="alert" className="profile-alert">
-          {error}
-        </p>
-      )}
       {message && (
         <p role="status" className="footprint-message">
           {message}
@@ -237,27 +156,7 @@ export default function JournalPage({ client, refreshToken }: JournalPageProps) 
 
       {open && (
         <form className="journal-editor" onSubmit={save}>
-          <h3>{editing ? '编辑这篇手账' : '记录新的旅行回忆'}</h3>
-          <label>
-            关联足迹（必选）
-            <select
-              required
-              value={draft.footprintId}
-              onChange={(event) => setDraft({ ...draft, footprintId: event.target.value })}
-            >
-              <option value="" disabled>
-                选择一条足迹
-              </option>
-              {footprints.map((footprint) => (
-                <option key={footprint.id} value={footprint.id}>
-                  {footprint.recordedOn} · {footprint.placeName ?? '未命名位置'}
-                </option>
-              ))}
-            </select>
-          </label>
-          {footprints.length === 0 && (
-            <p className="field-hint">还没有足迹记录，请先到「记录足迹」添加一条。</p>
-          )}
+          <h3>编辑回忆随笔</h3>
           <label>
             标题（选填）
             <input
@@ -280,40 +179,45 @@ export default function JournalPage({ client, refreshToken }: JournalPageProps) 
           </label>
 
           <div className="journal-media-field">
-            {draft.mediaIds.length > 0 && (
-              <div className="journal-media-grid">
-                {draft.mediaIds.map((mediaId, index) => (
-                  <div key={mediaId} className="journal-media-item">
-                    <JournalMediaView client={client} mediaId={mediaId} />
-                    <button
-                      type="button"
-                      className="secondary-button"
-                      disabled={busy || uploading}
-                      onClick={() =>
-                        setDraft({
-                          ...draft,
-                          mediaIds: draft.mediaIds.filter((_, position) => position !== index),
-                        })
-                      }
-                    >
-                      移除
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className="footprint-existing-media">
+              {draft.mediaIds.map((id, index) => (
+                <div className="media-edit-tile" key={id}>
+                  <JournalMediaView client={client} mediaId={id} />
+                  <RemoveAttachment
+                    name={`第 ${index + 1} 张图片`}
+                    disabled={busy}
+                    onRemove={() => void removeImage(id)}
+                  />
+                </div>
+              ))}
+              {files.map((file, index) => (
+                <div className="media-edit-tile" key={`${file.name}-${index}`}>
+                  <LocalPreview file={file} />
+                  <RemoveAttachment
+                    name={file.name}
+                    disabled={busy}
+                    onRemove={() => setFiles((current) => current.filter((_, i) => i !== index))}
+                  />
+                </div>
+              ))}
+            </div>
             <label className="journal-upload">
-              {uploading
-                ? '正在压缩并上传…'
-                : draft.mediaIds.length >= 9
-                  ? '已达最多 9 张图片'
-                  : `＋ 添加图片（${draft.mediaIds.length}/9）`}
+              ＋ 添加图片（{draft.mediaIds.length + files.length}/9）
               <input
                 type="file"
+                onClick={(event) => {
+                  if (!allowMedia()) event.preventDefault();
+                }}
                 multiple
                 accept="image/jpeg,image/png,image/webp"
-                disabled={busy || uploading || draft.mediaIds.length >= 9}
-                onChange={(event) => void handleImages(event)}
+                disabled={busy || draft.mediaIds.length + files.length >= 9}
+                onChange={(event) => {
+                  const picked = Array.from(event.target.files ?? []);
+                  setFiles((current) =>
+                    [...current, ...picked].slice(0, 9 - draft.mediaIds.length),
+                  );
+                  event.target.value = '';
+                }}
               />
             </label>
             <p className="field-hint">一篇手账最多 9 张图片，可一次多选，上传前会自动压缩。</p>
@@ -328,25 +232,19 @@ export default function JournalPage({ client, refreshToken }: JournalPageProps) 
             >
               取消
             </button>
-            <button type="submit" className="primary-button" disabled={busy || uploading}>
+            <button type="submit" className="primary-button" disabled={busy}>
               {busy ? '保存中…' : '保存手账'}
             </button>
           </div>
         </form>
       )}
 
-      {loading ? (
-        <p className="footprint-page-summary">正在读取手账…</p>
-      ) : journals.length === 0 ? (
-        <div className="empty-journal">
-          <span>📷 每一段旅程，都可以从一篇手账开始。</span>
-        </div>
-      ) : (
+      {journals.length > 0 && (
         <div className="journal-list">
           {journals.map((journal) => (
             <article key={journal.id} className="journal-card">
               <h3>{journal.title || '未命名手账'}</h3>
-              <p className="journal-meta">{footprintLabel(journal.footprintId)}</p>
+
               <p
                 className={`journal-body${expandedId !== journal.id ? ' journal-body-collapsed' : ''}`}
               >

@@ -38,7 +38,8 @@ test(
       B_LLM_ENABLED: 'false',
     });
     app = await createApp({ logger: false, abortOnError: false });
-    const amap = app.get(AmapLocationService);
+    const { FootprintsModule } = require('../../dist/footprints/footprints.module');
+    const amap = app.select(FootprintsModule).get(AmapLocationService, { strict: true });
     const city = (
       await pool.query(
         'SELECT city_id FROM places GROUP BY city_id HAVING count(*)>=2 ORDER BY city_id LIMIT 1',

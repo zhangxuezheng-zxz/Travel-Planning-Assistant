@@ -20,10 +20,16 @@ module.exports = {
       );
       assert.equal(page.page, 1);
       assert.equal(page.pageSize, 1);
-      assert.equal(page.total, 1);
+      const cities = (
+        await db.admin.query(
+          "SELECT id FROM destinations WHERE parent_id=$1 AND level='city' ORDER BY id",
+          [provinceId],
+        )
+      ).rows;
+      assert.equal(page.total, cities.length);
       assert.deepEqual(
         page.items.map((d) => d.id),
-        [cityId],
+        [cities[0].id],
       );
       const error = await app.request(
         "GET",

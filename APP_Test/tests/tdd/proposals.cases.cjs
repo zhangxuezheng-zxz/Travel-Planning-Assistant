@@ -33,7 +33,20 @@ module.exports = {
       const before = (
         await db.admin.query("SELECT name FROM pgmigrations ORDER BY id")
       ).rows;
-      assert.equal(before.length, 3);
+      const expected = require("node:fs")
+        .readdirSync(
+          require("node:path").join(
+            process.env.TPA_TDD_SUBJECT_ROOT,
+            "apps/api/migrations",
+          ),
+        )
+        .filter((name) => name.endsWith(".js"))
+        .sort()
+        .map((name) => name.slice(0, -3));
+      assert.deepEqual(
+        before.map((row) => row.name),
+        expected,
+      );
       await db.migrate();
       assert.deepEqual(
         (await db.admin.query("SELECT name FROM pgmigrations ORDER BY id"))
@@ -46,16 +59,15 @@ module.exports = {
     "种子幂等不创建用户且保留人工景点",
     async (t) => {
       const db = await database(t, { users: false });
+      const snapshot = async () =>
+        (
+          await db.admin.query(
+            "SELECT id FROM places UNION ALL SELECT id FROM destinations ORDER BY id",
+          )
+        ).rows;
+      const before = await snapshot();
       await db.seed();
-      assert.equal(
-        (await db.admin.query("SELECT count(*) FROM places")).rows[0].count,
-        "3",
-      );
-      assert.equal(
-        (await db.admin.query("SELECT count(*) FROM destinations")).rows[0]
-          .count,
-        "2",
-      );
+      assert.deepEqual(await snapshot(), before);
       assert.equal(
         (await db.admin.query("SELECT count(*) FROM users")).rows[0].count,
         "0",

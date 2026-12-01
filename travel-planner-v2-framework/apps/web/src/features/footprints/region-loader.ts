@@ -22,6 +22,14 @@ export function atlasRegionUrl(adcode: string): string {
 }
 
 export function loadAtlasRegions(adcode: string, timeoutMs = 12000): Promise<AtlasGeo> {
+  if (adcode === '710000') {
+    // DataV has no county layer for Taiwan. Simplified from g0v/twgeojson, twCounty2010.
+    return import('./taiwan-counties.json').then((module) => module.default as AtlasGeo);
+  }
+  if (adcode === 'world') {
+    // Natural Earth 1:110m admin-0 countries, public domain.
+    return import('./countries.json').then((module) => module.default as AtlasGeo);
+  }
   const cached = cache.get(adcode);
   if (cached) return cached;
 

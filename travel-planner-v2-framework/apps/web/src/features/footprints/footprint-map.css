@@ -31,7 +31,7 @@
   color: #2e7650;
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 .footprint-map-stage {
@@ -82,7 +82,7 @@
   margin: 10px 0 0;
   color: #3f4f45;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 .footprint-map-body {
   display: grid;
@@ -169,7 +169,7 @@
   color: #24332b;
   font: inherit;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   box-shadow: 0 3px 10px #1e3b2530;
   cursor: pointer;

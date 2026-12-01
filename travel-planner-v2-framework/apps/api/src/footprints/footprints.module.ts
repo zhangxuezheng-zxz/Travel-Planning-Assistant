@@ -7,9 +7,11 @@ import { FootprintsController } from './footprints.controller';
 import { MediaStorageService } from './media-storage.service';
 import { FootprintsService } from './footprints.service';
 
+import { VisitedPlacesController } from './visited-places.controller';
+
 @Module({
   imports: [ConfigModule, DatabaseModule, AuthModule],
-  controllers: [FootprintsController],
+  controllers: [FootprintsController, VisitedPlacesController],
   providers: [AmapLocationService, MediaStorageService, FootprintsService],
   exports: [FootprintsService, AmapLocationService],
 })

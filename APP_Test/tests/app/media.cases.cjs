@@ -156,7 +156,7 @@ module.exports = {
             await w.request(
               "POST",
               "/journals",
-              { visitedPlaceId: v.id, title: "图片", body: "正文", mediaIds },
+              { footprintId: v.id, title: "图片", body: "正文", mediaIds },
               w.a.token,
             )
           ).status,
@@ -179,7 +179,7 @@ module.exports = {
           "POST",
           "/journals",
           {
-            visitedPlaceId: v.id,
+            footprintId: v.id,
             title: "越权",
             body: "正文",
             mediaIds: [foreign.id],
@@ -278,7 +278,7 @@ module.exports = {
           w.request(
             "POST",
             "/journals",
-            { visitedPlaceId: v.id, title, body: "正文", mediaIds: [media.id] },
+            { footprintId: v.id, title, body: "正文", mediaIds: [media.id] },
             w.a.token,
           ),
         ),

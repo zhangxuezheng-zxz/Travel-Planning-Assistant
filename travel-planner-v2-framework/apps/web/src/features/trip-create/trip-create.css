@@ -1,13 +1,13 @@
 /* 范围限定：仅影响新建行程组件。 */
 .trip-create-page {
   box-sizing: border-box;
-  --trip-brand: var(--sx-accent, #62846c);
-  --trip-ink: #283b30;
+  --trip-brand: var(--sx-accent, var(--color-brand, #62846c));
+  --trip-ink: var(--color-text, #283b30);
   --trip-muted: #8a9589;
-  --trip-border: var(--sx-border, #e6eadf);
-  font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --trip-border: var(--sx-border, var(--color-border, #e6eadf));
+  font-family: var(--app-font);
   color: var(--trip-ink);
-  background: #f8f9f3;
+  background: var(--color-background, #f8f9f3);
   min-height: 100dvh;
   width: 100%;
   padding: 28px 20px;
@@ -68,8 +68,8 @@
   margin: auto;
 }
 .trip-create-page .planner {
-  background: white;
-  border: 1px solid #e6eadf;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border, #e6eadf);
   border-radius: 22px;
   overflow: hidden;
   box-shadow: 0 12px 40px #22323d08;
@@ -81,7 +81,7 @@
   padding: 26px 32px;
   border-bottom: 1px solid #f0f2f5;
   font-size: 25px;
-  font-weight: 650;
+  font-weight: 500;
   min-height: 90px;
 }
 .trip-create-page .icon-button {
@@ -176,7 +176,7 @@
   max-width: 100%;
   border: 1px solid var(--trip-border);
   border-radius: 12px;
-  background: white;
+  background: var(--color-surface-muted);
   color: var(--trip-ink);
   padding: 14px 16px;
 }
@@ -247,14 +247,14 @@
   background: var(--trip-brand);
   color: white;
   border: 1px solid var(--trip-brand);
-  font-weight: 600;
+  font-weight: 500;
 }
 .trip-create-page .primary:hover {
   background: #175b54;
 }
 .trip-create-page .secondary {
   border: 1px solid var(--trip-border);
-  background: white;
+  background: var(--color-surface);
 }
 .trip-create-page .secondary:hover {
   background: #f5f8f8;
@@ -310,7 +310,7 @@
 }
 .trip-create-page legend {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   margin-bottom: 14px;
 }
 .trip-create-page legend small {
@@ -328,7 +328,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  background: white;
+  background: var(--color-surface);
   color: #748089;
   border: 1px solid var(--trip-border);
   padding: 10px 16px;
@@ -336,6 +336,7 @@
   font-size: 13px;
 }
 .trip-create-page .theme.selected {
+  background: var(--color-brand-soft);
   border-color: var(--trip-brand);
   color: var(--trip-brand);
 }
@@ -349,7 +350,7 @@
   flex-direction: column;
   text-align: left;
   gap: 10px;
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--trip-border);
   padding: 18px;
   border-radius: 12px;
@@ -428,7 +429,7 @@
   border-radius: 12px;
   padding: 17px 18px;
   margin-bottom: 12px;
-  background: white;
+  background: var(--color-surface);
 }
 .trip-create-page .attraction.selected {
   border-color: #68958b;
@@ -596,7 +597,7 @@
   margin: 3px 0 0;
 }
 .trip-create-page .page-return {
-  background: white;
+  background: var(--color-surface);
   border-radius: 50%;
   width: 38px;
   height: 38px;
@@ -614,7 +615,7 @@
   font-size: 11px;
 }
 .trip-create-page .trip-view {
-  background: white;
+  background: var(--color-surface);
   border-radius: 20px;
   padding: 30px;
   border: 1px solid #e6ebef;
@@ -698,7 +699,7 @@
 }
 .trip-create-page .schedule-actions button {
   border: 1px solid var(--trip-border);
-  background: white;
+  background: var(--color-surface);
   border-radius: 5px;
   font-size: 10px;
   padding: 6px 8px;
@@ -721,8 +722,8 @@
   min-height: 100dvh;
   padding: 60px 24px;
   text-align: center;
-  font-family: 'Microsoft YaHei', sans-serif;
-  background: #f8f9f3;
+  font-family: var(--app-font);
+  background: var(--color-background, #f8f9f3);
   color: #243c38;
 }
 .trip-preview-exit h1 {
@@ -733,7 +734,7 @@
   line-height: 1.8;
 }
 .trip-preview-exit button {
-  background: #62846c;
+  background: var(--color-brand, #62846c);
   color: white;
   border: 0;
   border-radius: 12px;
@@ -939,7 +940,7 @@
   content: '';
   display: block;
   height: 4px;
-  background: #e6eadf;
+  background: var(--color-border, #e6eadf);
   border-radius: 4px;
 }
 .trip-create-page .step-list li.current::before,
@@ -948,14 +949,14 @@
 }
 .trip-create-page .step-list li.current {
   color: var(--trip-brand);
-  font-weight: 650;
+  font-weight: 500;
 }
 .trip-create-page .step-number,
 .trip-create-page .step-list li:not(:last-child)::after {
   display: none;
 }
 .trip-create-page .wizard-body {
-  background: white;
+  background: var(--color-surface);
   border: 1px solid var(--trip-border);
   border-radius: 22px;
   padding: 28px;
@@ -972,7 +973,7 @@
 }
 .trip-create-page .notice,
 .trip-create-page .wish-panel {
-  background: var(--sx-soft, #edf2e6);
+  background: var(--sx-soft, var(--color-brand-soft, #edf2e6));
 }
 .trip-create-page .trip-view {
   border-color: var(--trip-border);
@@ -1014,4 +1015,413 @@
   .trip-create-page .page-badge {
     display: none;
   }
+}
+.trip-create-page .quick-create {
+  display: grid;
+  gap: 12px;
+}
+.quick-create .located-city {
+  color: #626863;
+}
+.quick-create .city-results,
+.quick-create .quick-places {
+  max-height: 235px;
+  overflow-y: auto;
+}
+.quick-create .city-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.quick-create .city-results button,
+.quick-places button {
+  background: var(--color-surface);
+  color: inherit;
+  border: 1px solid #dce4dc;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.quick-places button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+}
+.quick-places small {
+  display: block;
+  color: #626863;
+}
+.quick-places [aria-pressed='true'] {
+  background: var(--color-brand-soft);
+}
+.trip-create-page .quick-create .date-fields {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(3px, 1vw, 12px);
+}
+.quick-create .date-fields label,
+.quick-create .date-fields input {
+  min-width: 0;
+}
+.quick-create .date-fields input {
+  box-sizing: border-box;
+  padding-inline: clamp(2px, 1vw, 12px);
+  font-size: clamp(12px, 3.2vw, 17px);
+}
+.quick-create .date-separator {
+  align-self: end;
+  line-height: 54px;
+  color: #627068;
+}
+.trip-create-page .day-place-search {
+  display: grid;
+  gap: 8px;
+}
+.trip-create-page .day-place-search input {
+  width: 100%;
+  box-sizing: border-box;
+}
+.trip-create-page .day-place-search .quick-places {
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+/* 创建和编辑共用同一套表单与提交区。 */
+.trip-create-page {
+  --trip-brand: var(--color-brand, #35644f);
+  --trip-ink: var(--color-text, #25302b);
+  --trip-muted: var(--color-text-muted, #606963);
+  --trip-border: var(--color-border, #dee2dc);
+}
+.trip-create-page,
+.suixin-trips.is-embedded .trip-create-page {
+  background: var(--color-background, #f7f7f3);
+}
+.trip-create-page .wizard-header {
+  min-height: 44px;
+  padding: 0 0 14px;
+}
+.trip-create-page .wizard-header h1,
+.trip-create-page .page-nav h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.trip-create-page .quick-create,
+.trip-create-page .trip-view {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.trip-create-page .quick-create {
+  border-top: 1px solid var(--trip-border);
+  padding-top: 16px;
+}
+.trip-create-page .trip-header {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 10px;
+}
+.trip-create-page .trip-header h2 {
+  font-size: 18px;
+  margin: 0;
+}
+.trip-create-page .trip-header p:not(.eyebrow) {
+  color: var(--trip-muted);
+  margin: 5px 0 0;
+}
+.trip-create-page .days-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.trip-create-page .day-card {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid var(--trip-border);
+  padding: 16px 0;
+}
+.trip-create-page .trip-footer,
+.trip-create-page .wizard-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--trip-border);
+  padding-top: 16px;
+}
+.trip-create-page .replan-option {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.trip-create-page .replan-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 2px 0 0;
+  accent-color: var(--trip-brand);
+}
+.trip-create-page .replan-option strong,
+.trip-create-page .replan-option small {
+  display: block;
+}
+.trip-create-page .replan-option strong {
+  font-size: 14px;
+  line-height: 22px;
+}
+.trip-create-page .replan-option small {
+  color: var(--trip-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.trip-create-page .day-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.trip-create-page .day-heading time,
+.trip-create-page .day-total {
+  color: var(--trip-muted);
+  font-size: 13px;
+}
+.trip-create-page .schedule-list {
+  list-style: none;
+  margin: 6px 0;
+  padding: 0;
+}
+.trip-create-page .schedule-list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 8px;
+  padding: 7px 0;
+}
+.trip-create-page .schedule-time {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--trip-brand);
+}
+.trip-create-page .schedule-name strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.trip-create-page .schedule-name span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--trip-muted);
+  margin-top: 3px;
+}
+.trip-create-page .schedule-edit {
+  grid-column: 1 / -1;
+}
+.trip-create-page .schedule-list li:has(.schedule-edit) {
+  position: relative;
+  padding-right: 52px;
+  grid-template-columns: 48px minmax(0, 1fr);
+}
+.trip-create-page .schedule-edit summary {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 12px 6px;
+  min-height: 44px;
+  cursor: pointer;
+  color: var(--trip-brand);
+  font-size: 14px;
+}
+.trip-create-page .schedule-edit summary:focus-visible {
+  outline: 2px solid var(--trip-brand);
+}
+.trip-create-page .schedule-edit .schedule-actions {
+  margin-right: -52px;
+  gap: 5px;
+}
+.trip-create-page .schedule-actions button,
+.trip-create-page .schedule-actions select {
+  min-height: 44px;
+  font-size: 13px;
+}
+.trip-create-page .schedule-actions select {
+  min-width: 110px;
+}
+
+.trip-view .daily-nav,
+.trip-view .daily-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trip-view .daily-nav h1 {
+  margin: 0;
+  font-size: 23px;
+}
+.trip-view .daily-nav .secondary {
+  margin-left: auto;
+}
+.trip-view .daily-nav button,
+.trip-view .daily-link,
+.trip-view .add-place,
+.trip-view .day-place-search > button {
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  color: var(--color-brand, #35644f);
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.trip-view .daily-nav .page-return {
+  font-size: 26px;
+  width: 36px;
+}
+.trip-view .daily-title {
+  margin-top: 16px;
+}
+.trip-view .daily-title h2 {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.trip-view .daily-title label {
+  width: 100%;
+}
+.trip-view .daily-link {
+  flex: none;
+}
+.trip-view .daily-context,
+.trip-view .daily-note,
+.trip-view .daily-leg {
+  color: var(--color-text-muted, #606963);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.trip-view .daily-context {
+  margin: 0 0 10px;
+}
+.trip-view summary {
+  cursor: pointer;
+}
+.trip-view .daily-note summary,
+.trip-view .daily-leg summary {
+  padding-block: 6px;
+}
+.trip-view .daily-note ul {
+  padding-left: 20px;
+  margin: 4px 0;
+}
+.trip-view .daily-leg p {
+  margin: 0;
+}
+.trip-view .days-grid {
+  margin-top: 14px;
+}
+.trip-view .schedule-list li {
+  position: relative;
+  padding-block: 10.8px;
+  border-bottom: 0;
+  column-gap: 19px;
+}
+.trip-view .schedule-list li::before {
+  content: '';
+  position: absolute;
+  left: 54px;
+  width: 1px;
+  background: #ced9cf;
+  top: 0;
+  bottom: 0;
+}
+.trip-view .schedule-list li:first-child::before {
+  top: 20px;
+}
+.trip-view .schedule-list li:last-child::before {
+  bottom: auto;
+  height: 20px;
+}
+.trip-view .schedule-list li:only-child::before {
+  display: none;
+}
+.trip-view .schedule-list li::after {
+  content: '';
+  position: absolute;
+  left: 51px;
+  top: 17px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #527b64;
+}
+.trip-view .schedule-name strong {
+  font-size: 16px;
+}
+.trip-view .schedule-edit summary {
+  list-style: none;
+  border-radius: 8px;
+}
+.trip-view .schedule-actions {
+  position: relative;
+  background: var(--color-background, #f7f7f3);
+}
+.trip-view .schedule-actions button,
+.trip-view .schedule-actions select {
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  color: var(--color-brand, #35644f);
+}
+.trip-view .add-place {
+  width: auto;
+  padding-inline: 0;
+  font-weight: 500;
+}
+.trip-view button:enabled:active,
+.trip-view summary:active {
+  background-color: var(--color-brand-soft, #e9eee7);
+}
+.trip-create-page .trip-view {
+  padding-inline: 4px;
+  font-family: var(--app-font);
+}
+.trip-view .day-card > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 8px;
+}
+.trip-view .day-card > header .add-place {
+  justify-self: end;
+  grid-column: 2;
+  grid-row: 1;
+}
+.trip-view .day-total {
+  grid-column: 1 / -1;
+  font-size: 12px;
+}
+.trip-view .schedule-name strong {
+  font-weight: 500;
+}
+
+.trip-create-page
+  :is(.quick-create, .trip-view)
+  :is(input:not([type='checkbox'], [type='radio']), select) {
+  background-color: var(--color-surface-muted);
+  border-color: var(--control-border);
+  border-radius: var(--radius-sm);
+}
+.trip-create-page .quick-create :is(.theme:not(.selected), .city-results button, .secondary),
+.trip-create-page .wizard-footer .secondary {
+  background-color: transparent;
+  border-color: var(--control-border);
 }

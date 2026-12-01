@@ -88,7 +88,7 @@ function uiFixture() {
   };
   const journal = {
     id: JOURNAL_ID,
-    visitedPlaceId: visit.id,
+    footprintId: visit.id,
     title: "西湖随笔",
     body: "纯文本测试正文",
     mediaIds: [],
@@ -141,6 +141,7 @@ async function browser(t, options = {}) {
       windowsHide: true,
       env: {
         ...process.env,
+        ...(options.real ? { API_PROXY_TARGET: options.real.url } : {}),
         VITE_AMAP_JS_KEY: "",
         VITE_AMAP_SECURITY_JS_CODE: "",
       },
@@ -221,13 +222,7 @@ async function browser(t, options = {}) {
       body: endpoint.startsWith("/auth/") ? undefined : body,
       query: u.search,
     });
-    if (options.real) {
-      const response = await route.fetch({
-        url: options.real.url + u.pathname + u.search,
-      });
-      await route.fulfill({ response });
-      return;
-    }
+    if (options.real) return route.continue();
     if (
       options.handle &&
       (await options.handle({ route, req, endpoint, method, body, fixture: f }))
@@ -249,9 +244,15 @@ async function browser(t, options = {}) {
         accessToken: "ui-fixture-only",
         expiresAt: new Date(Date.now() + 3600000).toISOString(),
       };
+    else if (endpoint === "/auth/code")
+      result = { developmentCode: "123456", expiresInSeconds: 300 };
     else if (endpoint === "/auth/register") {
       status = 201;
-      result = { user: f.user };
+      result = {
+        user: f.user,
+        accessToken: "ui-fixture-only",
+        expiresAt: new Date(Date.now() + 3600000).toISOString(),
+      };
     } else if (endpoint === "/users/me") result = f.user;
     else if (endpoint === "/destinations") result = paged(f.destinations);
     else if (endpoint === "/places") result = paged(f.places);
@@ -286,14 +287,45 @@ async function browser(t, options = {}) {
           : { ...f.trip, revision: f.trip.revision + 1 };
     else if (endpoint === "/recommendations/itinerary") result = f.proposal;
     else if (endpoint === "/footprints")
+      result = paged([
+        {
+          ...f.visit,
+          title: "西湖回忆",
+          text: "测试到访",
+          recordedOn: f.visit.visitedOn,
+          ...f.visit.coordinates,
+          media: [],
+          provinceAdcode: "330000",
+          provinceName: "浙江省",
+          cityName: "杭州市",
+        },
+      ]);
+    else if (endpoint === "/footprints/map")
       result = {
-        markers: [f.visit],
-        litCities: [
+        summary: {
+          provinceCount: 1,
+          cityCount: 1,
+          locationCount: 1,
+          checkInCount: 1,
+        },
+        provinces: [
           {
-            cityId: f.visit.cityId,
-            cityAdcode: f.visit.cityAdcode,
-            cityName: "杭州市",
-            visitCount: 1,
+            provinceAdcode: "330000",
+            provinceName: "浙江省",
+            cityCount: 1,
+            locationCount: 1,
+            checkInCount: 1,
+          },
+        ],
+        cities: [],
+        locations: [
+          {
+            ...f.visit,
+            ...f.visit.coordinates,
+            locationId: f.visit.id,
+            entryIds: [f.visit.id],
+            provinceAdcode: "330000",
+            checkInCount: 1,
           },
         ],
       };
@@ -335,21 +367,31 @@ async function browser(t, options = {}) {
   });
   async function login(identity = options.real?.a) {
     await page.goto(url + "/login");
-    await page.getByTestId("auth-email").fill(identity?.email || f.user.email);
     await page
-      .getByTestId("auth-password")
+      .getByLabel("邮箱或已绑定的手机号")
+      .fill(identity?.email || f.user.email);
+    await page
+      .getByLabel("密码", { exact: true })
       .fill(identity?.password || "UI-fixture-password");
     await Promise.all([
       page.waitForResponse(
         (r) =>
           new URL(r.url()).pathname === "/api/auth/login" && r.status() === 200,
       ),
-      page.getByTestId("auth-login-submit").click(),
+      page.getByRole("button", { name: "登录", exact: true }).click(),
     ]);
-    await playwright.expect(page.getByTestId("trip-list")).toBeVisible();
+    if (identity?.user.onboardingCompleted === false)
+      await page.getByRole("button", { name: "暂时跳过" }).click();
+    await playwright
+      .expect(page.getByRole("navigation", { name: "主导航" }))
+      .toBeVisible();
   }
   async function open(route) {
     await login();
+    if (route.startsWith("/journals") || route.startsWith("/footprints")) {
+      await page.getByRole("button", { name: "足迹", exact: true }).click();
+      return;
+    }
     // Navigate through browser history without a full reload, preserving the specified in-memory login.
     await page.evaluate((next) => {
       history.pushState({}, "", next);

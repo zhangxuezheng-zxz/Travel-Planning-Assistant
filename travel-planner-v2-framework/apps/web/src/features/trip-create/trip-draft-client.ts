@@ -20,6 +20,7 @@ import type {
 } from '@travel/shared';
 import type { PlanningDraft } from '../../data/planner';
 export interface TripDraftApi {
+  searchOnline?(cityId: string, keyword: string): Promise<Place[]>;
   listCities(): Promise<Destination[]>;
   listProvinces(): Promise<Destination[]>;
   reverseGeocode(
@@ -36,7 +37,7 @@ export interface TripDraftApi {
     input: {
       from: BPlaces.Coordinates;
       to: BPlaces.Coordinates;
-      transportMode: BPlaces.TransportMode;
+      transportMode: BPlaces.RouteMode;
       cityId: string;
     },
     signal: AbortSignal,
@@ -95,7 +96,7 @@ function enrichPlace(place: Place): Place {
     category: raw.category ?? themeLabels[raw.categories?.[0] ?? ''] ?? '其他',
     sourceUrl: raw.sourceUrl ?? '',
     verifiedAt: raw.verifiedAt ?? '',
-    source: 'curated',
+    source: String(place.source) === 'provider' ? 'amap' : 'curated',
     openingHours: raw.openingHours ?? raw.openingHoursText ?? null,
   };
 }
@@ -126,6 +127,12 @@ export function createTripDraftApi(options: {
     });
     const payload: unknown = await response.json().catch(() => null);
     if (!response.ok) {
+      if (
+        response.status === 401 &&
+        typeof window !== 'undefined' &&
+        (await options.getAccessToken()) === token
+      )
+        window.dispatchEvent(new Event('travel:unauthenticated'));
       const error =
         payload && typeof payload === 'object' ? (payload as Record<string, unknown>) : {};
       throw new TripApiError(
@@ -142,11 +149,19 @@ export function createTripDraftApi(options: {
   }
   return {
     listCities: async () => {
-      const result = await request<PageResult<Destination>>(
-        '/destinations?level=city&page=1&pageSize=100',
-      );
-      return result.items;
+      const items: Destination[] = [];
+      for (let page = 1; ; page++) {
+        const result = await request<PageResult<Destination>>(
+          `/destinations?level=city&page=${page}&pageSize=100`,
+        );
+        items.push(...result.items);
+        if (!result.items.length || items.length >= result.total) return items;
+      }
     },
+    searchOnline: async (cityId, keyword) =>
+      (await request<Place[]>('/places/search-online', 'POST', { cityId, keyword })).map(
+        enrichPlace,
+      ),
     listProvinces: async () => {
       const result = await request<PageResult<Destination>>(
         '/destinations?level=province&page=1&pageSize=100',

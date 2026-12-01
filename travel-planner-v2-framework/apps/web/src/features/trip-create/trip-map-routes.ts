@@ -1,17 +1,20 @@
-import type {
-  BPlaces,
-  Place,
-  TransportMode,
-  Trip,
-  TripActivity,
-  ScheduleItem,
-  ScheduleDay,
-} from '@travel/shared';
+import type { BPlaces, Place, Trip, TripActivity, ScheduleItem, ScheduleDay } from '@travel/shared';
 import type { LocalDay } from '../../data/planner';
 
 const dayColors = ['#217552', '#335cb3', '#a85221', '#8b499e', '#167883', '#a03e58'];
-export const transportNames = { walking: '步行', driving: '自驾', transit: '公共交通' };
+export const transportNames = {
+  walking: '步行',
+  driving: '自驾',
+  transit: '公共交通',
+  cycling: '骑行',
+};
 export type RouteResult = BPlaces.RoutePreview | 'unavailable';
+
+/** 距离格式化：≥1000 米显示公里，否则显示米；未知/非法返回空字符串。 */
+export function formatDistanceMeters(meters: number | undefined | null): string {
+  if (meters === undefined || meters === null || !Number.isFinite(meters) || meters < 0) return '';
+  return meters >= 1000 ? `${(meters / 1000).toFixed(1)} 公里` : `${Math.round(meters)} 米`;
+}
 
 /** 仅用于地图和展示，不放入公共景点目录或推荐输入。 */
 export function activityAsPlace(activity: TripActivity, cityId: string): Place {
@@ -54,7 +57,13 @@ export function savedOrder(trip: Trip): LocalDay[] {
   }));
 }
 
-export function buildDays(trip: Trip, places: Place[], order: LocalDay[], preview?: ScheduleDay[]) {
+export function buildDays(
+  trip: Trip,
+  places: Place[],
+  order: LocalDay[],
+  preview?: ScheduleDay[],
+  mode: BPlaces.RouteMode = trip.planningInput.transportMode,
+) {
   const byId = new Map(places.map((place) => [place.id, place]));
   // 排不下的景点不会出现在预览中，仍需保留原站点资料，避免地图/卡片读取空时间。
   const items = new Map(
@@ -93,7 +102,7 @@ export function buildDays(trip: Trip, places: Place[], order: LocalDay[], previe
     const legs = stops.slice(1).map((to, position) => {
       const from = stops[position]!;
       const key = JSON.stringify([
-        trip.planningInput.transportMode,
+        mode,
         from.placeId,
         to.placeId,
         from.place?.coordinates,
@@ -139,7 +148,7 @@ export function summarizeRoutes(
 
 export function formatRouteSummary(
   summary: ReturnType<typeof summarizeRoutes>,
-  transport: TransportMode,
+  transport: BPlaces.RouteMode,
 ) {
   const { count, minutes, known, pending, estimates } = summary;
   if (!count) return '无站间交通';
@@ -165,10 +174,10 @@ export function transitSummary(route: RouteResult | undefined) {
   );
 }
 
-export function navigationUrl(place: Place, transport: TransportMode, from?: Place) {
+export function navigationUrl(place: Place, transport: BPlaces.RouteMode, from?: Place) {
   if (!place.coordinates || (from && !from.coordinates)) return null;
   const { longitude, latitude } = place.coordinates;
-  const mode = { walking: 'walk', driving: 'car', transit: 'bus' }[transport];
+  const mode = { walking: 'walk', driving: 'car', transit: 'bus', cycling: 'ride' }[transport];
   const params = new URLSearchParams({
     from: from?.coordinates
       ? `${from.coordinates.longitude},${from.coordinates.latitude},${from.name}`

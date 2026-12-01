@@ -68,7 +68,7 @@
   width: fit-content;
   cursor: pointer;
   color: var(--trip-action);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .trip-tool-route-link {
@@ -76,7 +76,7 @@
   margin-block: 5px 9px;
   color: var(--trip-action);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 500;
   text-underline-offset: 3px;
 }
 
@@ -89,4 +89,50 @@
     max-height: none;
     box-shadow: none;
   }
+}
+
+.trip-route-instructions {
+  display: grid;
+  gap: 14px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.trip-route-instructions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.trip-route-step-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--trip-selection);
+  color: var(--trip-action);
+  font-size: 11px;
+}
+.trip-route-instructions li > div {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.trip-route-instructions strong {
+  font-weight: 500;
+}
+.trip-route-instructions small,
+.trip-route-instructions li > div > span {
+  color: var(--trip-muted);
+}
+.trip-detail .trip-detail-map .trip-map-stage .trip-map-info.trip-route-card {
+  position: absolute;
+  inset: 118px 12px auto;
+  width: auto;
+  max-width: none;
+  max-height: calc(100% - 218px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 40;
 }

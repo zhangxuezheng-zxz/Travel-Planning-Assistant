@@ -10,6 +10,7 @@ export interface TripPin {
   label: string;
   position: Point;
   color: string;
+  kind?: 'stay';
 }
 
 export interface TripLine {
@@ -73,12 +74,12 @@ export default function TripMap({
   useEffect(() => {
     if (!instance || instance.map !== liveMap.current) return;
     const { sdk, map } = instance;
-    const overlays = pins.map(({ id, number, label, position, color }) => {
+    const overlays = pins.map(({ id, number, label, position, color, kind }) => {
       const element = document.createElement('button');
       element.type = 'button';
       element.className = 'trip-map-pin';
       element.style.backgroundColor = color;
-      element.textContent = String(number);
+      element.textContent = kind === 'stay' ? '住' : String(number);
       element.title = label;
       element.setAttribute('aria-label', label);
       element.addEventListener('click', () => onSelect(id, element));
@@ -163,7 +164,7 @@ export default function TripMap({
         aria-label="行程路线地图"
         hidden={failed}
       />
-      {instance && !failed && (
+      {instance && !failed && pins.length === 1 && (
         <button
           type="button"
           className="trip-map-overview"
@@ -172,7 +173,7 @@ export default function TripMap({
             setOverviewRequest((value) => value + 1);
           }}
         >
-          {pins.length === 1 ? '回到景点' : '路线全览'}
+          {pins[0]?.kind === 'stay' ? '回到住宿' : '回到景点'}
         </button>
       )}
       {failed && (

@@ -245,3 +245,69 @@ test('错误提示按错误码分支，而不是一律显示原文', () => {
   assert.match(profileErrorMessage(new TypeError('failed')), /无法连接服务器/);
   assert.match(profileErrorMessage(new Error('其它')), /其它/);
 });
+
+const { saveMemory, readMemoryTitle } = load(
+  fileURLToPath(new URL('../src/features/footprints/memory-title.ts', import.meta.url)),
+);
+
+test('旧足迹接口拒绝标题字段后仍可保存标题、正文和附件', async () => {
+  const requests = [];
+  const client = {
+    async request(path, { body, method }) {
+      assert.equal(path, '/footprints/entry');
+      assert.equal(method, 'PATCH');
+      requests.push(Object.fromEntries(body));
+      if (body.has('title')) throw new ApiError(400, 'BAD_REQUEST', '包含未支持的足迹字段');
+    },
+  };
+  const body = new FormData();
+  body.set('text', '第一天\n第二天');
+  body.set('files', new Blob(['photo']), 'photo.jpg');
+  await saveMemory(client, body, '故地重游', { id: 'entry' });
+  assert.equal(requests.length, 2);
+  assert.deepEqual(readMemoryTitle({ text: requests[1].text }), {
+    title: '故地重游',
+    text: '第一天\n第二天',
+  });
+  assert.equal(requests[1].files.name, 'photo.jpg');
+});
+
+test('无标题的回忆保存时省略标题字段，清除已有标题时显式提交空值', async () => {
+  const fields = [];
+  const client = {
+    async request(_, { body }) {
+      fields.push(body.get('title'));
+    },
+  };
+  await saveMemory(client, new FormData(), '', { id: 'entry' });
+  await saveMemory(client, new FormData(), '', { id: 'entry', title: '原来的标题' });
+  assert.deepEqual(fields, [null, '']);
+});
+
+test('同一条回忆在新旧标题接口均可读回全部景点及多行正文', async () => {
+  const places = ['长城', '故宫', '颐和园'].map((name, i) => ({
+    name,
+    poiId: `poi-${i}`,
+    longitude: 116 + i / 10,
+    latitude: 40,
+    cityName: '北京市',
+  }));
+  for (const legacy of [true, false]) {
+    let stored;
+    const client = {
+      async request(_, { body }) {
+        if (legacy && body.has('title'))
+          throw new ApiError(400, 'BAD_REQUEST', '包含未支持的足迹字段');
+        stored = Object.fromEntries(body);
+      },
+    };
+    const body = new FormData();
+    body.set('text', '第一天\n第二天');
+    await saveMemory(client, body, '北京游记', null, places);
+    assert.deepEqual(readMemoryTitle(stored), {
+      title: '北京游记',
+      text: '第一天\n第二天',
+      places,
+    });
+  }
+});

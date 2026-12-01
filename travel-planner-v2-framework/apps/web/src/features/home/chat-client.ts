@@ -38,6 +38,7 @@ function normalizeContext(context: ChatContext | undefined): ChatContext | undef
   if (!context) return undefined;
   const placeNames = (context.placeNames ?? []).map((name) => name.trim()).filter(Boolean);
   const result: ChatContext = {
+    ...(context.tripId ? { tripId: context.tripId } : {}),
     ...(context.cityId ? { cityId: context.cityId } : {}),
     ...(context.cityName ? { cityName: context.cityName.trim() } : {}),
     ...(placeNames.length ? { placeNames } : {}),

@@ -19,7 +19,7 @@ function load(path) {
   );
   return module.exports;
 }
-const { previewScheduleChanges } = load(
+const { changeDayStart, dayStartBounds, previewScheduleChanges } = load(
   fileURLToPath(new URL('../src/features/trip-create/trip-schedule-preview.ts', import.meta.url)),
 );
 const { buildDays } = load(
@@ -136,4 +136,48 @@ test('部分景点超出每日上限时，地图保留未排下站点的 ID 和�
     assert.ok(leg.to.placeId);
   }
   assert.equal(day.stops.find((stop) => stop.placeId === 'c').startTime, '12:30');
+});
+
+test('修改一天出发时间整体平移景点时段，保留路段、游览时长和其他日期', () => {
+  const trip = fixture();
+  trip.activities = [];
+  trip.days[0].items = [item('a'), item('b', 1, '10:45')];
+  const snapshot = structuredClone(trip);
+  const days = changeDayStart(trip, '2026-12-01', '10:30');
+  assert.deepEqual(
+    days[0].items.map((entry) => entry.startTime),
+    ['10:30', '12:15'],
+  );
+  assert.equal(days[0].items[1].travelMinutesFromPrevious, 30);
+  assert.equal(days[0].items[1].durationMinutes, 60);
+  assert.deepEqual(days[1], trip.days[1]);
+  assert.deepEqual(trip, snapshot);
+  assert.deepEqual(dayStartBounds(trip, '2026-12-01'), { min: '09:00', max: '15:15' });
+});
+test('出发时间超出接口时间窗或与固定活动冲突时拒绝保存', () => {
+  const trip = fixture();
+  assert.throws(() => changeDayStart(trip, '2026-12-01', '08:30'), /可选范围/);
+  assert.throws(() => changeDayStart(trip, '2026-12-01', '23:50'), /可选范围/);
+  assert.throws(() => changeDayStart(trip, '2026-12-01', 'garbage'), /可选范围/);
+  assert.throws(() => changeDayStart(trip, '2026-12-01', '10:30'), /午餐.*冲突/);
+  assert.throws(() => changeDayStart(trip, '2026-12-03', '10:30'), /没有可调整/);
+  assert.equal(changeDayStart(trip, '2026-12-01', '12:00')[0].items[0].startTime, '12:00');
+});
+
+test('自定义出发时间保存后，调序预览继续使用当天已保存的开始时间', () => {
+  const trip = fixture();
+  trip.activities = [];
+  trip.days[0].items[0].startTime = '10:30';
+  const preview = previewScheduleChanges(
+    trip,
+    places,
+    [
+      { date: '2026-12-01', placeIds: ['a', 'b'] },
+      { date: '2026-12-02', placeIds: [] },
+    ],
+    new Set(['2026-12-01', '2026-12-02']),
+  );
+  assert.equal(preview.days[0].items[0].startTime, '10:30');
+  assert.equal(preview.days[0].items[1].startTime, '12:15');
+  assert.equal(trip.days[0].items[0].startTime, '10:30');
 });

@@ -2,6 +2,7 @@ require('reflect-metadata');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
+const { readdirSync } = require('node:fs');
 const { resolve } = require('node:path');
 const { Client } = require('pg');
 const { runner } = require('node-pg-migrate');
@@ -19,6 +20,10 @@ const {
   RecommendationsService,
 } = require('../../dist/recommendations/recommendations.service.js');
 const fixture = require('../../../../docs/examples/demo-scenario.json');
+const expanded = require('../../migrations/data/catalog-20261201.json');
+const fixtureCityCode = fixture.destinations[1].adcode;
+const expandedFixtureCity = expanded.places.filter((p) => p.cityAdcode === fixtureCityCode);
+const expectedCityTotal = fixture.places.length + expandedFixtureCity.length;
 
 test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persistence and reconnect ownership', async (t) => {
   const url = new URL(testDatabaseUrl(process.env.TEST_DATABASE_URL));
@@ -44,14 +49,38 @@ test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persiste
       assert.ok((await admin.query("SELECT to_regclass('users') AS name")).rows[0].name);
       assert.equal((await admin.query("SELECT to_regclass('places') AS name")).rows[0].name, null);
       await runner(migrationOptions);
-      assert.equal((await admin.query('SELECT count(*) FROM pgmigrations')).rows[0].count, '7');
+      const expected = readdirSync(migrationOptions.dir)
+        .filter((name) => name.endsWith('.js'))
+        .map((name) => name.slice(0, -3))
+        .sort();
+      assert.deepEqual(
+        (await admin.query('SELECT name FROM pgmigrations ORDER BY name')).rows.map(
+          (row) => row.name,
+        ),
+        expected,
+      );
       await runner(migrationOptions);
     });
     await t.test('seed twice without duplicates and keep user creation separate', async () => {
       await seedB(admin);
       await seedB(admin);
-      assert.equal((await admin.query('SELECT count(*) FROM places')).rows[0].count, '3');
-      assert.equal((await admin.query('SELECT count(*) FROM destinations')).rows[0].count, '2');
+      assert.equal(
+        (
+          await admin.query('SELECT count(*) FROM places WHERE city_id=$1', [
+            fixture.destinations[1].id,
+          ])
+        ).rows[0].count,
+        String(expectedCityTotal),
+      );
+      assert.deepEqual(
+        (
+          await admin.query(
+            'SELECT id,adcode FROM destinations WHERE adcode=ANY($1) ORDER BY adcode',
+            [fixture.destinations.map((d) => d.adcode)],
+          )
+        ).rows,
+        fixture.destinations.map(({ id, adcode }) => ({ id, adcode })),
+      );
       assert.equal((await admin.query('SELECT count(*) FROM users')).rows[0].count, '0');
       for (const [name, actor] of Object.entries(fixture.actors))
         await admin.query('INSERT INTO users (id,email) VALUES ($1,$2)', [
@@ -106,10 +135,11 @@ test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persiste
           pageSize: '1',
         });
         assert.equal(result.items[0].id, fixture.places[2].id);
-        assert.equal(result.total, 3);
+        assert.equal(result.total, expectedCityTotal);
         assert.equal(
           (await places.places({ cityId: fixture.destinations[1].id, category: 'history' })).total,
-          2,
+          fixture.places.filter((p) => p.categories.includes('history')).length +
+            expandedFixtureCity.filter((p) => p.categories.includes('history')).length,
         );
         assert.equal(
           (await places.places({ cityId: fixture.destinations[1].id, keyword: "%' OR 1=1 --" }))
@@ -118,14 +148,19 @@ test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persiste
         );
         const empty = await places.places({ cityId: fixture.destinations[1].id, page: '100' });
         assert.deepEqual(empty.items, []);
-        assert.equal(empty.total, 3);
+        assert.equal(empty.total, expectedCityTotal);
         assert.equal((await places.cityForAdminCode('330106')).adcode, '330100');
-        assert.equal(await places.cityForAdminCode('110108'), null);
+        assert.equal((await places.cityForAdminCode('110108')).adcode, '110100');
+        assert.equal(await places.cityForAdminCode('999999'), null);
         assert.equal(await places.getRouteCityCode(fixture.destinations[1].id), '0571');
-        assert.equal(
-          (await places.destinations({ level: 'city', parentId: fixture.destinations[0].id }))
-            .total,
-          1,
+        const children = await places.destinations({
+          level: 'city',
+          parentId: fixture.destinations[0].id,
+          keyword: '杭州',
+        });
+        assert.deepEqual(
+          children.items.map((row) => row.id),
+          [fixture.destinations[1].id],
         );
       },
     );
@@ -250,5 +285,147 @@ test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persiste
     else process.env.DATABASE_URL = oldDatabase;
     await admin.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);
     await admin.end();
+  }
+});
+
+test('national migration and reseeding preserve pre-existing Hangzhou IDs and trip references', async () => {
+  const client = new Client({ connectionString: testDatabaseUrl(process.env.TEST_DATABASE_URL) });
+  const schema = `hz_upgrade_${randomUUID().replaceAll('-', '')}`;
+  const dir = resolve(__dirname, '../../migrations');
+  const prior = readdirSync(dir).filter(
+    (name) => name.endsWith('.js') && name < '202611290002_national_destinations.js',
+  ).length;
+  await client.connect();
+  try {
+    await client.query(`CREATE SCHEMA "${schema}"`);
+    const options = {
+      dbClient: client,
+      dir,
+      schema,
+      migrationsSchema: schema,
+      direction: 'up',
+      log: () => {},
+    };
+    await runner({ ...options, count: prior });
+    await client.query(`SET search_path TO "${schema}", public`);
+    const province = randomUUID(),
+      city = randomUUID(),
+      owner = randomUUID();
+    await client.query(
+      `INSERT INTO destinations(id,name,level,parent_id,adcode) VALUES ($1,'Legacy Zhejiang','province',null,'330000'),($2,'Legacy Hangzhou','city',$1,'330100')`,
+      [province, city],
+    );
+    await seedB(client);
+    await client.query('INSERT INTO users(id,email) VALUES($1,$2)', [
+      owner,
+      'hz-upgrade@example.invalid',
+    ]);
+    const {
+      rows: [trip],
+    } = await client.query(
+      "INSERT INTO trips(owner_id,title,city_id) VALUES($1,'Existing trip',$2) RETURNING *",
+      [owner, city],
+    );
+    const placeId = fixture.places[0].id;
+    await client.query(
+      'INSERT INTO trip_selections(trip_id,city_id,place_id,position) VALUES($1,$2,$3,0)',
+      [trip.id, city, placeId],
+    );
+    const snapshot = async () =>
+      (
+        await client.query(
+          `SELECT to_jsonb(t) AS trip,to_jsonb(s) AS selection,to_jsonb(p) AS place,to_jsonb(d) AS city,to_jsonb(parent) AS province FROM trips t JOIN trip_selections s ON s.trip_id=t.id JOIN places p ON p.id=s.place_id AND p.city_id=s.city_id JOIN destinations d ON d.id=t.city_id JOIN destinations parent ON parent.id=d.parent_id WHERE t.id=$1`,
+          [trip.id],
+        )
+      ).rows;
+    const before = await snapshot();
+    assert.equal(before.length, 1);
+    await runner(options);
+    assert.deepEqual(await snapshot(), before);
+    await seedB(client);
+    assert.deepEqual(await snapshot(), before);
+    assert.equal(
+      (await client.query("SELECT city_id FROM destination_admin_codes WHERE adcode='330106'"))
+        .rows[0].city_id,
+      city,
+    );
+    await assert.rejects(
+      client.query(
+        "INSERT INTO destinations (id,name,level,adcode) VALUES (gen_random_uuid(),'Duplicate','province','330000')",
+      ),
+      { code: '23505' },
+    );
+  } finally {
+    await client.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);
+    await client.end();
+  }
+});
+
+test('catalog ownership conflicts abort seeds and migrations without partial writes', async (t) => {
+  const client = new Client({ connectionString: testDatabaseUrl(process.env.TEST_DATABASE_URL) });
+  const schema = `hz_conflict_${randomUUID().replaceAll('-', '')}`;
+  const dir = resolve(__dirname, '../../migrations');
+  const migration = '202611290002_national_destinations';
+  const prior = readdirSync(dir).filter((name) => name.endsWith('.js') && name < migration).length;
+  await client.connect();
+  try {
+    await client.query(`CREATE SCHEMA "${schema}"`);
+    const options = {
+      dbClient: client,
+      dir,
+      schema,
+      migrationsTable: 'pgmigrations',
+      singleTransaction: true,
+      migrationsSchema: schema,
+      direction: 'up',
+      log: () => {},
+    };
+    await runner({ ...options, count: prior });
+    await client.query(`SET search_path TO "${schema}", public`);
+    await seedB(client);
+    const city = fixture.destinations[1].id;
+    const other = (await client.query("SELECT id FROM destinations WHERE adcode='110100'")).rows[0]
+      .id;
+    // The seed normally refreshes the first fixture before reaching a later conflict.
+    await client.query("UPDATE places SET name='Historical fixture' WHERE id=$1", [
+      fixture.places[0].id,
+    ]);
+    async function snapshot() {
+      const state = {};
+      for (const table of ['destinations', 'destination_admin_codes', 'places', 'pgmigrations']) {
+        state[table] = (await client.query(`SELECT * FROM ${table} ORDER BY 1`)).rows;
+      }
+      return state;
+    }
+    const occupied = fixture.places[1].id;
+    await t.test('place ID belongs to another city', async () => {
+      await client.query('UPDATE places SET city_id=$1 WHERE id=$2', [other, occupied]);
+      const before = await snapshot();
+      await assert.rejects(seedB(client), {
+        message: `Place ${occupied} belongs to city ${other}, expected ${city}`,
+      });
+      assert.deepEqual(await snapshot(), before);
+    });
+    await client.query('UPDATE places SET city_id=$1 WHERE id=$2', [city, occupied]);
+    await client.query("UPDATE destination_admin_codes SET city_id=$1 WHERE adcode='330110'", [
+      other,
+    ]);
+    const districtError = { message: `District 330110 belongs to city ${other}, expected ${city}` };
+    await t.test('seed rejects an existing district mapped to another city', async () => {
+      const before = await snapshot();
+      await assert.rejects(seedB(client), districtError);
+      assert.deepEqual(await snapshot(), before);
+    });
+    await t.test(
+      'national migration rolls back new destinations, mappings and migration history',
+      async () => {
+        const before = await snapshot();
+        await assert.rejects(runner(options), districtError);
+        assert.deepEqual(await snapshot(), before);
+      },
+    );
+  } finally {
+    await client.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);
+    await client.end();
   }
 });

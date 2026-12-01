@@ -15,7 +15,7 @@ export interface ValidatedChatMessage {
 
 export interface ValidatedChatRequest {
   messages: ValidatedChatMessage[];
-  context: { cityId?: string; cityName?: string; placeNames: string[] };
+  context: { tripId?: string; cityId?: string; cityName?: string; placeNames: string[] };
 }
 
 function invalid(message: string): never {
@@ -92,8 +92,8 @@ export function validateChatRequest(
       ? {}
       : record(
           input.context,
-          ['cityId', 'cityName', 'placeNames'],
-          'context 只能包含 cityId、cityName 和 placeNames',
+          ['tripId', 'cityId', 'cityName', 'placeNames'],
+          'context 只能包含 tripId、cityId、cityName 和 placeNames',
         );
 
   let cityId: string | undefined;
@@ -110,5 +110,16 @@ export function validateChatRequest(
     if (!cityName) invalid('cityName 不能为空');
   }
 
-  return { messages, context: { cityId, cityName, placeNames: placeNames(context.placeNames) } };
+  const tripId = context.tripId;
+  if (tripId !== undefined && (typeof tripId !== 'string' || !UUID.test(tripId)))
+    invalid('tripId 格式不合法');
+  return {
+    messages,
+    context: {
+      ...(tripId ? { tripId } : {}),
+      cityId,
+      cityName,
+      placeNames: placeNames(context.placeNames),
+    },
+  };
 }

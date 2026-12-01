@@ -1,5 +1,6 @@
 export type Theme = 'history' | 'nature' | 'landmark' | 'art' | 'family' | 'local';
 export type TransportMode = 'walking' | 'driving' | 'transit';
+export type RouteMode = TransportMode | 'cycling';
 export interface Coordinates {
   longitude: number;
   latitude: number;
@@ -42,11 +43,22 @@ export interface TravelWarning {
   message: string;
   placeIds?: string[];
 }
+export interface RouteStep {
+  instruction: string;
+  road: string;
+  distanceMeters?: number;
+  durationMinutes?: number;
+}
 export interface RoutePreview {
   durationMinutes: number;
   source: 'provider' | 'estimate';
   warnings: TravelWarning[];
+  /** 路线总距离（米）；高德返回字段，缺省时不展示。 */
+  distanceMeters?: number;
   paths?: [number, number][][];
+  /** 步行/自驾的逐段指引。 */
+  steps?: RouteStep[];
+  /** 公交/地铁的换乘分段。 */
   transitSteps?: TransitStep[];
 }
 export interface TransitStep {

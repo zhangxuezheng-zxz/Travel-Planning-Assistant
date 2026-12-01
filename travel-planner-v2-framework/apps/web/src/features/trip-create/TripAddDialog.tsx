@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Place, Trip, TripActivity } from '@travel/shared';
 import type { TripDraftApi } from './trip-draft-client';
-import { tripErrorMessage } from './trip-errors';
+import { tripAddErrorMessage } from './trip-errors';
 import TripMap from './TripMap';
 import { formatScheduleMinutes, scheduleMinutes } from './trip-day';
 import './trip-additions.css';
@@ -84,7 +84,7 @@ export default function TripAddDialog({
     setResults([]);
     setSearching(false);
     const query = keyword.trim();
-    if (!kind || !query || (picked && query === picked.name)) return;
+    if (!kind || (picked && query === picked.name)) return;
     if (kind === 'scenic') {
       setResults(
         places
@@ -106,6 +106,7 @@ export default function TripAddDialog({
       );
       return;
     }
+    if (!query) return;
     const controller = new AbortController();
     setSearching(true);
     const timer = window.setTimeout(() => {
@@ -128,7 +129,8 @@ export default function TripAddDialog({
             );
         })
         .catch((failure) => {
-          if (!controller.signal.aborted) setSearchError(tripErrorMessage(failure));
+          if (!controller.signal.aborted)
+            setSearchError(tripAddErrorMessage(failure, 'activity-search'));
         })
         .finally(() => {
           if (!controller.signal.aborted) setSearching(false);
@@ -186,7 +188,7 @@ export default function TripAddDialog({
               ?.id);
       onSaved(updated, selectedId ?? '');
     } catch (failure) {
-      setError(tripErrorMessage(failure));
+      setError(tripAddErrorMessage(failure, kind === 'scenic' ? 'scenic-save' : 'activity-save'));
     } finally {
       submitting.current = false;
       setSaving(false);
@@ -220,7 +222,16 @@ export default function TripAddDialog({
           disabled={saving}
           onClick={onClose}
         >
-          ×
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
         </button>
       </header>
       {!kind ? (

@@ -10,8 +10,8 @@ const required = [
   "trip_selections",
   "trip_days",
   "trip_items",
-  "visited_places",
-  "journals",
+  "footprint_entries",
+  "journal_entries",
   "media_assets",
 ];
 module.exports = {

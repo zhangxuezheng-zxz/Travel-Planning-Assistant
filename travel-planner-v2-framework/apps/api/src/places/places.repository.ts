@@ -115,6 +115,22 @@ export class PlacesRepository {
       total: Number(count.rows[0].total),
     };
   }
+  async cacheProviderPlace(
+    cityId: string,
+    poi: import('@travel/shared', {
+      with: { 'resolution-mode': 'import' },
+    }).FootprintPlaceSearchResult,
+  ) {
+    const result = await this.db.query<PlaceRow>(
+      `INSERT INTO places
+      (id,city_id,name,categories,address,longitude,latitude,suggested_duration_minutes,description,source,provider,external_id)
+      VALUES(gen_random_uuid(),$1,$2,ARRAY['landmark'],$3,$4,$5,90,'','provider','amap',$6)
+      ON CONFLICT(provider,external_id) DO UPDATE SET name=EXCLUDED.name,address=EXCLUDED.address,
+      longitude=EXCLUDED.longitude,latitude=EXCLUDED.latitude WHERE places.city_id=EXCLUDED.city_id RETURNING *`,
+      [cityId, poi.name, poi.address, poi.longitude, poi.latitude, poi.poiId],
+    );
+    return result.rows[0] ? place(result.rows[0]) : null;
+  }
   async getCity(id: string): Promise<Destination | null> {
     const result = await this.db.query<DestinationRow>(
       "SELECT * FROM destinations WHERE id = $1 AND level = 'city'",

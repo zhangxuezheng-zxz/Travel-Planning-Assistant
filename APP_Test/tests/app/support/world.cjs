@@ -323,7 +323,7 @@ async function world(t, options = {}) {
       "POST",
       "/journals",
       {
-        visitedPlaceId: visit.id,
+        footprintId: visit.id,
         title: "测试随笔",
         body: "纯文本旅行记录",
         mediaIds: [],
@@ -343,10 +343,42 @@ async function world(t, options = {}) {
     data.append("file", new Blob([bytes], { type: mime }), filename);
     return (await request("POST", "/media", data, who?.token, status)).body;
   };
-  w.footprints = async (query = "", who = w.a) =>
-    w.call("GET", "/footprints" + query, undefined, 200, who);
+  w.footprints = async (query = "", who = w.a) => {
+    const params = new URLSearchParams(query);
+    params.set("includeLocations", "true");
+    const map = await w.call(
+      "GET",
+      "/footprints/map?" + params,
+      undefined,
+      200,
+      who,
+    );
+    const markers = map.locations.flatMap((location) =>
+      location.entryIds.map((id) => ({ id, cityAdcode: location.cityAdcode })),
+    );
+    const litCities = [];
+    for (const province of map.provinces) {
+      params.set("provinceAdcode", province.provinceAdcode);
+      const region = await w.call(
+        "GET",
+        "/footprints/map?" + params,
+        undefined,
+        200,
+        who,
+      );
+      litCities.push(
+        ...region.cities.map((city) => ({
+          cityAdcode: city.cityAdcode,
+          visitCount: city.checkInCount,
+        })),
+      );
+    }
+    return { markers, litCities };
+  };
   w.failInsert = async (table, nth = 1) => {
-    assert.ok(["trip_items", "journals", "media_assets"].includes(table));
+    assert.ok(
+      ["trip_items", "journal_entries", "media_assets"].includes(table),
+    );
     const suffix = randomUUID().replaceAll("-", "");
     await db.admin.query(`CREATE SEQUENCE fail_${suffix}`);
     await db.admin.query(
