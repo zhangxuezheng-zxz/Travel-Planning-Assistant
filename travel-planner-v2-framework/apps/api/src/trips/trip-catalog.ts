@@ -11,18 +11,22 @@ export abstract class TripCatalog {
 export const BEIJING_CITY_ID = '11000000-0000-4000-8000-000000000001';
 @Injectable()
 export class CuratedBeijingCatalog extends TripCatalog {
-  private readonly ids = new Set(catalog.places.map((place) => place.id));
   async getCityPlaces(cityId: string): Promise<RecommendationPlace[]> {
     await this.assertCityExists(cityId);
-    return structuredClone(catalog.places) as RecommendationPlace[];
+    return structuredClone(
+      catalog.places.filter((place) => place.cityId === cityId),
+    ) as RecommendationPlace[];
   }
   async assertCityExists(cityId: string): Promise<void> {
-    if (cityId !== BEIJING_CITY_ID)
+    if (!catalog.cities.some((city) => city.id === cityId))
       throw new ApiError('VALIDATION_ERROR', '城市不在当前目录中', 400, { field: 'cityId' });
   }
   async assertPlacesBelongToCity(cityId: string, placeIds: string[]): Promise<void> {
     await this.assertCityExists(cityId);
-    if (placeIds.some((id) => !this.ids.has(id)))
+    const ids = new Set(
+      catalog.places.filter((place) => place.cityId === cityId).map((place) => place.id),
+    );
+    if (placeIds.some((id) => !ids.has(id)))
       throw new ApiError('VALIDATION_ERROR', '包含不存在或不属于该城市的景点', 400, {
         field: 'placeIds',
       });

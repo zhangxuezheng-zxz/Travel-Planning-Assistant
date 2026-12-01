@@ -1,0 +1,1422 @@
+{
+  "auditDate": "2026-12-01",
+  "sourceDatabaseSha256": "29a8a2e0f7b2fac81f1c8c02085763556dc5402fde8d1334584d1995eff18b81",
+  "researchRecords": 825,
+  "planningRecords": 821,
+  "cityCount": 37,
+  "legacyIdsPreserved": 399,
+  "excludedPlaces": [
+    {
+      "datasetId": "BJ_FIX_BAIHUA_FANGSHAN",
+      "id": "4560f232-3361-5526-8c68-953e12dec999",
+      "name": "百花山（房山入口）",
+      "reason": "尚缺范围明确的坐标，暂不进入应用规划目录。"
+    },
+    {
+      "datasetId": "BJ_VB_120994",
+      "id": "4a93e587-d164-533c-a0d8-8375e4603165",
+      "name": "北京（通州）大运河文化旅游景区",
+      "reason": "尚缺范围明确的坐标，暂不进入应用规划目录。"
+    },
+    {
+      "datasetId": "BJ_VB_120999",
+      "id": "803d35c8-7783-5da0-a46f-25414a6570b5",
+      "name": "北京房山区张坊宋辽古城景区",
+      "reason": "尚缺范围明确的坐标，暂不进入应用规划目录。"
+    },
+    {
+      "datasetId": "BJ_VB_121002",
+      "id": "c64f6bf4-6b50-5ccd-9873-a674ca5f6b79",
+      "name": "顺义区东江公园",
+      "reason": "尚缺范围明确的坐标，暂不进入应用规划目录。"
+    },
+    {
+      "datasetId": "BJ_VB_119313",
+      "id": "b61155f8-7db6-59c3-96f7-63af620f5eb8",
+      "name": "长寿山",
+      "reason": "北京身份混用秦皇岛来源，已隔离；不导入规划目录。"
+    }
+  ],
+  "corrections": [
+    {
+      "datasetId": "BJ_VB_118174",
+      "name": "居庸关长城博物馆",
+      "field": "priceText",
+      "before": "旺季：成人45元 学生：25元； 淡季：成人40元 学生22.5元",
+      "after": null,
+      "reason": "原票价是居庸关长城景区口径，不能作为博物馆独立票价。",
+      "sources": ["https://s.visitbeijing.com.cn/attraction/118174"]
+    },
+    {
+      "datasetId": "BJ_VB_117725",
+      "name": "奥林匹克森林公园",
+      "field": "coordinates",
+      "beforeGcj02": [116.400912, 39.990033],
+      "afterGcj02": [116.391764, 40.02216],
+      "reason": "旧点位落在目标园区／建筑范围以外；采用具名地理实体代表点，入口仍待核实。",
+      "sources": [
+        "https://www.openstreetmap.org/way/33616744",
+        "https://s.visitbeijing.com.cn/attraction/117725"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_119556",
+      "name": "中央电视台总部大楼（外观）",
+      "field": "coordinates",
+      "beforeGcj02": [116.457722, 39.909649],
+      "afterGcj02": [116.464137, 39.915179],
+      "reason": "旧点位落在目标园区／建筑范围以外；采用具名地理实体代表点，入口仍待核实。",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q754321",
+        "https://s.visitbeijing.com.cn/attraction/119556"
+      ]
+    },
+    {
+      "datasetId": "CN_440100_OSM_node_12235170231",
+      "name": "白云山",
+      "field": "coordinates",
+      "beforeGcj02": [113.570297, 23.170248],
+      "afterGcj02": [113.300117, 23.18402],
+      "reason": "原OSM点是广州另一同名山峰；改用与白云区白云山范围一致的知识库代表点。",
+      "sources": [
+        "https://www.wikidata.org/wiki/Q837385",
+        "https://wglj.gz.gov.cn/ztmb/gzhyn/ajjq/5a/content/post_8904607.html"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101202",
+      "name": "茅盾故居",
+      "field": "address",
+      "before": "北京市东城区后圆恩寺胡同13号",
+      "after": "北京市东城区交道口后圆恩寺胡同13号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422960"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101416",
+      "name": "明十三陵",
+      "field": "address",
+      "before": "北京市昌平区十三陵特区办事处",
+      "after": "北京市昌平区十三陵特区定陵",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a60"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101425",
+      "name": "云居寺",
+      "field": "address",
+      "before": "北京市房山区大石窝镇水头村云居寺管理处",
+      "after": "北京市房山区大石窝镇水头村南北京房山云居寺内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a32"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101447",
+      "name": "中国航空博物馆",
+      "field": "address",
+      "before": "北京市昌平区小汤山镇航空博物馆",
+      "after": "北京市昌平区小汤山镇大汤山村700号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a72"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101537",
+      "name": "周口店遗址",
+      "field": "address",
+      "before": "北京市房山区周口店大街1号",
+      "after": "北京市房山区周口店大街13号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a3a"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101598",
+      "name": "中国第四纪冰川遗迹陈列馆",
+      "field": "address",
+      "before": "北京市石景山区模式口28号",
+      "after": "北京市石景山区模式口大街28号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a2c"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101638",
+      "name": "詹天佑纪念馆",
+      "field": "address",
+      "before": "北京市延庆区八达岭旅游风景区内。",
+      "after": "北京市八达岭特区",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a70"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101728",
+      "name": "毛主席纪念堂",
+      "field": "address",
+      "before": "位于天安门广场， 人民英雄纪念碑南面。",
+      "after": "北京市东城区前门东大街11号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42295e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101751",
+      "name": "北京文博交流馆（北京市智化寺管理处）",
+      "field": "address",
+      "before": "北京市东城区禄米仓胡同5号",
+      "after": "北京市东城区禄米仓街5号智化寺",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422950"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101784",
+      "name": "北京李大钊故居",
+      "field": "address",
+      "before": "文华胡同24号(中央音乐学院附近)",
+      "after": "北京市西城区文华胡同24号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f42297e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101843",
+      "name": "古陶文明博物馆",
+      "field": "address",
+      "before": "北京市西城区南菜园西街12号(大观园北门，大观园酒店后100米）)",
+      "after": "北京市西城区右安门内西街12号大观园北门",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422992"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_101874",
+      "name": "李大钊烈士陵园",
+      "field": "address",
+      "before": "北京市海淀区香山东万安里1号",
+      "after": "北京市海淀区香山万安里1号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229fe"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117801",
+      "name": "孔庙和国子监博物馆",
+      "field": "address",
+      "before": "北京市东城区安定门内国子监街13/15号",
+      "after": "北京市东城区国子监街15号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42295a"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117814",
+      "name": "中国科学技术馆",
+      "field": "address",
+      "before": "北京市朝阳区北辰东路5号",
+      "after": "北京市朝阳区北辰东路5号一幢",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229da"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117844",
+      "name": "北京韩美林艺术馆",
+      "field": "address",
+      "before": "北京市通州梨园镇九棵树东路68号",
+      "after": "北京市通州区梨园镇九棵树东路68号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a3e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117861",
+      "name": "北京南海子麋鹿苑博物馆",
+      "field": "address",
+      "before": "北京市大兴区南苑南海子麋鹿苑",
+      "after": "北京市大兴南海子麋鹿苑",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a4c"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117887",
+      "name": "雍和宫",
+      "field": "address",
+      "before": "北京市东城区北新桥雍和宫大街12号",
+      "after": "北京市东城区雍和宫大街12号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422966"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117895",
+      "name": "慈善寺",
+      "field": "address",
+      "before": "石景山区五里坨天泰山慈善寺",
+      "after": "北京市石景山区五里坨天泰山",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68303ddee6f25f414a6ecbac"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117897",
+      "name": "徐悲鸿纪念馆",
+      "field": "address",
+      "before": "北京市西城区新街口北大街53号",
+      "after": "北京市西城区新街口北大街5号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229a2"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117905",
+      "name": "北京法海寺博物馆",
+      "field": "address",
+      "before": "北京市石景山区翠微山南麓模式口48号",
+      "after": "北京市石景山区模式口",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a2a"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_117938",
+      "name": "中国印刷博物馆",
+      "field": "address",
+      "before": "大兴区兴华大街2段1号",
+      "after": "北京市大兴区黄村镇兴华北路25号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a76"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118030",
+      "name": "中国国家博物馆",
+      "field": "address",
+      "before": "北京市东城区东长安街16号天安门广场东侧",
+      "after": "北京市东城区东长安街16号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42296c"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118039",
+      "name": "北京人民艺术剧院戏剧博物馆",
+      "field": "address",
+      "before": "北京王府井大街22号",
+      "after": "北京市东城区王府井大街22号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422944"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118041",
+      "name": "大钟寺古钟博物馆",
+      "field": "address",
+      "before": "海淀区北三环西路甲31号(联想桥北侧)",
+      "after": "北京市海淀区北三环西路甲31号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229fa"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118056",
+      "name": "曹雪芹纪念馆",
+      "field": "address",
+      "before": "北京市海淀区香山卧佛寺路正白旗村39号北京植物园内",
+      "after": "北京市海淀区正白旗39号院",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229f8"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118061",
+      "name": "中国妇女儿童博物馆",
+      "field": "address",
+      "before": "东城区建国门内大街23号",
+      "after": "北京市东城区北极阁路9号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42296a"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118062",
+      "name": "国家动物博物馆",
+      "field": "address",
+      "before": "北京市朝阳区北辰西路1号院5号大屯路中国科学院动物研究所",
+      "after": "北京市朝阳区大屯路中国科学院奥运村科技园区内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229dc"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118089",
+      "name": "中国古动物馆",
+      "field": "address",
+      "before": "西城区西直门外大街142号(北京动物园向西300米路南；北京天文馆西50米)",
+      "after": "北京市西城区西直门外大街142号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229aa"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118090",
+      "name": "中国航天博物馆",
+      "field": "address",
+      "before": "丰台区卢沟桥城内街101号",
+      "after": "北京市丰台区万源路1号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a28"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118091",
+      "name": "民航博物馆",
+      "field": "address",
+      "before": "北京市朝阳区首都机场辅路民航200号地区",
+      "after": "北京市朝阳区首都机场辅路200号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229ce"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118095",
+      "name": "中国化工博物馆",
+      "field": "address",
+      "before": "北京市北四环西路62号中国化工集团大厦3层",
+      "after": "北京市海淀区北四环西路62号中国化工集团大厦三层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a0c"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118098",
+      "name": "北京自来水博物馆",
+      "field": "address",
+      "before": "北京市东城区东直门北大街甲6号院（清水苑社区）内",
+      "after": "北京市东城区东直门外香河园街3号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422954"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118101",
+      "name": "北京古观象台",
+      "field": "address",
+      "before": "东城区建国门东裱褙胡同2号(近建国门立交桥)",
+      "after": "北京市东城区建国门大街裱褙胡同2号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42293e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118102",
+      "name": "中国电影博物馆",
+      "field": "address",
+      "before": "北京市朝阳区南影路九号",
+      "after": "北京市朝阳区南影路9号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229d8"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118107",
+      "name": "郭沫若纪念馆",
+      "field": "address",
+      "before": "西城区前海西街18号(什刹海西南岸)",
+      "after": "北京市西城区前海西街18号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422994"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118127",
+      "name": "北京大学赛克勒考古与艺术博物馆",
+      "field": "address",
+      "before": "海淀区颐和园路5号北京大学内(近中关村)",
+      "after": "北京市海淀区颐和园路5号北京大学",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229e8"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118129",
+      "name": "北京警察博物馆",
+      "field": "address",
+      "before": "北京市东城区东交民巷36号。",
+      "after": "北京市东城区东交民巷36号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422942"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118136",
+      "name": "北京二锅头酒博物馆",
+      "field": "address",
+      "before": "怀柔区红星路1号北京红星酒厂内",
+      "after": "北京市怀柔区红星路1号，北京市东城区前门大街99号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=60769cb6bd15baf56274b42f"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118146",
+      "name": "山戎文化陈列馆",
+      "field": "address",
+      "before": "延庆区靳家堡乡玉皇庙",
+      "after": "北京市延庆区张山营镇玉皇庙村东",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a66"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118147",
+      "name": "北京长辛店二·七纪念馆",
+      "field": "address",
+      "before": "北京市丰台区长辛店火车站西边的公园内",
+      "after": "北京市丰台区长辛店花园南里甲15号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a20"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118148",
+      "name": "上宅文化陈列馆",
+      "field": "address",
+      "before": "北京市平谷区金海湖镇金海湖旅游区",
+      "after": "北京市平谷区金海湖镇上宅村南100米",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a68"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118149",
+      "name": "北京郭守敬纪念馆",
+      "field": "address",
+      "before": "北京市西城区德胜门西大街甲60号汇通祠内",
+      "after": "北京市西城区德胜门西大街甲60号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422996"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118150",
+      "name": "北京红楼文化艺术博物馆",
+      "field": "address",
+      "before": "北京西城区南菜园街12号大观园公园内",
+      "after": "北京市西城区南菜园西街12号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42297a"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118152",
+      "name": "北京正阳门",
+      "field": "address",
+      "before": "北京市前门大街北端",
+      "after": "北京市东城区前门大街北端",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422948"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118154",
+      "name": "中国佛教图书文物馆",
+      "field": "address",
+      "before": "北京市西城区（宣武区）法源寺前街7号",
+      "after": "北京市西城区法源寺前街7号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229a6"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118156",
+      "name": "北京市钟鼓楼文物保管所",
+      "field": "address",
+      "before": "北京市东城区钟楼湾临字9号",
+      "after": "北京市东城区钟楼湾胡同临字9号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42294a"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118159",
+      "name": "中国现代文学馆",
+      "field": "address",
+      "before": "北京市朝阳区芍药居文学馆路45号",
+      "after": "北京市朝阳区文学馆路45号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229e4"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118160",
+      "name": "中国蜜蜂博物馆",
+      "field": "address",
+      "before": "北京市海淀区香山卧佛寺西侧中国农业科学院蜜蜂研究院院内",
+      "after": "北京市海淀区香山植物园卧佛寺西侧中国农业科学院蜜蜂研究所院内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a0e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118161",
+      "name": "慈悲庵",
+      "field": "address",
+      "before": "北京市 西城区太平街19号陶然亭公园内",
+      "after": "北京市西城区太平街19号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f42298e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118162",
+      "name": "冀热察挺进军司令部旧址陈列馆",
+      "field": "address",
+      "before": "北京市门头沟斋堂镇马栏村",
+      "after": "北京市门头沟区斋堂镇马栏村村委会附近",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a2e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118164",
+      "name": "老甲艺术馆",
+      "field": "address",
+      "before": "北京昌平霍营",
+      "after": "北京市昌平区东小口镇龙苑中里23号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a5a"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118166",
+      "name": "保利艺术博物馆",
+      "field": "address",
+      "before": "北京市东城区东直门南大街14号保利大厦9楼(近地铁东四十条站)",
+      "after": "北京市东城区朝阳门北大街1号新保利大厦云楼9层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422938"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118168",
+      "name": "北京王府井古人类文化遗址博物馆",
+      "field": "address",
+      "before": "北京市东城区东长安街1号，东方广场1P3。",
+      "after": "北京市东城区东方广场东方新天地W1P3号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42294e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118171",
+      "name": "北京御生堂中医药博物馆",
+      "field": "address",
+      "before": "北京市昌平区北七家镇王府公寓2-35号",
+      "after": "北京市昌平区北七家镇王府街1号王府公寓2—35",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a52"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118173",
+      "name": "北京市海淀区三山五园文化艺术中心（北京市海淀区博物馆）",
+      "field": "address",
+      "before": "北京市海淀区中关村大街28-1号",
+      "after": "北京市海淀区海淀公园路6号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229fc"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118174",
+      "name": "居庸关长城博物馆",
+      "field": "address",
+      "before": "昌平西北太行山脉军都山地，距北京市区50公里",
+      "after": "北京市昌平区南口镇居庸关长城",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a58"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118176",
+      "name": "北京百年世界老电话博物馆",
+      "field": "address",
+      "before": "北京市西城区德外大街乙10号泰富大厦3A室",
+      "after": "北京市通州区宋庄镇疃里村集体产业就业会所物业3号楼一层108室，201室，301室，401室",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a46"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118177",
+      "name": "中国铁道博物馆正阳门展馆",
+      "field": "address",
+      "before": "北京市东城区前门大街甲2号(正阳门东南角对面)",
+      "after": "前门大街东侧原京奉铁路正阳门东车站旧址（北京市东城区前门大街甲2号）",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68301d01e6f25f414a6ecb8b"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118179",
+      "name": "延庆博物馆",
+      "field": "address",
+      "before": "延庆区妫水北街24号",
+      "after": "北京市延庆区妫水北街24号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a6c"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118188",
+      "name": "香山双清别墅",
+      "field": "address",
+      "before": "北京市海淀区香山买卖街西头香山公园内",
+      "after": "北京市海淀区香山买卖街香山公园内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a04"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118331",
+      "name": "大戚收音机电影机博物馆",
+      "field": "address",
+      "before": "北京市通州区宋庄镇小堡村环岛东500米赛格斯大厦",
+      "after": "北京市通州区宋庄镇小堡环岛东赛格斯大厦",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=61371a04bd15baddfb38121f"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_118338",
+      "name": "北京励志堂科举匾额博物馆",
+      "field": "address",
+      "before": "北京市朝阳区高碑店新文化街内1366号",
+      "after": "北京市朝阳区高碑店乡高碑店村东街1366号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229ba"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_119047",
+      "name": "北京石刻艺术博物馆",
+      "field": "address",
+      "before": "北京海淀五塔寺村24号五塔寺",
+      "after": "北京市海淀区五塔寺村24号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229ee"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_119051",
+      "name": "中央民族大学民族博物馆",
+      "field": "address",
+      "before": "海淀区 中关村南大街27号",
+      "after": "北京市海淀区中关村南大街27号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a18"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_119075",
+      "name": "北京大觉寺与团城管理处（团城演武厅）",
+      "field": "address",
+      "before": "北京市海淀区香山南路红旗村1号",
+      "after": "北京市海淀区香山南路红旗村甲一号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229f0"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_119170",
+      "name": "北京西瓜博物馆",
+      "field": "address",
+      "before": "北京市大兴区庞各庄镇",
+      "after": "北京市大兴区庞各庄镇幸福路1号（庞各庄镇政府院内）",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a50"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_119552",
+      "name": "中国海关博物馆",
+      "field": "address",
+      "before": "北京市长安街东起点路南",
+      "after": "北京市东城区建国门内大街2号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42296e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_119685",
+      "name": "北京考古遗址博物馆",
+      "field": "address",
+      "before": "北京市丰台区郭公庄707号",
+      "after": "北京市丰台区花乡郭公庄世界公园东南",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a1e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_119967",
+      "name": "北京古代建筑博物馆",
+      "field": "address",
+      "before": "东经路21号先农坛内",
+      "after": "北京市西城区先农坛东经路21号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422978"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120218",
+      "name": "中国木偶艺术剧院",
+      "field": "address",
+      "before": "北京市朝阳区安华西里甲一号（北三环安贞桥西）",
+      "after": "北京市朝阳区安华西里甲1号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=683035dae6f25f414a6ecba4"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120341",
+      "name": "中国铁道博物馆（东郊展馆）",
+      "field": "address",
+      "before": "北京市朝阳区酒仙桥北路1号院北侧",
+      "after": "北京市朝阳区南春路4号院",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229e2"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120342",
+      "name": "清华大学艺术博物馆",
+      "field": "address",
+      "before": "北京市海淀区清华园1号 清华大学校内",
+      "after": "北京海淀清华园1号清华大学艺术博物馆",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a00"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120366",
+      "name": "中央美术学院美术馆",
+      "field": "address",
+      "before": "北京市朝阳区花家地南街8号 中央美术学院美术馆",
+      "after": "北京市朝阳区花家地南街8号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229e6"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120369",
+      "name": "北京鲁迅博物馆",
+      "field": "address",
+      "before": "北京市西城区宫门口二条19号",
+      "after": "北京市西城区阜成门内大街宫门口二条19号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422980"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120436",
+      "name": "北京税务博物馆",
+      "field": "address",
+      "before": "北京市朝阳区北四环东路临1号（西坝河太阳宫体育休闲公园北门对面）",
+      "after": "北京市朝阳区北四环东路临1号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229be"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120438",
+      "name": "北京工艺美术博物馆",
+      "field": "address",
+      "before": "朝阳区天辰东路8-10-12号",
+      "after": "北京市朝阳区天辰东路12号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f42293c"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120442",
+      "name": "北京服装学院民族服饰博物馆",
+      "field": "address",
+      "before": "北京市朝阳区樱花东路甲2号北京服装学院综合楼3层",
+      "after": "北京市朝阳区樱花东路甲 2 号北京服装学院综合楼 A 座 3 层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229b4"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120501",
+      "name": "何扬·吴茜现代绘画馆",
+      "field": "address",
+      "before": "北京朝阳区金盏乡长店村1128号",
+      "after": "北京市朝阳区金盏乡长店村123号（原1128号）",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229ca"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120539",
+      "name": "北京金台艺术馆",
+      "field": "address",
+      "before": "北京市朝阳公园1号西门内金台艺术馆",
+      "after": "北京市朝阳区朝阳公园西一号门内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229b6"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_120799",
+      "name": "卢沟桥历史博物馆",
+      "field": "address",
+      "before": "北京市丰台区卢沟桥城南街77号卢沟桥景区",
+      "after": "北京市丰台区卢沟桥城南街77号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a22"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121009",
+      "name": "昌平区博物馆",
+      "field": "address",
+      "before": "北京市昌平区府学路10号昌平区图书馆2层",
+      "after": "北京市昌平区府学路10号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a54"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121010",
+      "name": "中国人民大学博物馆",
+      "field": "address",
+      "before": "北京市海淀区中关村大街59号",
+      "after": "北京市海淀区中关村大街59号中国人民大学校内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a10"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121012",
+      "name": "喇叭沟门满族民俗博物馆",
+      "field": "address",
+      "before": "喇叭沟门乡喇叭沟门村2号（喇叭沟门乡政府对面）",
+      "after": "北京市怀柔区喇叭沟门满族乡喇叭沟门村2号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a4a"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121013",
+      "name": "中国传媒大学传媒博物馆",
+      "field": "address",
+      "before": "北京朝阳区定福庄东街一号",
+      "after": "北京市朝阳区定福庄东街1号 中国传媒大学49号楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229d6"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121014",
+      "name": "北京奥运博物馆",
+      "field": "address",
+      "before": "北京市朝阳区国家体育场南路1号",
+      "after": "北京市朝阳区国家体育场南路一号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229b2"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121015",
+      "name": "北京和苑博物馆",
+      "field": "address",
+      "before": "北京市朝阳区霄云路18号 京润水上花园A10",
+      "after": "北京市朝阳区霄云路18号A10",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f4229cc"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121016",
+      "name": "平谷区博物馆",
+      "field": "address",
+      "before": "北京市平谷区迎宾环岛西部顺平路与洳河大桥相交西北侧",
+      "after": "北京市平谷区顺平路与洳河交叉口平谷区特色文化体育展示中心5层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a64"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121018",
+      "name": "中国华侨历史博物馆",
+      "field": "address",
+      "before": "北京东城区北新桥三条东口",
+      "after": "北京市东城区北新桥三条甲一号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422970"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121019",
+      "name": "中国人民大学家书博物馆",
+      "field": "address",
+      "before": "北京市海淀区中关村大街59号",
+      "after": "北京市海淀区中关村大街59号中国人民大学院内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a12"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121022",
+      "name": "北京市姜杰钢琴手风琴博物馆",
+      "field": "address",
+      "before": "北京市海淀区上地信息路甲28号科实大厦A座二层",
+      "after": "北京市海淀区羊坊店街道茂林居4号楼东侧二层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a4e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121023",
+      "name": "首都粮食博物馆",
+      "field": "address",
+      "before": "北京市东城区永定门外三元街17号大磨坊文化创意园3号楼",
+      "after": "北京市东城区永定门外三元街17号大磨坊文创园区内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=607699e0bd15baf56274b425"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121024",
+      "name": "香山革命纪念馆",
+      "field": "address",
+      "before": "北京市海淀区红枫路1号院",
+      "after": "北京市海淀区红枫路1号院1号楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=60769a44bd15baf56274b427"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121029",
+      "name": "北京东璧堂中医药博物馆",
+      "field": "address",
+      "before": "北京市房山区阎村镇兴阎街11号院",
+      "after": "北京市房山区兴阎街11号院1号楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=60769fa2bd15baf56274b43f"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121032",
+      "name": "石景山区博物馆",
+      "field": "address",
+      "before": "北京市石景山区苹果园南路10号院1号楼，石景山区文化中心4-6层",
+      "after": "北京市石景山区苹果园南路10号院1号楼；石景山区文化中心4-6层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=61371b14bd15baddfb381225"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121033",
+      "name": "颐和园博物馆",
+      "field": "address",
+      "before": "北京市海淀区宫门前街甲23号",
+      "after": "北京市海淀区新建宫门路19号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=613881b8bd15baddfb38126f"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121034",
+      "name": "中国共产党早期北京革命活动纪念馆",
+      "field": "address",
+      "before": "东城区五四大街29号",
+      "after": "北京市东城区五四大街29号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=613881ffbd15baddfb381271"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121035",
+      "name": "北京京华茶叶博物馆",
+      "field": "address",
+      "before": "北京市西城区广安门外马连道14号京华茶叶大世界4层",
+      "after": "北京市西城区马连道14号京华茶业大世界四层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=61c96739bd15baebeddadf57"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121037",
+      "name": "北京航空航天模型博物馆",
+      "field": "address",
+      "before": "北京市延庆区百康路1号院世园公园百果园内",
+      "after": "北京市延庆区延庆镇百康路1号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=62396e1041c99f2593ed6a5d"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121038",
+      "name": "北京法和律师博物馆",
+      "field": "address",
+      "before": "北京市东城区建国门内大街9号北京国际饭店3层北侧",
+      "after": "北京市东城区建国门内大街9号北京国际饭店3层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=6273be01bd15baebeddafa43"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121040",
+      "name": "中国共产党历史展览馆",
+      "field": "address",
+      "before": "朝阳区北辰东路9号",
+      "after": "北京市朝阳区北辰东路9号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=62d7a1edbd15ba56d441d946"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121042",
+      "name": "北京金漆镶嵌艺术博物馆",
+      "field": "address",
+      "before": "北京市朝阳区小红门乡红寺村40号",
+      "after": "北京市朝阳区小红门乡红寺村40号（南院）9幢-10幢",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=62d7a551bd15ba56d441d962"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121044",
+      "name": "北京劲飞京作红木文化博物馆",
+      "field": "address",
+      "before": "昌平区沙河镇七里渠南村9号",
+      "after": "北京市昌平区沙河镇七里渠南村319号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=60769acdbd15baf56274b429"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121045",
+      "name": "中国考古博物馆",
+      "field": "address",
+      "before": "北京市朝阳区国家体育场北路1号院1号楼（南门）",
+      "after": "北京市朝阳区国家体育场北路1号院1号楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=604f2deabd15baf56274b006"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121049",
+      "name": "北京中梦足球博物馆",
+      "field": "address",
+      "before": "北京市朝阳区北京市朝阳区广化大街燕保百湾家园",
+      "after": "北京市朝阳区燕保百湾家园小区6#配套首层、2#架空廊",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=64740f645a98041cb1671b46"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121050",
+      "name": "北京九鼎灶文化博物馆",
+      "field": "address",
+      "before": "北京市顺义区林河南大街9号院24号楼2层",
+      "after": "北京市顺义区林河南大街9号院24号楼2至3层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=6214a148bd15baebeddae2c0"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121051",
+      "name": "北京大运河博物馆",
+      "field": "address",
+      "before": "北京市通州区滨河南路城市绿心森林公园(西南角)",
+      "after": "北京市通州区绿心路1号院5号楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=682fde4fe6f25f414a6ecb68"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121052",
+      "name": "十三陵水库展览馆",
+      "field": "address",
+      "before": "北京市昌平区水库北路十三陵水库公园",
+      "after": "北京市昌平区十三陵水库",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68305314e6f25f414a6ecbd4"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121055",
+      "name": "北京牛栏山二锅头酒文化博物馆",
+      "field": "address",
+      "before": "北京市顺义区昌金路1号牛栏山酒厂产品展销厅东侧",
+      "after": "北京市顺义区鑫牛南路12号楼-1至2层01",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68302c89e6f25f414a6ecb99"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121056",
+      "name": "石景山区石刻博物馆",
+      "field": "address",
+      "before": "北京市石景山区金顶街街道模式口大街80号",
+      "after": "北京市石景山区模式口大街80号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68303145e6f25f414a6ecb9c"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121057",
+      "name": "北京公交馆",
+      "field": "address",
+      "before": "北京市丰台区莲花池西里29号北京公交调度指挥中心西侧",
+      "after": "北京市丰台区莲花池西里29号北京公交调度指挥中心西配楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=6830340ce6f25f414a6ecb9e"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121058",
+      "name": "北京天元中医药博物馆",
+      "field": "address",
+      "before": "北京市朝阳区广渠东路1号2-16幢",
+      "after": "北京市朝阳区广渠路1号2-16幢",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=683034bce6f25f414a6ecba0"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121059",
+      "name": "视障文化博物馆",
+      "field": "address",
+      "before": "北京市西城区太平街甲-6号",
+      "after": "北京市西城区太平街甲6号富力摩根中心B座",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=6830352be6f25f414a6ecba2"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121060",
+      "name": "景泰蓝艺术博物馆",
+      "field": "address",
+      "before": "北京市东城区安乐林路10号",
+      "after": "北京市东城区永外安乐林路10号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68303785e6f25f414a6ecba6"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121061",
+      "name": "北京六必居博物馆",
+      "field": "address",
+      "before": "北京市西城区大栅栏街道粮食店街4号",
+      "after": "北京市西城区粮食店街3号院内六必居博物馆",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68303881e6f25f414a6ecba8"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121063",
+      "name": "中国科学家博物馆",
+      "field": "address",
+      "before": "北京市朝阳区北辰东路三号国家科技传播中心三层",
+      "after": "北京市朝阳区北辰东路3号院",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68304107e6f25f414a6ecbae"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121065",
+      "name": "对外经贸博物馆",
+      "field": "address",
+      "before": "北京市朝阳区小关街道对外经济贸易大学",
+      "after": "北京市朝阳区惠新东街10号逸夫科研楼一层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=683043f2e6f25f414a6ecbb2"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121067",
+      "name": "北京舞蹈学院舞蹈博物馆",
+      "field": "address",
+      "before": "北京市海淀区万寿寺路1号",
+      "after": "北京市海淀区万寿寺路一号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68304506e6f25f414a6ecbb6"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121068",
+      "name": "北京市大兴区天宫院乡情文史馆",
+      "field": "address",
+      "before": "北京市大兴区大兴区庆丰西路1号院18号楼",
+      "after": "北京市大兴区新源大街天宫院社区内一层、二层、三层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=6830459be6f25f414a6ecbb9"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121070",
+      "name": "北京宝翠宫翡翠博物馆",
+      "field": "address",
+      "before": "北京市西城区德胜门东滨河路白孔雀艺术世界",
+      "after": "北京市西城区德胜门东滨河路3号白孔雀艺术世界",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=683046d8e6f25f414a6ecbbd"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121071",
+      "name": "京东方历史展览馆",
+      "field": "address",
+      "before": "北京市朝阳区酒仙桥路甲10号院-1号",
+      "after": "北京市朝阳区酒仙桥路10号，B4一层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68304754e6f25f414a6ecbbf"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121072",
+      "name": "水峪村生态博物馆",
+      "field": "address",
+      "before": "北京市房山区南窖乡水峪村(近108国道)",
+      "after": "北京市房山区南窖乡水峪村",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=683047eee6f25f414a6ecbc1"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121073",
+      "name": "北京神州连环画博物馆",
+      "field": "address",
+      "before": "北京市西城区天桥南大街1号北京天桥艺术大厦A座一层下沉长廊",
+      "after": "北京市西城区天桥南大街1号 北京天桥艺术大厦 A座一层下沉长廊",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=683048b4e6f25f414a6ecbc3"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121074",
+      "name": "北京果脯博物馆",
+      "field": "address",
+      "before": "北京市怀柔区庙城镇郑重庄村631号",
+      "after": "北京市怀柔区庙城镇郑重村北637号正南方向80米",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68304994e6f25f414a6ecbc5"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121076",
+      "name": "北京市大兴区榆垡镇乡情文史馆",
+      "field": "address",
+      "before": "北京市大兴区榆垡镇空港新苑小区11号院",
+      "after": "北京市大兴区榆垡镇党群服务中心",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68304ab7e6f25f414a6ecbc9"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121077",
+      "name": "北京遇见艺术博物馆",
+      "field": "address",
+      "before": "北京市朝阳区798艺术区陶瓷一街E02-1楼遇见博物馆,北京798馆",
+      "after": "北京市朝阳区798艺术区陶瓷一街E02-1楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68304b16e6f25f414a6ecbcb"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121078",
+      "name": "北京神农农耕文化博物馆（中国农耕博物馆）",
+      "field": "address",
+      "before": "北京市门头沟区109国道谷山村风景区西北方向100米",
+      "after": "北京市门头沟区琉璃渠大街2号金隅琉璃文化创意产业园15号楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68304c32e6f25f414a6ecbce"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121079",
+      "name": "清华大学科学博物馆",
+      "field": "address",
+      "before": "北京市海淀区双清路30号清华大学内(凯风文科图书馆南侧)",
+      "after": "北京市海淀区清华大学蒙民伟人文楼B2层",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=68304cafe6f25f414a6ecbd0"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121081",
+      "name": "永定河文化博物馆",
+      "field": "address",
+      "before": "北京市门头沟区增产路永定河文化博物馆",
+      "after": "北京市门头沟区门头沟路8号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a30"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121082",
+      "name": "圆明园展览馆",
+      "field": "address",
+      "before": "北京市海淀区清华西路28号（西洋楼遗址区远瀛观西北侧）",
+      "after": "北京市海淀区清华西路28号长春园西洋楼遗址区内",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a06"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121083",
+      "name": "中国法院博物馆",
+      "field": "address",
+      "before": "北京市东城区东华门街道正义路4号",
+      "after": "北京市东城区正义路4号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc49f080b852d3f422968"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121084",
+      "name": "北京莱恩堡葡萄酒文化博物馆",
+      "field": "address",
+      "before": "北京市房山区京深路北京莱恩堡国际酒庄",
+      "after": "北京市房山区长阳镇稻田第一村长周路西侧北京莱恩堡国际酒庄城堡主楼",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=623969a4bd15baebeddaebb9"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121085",
+      "name": "平西抗日战争纪念馆",
+      "field": "address",
+      "before": "北京市房山区十渡镇十渡村",
+      "after": "北京市房山区十渡平西抗日烈士陵园管理处",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=5c2dc4a0080b852d3f422a38"
+      ]
+    },
+    {
+      "datasetId": "BJ_VB_121086",
+      "name": "中关村村史馆",
+      "field": "address",
+      "before": "北京市海淀区双榆树二街18号",
+      "after": "北京市海淀区双榆树西里18号",
+      "sources": [
+        "https://map.beijing.gov.cn/place?categoryId=bwg&placeId=62396a77bd15baebeddaebbd"
+      ]
+    }
+  ],
+  "licensing": {
+    "osm": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+    "wikidata": "Structured data CC0; https://www.wikidata.org/wiki/Wikidata:Licensing"
+  },
+  "unresolved": "代表点和具体入口仍需核实；运营政策不视为本轮已全面重查。"
+}
