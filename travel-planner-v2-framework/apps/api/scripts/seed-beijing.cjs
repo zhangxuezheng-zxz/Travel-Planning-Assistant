@@ -10,25 +10,34 @@ async function seedBeijing(client) {
   const coordinates = new Map(data.places.map((place) => [place.id, place]));
   await client.query('BEGIN');
   try {
+    const destinationIds = new Map();
     for (const destination of data.destinations) {
-      const inserted = await client.query(
+      const parentId = destination.parentId ? destinationIds.get(destination.parentId) : null;
+      await client.query(
         `INSERT INTO destinations (id,name,level,parent_id,adcode,amap_citycode,time_zone)
          VALUES ($1,$2,$3,$4,$5,$6,$7)
-         ON CONFLICT (id) DO UPDATE SET
-         name=excluded.name,amap_citycode=excluded.amap_citycode,time_zone=excluded.time_zone
-         WHERE destinations.adcode=excluded.adcode AND destinations.level=excluded.level
-         RETURNING id`,
+         ON CONFLICT (adcode) DO NOTHING`,
         [
           destination.id,
           destination.name,
           destination.level,
-          destination.parentId,
+          parentId,
           destination.adcode,
           destination.amapCitycode,
           destination.timeZone,
         ],
       );
-      assert.equal(inserted.rowCount, 1, `Conflicting destination for ${destination.name}`);
+      const {
+        rows: [saved],
+      } = await client.query(
+        'SELECT id,level,parent_id FROM destinations WHERE adcode=$1 FOR NO KEY UPDATE',
+        [destination.adcode],
+      );
+      assert.ok(
+        saved && saved.level === destination.level && saved.parent_id === parentId,
+        `Conflicting destination for ${destination.name}`,
+      );
+      destinationIds.set(destination.id, saved.id);
     }
     for (const place of catalog.places) {
       const point = coordinates.get(place.id);
@@ -49,7 +58,7 @@ async function seedBeijing(client) {
          RETURNING id`,
         [
           place.id,
-          place.cityId,
+          destinationIds.get(place.cityId),
           place.name,
           place.categories,
           place.address,
@@ -79,7 +88,9 @@ async function main() {
   try {
     await client.connect();
     await seedBeijing(client);
-    console.log(`Beijing catalog synced: ${catalog.places.length} attractions.`);
+    console.log(
+      `Catalog synced: ${catalog.places.length} attractions across ${catalog.cities.length} cities.`,
+    );
   } finally {
     await client.end();
   }

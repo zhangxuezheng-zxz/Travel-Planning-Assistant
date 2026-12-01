@@ -20,6 +20,10 @@ const {
   RecommendationsService,
 } = require('../../dist/recommendations/recommendations.service.js');
 const fixture = require('../../../../docs/examples/demo-scenario.json');
+const expanded = require('../../migrations/data/catalog-20261201.json');
+const fixtureCityCode = fixture.destinations[1].adcode;
+const expandedFixtureCity = expanded.places.filter((p) => p.cityAdcode === fixtureCityCode);
+const expectedCityTotal = fixture.places.length + expandedFixtureCity.length;
 
 test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persistence and reconnect ownership', async (t) => {
   const url = new URL(testDatabaseUrl(process.env.TEST_DATABASE_URL));
@@ -66,7 +70,7 @@ test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persiste
             fixture.destinations[1].id,
           ])
         ).rows[0].count,
-        String(fixture.places.length),
+        String(expectedCityTotal),
       );
       assert.deepEqual(
         (
@@ -131,10 +135,11 @@ test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persiste
           pageSize: '1',
         });
         assert.equal(result.items[0].id, fixture.places[2].id);
-        assert.equal(result.total, 3);
+        assert.equal(result.total, expectedCityTotal);
         assert.equal(
           (await places.places({ cityId: fixture.destinations[1].id, category: 'history' })).total,
-          2,
+          fixture.places.filter((p) => p.categories.includes('history')).length +
+            expandedFixtureCity.filter((p) => p.categories.includes('history')).length,
         );
         assert.equal(
           (await places.places({ cityId: fixture.destinations[1].id, keyword: "%' OR 1=1 --" }))
@@ -143,7 +148,7 @@ test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persiste
         );
         const empty = await places.places({ cityId: fixture.destinations[1].id, page: '100' });
         assert.deepEqual(empty.items, []);
-        assert.equal(empty.total, 3);
+        assert.equal(empty.total, expectedCityTotal);
         assert.equal((await places.cityForAdminCode('330106')).adcode, '330100');
         assert.equal((await places.cityForAdminCode('110108')).adcode, '110100');
         assert.equal(await places.cityForAdminCode('999999'), null);

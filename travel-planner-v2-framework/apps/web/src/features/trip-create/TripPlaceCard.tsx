@@ -153,7 +153,7 @@ export default function TripPlaceCard({
             ))}
             {visitInfo && (
               <a href={visitInfo.sourceUrl} target="_blank" rel="noreferrer">
-                核对官方开放时间 ↗
+                查看资料并核对开放时间 ↗
               </a>
             )}
           </section>
@@ -203,9 +203,13 @@ export default function TripPlaceCard({
                 <p>
                   <strong>{ticket.policy}</strong> · {ticket.note}
                 </p>
-                <a href={ticket.url} target="_blank" rel="noreferrer">
-                  官方票务或参观指南 ↗
-                </a>
+                {ticket.url ? (
+                  <a href={ticket.url} target="_blank" rel="noreferrer">
+                    官方票务或参观指南 ↗
+                  </a>
+                ) : (
+                  <p>预约入口待核实，请联系运营方确认。</p>
+                )}
               </>
             ) : (
               <p>请查阅景点官方票务公告。</p>
@@ -291,7 +295,7 @@ export default function TripPlaceCard({
             {visitInfo && (
               <div>
                 <a href={visitInfo.sourceUrl} target="_blank" rel="noreferrer">
-                  开放时间来源 <span aria-hidden="true">↗</span>
+                  景点资料来源 <span aria-hidden="true">↗</span>
                 </a>
                 <small>资料日期：{visitInfo.checkedAt}，以出行日公告为准</small>
               </div>

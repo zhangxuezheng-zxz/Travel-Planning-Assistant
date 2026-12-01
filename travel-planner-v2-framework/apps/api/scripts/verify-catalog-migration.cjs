@@ -121,6 +121,36 @@ async function verify() {
     console.log('PASS: places 统一到 B 后，C 的旧目录表已删除');
     // 升级已有账号时不强制重新引导，升级后新建账号才需要首次偏好设置。
     await runner({ ...options, count: Infinity });
+    const expanded = require('../migrations/data/catalog-20261201.json');
+    const { seedBeijing } = require('./seed-beijing.cjs');
+    const destinationSnapshot = (
+      await testDb.query('SELECT id,adcode,parent_id FROM destinations ORDER BY adcode')
+    ).rows;
+    await seedBeijing(testDb);
+    await seedBeijing(testDb);
+    assert.deepEqual(
+      (await testDb.query('SELECT id,adcode,parent_id FROM destinations ORDER BY adcode')).rows,
+      destinationSnapshot,
+    );
+    const imported = (
+      await testDb.query(
+        `SELECT p.id,p.name,d.adcode FROM places p JOIN destinations d ON d.id=p.city_id
+       WHERE p.id=ANY($1::uuid[]) ORDER BY p.id`,
+        [expanded.places.map((p) => p.id)],
+      )
+    ).rows;
+    assert.deepEqual(
+      imported,
+      expanded.places
+        .map((p) => ({ id: p.id, name: p.name, adcode: p.cityAdcode }))
+        .sort((a, b) => a.id.localeCompare(b.id)),
+    );
+    assert.deepEqual(
+      (await testDb.query('SELECT selected_place_ids,days FROM trip_resources WHERE id=$1', [id]))
+        .rows[0],
+      { selected_place_ids: input.selectedPlaceIds, days: plan.days },
+    );
+    console.log('PASS: 多城市迁移与重复导入保留既有城市ID、景点归属及历史行程');
     assert.ok(
       (await testDb.query('SELECT onboarding_completed_at FROM users WHERE id=$1', [owner])).rows[0]
         .onboarding_completed_at,
