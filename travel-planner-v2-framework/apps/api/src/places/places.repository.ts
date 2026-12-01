@@ -122,6 +122,13 @@ export class PlacesRepository {
     );
     return result.rows[0] ? destination(result.rows[0]) : null;
   }
+  async getCities(ids: string[]): Promise<Destination[]> {
+    const result = await this.db.query<DestinationRow>(
+      "SELECT * FROM destinations WHERE id = ANY($1::uuid[]) AND level = 'city'",
+      [ids],
+    );
+    return result.rows.map(destination);
+  }
   async getPlaces(ids: string[]): Promise<Place[]> {
     const result = await this.db.query<PlaceRow>(
       'SELECT * FROM places WHERE id = ANY($1::uuid[])',

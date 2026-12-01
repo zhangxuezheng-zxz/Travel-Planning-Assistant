@@ -10,6 +10,7 @@ import {
   Query,
   UseGuards,
   Delete,
+  Header,
 } from '@nestjs/common';
 import { AuthGuard } from '../auth/auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
@@ -17,6 +18,7 @@ import type { AuthenticatedUser } from '../auth/auth.types';
 import { JsonBodyPipe, rejectUnknownFields } from '../common/json-body.pipe';
 import { TripsService } from './trips.service';
 import { TripStateService } from './trip-state.service';
+import { TripChatContextService } from './trip-chat-context.service';
 import {
   createInput,
   patchInput,
@@ -32,6 +34,7 @@ export class TripsController {
   constructor(
     private readonly trips: TripsService,
     private readonly state: TripStateService,
+    private readonly chatContext: TripChatContextService,
   ) {}
   @Get(':id/state')
   getState(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
@@ -70,6 +73,14 @@ export class TripsController {
   ) {
     const p = pagination(page, size);
     return this.trips.list(user.userId, p.page, p.pageSize);
+  }
+  // 固定路径必须注册在 :id 之前，避免被当作行程 UUID。
+  @Get('chat-context')
+  @Header('Cache-Control', 'private, no-store')
+  contextForChat(@CurrentUser() user: AuthenticatedUser, @Query() query: Record<string, unknown>) {
+    rejectUnknownFields(query, ['page', 'pageSize']);
+    const p = pagination(query.page, query.pageSize);
+    return this.chatContext.list(user.userId, p.page, p.pageSize);
   }
   @Get(':id')
   get(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {

@@ -245,6 +245,48 @@ test(
       },
     );
     await t.test(
+      'chat context reads owned trips with scenic names and activities without writing',
+      async () => {
+        const before = await fresh();
+        const response = await request('/trips/chat-context', undefined, token, 'GET');
+        assert.equal(response.status, 200);
+        assert.equal(response.body.total, 1);
+        const context = response.body.items[0];
+        assert.equal(context.id, trip.id);
+        assert.equal(context.city.id, city);
+        assert.equal(typeof context.city.name, 'string');
+        assert.equal(context.startDate, trip.planningInput.startDate);
+        const place = (
+          await pool.query('SELECT name,address FROM places WHERE id=$1', [places[0].id])
+        ).rows[0];
+        assert.equal(context.selectedPlaces[0].name, place.name);
+        assert.equal(context.selectedPlaces[0].address, place.address);
+        assert.equal(context.days[0].items[0].place.name, place.name);
+        assert.equal(context.days[0].items[0].startTime, trip.days[0].items[0].startTime);
+        assert.deepEqual(context.activities, trip.activities);
+        assert.equal(context.ownerId, undefined);
+        const otherContext = await request(
+          '/trips/chat-context',
+          undefined,
+          other.accessToken,
+          'GET',
+        );
+        assert.equal(otherContext.status, 200);
+        assert.deepEqual(otherContext.body.items, []);
+        assert.equal(otherContext.body.total, 0);
+        assert.equal(
+          (await request('/trips/chat-context', undefined, undefined, 'GET')).status,
+          401,
+        );
+        assert.equal(
+          (await request('/trips/chat-context?ownerId=' + other.user.id, undefined, token, 'GET'))
+            .status,
+          400,
+        );
+        assert.deepEqual(await fresh(), before);
+      },
+    );
+    await t.test(
       'edit persists notes and dates, while overlaps, invented coordinates and other cities fail atomically',
       async () => {
         const initialResolves = resolves;

@@ -12,12 +12,16 @@ import { TripsController } from './trips.controller';
 import { TripsService } from './trips.service';
 import { TripActivitiesService } from './trip-activities.service';
 import { TripAdditionsController } from './trip-additions.controller';
+import { PlacesRepository } from '../places/places.repository';
+import { TripChatContextService } from './trip-chat-context.service';
 
 @Module({
   imports: [AuthModule, DatabaseModule, FootprintsModule],
   controllers: [TripsController, TripAdditionsController],
   providers: [
     TripsService,
+    TripChatContextService,
+    PlacesRepository,
     TripActivitiesService,
     TripStateService,
     ProposalsRepository,
