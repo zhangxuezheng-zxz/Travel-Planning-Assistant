@@ -103,6 +103,7 @@ export default function TripTools({
   const shareField = useRef<HTMLTextAreaElement>(null);
   const [active, setActive] = useState<ToolId | null>(null);
   const [feedback, setFeedback] = useState('');
+  const [guideQuery, setGuideQuery] = useState('');
   function closePanel() {
     if (active) buttons.current.get(active)?.focus();
     setActive(null);
@@ -242,25 +243,42 @@ export default function TripTools({
           )}
           {active === 'guide' && (
             <div className="trip-tools-form">
-              <a
-                className="trip-tool-link"
-                href={guideUrl(`${cityName ?? '国内'}旅行攻略`)}
-                target="_blank"
-                rel="noreferrer"
+              <form
+                className="trip-guide-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const keyword = guideQuery.trim();
+                  if (!keyword) return;
+                  window.open(guideUrl(keyword), '_blank', 'noopener,noreferrer');
+                }}
               >
-                {cityName ? `${cityName}旅行攻略` : '旅行攻略'} <span aria-hidden="true">↗</span>
-              </a>
-              {guidePlace && (
-                <a
-                  className="trip-tool-link"
-                  href={guideUrl(`${guidePlace}游玩攻略`)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {guidePlace}游玩攻略 <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              <p className="trip-tool-note">在小红书打开搜索结果。</p>
+                <label>
+                  想搜什么攻略？
+                  <input
+                    type="search"
+                    value={guideQuery}
+                    maxLength={60}
+                    placeholder="例如：故宫游玩攻略"
+                    onChange={(event) => setGuideQuery(event.target.value)}
+                  />
+                </label>
+                <button type="submit" className="workspace-primary" disabled={!guideQuery.trim()}>
+                  去小红书搜索
+                </button>
+              </form>
+              <div className="trip-guide-shortcuts">
+                {cityName && (
+                  <button type="button" onClick={() => setGuideQuery(`${cityName}旅行攻略`)}>
+                    {cityName}旅行攻略
+                  </button>
+                )}
+                {guidePlace && (
+                  <button type="button" onClick={() => setGuideQuery(`${guidePlace}游玩攻略`)}>
+                    {guidePlace}游玩攻略
+                  </button>
+                )}
+              </div>
+              <p className="trip-tool-note">将打开小红书搜索结果页。</p>
             </div>
           )}
           {active === 'share' && (

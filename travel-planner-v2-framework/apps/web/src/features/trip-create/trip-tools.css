@@ -328,3 +328,40 @@
   justify-self: start;
   margin-top: 4px;
 }
+
+.trip-guide-form {
+  display: grid;
+  gap: 8px;
+}
+
+.trip-guide-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.trip-guide-form input {
+  padding: 8px 10px;
+  border: 1px solid var(--trip-line);
+  border-radius: 8px;
+  background: var(--trip-surface);
+  color: var(--trip-ink);
+  font: inherit;
+}
+
+.trip-guide-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.trip-guide-shortcuts button {
+  padding: 5px 10px;
+  border: 1px solid var(--trip-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--trip-action);
+  font-size: 12px;
+  cursor: pointer;
+}
