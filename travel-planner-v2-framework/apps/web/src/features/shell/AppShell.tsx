@@ -103,37 +103,39 @@ export default function AppShell({
   }
   return (
     <div className="app-shell">
-      <Suspense fallback={<PageFallback />}>
-        {tab === 'trips' && (
-          <TripWorkspace
-            key={user.id}
-            user={user}
-            getAccessToken={getAccessToken}
-            onSaved={(trip) => saved(`已保存行程「${trip.title}」`)}
-            onDraftSaved={() => saved('行程草稿已保存')}
-            embedded
-            entry={entry}
-            onNavigate={onNavigate}
-            onOpenProfile={() => setTab('profile')}
-            onSignOut={onSignOut}
-          />
-        )}
+      <div className="app-main">
+        <Suspense fallback={<PageFallback />}>
+          {tab === 'trips' && (
+            <TripWorkspace
+              key={user.id}
+              user={user}
+              getAccessToken={getAccessToken}
+              onSaved={(trip) => saved(`已保存行程「${trip.title}」`)}
+              onDraftSaved={() => saved('行程草稿已保存')}
+              embedded
+              entry={entry}
+              onNavigate={onNavigate}
+              onOpenProfile={() => setTab('profile')}
+              onSignOut={onSignOut}
+            />
+          )}
 
-        {tab === 'profile' && (
-          <ProfilePage
-            user={user}
-            client={client}
-            onSignOut={onSignOut}
-            onUpdated={onUserUpdated}
-          />
-        )}
+          {tab === 'profile' && (
+            <ProfilePage
+              user={user}
+              client={client}
+              onSignOut={onSignOut}
+              onUpdated={onUserUpdated}
+            />
+          )}
 
-        {tab === 'home' && <HomePage client={client} />}
+          {tab === 'home' && <HomePage client={client} />}
 
-        {tab === 'footprints' && (
-          <FootprintPage client={client} user={user} onProfile={() => setTab('profile')} />
-        )}
-      </Suspense>
+          {tab === 'footprints' && (
+            <FootprintPage client={client} user={user} onProfile={() => setTab('profile')} />
+          )}
+        </Suspense>
+      </div>
 
       {message && (
         <div role="status" className="trip-save-notification">

@@ -1,19 +1,19 @@
-/*
- * 外壳样式：来自 origin/liuyan 分支 V1 的 style.css（1240 行）的类规则部分。
+﻿/*
+ * 澶栧３鏍峰紡锛氭潵鑷?origin/liuyan 鍒嗘敮 V1 鐨?style.css锛?240 琛岋級鐨勭被瑙勫垯閮ㄥ垎銆?
  *
- * 只做了三件事，其余规则原样保留：
- * 1. 删掉 Google Fonts 的 @import（外部依赖，国内可能拉不到，改用系统字体）；
- * 2. 把 :root 的 CSS 变量收进 .app-shell，避免影响登录页；
- * 3. 删掉 * / html / body / button 这些全局选择器，改成 .app-shell 作用域。
+ * 鍙仛浜嗕笁浠朵簨锛屽叾浣欒鍒欏師鏍蜂繚鐣欙細
+ * 1. 鍒犳帀 Google Fonts 鐨?@import锛堝閮ㄤ緷璧栵紝鍥藉唴鍙兘鎷変笉鍒帮紝鏀圭敤绯荤粺瀛椾綋锛夛紱
+ * 2. 鎶?:root 鐨?CSS 鍙橀噺鏀惰繘 .app-shell锛岄伩鍏嶅奖鍝嶇櫥褰曢〉锛?
+ * 3. 鍒犳帀 * / html / body / button 杩欎簺鍏ㄥ眬閫夋嫨鍣紝鏀规垚 .app-shell 浣滅敤鍩熴€?
  *
- * 已知的类名重叠（接下一步时要注意）：
- * - `.eyebrow`：V1 与 `src/style.css` 都定义；登录页不用它，外壳页用它，当前无害。
- * - `.footprint-map`：**冲突已消除**。V1 的足迹地图组件实际用的是 `.atlas-*` 一族，
- *   原来的 `.footprint-map` / `.footprint-map-art` 两条规则在 V1 里没有任何组件引用，
- *   属于历史遗留死代码，已删除。D 的 `features/footprints/footprint-map.css` 现在独占
- *   `footprint-map*` 命名空间。
- *   如果将来要复用 V1 的足迹地图，请改用 `.atlas-*` 命名，**不要**再引入 `.footprint-map`。
- *   该约束由 `apps/web/tests/css-scope.test.mjs` 守护。
+ * 宸茬煡鐨勭被鍚嶉噸鍙狅紙鎺ヤ笅涓€姝ユ椂瑕佹敞鎰忥級锛?
+ * - `.eyebrow`锛歏1 涓?`src/style.css` 閮藉畾涔夛紱鐧诲綍椤典笉鐢ㄥ畠锛屽澹抽〉鐢ㄥ畠锛屽綋鍓嶆棤瀹炽€?
+ * - `.footprint-map`锛?*鍐茬獊宸叉秷闄?*銆俈1 鐨勮冻杩瑰湴鍥剧粍浠跺疄闄呯敤鐨勬槸 `.atlas-*` 涓€鏃忥紝
+ *   鍘熸潵鐨?`.footprint-map` / `.footprint-map-art` 涓ゆ潯瑙勫垯鍦?V1 閲屾病鏈変换浣曠粍浠跺紩鐢紝
+ *   灞炰簬鍘嗗彶閬楃暀姝讳唬鐮侊紝宸插垹闄ゃ€侱 鐨?`features/footprints/footprint-map.css` 鐜板湪鐙崰
+ *   `footprint-map*` 鍛藉悕绌洪棿銆?
+ *   濡傛灉灏嗘潵瑕佸鐢?V1 鐨勮冻杩瑰湴鍥撅紝璇锋敼鐢?`.atlas-*` 鍛藉悕锛?*涓嶈**鍐嶅紩鍏?`.footprint-map`銆?
+ *   璇ョ害鏉熺敱 `apps/web/tests/css-scope.test.mjs` 瀹堟姢銆?
  */
 
 .app-shell {
@@ -853,8 +853,8 @@
 
 @media (min-width: 600px) {
   .app-shell {
-    /* 桌面留白：V1 原本用 body { padding: 24px 0 } 实现手机框悬浮效果，
-       但 body 是全局的，会把登录页一起改掉，所以改成作用在 .app-shell 的 margin 上。 */
+    /* 妗岄潰鐣欑櫧锛歏1 鍘熸湰鐢?body { padding: 24px 0 } 瀹炵幇鎵嬫満妗嗘偓娴晥鏋滐紝
+       浣?body 鏄叏灞€鐨勶紝浼氭妸鐧诲綍椤典竴璧锋敼鎺夛紝鎵€浠ユ敼鎴愪綔鐢ㄥ湪 .app-shell 鐨?margin 涓娿€?*/
     min-height: calc(100vh - 48px);
     margin: 24px auto;
     border: 1px solid #e1e9df;
@@ -1062,7 +1062,7 @@
   }
 }
 
-/* 行程列表 */
+/* 琛岀▼鍒楄〃 */
 .trip-list {
   margin-top: 28px;
 }
@@ -1160,7 +1160,7 @@
   cursor: pointer;
 }
 
-/* 行程详情 */
+/* 琛岀▼璇︽儏 */
 .trip-detail {
   padding-bottom: 30px;
 }
@@ -1220,7 +1220,7 @@
   font-size: 12px;
 }
 
-/* 详情页的地图和抽屉共用导航上方的全部空间。 */
+/* 璇︽儏椤电殑鍦板浘鍜屾娊灞夊叡鐢ㄥ鑸笂鏂圭殑鍏ㄩ儴绌洪棿銆?*/
 .app-shell:has(.trip-detail) {
   --trip-bottom-height: calc(68px + max(8px, env(safe-area-inset-bottom)));
   height: 100dvh;
@@ -1373,9 +1373,112 @@
   z-index: 1;
 }
 
-/* 足迹页需要更大的地图：桌面端把手机框放宽成平板框，移动端保持全宽。 */
-@media (min-width: 700px) {
-  .app-shell:has(.memory-atlas) {
-    max-width: min(860px, 94vw);
+/* 鎵嬫満鐢诲箙锛氬浐瀹?390脳844 鐨勮璁℃锛屾闈㈠眳涓睍绀猴紝绉诲姩绔摵婊°€?*/
+.app-shell {
+  --app-width: 390px;
+  --app-height: 844px;
+  --app-frame-top: max(0px, calc((100dvh - var(--app-height)) / 2));
+  display: flex;
+  flex-direction: column;
+  width: min(100vw, var(--app-width));
+  height: min(100dvh, var(--app-height));
+  max-width: var(--app-width);
+  min-height: 0;
+  margin: var(--app-frame-top) auto;
+  padding-bottom: 0;
+  overflow: hidden;
+  border: 1px solid #e1e9df;
+  border-radius: 26px;
+  box-shadow: 0 0 50px #304c3510;
+}
+
+.app-main {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.app-shell > .bottom-nav {
+  position: static;
+  flex: 0 0 76px;
+  width: 100%;
+  max-width: none;
+  height: 76px;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  border-radius: 0 0 26px 26px;
+}
+
+.app-shell:has(.trip-detail) {
+  height: min(100dvh, var(--app-height));
+}
+
+.app-shell:has(.trip-detail) > .bottom-nav {
+  position: static;
+  height: 76px;
+  inset: auto;
+  width: 100%;
+}
+
+.app-main > .memory-atlas {
+  height: 100%;
+  min-height: 0;
+}
+
+/* 棣栭〉 AI 瀵硅瘽鍥哄畾鍦ㄦ渶涓嬬锛岄殢鍩庡競鎼滅储涓€璧峰父椹汇€?*/
+.explore-home {
+  padding-bottom: min(54dvh, 430px);
+}
+
+.explore-chat {
+  position: fixed;
+  z-index: 9;
+  right: auto;
+  bottom: calc(var(--app-frame-top) + 76px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(100vw, var(--app-width));
+  max-height: 46dvh;
+  margin: 0;
+  padding: 10px var(--page-gutter) calc(8px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-top: 1px solid var(--color-border, #dee2dc);
+  border-radius: 16px 16px 0 0;
+  background: var(--color-background, #f7f7f3);
+  box-shadow: 0 -8px 24px #00000012;
+  transform: translateX(-50%);
+}
+
+.explore-chat .chat-panel {
+  margin-top: 0;
+}
+
+.explore-chat .chat-messages {
+  max-height: 18dvh;
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    --app-frame-top: 0px;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .app-shell > .bottom-nav {
+    border-radius: 0;
+  }
+
+  .explore-chat {
+    width: 100vw;
+    border-radius: 16px 16px 0 0;
   }
 }
