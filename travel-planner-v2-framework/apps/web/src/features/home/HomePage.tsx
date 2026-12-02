@@ -28,7 +28,8 @@ export default function HomePage({ client }: HomePageProps) {
     [selected, select] = useState<string | null>(null);
   const attempt = useRef(0);
   const [manual, setManual] = useState(false);
-  const [picker, setPicker] = useState(false);
+  // 默认先展示城市搜索：定位可能被拒绝、超时或没有配置逆地理 Key，不能让它挡住选择城市。
+  const [picker, setPicker] = useState(true);
   async function chooseCity(id: string) {
     const dest = cities.find((c) => c.id === id);
     if (!dest) return;
