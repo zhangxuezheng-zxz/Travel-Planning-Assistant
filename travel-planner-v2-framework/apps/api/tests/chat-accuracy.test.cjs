@@ -178,7 +178,7 @@ test('enforce：第一次编造票价，重试一次拿到干净回答', async (
   const retry = calls[1].messages;
   assert.equal(retry[retry.length - 2].role, 'assistant');
   assert.match(retry[retry.length - 1].content, /上一条回答不符合要求/);
-  assert.match(retry[retry.length - 1].content, /不要给出票价/);
+  assert.match(retry[retry.length - 1].content, /不要编造具体票价/);
 });
 
 test('enforce：重试后仍不合格就拒绝，不把编造内容返回给用户', async () => {
