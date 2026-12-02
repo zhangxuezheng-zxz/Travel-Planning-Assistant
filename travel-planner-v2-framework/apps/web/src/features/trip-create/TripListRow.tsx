@@ -82,19 +82,29 @@ export default function TripListRow({
     .filter(Boolean)
     .join(' · ');
   const draft = trip.status === 'draft';
+  const pending = trip.packingPendingCount ?? 0;
   return (
     <article className="journey-row">
       <button
         className="journey-body"
         disabled={disabled}
-        aria-label={`${draft ? '继续填写' : '查看行程'}${title}`}
+        aria-label={`${draft ? '继续填写' : '查看行程'}${title}${pending > 0 ? `，还有${pending}件行李未装好` : ''}`}
         onClick={draft ? onEdit : onView}
       >
         <span className="journey-title">
           {title}
+          {pending > 0 && (
+            <span
+              className="journey-packing-dot"
+              role="img"
+              aria-label={`${pending}件行李未装好`}
+              title={`还有${pending}件行李未装好`}
+            />
+          )}
           {draft && <small>草稿</small>}
         </span>
         <span className="journey-meta">{metadata}</span>
+        {pending > 0 && <span className="journey-packing-note">还有 {pending} 件行李未装好</span>}
         {preview && <span className="journey-preview">{preview}</span>}
       </button>
       <div

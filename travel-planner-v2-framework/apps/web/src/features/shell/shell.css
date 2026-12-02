@@ -1358,3 +1358,17 @@
 .app-shell .me-group:last-child > .me-row:last-child {
   border-bottom: 0;
 }
+.nav-icon {
+  position: relative;
+}
+.nav-packing-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cc4842;
+  box-shadow: 0 0 0 2px #fffdf8;
+  z-index: 1;
+}

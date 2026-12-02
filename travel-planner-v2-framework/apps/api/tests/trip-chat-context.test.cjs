@@ -9,6 +9,7 @@ const { TripStateService } = require('../dist/trips/trip-state.service');
 const { TripChatContextService } = require('../dist/trips/trip-chat-context.service');
 const { TripRepository } = require('../dist/trips/trip.repository');
 const { PlacesRepository } = require('../dist/places/places.repository');
+const { DatabaseService } = require('../dist/database/database.service');
 const { AuthGuard } = require('../dist/auth/auth.guard');
 const { AuthService } = require('../dist/auth/auth.service');
 const { ApiExceptionFilter } = require('../dist/common/api-exception.filter');
@@ -99,6 +100,7 @@ test('对话行程接口：真实 HTTP 路由、鉴权、用户隔离、分页�
       { provide: TripsService, useValue: {} },
       { provide: TripStateService, useValue: {} },
       { provide: TripRepository, useValue: repository },
+      { provide: DatabaseService, useValue: { query: async () => ({ rows: [] }) } },
       {
         provide: PlacesRepository,
         useValue: {
@@ -199,6 +201,7 @@ test('草稿、缺失景点与跨城市目录记录仍可读取，不虚构名�
         { id: placeId, cityId: 'other-city', name: '不应引用', address: '不应引用' },
       ],
     },
+    { query: async () => ({ rows: [] }) },
   );
   const result = await service.list('alice', 1, 20);
   assert.equal(result.items[0].city.name, null);

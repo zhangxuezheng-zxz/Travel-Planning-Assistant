@@ -1,0 +1,230 @@
+.trip-packing-panel {
+  padding: 18px;
+  color: #253c31;
+  line-height: 1.65;
+}
+.packing-heading {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.packing-heading h3,
+.packing-saved h3 {
+  margin: 0;
+  font-size: 18px;
+}
+.packing-heading p {
+  margin: 5px 0 14px;
+  font-size: 13px;
+  color: #6d7b70;
+}
+.packing-heading button,
+.packing-select-actions button,
+.packing-saved button,
+.packing-error button {
+  border: 1px solid #d7dfd4;
+  background: #fff;
+  color: #46604d;
+  border-radius: 6px;
+  padding: 5px 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.packing-weather {
+  padding: 12px 14px;
+  border: 1px solid #dce3d5;
+  border-radius: 9px;
+  background: #f4f7ef;
+  font-size: 12px;
+  margin: 10px 0 16px;
+}
+.packing-weather p {
+  margin: 5px 0;
+}
+.packing-weather small {
+  color: #71806a;
+}
+.packing-select-actions {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+.packing-suggestion-group {
+  margin: 18px 0;
+}
+.packing-suggestion-group h4 {
+  font-size: 13px;
+  color: #627263;
+  border-bottom: 1px solid #e2e8df;
+  padding-bottom: 7px;
+  margin: 0 0 6px;
+}
+.packing-suggestion {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+.packing-suggestion input {
+  margin-top: 6px;
+  accent-color: #286347;
+  flex-shrink: 0;
+}
+.packing-suggestion span {
+  min-width: 0;
+  flex: 1;
+}
+.packing-suggestion strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.packing-suggestion small {
+  display: block;
+  font-size: 12px;
+  color: #7b847b;
+  line-height: 1.6;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.packing-suggestion em {
+  font-size: 11px;
+  font-style: normal;
+  color: #698264;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+.packing-suggestion.is-added {
+  cursor: default;
+}
+.packing-add-selected {
+  width: 100%;
+  padding: 10px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+}
+.packing-saved {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #dce3d7;
+}
+.packing-saved h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.packing-saved h3 span {
+  font-size: 12px;
+  font-weight: 400;
+  color: #788474;
+}
+.packing-saved progress {
+  width: 100%;
+  height: 5px;
+  accent-color: #38764b;
+  margin: 12px 0;
+}
+.packing-saved ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 15px;
+}
+.packing-saved li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf0e9;
+  font-size: 14px;
+}
+.packing-saved li label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.packing-saved input[type='checkbox'] {
+  accent-color: #286347;
+  flex-shrink: 0;
+}
+.packing-saved li.is-packed span {
+  text-decoration: line-through;
+  color: #8b9689;
+}
+.packing-saved li button {
+  border: 0;
+  background: transparent;
+  color: #8a7b6a;
+}
+.packing-error {
+  padding: 10px;
+  color: #914b34;
+  background: #fff3ec;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.packing-error button {
+  display: block;
+  margin-top: 6px;
+}
+.packing-feedback {
+  font-size: 13px;
+  color: #386746;
+  margin: 14px 0 0;
+}
+.trip-packing-panel button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.packing-reminder {
+  margin: 0 0 22px;
+  padding: 15px;
+  border: 1px solid #dce3d5;
+  border-radius: 10px;
+  background: #f5f7f1;
+  font-size: 13px;
+}
+.packing-reminder h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.packing-reminder p {
+  margin: 6px 0;
+}
+.packing-reminder small {
+  display: block;
+  color: #6b7969;
+  line-height: 1.7;
+}
+.packing-reminder-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.packing-reminder input[type='checkbox'] {
+  accent-color: #286347;
+}
+.packing-reminder-time {
+  display: grid;
+  gap: 6px;
+}
+.packing-reminder-time input {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px;
+  border: 1px solid #d7dfd4;
+  border-radius: 6px;
+  background: white;
+  color: inherit;
+}
+.packing-reminder .packing-select-actions {
+  flex-wrap: wrap;
+}

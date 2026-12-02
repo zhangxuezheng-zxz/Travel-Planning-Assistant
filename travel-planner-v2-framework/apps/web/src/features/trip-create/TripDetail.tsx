@@ -7,7 +7,15 @@ import {
   type FormEvent,
   type RefObject,
 } from 'react';
-import type { BPlaces, Destination, Place, ScheduleDay, Trip, TripActivity } from '@travel/shared';
+import type {
+  BPlaces,
+  Destination,
+  Place,
+  ScheduleDay,
+  Trip,
+  TripActivity,
+  TripStayList,
+} from '@travel/shared';
 import TripAddDialog from './TripAddDialog';
 import { getBeijingVisitInfo } from '../../data/beijing';
 import { movePlace, reorderPlace, type LocalDay } from '../../data/planner';
@@ -16,12 +24,14 @@ import TripCover from './TripCover';
 import TripDayTimeline from './TripDayTimeline';
 import TripMap, { type TripPin } from './TripMap';
 import TripPlaceCard from './TripPlaceCard';
-import TripTools, { type StayMapLocation } from './TripTools';
+import TripTools from './TripTools';
+import TripStayPanel from './TripStayPanel';
+import { stayForNight } from './trip-stays';
 import RouteDisclosure from './RouteDisclosure';
 import TripPreparation from './TripPreparation';
 import { bookingLabels, type BookingStatus } from './trip-booking';
 import { scheduleMinutes } from './trip-day';
-import { packingSuggestions, type ReminderTrip } from './trip-reminders';
+import TripPackingPanel from './TripPackingPanel';
 import { sheetHeightsFor, snapSheet, type SheetState } from './trip-sheet';
 import type { TripDraftApi } from './trip-draft-client';
 import { tripErrorMessage } from './trip-errors';
@@ -116,7 +126,26 @@ function TripSchedule({
     [saveState, trip.id],
   );
   const [progressError, setProgressError] = useState('');
-  const [stayLocation, setStayLocation] = useState<StayMapLocation | null>(null);
+  const [stayList, setStayList] = useState<TripStayList>({ items: [], revision: 0 });
+  const [stayLoadError, setStayLoadError] = useState('');
+  const [stayReload, setStayReload] = useState(0);
+  useEffect(() => {
+    let active = true;
+    api
+      .listStays(trip.id)
+      .then((value) => {
+        if (active) {
+          setStayList(value);
+          setStayLoadError('');
+        }
+      })
+      .catch(() => {
+        if (active) setStayLoadError('住宿读取失败，请重新读取后再保存。');
+      });
+    return () => {
+      active = false;
+    };
+  }, [api, trip.id, stayReload]);
   const [visited, setVisited] = useState<Set<string>>(() => new Set());
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedLeg, setSelectedLeg] = useState<string | null>(null);
@@ -361,20 +390,18 @@ function TripSchedule({
   const mapPins = useMemo(
     () => [
       ...pins,
-      ...(stayLocation
-        ? [
-            {
-              id: 'trip-stay',
-              number: 0,
-              label: `住宿 · ${stayLocation.name}`,
-              position: [stayLocation.longitude, stayLocation.latitude] as [number, number],
-              color: '#574f83',
-              kind: 'stay' as const,
-            },
-          ]
-        : []),
+      ...stayList.items
+        .filter((stay) => stay.location && (!date || stayForNight(stay, date)))
+        .map((stay) => ({
+          id: `trip-stay:${stay.id}`,
+          number: 0,
+          label: `住宿 · ${stay.name}`,
+          position: [stay.location!.longitude, stay.location!.latitude] as [number, number],
+          color: '#574f83',
+          kind: 'stay' as const,
+        })),
     ],
-    [pins, stayLocation],
+    [pins, stayList, date],
   );
   const lines = useMemo(
     () =>
@@ -418,7 +445,7 @@ function TripSchedule({
     });
   }
   const focusStop = useCallback((id: string, trigger?: HTMLButtonElement) => {
-    if (id !== 'trip-stay' && trigger) stopTrigger.current = trigger;
+    if (!id.startsWith('trip-stay:') && trigger) stopTrigger.current = trigger;
     setSelected(id);
     setSelectedLeg(null);
   }, []);
@@ -450,7 +477,14 @@ function TripSchedule({
   const activeStopIndex = visibleStops.findIndex(({ place }) => place.id === selected);
   const activeStop = visibleStops[activeStopIndex];
   const activePlace = activeStop?.place;
-  const activeStay = selected === 'trip-stay' ? stayLocation : null;
+  const activeStay =
+    stayList.items.find((stay) => `trip-stay:${stay.id}` === selected)?.location ?? null;
+  function locateStay(id: string) {
+    showDay(null);
+    setSelected(`trip-stay:${id}`);
+    setSelectedLeg(null);
+    setSheetState('collapsed');
+  }
   const activeActivity = activeStop?.activity;
   const activityTravelWarnings = activeActivity
     ? visibleLegs.flatMap((leg) => {
@@ -947,6 +981,25 @@ function TripSchedule({
                     </time>
                   </button>
                 </h3>
+                {stayList.items
+                  .filter((stay) => stayForNight(stay, day.date))
+                  .map((stay) => (
+                    <div className="trip-day-stay" key={stay.id}>
+                      {stay.location ? (
+                        <button type="button" onClick={() => locateStay(stay.id)}>
+                          第 {day.number} 天晚住 · {stay.name} ↗
+                        </button>
+                      ) : (
+                        <span>
+                          第 {day.number} 天晚住 · {stay.name}
+                        </span>
+                      )}
+                      <small>
+                        {stay.address || '未填写地址'}
+                        {!stay.location && ' · 尚未定位'}
+                      </small>
+                    </div>
+                  ))}
                 {savedDay?.items.length ? (
                   <form
                     className="trip-day-start"
@@ -1454,24 +1507,20 @@ function TripSchedule({
           }
           transportMode={transportMode}
           onSelectLeg={focusLeg}
-          onStayLocationChange={setStayLocation}
-          onLocateStay={() => {
-            setSelected('trip-stay');
-            setSelectedLeg(null);
-            setSheetState('collapsed');
-          }}
-          searchActivityLocations={api.searchActivityLocations}
-          suggestedPacking={packingSuggestions({
-            id: trip.id,
-            destination: cityName ?? '',
-            startDate: trip.planningInput.startDate ?? '',
-            endDate: trip.planningInput.endDate ?? '',
-            themes: trip.planningInput.themes,
-            transport: trip.planningInput.transportMode,
-          } as ReminderTrip)}
+          stays={stayList.items}
+          stayPanel={
+            <TripStayPanel
+              trip={trip}
+              api={api}
+              value={stayList}
+              onChange={setStayList}
+              onLocate={locateStay}
+              loadError={stayLoadError}
+              onReload={() => setStayReload((value) => value + 1)}
+            />
+          }
+          packingPanel={<TripPackingPanel trip={trip} api={api} />}
           modePicker={modePicker}
-          getState={loadToolState}
-          saveState={saveToolState}
           preparation={
             <TripPreparation
               key={trip.id}

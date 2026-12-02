@@ -41,6 +41,7 @@
       "days": [
         {
           "date": "2026-12-01",
+          "stays": [],
           "items": [
             {
               "placeId": "11000000-0000-4000-8001-000000000001",
@@ -61,6 +62,7 @@
         }
       ],
       "activities": [],
+      "stays": [],
       "updatedAt": "2026-12-01T00:00:00.000Z"
     }
   ],
@@ -72,6 +74,7 @@
 
 - `selectedPlaces` 包含已选景点；`days[].items` 是已保存的每日安排，按 `position` 升序，保留开始时间、游玩分钟数及上一段交通分钟数。日期为 `YYYY-MM-DD`，当地时间为 `HH:mm`。`travelTimeSource=estimate` 表示估算，不能向用户描述为实时交通。
 - `activities` 返回用户添加的高德地点活动，结构沿用 `TripActivity`，含标题、备注、日期、开始时间、时长、地点名称、地址和 GCJ-02 坐标；活动独立于景点安排，导入时需一起读取。
+- `stays` 为行程的全部住宿记录，含名称、地址、入住与退房日期和服务端核验的位置（未定位时 `location=null`）；`days[].stays` 为该日夜晚住宿，入住日包含、退房日不包含。旧住宿可能没有日期，不会自行推断夜晚。详见 [住宿管理](trip-stays.md)。
 - `status=draft` 表示草稿，日期可能为 `null`、`days` 可能为空；不能自行声称已有完整排程。
 - 景点资料从数据库批量读取。记录已缺失或不属于行程城市时，保留 ID 和已保存的安排，返回 `available=false`、`name/address=null`。城市记录缺失时 `city.name=null`。
 - 无行程时返回 `{ "items": [], "page": 1, "pageSize": 20, "total": 0 }`。超过末页也是 200、空数组，`total` 仍为当前用户的行程总数。

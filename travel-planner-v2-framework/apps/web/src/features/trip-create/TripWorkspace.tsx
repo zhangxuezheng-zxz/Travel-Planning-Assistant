@@ -419,6 +419,32 @@ export default function TripWorkspace({
   }, [api, page, refresh, editor, opening, city]);
   const [otherPlaces, setOtherPlaces] = useState<Place[]>([]);
   useEffect(() => {
+    if (editor || opening) return;
+    let active = true;
+    let busy = false;
+    const update = async () => {
+      if (document.hidden || busy) return;
+      busy = true;
+      try {
+        const next = await api.list(page);
+        if (active) setList(next);
+      } catch {
+        /* 保留已显示的状态，稍后重试。 */
+      } finally {
+        busy = false;
+      }
+    };
+    const timer = setInterval(() => void update(), 30000);
+    window.addEventListener('travel-reminders-changed', update);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      window.removeEventListener('travel-reminders-changed', update);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [api, page, editor, opening]);
+  useEffect(() => {
     let active = true;
     const cityIds = new Set(
       list?.items

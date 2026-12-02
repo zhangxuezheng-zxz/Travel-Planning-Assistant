@@ -14,13 +14,27 @@ import { TripActivitiesService } from './trip-activities.service';
 import { TripAdditionsController } from './trip-additions.controller';
 import { PlacesRepository } from '../places/places.repository';
 import { TripChatContextService } from './trip-chat-context.service';
+import { TripStaysService } from './trip-stays.service';
+import { TripStaysController } from './trip-stays.controller';
+import { TripPackingService } from './trip-packing.service';
+import { TripPackingController } from './trip-packing.controller';
+import { PackingWeatherService } from './packing-weather.service';
+import { ConfigModule } from '../config/config.module';
 
 @Module({
-  imports: [AuthModule, DatabaseModule, FootprintsModule],
-  controllers: [TripsController, TripAdditionsController],
+  imports: [AuthModule, DatabaseModule, FootprintsModule, ConfigModule],
+  controllers: [
+    TripsController,
+    TripAdditionsController,
+    TripStaysController,
+    TripPackingController,
+  ],
   providers: [
     TripsService,
     TripChatContextService,
+    TripStaysService,
+    TripPackingService,
+    PackingWeatherService,
     PlacesRepository,
     TripActivitiesService,
     TripStateService,

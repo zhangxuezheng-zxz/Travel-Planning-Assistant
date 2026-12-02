@@ -24,6 +24,8 @@ export interface ScheduleDay {
   items: ScheduleItem[];
 }
 export interface Trip {
+  /** 行程列表中已加入清单但尚未装好的物品数量。 */
+  packingPendingCount?: number;
   id: string;
   ownerId: string;
   title: string;
@@ -98,6 +100,31 @@ export interface StayLocation {
   latitude: number;
 }
 
+export interface TripStay {
+  id: string;
+  name: string;
+  address: string;
+  /** 入住日包含，退房日不计为住宿夜晚。旧记录待补日期时为 null。 */
+  checkInDate: string | null;
+  checkOutDate: string | null;
+  location: StayLocation | null;
+}
+
+export interface TripStayInput {
+  expectedRevision: number;
+  name: string;
+  address: string;
+  checkInDate: string;
+  checkOutDate: string;
+  /** 只提交 POI ID；名称、地址、坐标由服务端核验。null 表示仅保存文字。 */
+  poiId: string | null;
+}
+
+export interface TripStayList {
+  items: TripStay[];
+  revision: number;
+}
+
 export interface ReminderSettings {
   enabled: boolean;
   train: boolean;
@@ -119,7 +146,10 @@ export interface TripStateDocument {
   stay: { name: string; address: string };
   /** 住宿地图坐标；未选择时为 null。 */
   stayLocation: StayLocation | null;
+  stays: TripStay[];
+  staysRevision: number;
   packing: TripPackingItem[];
+  packingReminder?: import('./packing.js').PackingReminder;
   /** 出发提醒设置；尚未配置时为 null。 */
   reminders: ReminderSettings | null;
 }

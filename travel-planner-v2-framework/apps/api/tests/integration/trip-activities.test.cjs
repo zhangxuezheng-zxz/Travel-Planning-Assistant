@@ -287,6 +287,278 @@ test(
         assert.deepEqual(await fresh(), before);
       },
     );
+    await t.test('住宿：多段日期、服务端核验、账号隔离、降级、冲突与对话导入', async () => {
+      const url = '/trips/' + trip.id + '/stays';
+      const read = () => request(url, undefined, token, 'GET');
+      assert.equal((await request(url, undefined, undefined, 'GET')).status, 401);
+      assert.equal((await request(url, undefined, other.accessToken, 'GET')).status, 404);
+      const initial = await read();
+      assert.deepEqual(initial.body, { items: [], revision: 0 });
+      await request(
+        '/trips/' + trip.id + '/state',
+        { stay: { name: '原有酒店', address: '原有地址' } },
+        token,
+        'PUT',
+      );
+      const legacy = (await read()).body;
+      assert.equal(legacy.items[0].name, '原有酒店');
+      assert.equal(legacy.items[0].checkInDate, null);
+      assert.equal(legacy.items[0].location, null);
+      const input = {
+        expectedRevision: 0,
+        name: '客户端名称',
+        address: '客户端地址',
+        checkInDate: '2026-12-01',
+        checkOutDate: '2026-12-02',
+        poiId: 'POI_TEST',
+      };
+      const forged = await request(url, { ...input, longitude: 1, latitude: 1 }, token);
+      assert.equal(forged.status, 400);
+      const chosen = await request(url + '/' + legacy.items[0].id, input, token, 'PATCH');
+      assert.equal(chosen.status, 200);
+      assert.equal(chosen.body.items[0].name, location.name);
+      assert.equal(chosen.body.items[0].location.longitude, location.longitude);
+      let list = chosen.body;
+      for (const [patch, status] of [
+        [{ checkInDate: '2026-02-30' }, 400],
+        [{ checkInDate: null, checkOutDate: null }, 400],
+        [{ checkOutDate: '2026-12-01' }, 400],
+        [{ checkOutDate: '2026-12-05' }, 400],
+        [{ poiId: 'OTHER' }, 400],
+        [{ poiId: 'FAIL' }, 503],
+        [{}, 409],
+      ]) {
+        const result = await request(
+          url,
+          { ...input, expectedRevision: list.revision, ...patch },
+          token,
+        );
+        assert.equal(result.status, status, JSON.stringify(patch));
+        assert.deepEqual((await read()).body, list);
+      }
+      const added = await request(
+        url,
+        {
+          ...input,
+          expectedRevision: list.revision,
+          name: '第二家酒店',
+          poiId: null,
+          checkInDate: '2026-12-02',
+          checkOutDate: '2026-12-04',
+        },
+        token,
+      );
+      assert.equal(added.status, 200);
+      list = added.body;
+      assert.equal(list.items.length, 2);
+      assert.equal(list.items[1].location, null);
+      assert.equal(
+        (
+          await request(
+            url + '/' + list.items[0].id,
+            { ...input, expectedRevision: 0 },
+            token,
+            'PATCH',
+          )
+        ).status,
+        409,
+      );
+      const context = (await request('/trips/chat-context', undefined, token, 'GET')).body.items[0];
+      assert.equal(context.stays.length, 2);
+      assert.equal(context.days[0].stays[0].name, location.name);
+      assert.equal(context.days[1].stays[0].name, '第二家酒店');
+      assert.equal(context.days[2].stays[0].name, '第二家酒店');
+      assert.equal(
+        (await request('/trips/' + trip.id + '/state', { stays: [] }, token, 'PUT')).status,
+        400,
+      );
+      assert.equal(
+        (
+          await request(
+            '/trips/' + trip.id + '/state',
+            { stayLocation: { longitude: 0, latitude: 0 } },
+            token,
+            'PUT',
+          )
+        ).status,
+        400,
+      );
+      const packing = await request(
+        '/trips/' + trip.id + '/state',
+        { packing: [{ id: 'x', label: '护照', packed: true }] },
+        token,
+        'PUT',
+      );
+      assert.equal(packing.status, 200);
+      assert.deepEqual((await read()).body, list);
+      const id = list.items[0].id;
+      assert.equal(
+        (await request(url + '/' + id + '?expectedRevision=0', undefined, token, 'DELETE')).status,
+        409,
+      );
+      const deleted = await request(
+        url + '/' + id + '?expectedRevision=' + list.revision,
+        undefined,
+        token,
+        'DELETE',
+      );
+      assert.equal(deleted.status, 200);
+      assert.equal(deleted.body.items.length, 1);
+      assert.equal(
+        (await request('/trips/chat-context', undefined, token, 'GET')).body.items[0].days[0].stays
+          .length,
+        0,
+      );
+      assert.equal(
+        (
+          await request(
+            url + '/' + deleted.body.items[0].id + '?expectedRevision=' + deleted.body.revision,
+            undefined,
+            token,
+            'DELETE',
+          )
+        ).status,
+        200,
+      );
+      assert.deepEqual((await read()).body.items, []);
+    });
+    await t.test('行李建议：读取上下文、勾选加入、去重、打包状态、并发写入与用户隔离', async () => {
+      const url = '/trips/' + trip.id + '/packing-items';
+      const suggestionsUrl = '/trips/' + trip.id + '/packing-suggestions';
+      const before = (await request(url, undefined, token, 'GET')).body.items;
+      const pendingCount = async () => {
+        const result = await request('/trips?page=1&pageSize=100', undefined, token, 'GET');
+        assert.equal(result.status, 200);
+        return result.body.items.find((item) => item.id === trip.id).packingPendingCount;
+      };
+      const pendingBefore = before.filter((item) => !item.packed).length;
+      assert.equal(await pendingCount(), pendingBefore);
+      assert.equal((await request(suggestionsUrl, undefined, undefined, 'GET')).status, 401);
+      assert.equal(
+        (await request(suggestionsUrl, undefined, other.accessToken, 'GET')).status,
+        404,
+      );
+      assert.equal((await request(url, undefined, other.accessToken, 'GET')).status, 404);
+      const stayBase = (await request('/trips/' + trip.id + '/stays', undefined, token, 'GET'))
+        .body;
+      const stay = await request(
+        '/trips/' + trip.id + '/stays',
+        {
+          expectedRevision: stayBase.revision,
+          name: '测试酒店',
+          address: '测试地址',
+          poiId: null,
+          checkInDate: '2026-12-01',
+          checkOutDate: '2026-12-02',
+        },
+        token,
+      );
+      assert.equal(stay.status, 200);
+      const generated = await request(suggestionsUrl, undefined, token, 'GET');
+      assert.equal(generated.status, 200);
+      assert.equal(generated.body.method, 'rules');
+      assert.ok(generated.body.items.some((item) => item.id === 'toiletries'));
+      assert.deepEqual((await request(url, undefined, token, 'GET')).body.items, before);
+      assert.equal(
+        (await request(url, { suggestionIds: ['identity'], ownerId: other.user.id }, token)).status,
+        400,
+      );
+      assert.equal((await request(url, { suggestionIds: ['made-up-id'] }, token)).status, 400);
+      assert.equal(
+        (await request(url, { suggestionIds: ['identity', 'identity'] }, token)).status,
+        400,
+      );
+      const added = await request(url, { suggestionIds: ['identity', 'toiletries'] }, token);
+      assert.equal(added.status, 200);
+      assert.equal(added.body.items.length, before.length + 2);
+      assert.equal(await pendingCount(), pendingBefore + 2);
+      const identity = added.body.items.find((item) => item.id === 'suggested:identity');
+      const reminderUrl = '/trips/' + trip.id + '/packing-reminder';
+      const reminder = { enabled: true, remindAt: new Date(Date.now() + 120000).toISOString() };
+      assert.equal((await request(reminderUrl, reminder, other.accessToken, 'PATCH')).status, 404);
+      assert.equal(
+        (
+          await request(
+            reminderUrl,
+            { enabled: true, remindAt: '2000-01-01T00:00:00Z' },
+            token,
+            'PATCH',
+          )
+        ).status,
+        400,
+      );
+      const savedReminder = await request(reminderUrl, reminder, token, 'PATCH');
+      assert.equal(savedReminder.status, 200);
+      assert.deepEqual((await request(url, undefined, token, 'GET')).body.reminder, reminder);
+      await request('/trips/' + trip.id + '/state', { packing: added.body.items }, token, 'PUT');
+      assert.deepEqual((await request(url, undefined, token, 'GET')).body.reminder, reminder);
+      assert.equal(identity.packed, false);
+      assert.equal(
+        (
+          await request(
+            url + '/' + encodeURIComponent(identity.id),
+            { packed: true },
+            other.accessToken,
+            'PATCH',
+          )
+        ).status,
+        404,
+      );
+      assert.equal(
+        (
+          await request(
+            url + '/' + encodeURIComponent(identity.id),
+            { packed: true },
+            token,
+            'PATCH',
+          )
+        ).status,
+        200,
+      );
+      const again = await request(url, { suggestionIds: ['identity'] }, token);
+      assert.equal(await pendingCount(), pendingBefore + 1);
+      assert.equal(again.body.items.length, added.body.items.length);
+      assert.equal(again.body.items.find((item) => item.id === identity.id).packed, true);
+      const camera = await request(url, { label: '相机' }, token);
+      assert.equal(camera.status, 200);
+      const duplicate = await request(url, { label: '相 机' }, token);
+      assert.equal(duplicate.body.items.length, camera.body.items.length);
+      const parallel = await Promise.all([
+        request(url, { label: '备用电池' }, token),
+        request(url, { label: '存储卡' }, token),
+      ]);
+      assert.ok(parallel.every((result) => result.status === 200));
+      const saved = (await request(url, undefined, token, 'GET')).body.items;
+      assert.ok(saved.some((item) => item.label === '备用电池'));
+      assert.ok(saved.some((item) => item.label === '存储卡'));
+      assert.deepEqual(
+        saved.filter((item) => before.some((old) => old.id === item.id)),
+        before,
+      );
+      const afterState = (await request('/trips/' + trip.id + '/state', undefined, token, 'GET'))
+        .body;
+      assert.deepEqual(afterState.stays, stay.body.items);
+      for (const item of saved.filter((item) => !before.some((old) => old.id === item.id)))
+        assert.equal(
+          (await request(url + '/' + encodeURIComponent(item.id), undefined, token, 'DELETE'))
+            .status,
+          200,
+        );
+      assert.deepEqual((await request(url, undefined, token, 'GET')).body.items, before);
+      assert.equal(await pendingCount(), pendingBefore);
+      assert.equal((await request(url + '/missing', undefined, token, 'DELETE')).status, 404);
+      await request(
+        '/trips/' +
+          trip.id +
+          '/stays/' +
+          stay.body.items[0].id +
+          '?expectedRevision=' +
+          stay.body.revision,
+        undefined,
+        token,
+        'DELETE',
+      );
+    });
     await t.test(
       'edit persists notes and dates, while overlaps, invented coordinates and other cities fail atomically',
       async () => {

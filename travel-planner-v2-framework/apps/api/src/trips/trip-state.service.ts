@@ -3,6 +3,9 @@ import type { ValidatedFootprintInput } from '../footprints/footprints.dto';
 import { FootprintsService } from '../footprints/footprints.service';
 import { ApiError } from '../common/api-error';
 import { DatabaseService } from '../database/database.service';
+import { readStays } from './trip-stays.data';
+import { readPackingReminder } from './packing-reminder';
+import type { TripStay } from '@travel/shared' with { 'resolution-mode': 'import' };
 import type { ReminderSettings, StayLocation } from '@travel/shared' with {
   'resolution-mode': 'import',
 };
@@ -33,7 +36,12 @@ export interface TripState {
   stay: { name: string; address: string };
   /** 住宿地图坐标；未选择时为 null。 */
   stayLocation: StayLocation | null;
+  stays: TripStay[];
+  staysRevision: number;
   packing: TripPackingItem[];
+  packingReminder: import('@travel/shared', {
+    with: { 'resolution-mode': 'import' },
+  }).PackingReminder;
   /** 出发提醒设置；尚未配置时为 null。 */
   reminders: ReminderSettings | null;
 }
@@ -65,7 +73,10 @@ function emptyState(): TripState {
     bookings: {},
     stay: { name: '', address: '' },
     stayLocation: null,
+    stays: [],
+    staysRevision: 0,
     packing: [],
+    packingReminder: { enabled: false, remindAt: null },
     reminders: null,
   };
 }
@@ -103,6 +114,14 @@ export class TripStateService {
 
   async save(ownerId: string, tripId: string, body: unknown): Promise<TripState> {
     await this.assertOwned(ownerId, tripId);
+    if (
+      isRecord(body) &&
+      ('stays' in body ||
+        'staysRevision' in body ||
+        ('stayLocation' in body && body.stayLocation !== null))
+    ) {
+      throw new ApiError('VALIDATION_ERROR', '请通过住宿管理接口保存并核验住宿地点', 400);
+    }
     return this.database.transaction(async (client) => {
       // 先确保行存在，再对行加锁，串行化同一行程的并发状态更新，
       // 避免两个请求修改不同字段时互相覆盖（丢失更新）。
@@ -196,6 +215,9 @@ export function normalize(raw: unknown): TripState {
   const state = emptyState();
   if (!raw || typeof raw !== 'object') return state;
   const value = raw as Record<string, unknown>;
+  const stays = readStays(value);
+  state.stays = stays.items;
+  state.staysRevision = stays.revision;
 
   if (Array.isArray(value.visited)) {
     for (const item of value.visited) {
@@ -243,6 +265,7 @@ export function normalize(raw: unknown): TripState {
     }
   }
   state.reminders = readReminders(value.reminders, false);
+  state.packingReminder = readPackingReminder(value.packingReminder);
   return state;
 }
 
@@ -258,7 +281,10 @@ export function merge(current: TripState, body: unknown): TripState {
     bookings: { ...current.bookings },
     stay: { ...current.stay },
     stayLocation: current.stayLocation,
+    stays: current.stays,
+    staysRevision: current.staysRevision,
     packing: [...current.packing],
+    packingReminder: current.packingReminder,
     reminders: current.reminders,
   };
 
@@ -298,6 +324,7 @@ export function merge(current: TripState, body: unknown): TripState {
       name: readText(value.name, 'stay.name', 120),
       address: readText(value.address, 'stay.address', 255),
     };
+    if (!current.stays.length) next.stays = readStays({ stay: next.stay }).items;
   }
 
   if ('stayLocation' in patch) {

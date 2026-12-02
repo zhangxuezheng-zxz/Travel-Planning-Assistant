@@ -1,6 +1,15 @@
 export type * as BPlaces from './b-places.js';
 export type * as BRecommendations from './b-recommendations.js';
 export type { TripChatPlace, TripChatContext, TripChatContextPage } from './trip-chat-context.js';
+export type {
+  PackingSuggestion,
+  PackingWeatherDay,
+  PackingWeather,
+  PackingSuggestions,
+  PackingList,
+  PackingReminder,
+  AddPackingItems,
+} from './packing.js';
 
 export interface ApiHealth {
   status: 'ok';
@@ -51,6 +60,9 @@ export type {
   StayLocation,
   ReminderSettings,
   TripStateDocument,
+  TripStay,
+  TripStayInput,
+  TripStayList,
 } from './trips.js';
 
 export type {

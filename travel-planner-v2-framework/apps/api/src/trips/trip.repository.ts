@@ -19,6 +19,7 @@ export abstract class TripRepository {
   ): Promise<Trip>;
 }
 interface TripRow {
+  packing_pending_count?: number;
   id: string;
   owner_id: string;
   title: string;
@@ -49,6 +50,9 @@ const baseColumns = `id, owner_id, title, city_id, revision, status, start_date:
  themes, pace, transport_mode, created_at, updated_at`;
 function map(row: TripRow): Trip {
   return {
+    ...(row.packing_pending_count === undefined
+      ? {}
+      : { packingPendingCount: Number(row.packing_pending_count) }),
     id: row.id,
     ownerId: row.owner_id,
     title: row.title,
@@ -100,7 +104,13 @@ export class PostgresTripRepository extends TripRepository {
       [ownerId],
     );
     const result = await this.db.query<TripRow>(
-      `SELECT ${columns} FROM trip_resources WHERE owner_id=$1 AND city_id IS NOT NULL ORDER BY updated_at DESC, id DESC LIMIT $2 OFFSET $3`,
+      `SELECT ${columns},
+       (SELECT count(*)::int FROM trip_state s,
+         LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(s.state->'packing')='array' THEN s.state->'packing' ELSE '[]'::jsonb END) AS item
+        WHERE s.trip_id=trip_resources.id AND s.owner_id=trip_resources.owner_id
+          AND jsonb_typeof(item->'label')='string' AND btrim(item->>'label')<>''
+          AND item->'packed' IS DISTINCT FROM 'true'::jsonb) AS packing_pending_count
+       FROM trip_resources WHERE owner_id=$1 AND city_id IS NOT NULL ORDER BY updated_at DESC, id DESC LIMIT $2 OFFSET $3`,
       [ownerId, pageSize, (page - 1) * pageSize],
     );
     return { items: result.rows.map(map), page, pageSize, total: Number(count.rows[0]!.total) };

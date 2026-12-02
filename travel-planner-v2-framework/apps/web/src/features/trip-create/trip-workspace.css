@@ -423,3 +423,21 @@
 .journey-confirm button + button {
   margin-left: 8px;
 }
+.journey-packing-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: #cc4842;
+  vertical-align: middle;
+  box-shadow: 0 0 0 2px #fffaf6;
+}
+.journey-packing-note {
+  display: block;
+  color: #a55a48;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 4px;
+}

@@ -455,6 +455,26 @@ test('import resolves an owned trip for every question and keeps homepage places
       getCity: async () => ({ name: '北京' }),
       getPlaces: async () => [{ id: 'park', name: '北海公园' }],
     },
+    {
+      query: async () => ({
+        rows: [
+          {
+            state: {
+              stays: [
+                {
+                  id: 'stay',
+                  name: '测试酒店',
+                  address: '测试地址',
+                  checkInDate: '2026-11-29',
+                  checkOutDate: '2026-11-30',
+                  location: null,
+                },
+              ],
+            },
+          },
+        ],
+      }),
+    },
   );
   const prompts = [];
   const chatService = new ChatService(
@@ -469,7 +489,16 @@ test('import resolves an owned trip for every question and keeps homepage places
   );
   const body = { ...chat(), context: { tripId: OTHER, cityName: '杭州', placeNames: ['西湖'] } };
   await chatService.reply(body, USER);
-  for (const text of ['周末散步', '2026-11-29', '北海公园', '09:00', 'walking', 'estimate', '15'])
+  for (const text of [
+    '周末散步',
+    '2026-11-29',
+    '北海公园',
+    '09:00',
+    'walking',
+    'estimate',
+    '15',
+    '测试酒店',
+  ])
     assert.ok(prompts[0].includes(text));
   assert.ok(!prompts[0].includes('西湖'));
   await assert.rejects(chatService.reply(body, OTHER), /unavailable/);

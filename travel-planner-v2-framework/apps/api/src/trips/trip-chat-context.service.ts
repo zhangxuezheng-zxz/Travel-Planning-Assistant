@@ -4,12 +4,15 @@ import type { TripChatContextPage, TripChatPlace } from '@travel/shared' with {
 };
 import { PlacesRepository } from '../places/places.repository';
 import { TripRepository } from './trip.repository';
+import { DatabaseService } from '../database/database.service';
+import { readStays } from './trip-stays.data';
 
 @Injectable()
 export class TripChatContextService {
   constructor(
     private readonly trips: TripRepository,
     private readonly places: PlacesRepository,
+    private readonly db: DatabaseService,
   ) {}
 
   async list(ownerId: string, page: number, pageSize: number): Promise<TripChatContextPage> {
@@ -25,10 +28,17 @@ export class TripChatContextService {
         ]),
       ),
     ];
-    const [cities, places] = await Promise.all([
+    const [cities, places, states] = await Promise.all([
       this.places.getCities(cityIds),
       placeIds.length ? this.places.getPlaces(placeIds) : Promise.resolve([]),
+      this.db.query<{ trip_id: string; state: unknown }>(
+        'SELECT trip_id,state FROM trip_state WHERE owner_id=$1 AND trip_id=ANY($2::uuid[])',
+        [ownerId, result.items.map((trip) => trip.id)],
+      ),
     ]);
+    const staysByTrip = new Map(
+      states.rows.map((row) => [row.trip_id, readStays(row.state).items]),
+    );
     const cityById = new Map(cities.map((city) => [city.id, city]));
     const placeById = new Map(places.map((place) => [place.id, place]));
     return {
@@ -38,6 +48,7 @@ export class TripChatContextService {
       items: result.items.map((trip) => {
         const input = trip.planningInput;
         const city = cityById.get(input.cityId);
+        const stays = staysByTrip.get(trip.id) ?? [];
         const describe = (id: string): TripChatPlace => {
           const place = placeById.get(id);
           const available = place !== undefined && place.cityId === input.cityId;
@@ -63,11 +74,19 @@ export class TripChatContextService {
           selectedPlaces: input.selectedPlaceIds.map(describe),
           days: trip.days.map((day) => ({
             date: day.date,
+            stays: stays.filter(
+              (stay) =>
+                stay.checkInDate &&
+                stay.checkOutDate &&
+                stay.checkInDate <= day.date &&
+                day.date < stay.checkOutDate,
+            ),
             items: [...day.items]
               .sort((a, b) => a.position - b.position)
               .map((item) => ({ ...item, place: describe(item.placeId) })),
           })),
           activities: trip.activities ?? [],
+          stays,
           updatedAt: trip.updatedAt,
         };
       }),

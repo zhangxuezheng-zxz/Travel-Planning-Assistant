@@ -1,0 +1,109 @@
+.trip-stays {
+  padding: 18px;
+  color: var(--ink, #20372e);
+}
+.trip-stays .trip-tools-form {
+  padding: 0;
+}
+.trip-stays-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+.trip-stay-entry {
+  padding: 16px;
+  border: 1px solid #dce5db;
+  border-radius: 12px;
+  background: #f8faf5;
+}
+.trip-stay-entry h4 {
+  margin: 8px 0 6px;
+  font-size: 17px;
+}
+.trip-stay-entry p {
+  margin: 4px 0 8px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.trip-stay-eyebrow,
+.trip-stay-entry small {
+  font-size: 12px;
+  color: #63786a;
+}
+.trip-stay-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.trip-stay-entry-actions button,
+.trip-stay-delete button {
+  padding: 7px 12px;
+  border: 1px solid #cedbce;
+  border-radius: 7px;
+  background: white;
+  color: inherit;
+  cursor: pointer;
+}
+.trip-stay-entry-actions .workspace-primary {
+  background: #256147;
+  color: white;
+}
+.trip-stay-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.trip-stay-dates input {
+  min-width: 0;
+  width: 100%;
+}
+.trip-stay-editor {
+  border-top: 1px solid #dce5db;
+  padding-top: 18px !important;
+}
+.trip-stay-feedback,
+.trip-stays-empty {
+  line-height: 1.7;
+  color: #5a7061;
+}
+.trip-stay-delete {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dce5db;
+}
+.trip-stay-delete button {
+  margin-right: 8px;
+}
+.trip-day-stay {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border-left: 3px solid #82749b;
+  background: #f3f0f6;
+  border-radius: 0 7px 7px 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.trip-day-stay button {
+  display: block;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #594779;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.trip-day-stay small {
+  display: block;
+  color: #7a7184;
+}
+.trip-stays button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+@media (max-width: 360px) {
+  .trip-stay-dates {
+    grid-template-columns: 1fr;
+  }
+}

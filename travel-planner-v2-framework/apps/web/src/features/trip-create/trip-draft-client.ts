@@ -9,6 +9,12 @@ import type {
   TripStateDocument,
   TripActivityInput,
   FootprintPlaceSearchResult,
+  TripStayInput,
+  TripStayList,
+  PackingSuggestions,
+  PackingList,
+  AddPackingItems,
+  PackingReminder,
 } from '@travel/shared';
 import type {
   CreateTripRequest,
@@ -47,6 +53,20 @@ export interface TripDraftApi {
   applyProposal(id: string, expectedRevision: number, proposalId: string): Promise<Trip>;
   updateSchedule(id: string, expectedRevision: number, days: ScheduleDay[]): Promise<Trip>;
   getState(id: string): Promise<TripStateDocument>;
+  listStays(id: string): Promise<TripStayList>;
+  getPackingSuggestions(id: string, signal?: AbortSignal): Promise<PackingSuggestions>;
+  getPacking(id: string): Promise<PackingList>;
+  savePackingReminder(id: string, settings: PackingReminder): Promise<PackingList>;
+  addPacking(id: string, input: AddPackingItems): Promise<PackingList>;
+  updatePacking(id: string, itemId: string, packed: boolean): Promise<PackingList>;
+  removePacking(id: string, itemId: string): Promise<PackingList>;
+  searchStayLocations(
+    id: string,
+    keywords: string,
+    signal?: AbortSignal,
+  ): Promise<FootprintPlaceSearchResult[]>;
+  saveStay(id: string, input: TripStayInput, stayId?: string): Promise<TripStayList>;
+  removeStay(id: string, expectedRevision: number, stayId: string): Promise<TripStayList>;
   saveState(id: string, patch: Partial<TripStateDocument>): Promise<TripStateDocument>;
   searchActivityLocations(
     id: string,
@@ -192,6 +212,39 @@ export function createTripDraftApi(options: {
     updateSchedule: (id, expectedRevision, days) =>
       request(resource(id) + '/schedule', 'PUT', { expectedRevision, days }),
     getState: (id) => request(resource(id) + '/state'),
+    listStays: (id) => request(resource(id) + '/stays'),
+    getPackingSuggestions: (id, signal) =>
+      request(resource(id) + '/packing-suggestions', 'GET', undefined, signal),
+    getPacking: (id) => request(resource(id) + '/packing-items'),
+    savePackingReminder: (id, settings) =>
+      request(resource(id) + '/packing-reminder', 'PATCH', settings),
+    addPacking: (id, input) => request(resource(id) + '/packing-items', 'POST', input),
+    updatePacking: (id, itemId, packed) =>
+      request(resource(id) + '/packing-items/' + encodeURIComponent(itemId), 'PATCH', { packed }),
+    removePacking: (id, itemId) =>
+      request(resource(id) + '/packing-items/' + encodeURIComponent(itemId), 'DELETE'),
+    searchStayLocations: (id, keywords, signal) =>
+      request(
+        resource(id) + '/stay-locations?keywords=' + encodeURIComponent(keywords),
+        'GET',
+        undefined,
+        signal,
+      ),
+    saveStay: (id, input, stayId) =>
+      request(
+        resource(id) + '/stays' + (stayId ? '/' + encodeURIComponent(stayId) : ''),
+        stayId ? 'PATCH' : 'POST',
+        input,
+      ),
+    removeStay: (id, expectedRevision, stayId) =>
+      request(
+        resource(id) +
+          '/stays/' +
+          encodeURIComponent(stayId) +
+          '?expectedRevision=' +
+          expectedRevision,
+        'DELETE',
+      ),
     saveState: (id, patch) => request(resource(id) + '/state', 'PUT', patch),
     searchActivityLocations: (id, keywords, signal) =>
       request(

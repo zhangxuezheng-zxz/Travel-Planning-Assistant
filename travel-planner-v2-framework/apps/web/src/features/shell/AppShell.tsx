@@ -84,7 +84,8 @@ export default function AppShell({
     }
   }, []);
   const [message, setMessage] = useState('');
-  useTimedReminders(client, user.id, setMessage);
+  const [packingPending, setPackingPending] = useState(false);
+  useTimedReminders(client, user.id, setMessage, setPackingPending);
   useEffect(() => {
     if (!message) return;
     const timer = window.setTimeout(() => setMessage(''), 3500);
@@ -139,9 +140,11 @@ export default function AppShell({
             type="button"
             className={`nav-item ${tab === item.id ? 'active' : ''}`}
             aria-current={tab === item.id ? 'page' : undefined}
+            aria-label={item.id === 'trips' && packingPending ? '行程，有未装好的行李' : item.label}
             onClick={() => setTab(item.id)}
           >
             <span className="nav-icon" aria-hidden="true">
+              {item.id === 'trips' && packingPending && <i className="nav-packing-dot" />}
               <svg
                 width="22"
                 height="22"
