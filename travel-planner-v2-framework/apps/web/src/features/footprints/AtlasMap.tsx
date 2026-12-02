@@ -13,6 +13,7 @@ import {
   featureAt,
   featurePolygons,
   isNineDashFeature,
+  pinScaleForZoom,
   type AtlasGeo,
   type AtlasFeature,
 } from './atlas-geo';
@@ -162,6 +163,8 @@ export default function AtlasMap({
   }, [geo, mainFeatures, projection, showLabels]);
   const unitsPerPixel = 1 / (view.scale * pixelScale);
   const font = Math.min(16, 11 + Math.log2(view.scale)) * unitsPerPixel;
+  // 足迹钉随缩放非线性变大：既不会在全国视图挤成一团，放大后也不会还是小小的。
+  const pinGrowth = pinScaleForZoom(view.scale);
   const labels = useMemo(() => {
     const occupied = visibleLocations.map((location) => {
       const [x, y] = projection!.position([location.longitude, location.latitude]);
@@ -371,7 +374,7 @@ export default function AtlasMap({
             <g
               key={location.locationId}
               className="atlas-pin"
-              transform={`translate(${x},${y}) scale(${1 / view.scale})`}
+              transform={`translate(${x},${y}) scale(${pinGrowth / view.scale})`}
               aria-label={location.placeName ?? location.cityName ?? '足迹'}
               role={onSelectLocation ? 'button' : undefined}
               tabIndex={onSelectLocation ? 0 : undefined}

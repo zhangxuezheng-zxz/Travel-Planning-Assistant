@@ -41,6 +41,11 @@ export function isNineDashFeature(feature: AtlasFeature): boolean {
   return String(feature.properties.adcode) === NINE_DASH_ADCODE;
 }
 
+/** 足迹钉相对屏幕尺寸的放大倍数：缩放到 2× 约 1.16×，封顶 2.2×。 */
+export function pinScaleForZoom(scale: number): number {
+  return Math.min(2.2, Math.max(1, Math.pow(Math.max(1, scale), 0.22)));
+}
+
 /** 5 档色阶：0 / 1–2 / 3–5 / 6–9 / 10+。 */
 export const ATLAS_SHADES = ['#e8eae3', '#dde6d4', '#cbdcbd', '#b6cda6', '#9fba8f'];
 

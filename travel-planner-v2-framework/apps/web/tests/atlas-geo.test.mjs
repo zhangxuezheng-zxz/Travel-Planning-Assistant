@@ -23,6 +23,7 @@ const {
   buildProjectionWithBox,
   buildProjectionFromBounds,
   isNineDashFeature,
+  pinScaleForZoom,
   atlasShade,
   ATLAS_SHADES,
   ATLAS_PAD_X,
@@ -176,4 +177,11 @@ test('固定经纬度范围投影：全国主图可以用大陆范围，避免�
   assert.ok(Math.abs(topLeft[1] - 5) < 1e-6);
   assert.ok(Math.abs(topRight[0] - 105) < 1e-6);
   assert.match(fixed.path(featureA), /^M/);
+});
+
+test('足迹钉随缩放非线性变大并封顶', () => {
+  assert.equal(pinScaleForZoom(1), 1);
+  assert.ok(pinScaleForZoom(4) > 1 && pinScaleForZoom(4) < 1.5);
+  assert.ok(pinScaleForZoom(16) > pinScaleForZoom(4));
+  assert.equal(pinScaleForZoom(1000), 2.2);
 });
