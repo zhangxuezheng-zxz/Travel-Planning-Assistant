@@ -153,3 +153,48 @@ export interface TripStateDocument {
   /** 出发提醒设置；尚未配置时为 null。 */
   reminders: ReminderSettings | null;
 }
+
+/**
+ * 行程站点与足迹的关联状态（一键关联用）。
+ *
+ * - `linked`：已经存在关联记录；
+ * - `existing`：还没有关联，但同地点同日期已有足迹，点击后会“认领”而不是新建；
+ * - `create`：还没有任何足迹，点击后会新建；
+ * - `future`：日期还没到，不能提前记为到访；
+ * - `missing`：景点资料已不存在，无法关联。
+ */
+export type TripFootprintStopState = 'linked' | 'existing' | 'create' | 'future' | 'missing';
+
+export type TripFootprintStopKind = 'place' | 'activity';
+
+export interface TripFootprintStop {
+  kind: TripFootprintStopKind;
+  /** 目录景点 id 或行程活动 id；仅用于前端匹配，不用于拼 URL。 */
+  id: string;
+  /** `YYYY-MM-DD`，行程里这一站的日期。 */
+  date: string;
+  name: string;
+  state: TripFootprintStopState;
+  /** 已关联，但足迹的 recordedOn 与行程日期不一致。 */
+  dateDrift?: boolean;
+}
+
+export interface TripFootprintsOverview {
+  tripId: string;
+  total: number;
+  linked: number;
+  existing: number;
+  create: number;
+  future: number;
+  missing: number;
+  stops: TripFootprintStop[];
+}
+
+export interface TripFootprintsSyncResult extends TripFootprintsOverview {
+  /** 本次新建的足迹条数。 */
+  created: number;
+  /** 本次认领的已有足迹条数。 */
+  linkedExisting: number;
+  /** 本次之前就已经关联、本次没有改动的条数。 */
+  alreadyLinked: number;
+}

@@ -63,6 +63,11 @@ export type {
   TripStay,
   TripStayInput,
   TripStayList,
+  TripFootprintStop,
+  TripFootprintStopKind,
+  TripFootprintStopState,
+  TripFootprintsOverview,
+  TripFootprintsSyncResult,
 } from './trips.js';
 
 export type {
