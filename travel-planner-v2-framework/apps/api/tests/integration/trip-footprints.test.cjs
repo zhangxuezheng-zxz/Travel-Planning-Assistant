@@ -249,8 +249,19 @@ test('trip footprints sync over real HTTP/PostgreSQL', { skip: !databaseUrl }, a
     const mappedIds = new Set(map.body.locations.flatMap((item) => item.entryIds ?? []));
     assert.equal(mappedIds.size, 4, '四条足迹都应出现在地图数据里');
     assert.ok(
-      map.body.cities.some((item) => item.cityAdcode === cityInfo.city_adcode),
-      '足迹必须带行政区才能点亮城市',
+      map.body.provinces.some((item) => item.provinceAdcode === cityInfo.province_adcode),
+      '足迹必须带省行政区才能点亮省份',
+    );
+    const provinceView = await request(
+      '/footprints/map?provinceAdcode=' + cityInfo.province_adcode,
+      undefined,
+      token,
+      'GET',
+    );
+    assert.equal(provinceView.status, 200);
+    assert.ok(
+      provinceView.body.cities.some((item) => item.cityAdcode === cityInfo.city_adcode),
+      '足迹必须带市行政区才能点亮城市',
     );
   });
 
