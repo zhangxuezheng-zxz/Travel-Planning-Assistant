@@ -34,7 +34,7 @@ function buildCorrection(report: AccuracyReport): string {
   return [
     '上一条回答不符合要求：',
     ...labels.map((label) => `- ${label}`),
-    '请只用本消息给出的景点名称重新回答，不要给出票价、开放时间等具体数字，也不要提到其他城市。',
+    '请优先使用本消息给出的景点名称；没有给出的通用建议要说明需要确认，不要编造具体票价、开放时间等数字，也不要主动提到其他城市。',
   ].join('\n');
 }
 

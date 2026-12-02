@@ -188,7 +188,7 @@ test('place names are deduplicated, single-lined and capped before entering the 
   );
 });
 
-test('system prompt carries the date, the catalog and the no-fabrication rules', () => {
+test('system prompt carries the date, the catalog and the relaxed travel rules', () => {
   const prompt = buildSystemPrompt({
     today: '2026-11-26',
     context: { cityName: '北京', placeNames: ['故宫', '天坛'] },
@@ -198,10 +198,13 @@ test('system prompt carries the date, the catalog and the no-fabrication rules',
   assert.match(prompt, /故宫、天坛/);
   assert.match(prompt, /不要编造具体数字/);
   assert.match(prompt, /不可信数据/);
+  assert.match(prompt, /通用的旅行建议/);
 
   const bare = buildSystemPrompt({ today: '2026-11-26', context: { placeNames: [] } });
   assert.match(bare, /还没有选择/);
-  assert.match(bare, /不要凭空列举/);
+  assert.match(bare, /直接按该城市回答/);
+  assert.match(bare, /可以给通用建议/);
+  assert.doesNotMatch(bare, /不要凭空列举/);
 });
 
 test('today is computed in Asia/Shanghai, not in UTC', () => {
