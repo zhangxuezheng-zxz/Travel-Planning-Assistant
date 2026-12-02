@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import type { ValidatedFootprintInput } from '../footprints/footprints.dto';
+import type { ResolvedFootprintLocation } from '../footprints/amap-location.service';
 import { FootprintsService } from '../footprints/footprints.service';
 import { ApiError } from '../common/api-error';
 import { DatabaseService } from '../database/database.service';
@@ -187,21 +188,68 @@ export class TripStateService {
     const placeId = key.slice(separator + 1);
     const place = await this.database.query<{
       name: string;
+      address: string;
       longitude: number;
       latitude: number;
-    }>('SELECT name, longitude, latitude FROM places WHERE id = $1', [placeId]);
+      provider: string | null;
+      external_id: string | null;
+      city_name: string;
+      city_adcode: string;
+      province_name: string;
+      province_adcode: string;
+    }>(
+      `SELECT p.name, p.address, p.longitude, p.latitude, p.provider, p.external_id,
+              c.name AS city_name, c.adcode AS city_adcode,
+              s.name AS province_name, s.adcode AS province_adcode
+         FROM places p
+         JOIN destinations c ON c.id = p.city_id AND c.level = 'city'
+         LEFT JOIN destinations s ON s.id = c.parent_id
+        WHERE p.id = $1`,
+      [placeId],
+    );
     const row = place.rows[0];
     if (!row) return null;
     const recordedOn = visitDate > todayInShanghai() ? todayInShanghai() : visitDate;
+    const longitude = Number(row.longitude);
+    const latitude = Number(row.latitude);
+    // 先认领已有足迹：同一景点同一天只能有一条记录，避免和一键关联互相制造重复。
+    const existing = await this.database.query<{ id: string }>(
+      `SELECT id FROM footprint_entries
+        WHERE owner_id = $1 AND recorded_on = $2
+          AND (catalog_place_id = $3
+               OR (catalog_place_id IS NULL AND place_name = $4
+                   AND abs(longitude - $5) < 0.0002 AND abs(latitude - $6) < 0.0002))
+        ORDER BY CASE WHEN catalog_place_id = $3 THEN 0 ELSE 1 END, created_at
+        LIMIT 1`,
+      [ownerId, recordedOn, placeId, row.name, longitude, latitude],
+    );
+    if (existing.rows[0]) return existing.rows[0].id;
+    const location: ResolvedFootprintLocation = {
+      placeName: row.name,
+      placeAddress: row.address,
+      poiId: row.provider === 'amap' ? row.external_id : null,
+      longitude,
+      latitude,
+      coordinateSystem: 'GCJ-02',
+      provinceName: row.province_name,
+      provinceAdcode: row.province_adcode,
+      cityName: row.city_name,
+      cityAdcode: row.city_adcode,
+      mapLongitude: longitude,
+      mapLatitude: latitude,
+    };
     const input: ValidatedFootprintInput = {
-      longitude: Number(row.longitude),
-      latitude: Number(row.latitude),
+      longitude,
+      latitude,
       coordinateSystem: 'GCJ-02',
       recordedOn,
       text: `${row.name}（行程打卡）`,
     };
     try {
-      const entry = await this.footprints.create(ownerId, input, [], []);
+      const entry = await this.footprints.createResolved(ownerId, input, {
+        location,
+        catalogPlaceId: placeId,
+      });
       return entry.id;
     } catch (error) {
       this.logger.warn(`Failed to create footprint for ${key}: ${String(error)}`);
