@@ -29,6 +29,10 @@ export interface CatalogPlaceRow {
   longitude: number;
   latitude: number;
   poiId: string | null;
+  cityName: string;
+  cityAdcode: string;
+  provinceName: string;
+  provinceAdcode: string;
 }
 
 export interface TripStop {
@@ -143,10 +147,10 @@ export function collectStops(
         latitude: place.latitude,
         poiId: place.poiId,
         catalogPlaceId: place.id,
-        cityName: city.cityName,
-        cityAdcode: city.cityAdcode,
-        provinceName: city.provinceName,
-        provinceAdcode: city.provinceAdcode,
+        cityName: place.cityName,
+        cityAdcode: place.cityAdcode,
+        provinceName: place.provinceName,
+        provinceAdcode: place.provinceAdcode,
         missing: false,
       });
     }

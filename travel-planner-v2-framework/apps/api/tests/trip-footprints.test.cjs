@@ -26,6 +26,10 @@ function place(id, name, longitude, latitude, poiId = null) {
     longitude,
     latitude,
     poiId,
+    cityName: CITY.cityName,
+    cityAdcode: CITY.cityAdcode,
+    provinceName: CITY.provinceName,
+    provinceAdcode: CITY.provinceAdcode,
   };
 }
 
