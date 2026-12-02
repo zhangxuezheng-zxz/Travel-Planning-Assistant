@@ -227,7 +227,7 @@ export class TripStateService {
     const location: ResolvedFootprintLocation = {
       placeName: row.name,
       placeAddress: row.address,
-      poiId: row.provider === 'amap' ? row.external_id : null,
+      poiId: row.provider === 'amap' && row.external_id ? row.external_id.slice(0, 80) : null,
       longitude,
       latitude,
       coordinateSystem: 'GCJ-02',

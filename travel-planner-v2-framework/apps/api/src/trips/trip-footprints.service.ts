@@ -271,7 +271,7 @@ export class TripFootprintsService {
           longitude: Number(row.longitude),
           latitude: Number(row.latitude),
           // provider 景点的 external_id 就是高德 POI id，可用于和手动记录的足迹去重。
-          poiId: row.provider === 'amap' ? row.external_id : null,
+          poiId: row.provider === 'amap' && row.external_id ? row.external_id.slice(0, 80) : null,
           cityName: row.city_name,
           cityAdcode: row.city_adcode,
           provinceName: row.province_name,
