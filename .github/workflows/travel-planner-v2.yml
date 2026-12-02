@@ -66,6 +66,7 @@ jobs:
           JS
       - run: npm run test:integration:b
       - run: npm run test:activities
+      - run: npm run test:footprints
       - run: npm run test:auth
       - run: node apps/api/scripts/verify-trip-persistence.cjs
       - run: node apps/api/scripts/verify-catalog-migration.cjs
