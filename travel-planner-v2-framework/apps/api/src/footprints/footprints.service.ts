@@ -65,6 +65,13 @@ interface LocationGroup {
   anchor: EntryRow;
 }
 
+/** 行程关联等内部路径使用：地点已经解析好，不再访问高德。 */
+export interface FootprintInsertContext {
+  location: ResolvedFootprintLocation;
+  /** 目录景点 id；手动记录或行程活动为 null。 */
+  catalogPlaceId: string | null;
+}
+
 @Injectable()
 export class FootprintsService {
   constructor(
@@ -95,7 +102,7 @@ export class FootprintsService {
     );
     try {
       const created = await this.database.transaction(async (client) => {
-        const entry = await this.insertEntry(client, entryId, ownerId, input, location);
+        const entry = await this.insertEntry(client, entryId, ownerId, input, location, null);
         const media: MediaRow[] = [];
         for (let position = 0; position < files.length; position += 1) {
           media.push(
@@ -126,6 +133,52 @@ export class FootprintsService {
       }
       throw error;
     }
+  }
+
+  /**
+   * 用已经解析好的地点建一条足迹，不访问高德。
+   *
+   * 行程一键关联用它：景点/活动的名称、坐标和行政区都来自本地目录，
+   * 避免每个站点发一次逆地理请求，也避免没配 Key 时点不亮城市。
+   */
+  async createResolved(
+    ownerId: string,
+    input: ValidatedFootprintInput,
+    context: FootprintInsertContext,
+  ): Promise<FootprintEntry> {
+    return this.database.transaction((client) =>
+      this.insertEntryResolved(client, ownerId, input, context),
+    );
+  }
+
+  /**
+   * 在调用方的事务里建足迹，便于与关联记录一起提交或回滚。
+   * 只用于已经通过校验的内部输入，不接受 HTTP 直接调用。
+   */
+  async insertEntryWithClient(
+    client: PoolClient,
+    ownerId: string,
+    input: ValidatedFootprintInput,
+    context: FootprintInsertContext,
+  ): Promise<FootprintEntry> {
+    return this.insertEntryResolved(client, ownerId, input, context);
+  }
+
+  private async insertEntryResolved(
+    client: PoolClient,
+    ownerId: string,
+    input: ValidatedFootprintInput,
+    context: FootprintInsertContext,
+  ): Promise<FootprintEntry> {
+    const entry = await this.insertEntry(
+      client,
+      randomUUID(),
+      ownerId,
+      input,
+      context.location,
+      context.catalogPlaceId,
+    );
+    return toFootprintEntry(entry, []);
   }
 
   async list(
@@ -404,13 +457,14 @@ export class FootprintsService {
     ownerId: string,
     input: ValidatedFootprintInput,
     location: ResolvedFootprintLocation,
+    catalogPlaceId: string | null,
   ): Promise<EntryRow> {
     const result = await client.query<EntryRow>(
       `INSERT INTO footprint_entries
          (id, owner_id, text_content, longitude, latitude, coordinate_system, recorded_on,
           place_name, place_address, poi_id, map_longitude, map_latitude,
-          province_name, province_adcode, city_name, city_adcode, title)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+          province_name, province_adcode, city_name, city_adcode, title, catalog_place_id)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
        RETURNING id, title, text_content, longitude, latitude, coordinate_system,
                  place_name, place_address, poi_id, map_longitude, map_latitude,
                  province_name, province_adcode, city_name, city_adcode,
@@ -433,6 +487,7 @@ export class FootprintsService {
         location.cityName,
         location.cityAdcode,
         input.title ?? null,
+        catalogPlaceId,
       ],
     );
     return result.rows[0];

@@ -256,6 +256,7 @@ test('footprint save writes coordinates, date, and media metadata in one transac
     null,
     null,
     '外滩夜景',
+    null,
   ]);
   assert.equal(statements[1].values[4], 'photo');
   assert.equal(statements[1].values[8], 0);
