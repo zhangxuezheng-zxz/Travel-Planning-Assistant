@@ -10,6 +10,8 @@ import { TripRepository, PostgresTripRepository } from './trip.repository';
 import { TripStateService } from './trip-state.service';
 import { TripsController } from './trips.controller';
 import { TripsService } from './trips.service';
+import { TripFootprintsController } from './trip-footprints.controller';
+import { TripFootprintsService } from './trip-footprints.service';
 import { TripActivitiesService } from './trip-activities.service';
 import { TripAdditionsController } from './trip-additions.controller';
 import { PlacesRepository } from '../places/places.repository';
@@ -28,6 +30,7 @@ import { ConfigModule } from '../config/config.module';
     TripAdditionsController,
     TripStaysController,
     TripPackingController,
+    TripFootprintsController,
   ],
   providers: [
     TripsService,
@@ -38,6 +41,7 @@ import { ConfigModule } from '../config/config.module';
     PlacesRepository,
     TripActivitiesService,
     TripStateService,
+    TripFootprintsService,
     ProposalsRepository,
     { provide: TripRepository, useClass: PostgresTripRepository },
     { provide: TripCatalog, useClass: BPlacesCatalog },

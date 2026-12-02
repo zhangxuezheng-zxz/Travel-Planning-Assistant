@@ -20,7 +20,9 @@ export function locateDevice(
   failure: PositionErrorCallback,
   options?: PositionOptions,
 ) {
-  if (permission('location') === 'no' || !navigator.geolocation) {
+  // 不再用本地缓存拦截：用户可能已在浏览器里重新允许定位，或想主动再试一次。
+  // 自动定位是否发起点由调用方（AppShell / 首页）根据 permission('location') 决定。
+  if (!navigator.geolocation) {
     failure({
       code: 1,
       message: '位置权限已关闭',
@@ -32,7 +34,6 @@ export function locateDevice(
   }
   navigator.geolocation.getCurrentPosition(
     (pos) => {
-      if (permission('location') === 'no') return;
       setPermission('location', true);
       success(pos);
     },

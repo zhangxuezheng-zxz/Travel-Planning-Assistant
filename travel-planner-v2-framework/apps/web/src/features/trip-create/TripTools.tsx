@@ -22,6 +22,12 @@ const tools = [
     icon: 'M4 5h5a3 3 0 0 1 3 3v12a4 4 0 0 0-3-2H4zM20 5h-5a3 3 0 0 0-3 3v12a4 4 0 0 1 3-2h5z',
   },
   {
+    id: 'footprint',
+    label: '足迹',
+    title: '关联到足迹',
+    icon: 'M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  },
+  {
     id: 'share',
     label: '分享',
     title: '分享行程',
@@ -74,9 +80,11 @@ export default function TripTools({
   onSelectLeg,
   modePicker,
   preparation,
+  footprintPanel,
 }: {
   trip: Trip;
   preparation?: ReactNode;
+  footprintPanel?: ReactNode;
   cityName?: string;
   packingPanel: ReactNode;
   stayPanel: ReactNode;
@@ -95,6 +103,7 @@ export default function TripTools({
   const shareField = useRef<HTMLTextAreaElement>(null);
   const [active, setActive] = useState<ToolId | null>(null);
   const [feedback, setFeedback] = useState('');
+  const [guideQuery, setGuideQuery] = useState('');
   function closePanel() {
     if (active) buttons.current.get(active)?.focus();
     setActive(null);
@@ -234,25 +243,42 @@ export default function TripTools({
           )}
           {active === 'guide' && (
             <div className="trip-tools-form">
-              <a
-                className="trip-tool-link"
-                href={guideUrl(`${cityName ?? '国内'}旅行攻略`)}
-                target="_blank"
-                rel="noreferrer"
+              <form
+                className="trip-guide-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const keyword = guideQuery.trim();
+                  if (!keyword) return;
+                  window.open(guideUrl(keyword), '_blank', 'noopener,noreferrer');
+                }}
               >
-                {cityName ? `${cityName}旅行攻略` : '旅行攻略'} <span aria-hidden="true">↗</span>
-              </a>
-              {guidePlace && (
-                <a
-                  className="trip-tool-link"
-                  href={guideUrl(`${guidePlace}游玩攻略`)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {guidePlace}游玩攻略 <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              <p className="trip-tool-note">在小红书打开搜索结果。</p>
+                <label>
+                  想搜什么攻略？
+                  <input
+                    type="search"
+                    value={guideQuery}
+                    maxLength={60}
+                    placeholder="例如：故宫游玩攻略"
+                    onChange={(event) => setGuideQuery(event.target.value)}
+                  />
+                </label>
+                <button type="submit" className="workspace-primary" disabled={!guideQuery.trim()}>
+                  去小红书搜索
+                </button>
+              </form>
+              <div className="trip-guide-shortcuts">
+                {cityName && (
+                  <button type="button" onClick={() => setGuideQuery(`${cityName}旅行攻略`)}>
+                    {cityName}旅行攻略
+                  </button>
+                )}
+                {guidePlace && (
+                  <button type="button" onClick={() => setGuideQuery(`${guidePlace}游玩攻略`)}>
+                    {guidePlace}游玩攻略
+                  </button>
+                )}
+              </div>
+              <p className="trip-tool-note">将打开小红书搜索结果页。</p>
             </div>
           )}
           {active === 'share' && (
@@ -267,6 +293,7 @@ export default function TripTools({
             </div>
           )}
           {active === 'packing' && packingPanel}
+          {active === 'footprint' && footprintPanel}
           {active === 'departure' && <div className="trip-tools-form">{preparation}</div>}
           {feedback && (
             <p className="trip-tools-feedback" role="status">

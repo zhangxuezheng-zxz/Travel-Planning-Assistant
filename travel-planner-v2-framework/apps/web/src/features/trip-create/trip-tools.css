@@ -296,3 +296,72 @@
   align-items: center;
   gap: 10px;
 }
+
+.trip-footprint-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.trip-footprint-panel .workspace-primary {
+  width: 100%;
+}
+
+.trip-footprint-progress {
+  margin: 0;
+  color: var(--trip-muted);
+  font-size: 13px;
+}
+
+.trip-footprint-result {
+  display: grid;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--trip-line);
+}
+
+.trip-footprint-result p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.trip-footprint-result .trip-tool-link {
+  justify-self: start;
+  margin-top: 4px;
+}
+
+.trip-guide-form {
+  display: grid;
+  gap: 8px;
+}
+
+.trip-guide-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.trip-guide-form input {
+  padding: 8px 10px;
+  border: 1px solid var(--trip-line);
+  border-radius: 8px;
+  background: var(--trip-surface);
+  color: var(--trip-ink);
+  font: inherit;
+}
+
+.trip-guide-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.trip-guide-shortcuts button {
+  padding: 5px 10px;
+  border: 1px solid var(--trip-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--trip-action);
+  font-size: 12px;
+  cursor: pointer;
+}

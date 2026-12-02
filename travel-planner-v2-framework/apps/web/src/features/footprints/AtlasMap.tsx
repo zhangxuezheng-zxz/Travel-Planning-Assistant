@@ -1,15 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { FootprintMapLocation } from '@travel/shared';
 import {
+  ATLAS_HEIGHT,
+  ATLAS_PAD_X,
+  ATLAS_PAD_Y,
+  ATLAS_WIDTH,
   atlasShade,
   buildProjection,
+  buildProjectionFromBounds,
+  buildProjectionWithBox,
   countByFeature,
   featureAt,
   featurePolygons,
+  isNineDashFeature,
+  pinScaleForZoom,
   type AtlasGeo,
   type AtlasFeature,
 } from './atlas-geo';
 import { loadAtlasRegions } from './region-loader';
+import southChinaSea from './south-china-sea.json';
 import './atlas-map.css';
 
 /** 全国视图的 adcode。 */
@@ -20,6 +29,16 @@ const VIEW_W = 1000;
 const VIEW_H = 620;
 const MIN_SCALE = 1;
 const MAX_SCALE = 128;
+const INSET_WIDTH = 150;
+const INSET_HEIGHT = 190;
+const INSET_PAD = 8;
+/** 全国主图固定范围：大陆 + 台湾 + 海南岛；南海诸岛单独画附图。 */
+const NATIONAL_BOUNDS = {
+  minLongitude: 72,
+  maxLongitude: 136,
+  minLatitude: 17,
+  maxLatitude: 54.5,
+};
 
 export interface AtlasMapProps {
   /** `100000` 显示全国省级行政区；传省级 adcode 显示该省下级行政区。 */
@@ -79,26 +98,45 @@ export default function AtlasMap({
     };
   }, [adcode, retryToken]);
 
-  const projection = useMemo(() => (geo ? buildProjection(geo.features) : null), [geo]);
+  const mainFeatures = useMemo(
+    () => (geo ? geo.features.filter((feature) => !isNineDashFeature(feature)) : []),
+    [geo],
+  );
+  const projection = useMemo(
+    () =>
+      geo
+        ? adcode === NATIONAL_ADCODE
+          ? buildProjectionFromBounds(
+              mainFeatures,
+              NATIONAL_BOUNDS,
+              ATLAS_WIDTH,
+              ATLAS_HEIGHT,
+              ATLAS_PAD_X,
+              ATLAS_PAD_Y,
+            )
+          : buildProjection(mainFeatures)
+        : null,
+    [adcode, geo, mainFeatures],
+  );
   // 省级视图不能依赖服务端按 provinceAdcode 过滤：没有高德 Key 时足迹的 adcode 是 null，
   // 服务端会返回空。这里改用「点是否落在当前地图的行政区多边形里」来筛，纯前端。
   const visibleLocations = useMemo(() => {
     if (!geo) return [] as FootprintMapLocation[];
     if (adcode === NATIONAL_ADCODE) return locations;
     return locations.filter(
-      (location) => featureAt(geo.features, location.longitude, location.latitude) !== null,
+      (location) => featureAt(mainFeatures, location.longitude, location.latitude) !== null,
     );
-  }, [geo, adcode, locations]);
+  }, [geo, adcode, locations, mainFeatures]);
 
   const counts = useMemo(
-    () => (geo ? countByFeature(geo.features, visibleLocations) : new Map<string, number>()),
-    [geo, visibleLocations],
+    () => (geo ? countByFeature(mainFeatures, visibleLocations) : new Map<string, number>()),
+    [geo, visibleLocations, mainFeatures],
   );
 
   const [pixelScale, setPixelScale] = useState(0.48);
   const candidates = useMemo(() => {
     if (!geo || !projection || !showLabels) return [];
-    return geo.features
+    return mainFeatures
       .flatMap((feature) => {
         const point = feature.properties.centroid ?? feature.properties.center;
         if (!point || !feature.properties.name) return [];
@@ -122,9 +160,11 @@ export default function AtlasMap({
         ];
       })
       .sort((a, b) => b.area - a.area);
-  }, [geo, projection, showLabels]);
+  }, [geo, mainFeatures, projection, showLabels]);
   const unitsPerPixel = 1 / (view.scale * pixelScale);
   const font = Math.min(16, 11 + Math.log2(view.scale)) * unitsPerPixel;
+  // 足迹钉随缩放非线性变大：既不会在全国视图挤成一团，放大后也不会还是小小的。
+  const pinGrowth = pinScaleForZoom(view.scale);
   const labels = useMemo(() => {
     const occupied = visibleLocations.map((location) => {
       const [x, y] = projection!.position([location.longitude, location.latitude]);
@@ -262,6 +302,7 @@ export default function AtlasMap({
         ref={svgRef}
         className="atlas-svg"
         viewBox={`${view.x} ${view.y} ${VIEW_W / view.scale} ${VIEW_H / view.scale}`}
+        preserveAspectRatio="xMidYMin meet"
         tabIndex={0}
         onKeyDown={(e) => {
           if (['+', '=', '-'].includes(e.key)) {
@@ -282,7 +323,7 @@ export default function AtlasMap({
         onPointerUp={onPointerEnd}
         onPointerLeave={onPointerEnd}
       >
-        {geo.features.map((feature) => {
+        {mainFeatures.map((feature) => {
           const code = String(feature.properties.adcode);
           const name = feature.properties.name;
           const count = counts.get(code) ?? 0;
@@ -333,7 +374,7 @@ export default function AtlasMap({
             <g
               key={location.locationId}
               className="atlas-pin"
-              transform={`translate(${x},${y}) scale(${1 / view.scale})`}
+              transform={`translate(${x},${y}) scale(${pinGrowth / view.scale})`}
               aria-label={location.placeName ?? location.cityName ?? '足迹'}
               role={onSelectLocation ? 'button' : undefined}
               tabIndex={onSelectLocation ? 0 : undefined}
@@ -353,6 +394,73 @@ export default function AtlasMap({
           );
         })}
       </svg>
+      {adcode === NATIONAL_ADCODE && <SouthChinaSeaInset />}
     </section>
+  );
+}
+
+/**
+ * 全国视图右下角的南海诸岛附图。
+ *
+ * DataV 的全国数据把九段线单独放在 `100000_JD` 要素里，如果直接参与主图包围盒，
+ * 会把全国地图压得很小且九段线在海面上不显眼。这里把九段线和三沙市岛礁单独画进
+ * 一个固定附图，既符合地图习惯，也让主图更大。
+ */
+function SouthChinaSeaInset() {
+  const [open, setOpen] = useState(true);
+  const features = southChinaSea.features as AtlasFeature[];
+  const projection = useMemo(
+    () => buildProjectionWithBox(features, INSET_WIDTH, INSET_HEIGHT, INSET_PAD, INSET_PAD),
+    [features],
+  );
+  if (!open) {
+    return (
+      <button
+        type="button"
+        className="atlas-inset-toggle"
+        aria-expanded="false"
+        onClick={() => setOpen(true)}
+      >
+        南海诸岛
+      </button>
+    );
+  }
+  return (
+    <div className="atlas-inset" aria-label="南海诸岛附图">
+      <button
+        type="button"
+        className="atlas-inset-close"
+        aria-label="隐藏南海诸岛附图"
+        title="隐藏南海诸岛附图"
+        onClick={() => setOpen(false)}
+      >
+        ×
+      </button>
+      <svg viewBox={`0 0 ${INSET_WIDTH} ${INSET_HEIGHT}`} role="img" aria-label="南海诸岛">
+        <rect
+          className="atlas-inset-bg"
+          x="0"
+          y="0"
+          width={INSET_WIDTH}
+          height={INSET_HEIGHT}
+          rx="10"
+        />
+        {features.map((feature) => (
+          <path
+            key={String(feature.properties.adcode)}
+            d={projection.path(feature)}
+            className={isNineDashFeature(feature) ? 'atlas-inset-dash' : 'atlas-inset-island'}
+          />
+        ))}
+        <text
+          className="atlas-inset-label"
+          x={INSET_WIDTH / 2}
+          y={INSET_HEIGHT - 10}
+          textAnchor="middle"
+        >
+          南海诸岛
+        </text>
+      </svg>
+    </div>
   );
 }

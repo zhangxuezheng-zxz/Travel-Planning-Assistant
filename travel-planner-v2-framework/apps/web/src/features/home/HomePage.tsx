@@ -1,9 +1,10 @@
-import { locateDevice } from '../../lib/device-preferences';
+import { locateDevice, permission } from '../../lib/device-preferences';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Destination, PageResult, Place } from '@travel/shared';
 import type { ApiClient } from '../../lib/api-client';
 import { wgs84ToGcj02 } from '../../lib/coords';
 import ExploreMap, { HomeIcon } from './ExploreMap';
+import CitySearch from './CitySearch';
 import { distanceLabel, type NearbyPlace, type Point } from './nearby';
 import HomeChatPanel from './HomeChatPanel';
 import './home.css';
@@ -27,44 +28,52 @@ export default function HomePage({ client }: HomePageProps) {
     [selected, select] = useState<string | null>(null);
   const attempt = useRef(0);
   const [manual, setManual] = useState(false);
-  const [picker, setPicker] = useState(false);
+  const [locating, setLocating] = useState(false);
   async function chooseCity(id: string) {
     const dest = cities.find((c) => c.id === id);
     if (!dest) return;
     const request = ++attempt.current;
-    setLocationMsg('正在打开城市地图…');
+    // 先切换城市：地图/周边依赖高德，不能因为地图不可用就让选择失败。
+    setManual(true);
+    setCityId(id);
+    setLocatedId(id);
+    setLocation(dest.name);
+    setLocationMsg('');
     try {
       const center = await client.request<Point>('/home/explore', {
         body: { adcode: dest.adcode },
       });
       if (request !== attempt.current) return;
-      setManual(true);
       setPoint(center);
-      setCityId(id);
-      setLocatedId(id);
-      setLocation(dest.name);
-      setPicker(false);
-      setLocationMsg('');
     } catch {
-      if (request === attempt.current) setLocationMsg('城市地图暂时不可用，请重新选择。');
+      if (request === attempt.current) {
+        setPoint(null);
+        setLocationMsg('地图中心暂时不可用，已切换到该城市的景点目录；周边搜索需要配置高德 Key。');
+      }
     }
   }
   function locationFailed(message: string) {
+    setLocating(false);
     setLocationMsg(message);
-    setPicker(true);
   }
   const locate = useCallback(() => {
     const id = ++attempt.current;
+    if (!window.isSecureContext) {
+      locationFailed(
+        '当前页面不是安全来源，浏览器不会允许定位。请用 http://localhost:5173 打开，或使用 HTTPS。',
+      );
+      return;
+    }
     if (!navigator.geolocation) {
       locationFailed('此浏览器不支持定位。');
       return;
     }
+    setLocating(true);
     setLocationMsg('正在定位…');
     locateDevice(
       async ({ coords }) => {
         if (attempt.current !== id) return;
         const gcj = wgs84ToGcj02(coords.longitude, coords.latitude);
-        setPicker(false);
         setManual(false);
         setPoint(gcj);
         select(null);
@@ -80,39 +89,55 @@ export default function HomePage({ client }: HomePageProps) {
           setLocation(data.placeName || '当前位置');
           setLocatedId(data.cityId || '');
           if (data.cityId) setCityId(data.cityId);
+          setLocating(false);
         } catch {
-          if (attempt.current === id) setLocationMsg('已获取坐标，暂时无法识别地名。');
+          if (attempt.current === id) {
+            setLocating(false);
+            setLocationMsg('已获取坐标，暂时无法识别城市，请手动选择城市。');
+          }
         }
       },
       (e) => {
-        if (attempt.current === id)
+        if (attempt.current !== id) return;
+        setLocating(false);
+        if (e.code === 1) {
           locationFailed(
-            e.code === 1
-              ? '未获得定位权限。'
-              : e.code === 3
-                ? '定位超时。'
-                : '暂时无法获取当前位置。',
+            '未获得定位权限：请点浏览器地址栏左侧的权限图标，允许本站使用位置后重试；也可以直接搜索城市。',
           );
+        } else if (e.code === 3) {
+          locationFailed('定位超时，请到信号更好的位置重试，或直接搜索城市。');
+        } else {
+          locationFailed('暂时无法获取当前位置，请稍后重试，或直接搜索城市。');
+        }
       },
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
     );
   }, [client]);
   useEffect(() => {
-    locate();
+    // 只有用户之前允许过定位才自动定位；否则先把城市搜索交给用户，避免每次打开都被权限弹窗和失败信息打扰。
+    if (permission('location') === 'yes') locate();
     return () => {
       attempt.current++;
     };
   }, [locate]);
   useEffect(() => {
     let active = true;
-    client
-      .request<PageResult<Destination>>('/destinations?level=city&pageSize=50')
-      .then((p) => {
-        if (active) setCities(p.items);
-      })
-      .catch(() => {
-        if (active) setCatalogMsg('城市目录暂时无法读取。');
-      });
+    async function loadCities() {
+      // 目录里有近 400 个城市，必须分页取全；按行政区编码排序，省份自然聚在一起。
+      const items: Destination[] = [];
+      for (let page = 1; ; page += 1) {
+        const result = await client.request<PageResult<Destination>>(
+          `/destinations?level=city&page=${page}&pageSize=100`,
+        );
+        items.push(...result.items);
+        if (!result.items.length || items.length >= result.total) break;
+      }
+      items.sort((a, b) => a.adcode.localeCompare(b.adcode) || a.name.localeCompare(b.name));
+      if (active) setCities(items);
+    }
+    void loadCities().catch(() => {
+      if (active) setCatalogMsg('城市目录暂时无法读取。');
+    });
     return () => {
       active = false;
     };
@@ -178,8 +203,8 @@ export default function HomePage({ client }: HomePageProps) {
     <main className="home-page explore-home">
       <header className="explore-header">
         <h1>旅行助手</h1>
-        <button onClick={locate} title="重新定位">
-          ◎ {locatedCity?.name || location || '定位当前位置'}
+        <button onClick={locate} title="使用当前位置" disabled={locating}>
+          ◎ {locating ? '定位中…' : locatedCity?.name || location || '定位当前位置'}
         </button>
       </header>
       {locationMsg && (
@@ -187,21 +212,19 @@ export default function HomePage({ client }: HomePageProps) {
           {locationMsg}
         </p>
       )}
-      {picker && (
-        <label className="explore-city-picker">
-          选择城市{' '}
-          <select aria-label="选择城市" value="" onChange={(e) => void chooseCity(e.target.value)}>
-            <option value="" disabled>
-              请选择
-            </option>
-            {cities.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      <div className="explore-city-picker">
+        <span>城市</span>
+        <CitySearch
+          cities={cities}
+          value={cityId}
+          onSelect={(id) => void chooseCity(id)}
+          placeholder="搜索城市，如 北京"
+          ariaLabel="选择城市"
+        />
+        <button type="button" className="explore-locate" disabled={locating} onClick={locate}>
+          {locating ? '定位中…' : '定位'}
+        </button>
+      </div>
       <div className="explore-filters" aria-label="地点分类">
         {filters.map((f) => (
           <button
@@ -308,20 +331,21 @@ export default function HomePage({ client }: HomePageProps) {
       </details>
       <details className="explore-module">
         <summary>城市特色</summary>
-        <label>
-          探索城市{' '}
-          <select aria-label="探索城市" value={cityId} onChange={(e) => setCityId(e.target.value)}>
-            <option value="" disabled>
-              选择城市
-            </option>
-            {cityId && !city && <option value={cityId}>{location}</option>}
-            {cities.map((c) => (
-              <option value={c.id} key={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="explore-city-inline">
+          <span>探索城市</span>
+          <CitySearch
+            cities={cities}
+            value={cityId}
+            onSelect={(id) => {
+              const dest = cities.find((c) => c.id === id);
+              if (!dest) return;
+              setCityId(id);
+              setLocation(dest.name);
+            }}
+            placeholder="搜索城市"
+            ariaLabel="探索城市"
+          />
+        </div>
         {catalogMsg && <p role="status">{catalogMsg}</p>}
         {places.map((p) => (
           <details className="explore-catalog" key={p.id}>

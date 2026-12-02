@@ -1,5 +1,6 @@
 import { locateDevice, permission, preferredFont } from '../../lib/device-preferences';
 import { useTimedReminders } from '../trip-create/use-timed-reminders';
+import { OPEN_FOOTPRINTS_EVENT } from '../trip-create/trip-footprints';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { PublicUser } from '@travel/shared';
 import type { ApiClient } from '../../lib/api-client';
@@ -86,6 +87,12 @@ export default function AppShell({
   const [message, setMessage] = useState('');
   const [packingPending, setPackingPending] = useState(false);
   useTimedReminders(client, user.id, setMessage, setPackingPending);
+  // 行程页关联足迹成功后，“查看足迹”通过窗口事件切换到底部导航的足迹页。
+  useEffect(() => {
+    const openFootprints = () => setTab('footprints');
+    window.addEventListener(OPEN_FOOTPRINTS_EVENT, openFootprints);
+    return () => window.removeEventListener(OPEN_FOOTPRINTS_EVENT, openFootprints);
+  }, []);
   useEffect(() => {
     if (!message) return;
     const timer = window.setTimeout(() => setMessage(''), 3500);
@@ -96,37 +103,39 @@ export default function AppShell({
   }
   return (
     <div className="app-shell">
-      <Suspense fallback={<PageFallback />}>
-        {tab === 'trips' && (
-          <TripWorkspace
-            key={user.id}
-            user={user}
-            getAccessToken={getAccessToken}
-            onSaved={(trip) => saved(`已保存行程「${trip.title}」`)}
-            onDraftSaved={() => saved('行程草稿已保存')}
-            embedded
-            entry={entry}
-            onNavigate={onNavigate}
-            onOpenProfile={() => setTab('profile')}
-            onSignOut={onSignOut}
-          />
-        )}
+      <div className="app-main">
+        <Suspense fallback={<PageFallback />}>
+          {tab === 'trips' && (
+            <TripWorkspace
+              key={user.id}
+              user={user}
+              getAccessToken={getAccessToken}
+              onSaved={(trip) => saved(`已保存行程「${trip.title}」`)}
+              onDraftSaved={() => saved('行程草稿已保存')}
+              embedded
+              entry={entry}
+              onNavigate={onNavigate}
+              onOpenProfile={() => setTab('profile')}
+              onSignOut={onSignOut}
+            />
+          )}
 
-        {tab === 'profile' && (
-          <ProfilePage
-            user={user}
-            client={client}
-            onSignOut={onSignOut}
-            onUpdated={onUserUpdated}
-          />
-        )}
+          {tab === 'profile' && (
+            <ProfilePage
+              user={user}
+              client={client}
+              onSignOut={onSignOut}
+              onUpdated={onUserUpdated}
+            />
+          )}
 
-        {tab === 'home' && <HomePage client={client} />}
+          {tab === 'home' && <HomePage client={client} />}
 
-        {tab === 'footprints' && (
-          <FootprintPage client={client} user={user} onProfile={() => setTab('profile')} />
-        )}
-      </Suspense>
+          {tab === 'footprints' && (
+            <FootprintPage client={client} user={user} onProfile={() => setTab('profile')} />
+          )}
+        </Suspense>
+      </div>
 
       {message && (
         <div role="status" className="trip-save-notification">

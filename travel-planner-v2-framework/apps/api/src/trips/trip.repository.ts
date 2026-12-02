@@ -9,6 +9,8 @@ import type { PoolClient } from 'pg';
 export abstract class TripRepository {
   abstract create(ownerId: string, input: CreateTripRequest): Promise<Trip>;
   abstract get(ownerId: string, id: string): Promise<Trip>;
+  /** 在调用方事务里锁住行程行并读取最新快照，供“一键关联足迹”等批处理使用。 */
+  abstract readForUpdate(client: PoolClient, ownerId: string, id: string): Promise<Trip>;
   abstract list(ownerId: string, page: number, pageSize: number): Promise<TripList>;
   abstract remove(ownerId: string, id: string, revision: number): Promise<void>;
   abstract mutate(
@@ -97,6 +99,20 @@ export class PostgresTripRepository extends TripRepository {
     );
     if (!result.rows[0]) throw new ApiError('NOT_FOUND', '行程不存在', 404);
     return map(result.rows[0]);
+  }
+  async readForUpdate(client: PoolClient, ownerId: string, id: string): Promise<Trip> {
+    const locked = await client.query<{ id: string }>(
+      `SELECT id FROM trips WHERE owner_id=$1 AND id=$2 AND city_id IS NOT NULL FOR UPDATE`,
+      [ownerId, id],
+    );
+    if (!locked.rows[0]) throw new ApiError('NOT_FOUND', '行程不存在', 404);
+    // 拿到行锁后再读视图，确保看到等待期间已提交的最新日程。
+    const snapshot = await client.query<TripRow>(
+      `SELECT ${columns} FROM trip_resources WHERE owner_id=$1 AND id=$2`,
+      [ownerId, id],
+    );
+    if (!snapshot.rows[0]) throw new ApiError('NOT_FOUND', '行程不存在', 404);
+    return map(snapshot.rows[0]);
   }
   async list(ownerId: string, page: number, pageSize: number): Promise<TripList> {
     const count = await this.db.query<{ total: string }>(
