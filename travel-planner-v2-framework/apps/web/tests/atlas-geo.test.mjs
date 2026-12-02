@@ -20,6 +20,9 @@ const {
   featureAt,
   countByFeature,
   buildProjection,
+  buildProjectionWithBox,
+  buildProjectionFromBounds,
+  isNineDashFeature,
   atlasShade,
   ATLAS_SHADES,
   ATLAS_PAD_X,
@@ -136,4 +139,41 @@ test('色阶按 0 / 1–2 / 3–5 / 6–9 / 10+ 分五档', () => {
   assert.equal(atlasShade(9), ATLAS_SHADES[3]);
   assert.equal(atlasShade(10), ATLAS_SHADES[4]);
   assert.equal(atlasShade(99), ATLAS_SHADES[4]);
+});
+
+test('九段线要素不参与主图投影，可单独建成附图', () => {
+  const nineDash = {
+    properties: { adcode: '100000_JD', name: '南海诸岛' },
+    geometry: { type: 'Polygon', coordinates: [square(110, 5, 8)] },
+  };
+  assert.equal(isNineDashFeature(nineDash), true);
+  assert.equal(isNineDashFeature(featureA), false);
+
+  const inset = buildProjectionWithBox([nineDash], 100, 100, 5, 5);
+  const bottom = inset.position([110, 5]);
+  const top = inset.position([118, 13]);
+  // 纬度 5 在附图底部，纬度 13 在顶部；墨卡托让顶部略窄于底部。
+  assert.equal(bottom[0], 5);
+  assert.ok(Math.abs(bottom[1] - 105) < 1e-6);
+  assert.equal(top[1], 5);
+  assert.ok(top[0] > 100 && top[0] <= 105);
+  assert.match(inset.path(nineDash), /^M/);
+  assert.equal(buildProjectionWithBox([], 100, 60, 5, 5).path(nineDash), '');
+});
+
+test('固定经纬度范围投影：全国主图可以用大陆范围，避免南海岛礁把地图压小', () => {
+  const fixed = buildProjectionFromBounds(
+    [featureA, featureB],
+    { minLongitude: 0, maxLongitude: 30, minLatitude: 0, maxLatitude: 10 },
+    100,
+    100,
+    5,
+    5,
+  );
+  const topLeft = fixed.position([0, 10]);
+  const topRight = fixed.position([30, 10]);
+  assert.equal(topLeft[0], 5);
+  assert.ok(Math.abs(topLeft[1] - 5) < 1e-6);
+  assert.ok(Math.abs(topRight[0] - 105) < 1e-6);
+  assert.match(fixed.path(featureA), /^M/);
 });

@@ -29,10 +29,17 @@ export interface AtlasGeo {
 }
 
 /** 绘图区尺寸与留白，与 V1 的 `viewBox 0 0 1000 620` 对齐。 */
-export const ATLAS_WIDTH = 860;
-export const ATLAS_HEIGHT = 520;
-export const ATLAS_PAD_X = 70;
-export const ATLAS_PAD_Y = 45;
+export const ATLAS_WIDTH = 940;
+export const ATLAS_HEIGHT = 570;
+export const ATLAS_PAD_X = 30;
+export const ATLAS_PAD_Y = 25;
+
+/** DataV 全国数据里九段线要素的 adcode；它不参与主图投影，改画在右下角附图。 */
+export const NINE_DASH_ADCODE = '100000_JD';
+
+export function isNineDashFeature(feature: AtlasFeature): boolean {
+  return String(feature.properties.adcode) === NINE_DASH_ADCODE;
+}
 
 /** 5 档色阶：0 / 1–2 / 3–5 / 6–9 / 10+。 */
 export const ATLAS_SHADES = ['#e8eae3', '#dde6d4', '#cbdcbd', '#b6cda6', '#9fba8f'];
@@ -130,10 +137,16 @@ export interface AtlasProjection {
 }
 
 /**
- * 按所有要素的包围盒做等比缩放，映射到 860×520 的绘图区。
+ * 按所有要素的包围盒做等比缩放，映射到指定绘图区。
  * 没有点时返回恒等映射，避免出现 NaN 路径。
  */
-export function buildProjection(features: AtlasFeature[]): AtlasProjection {
+export function buildProjectionWithBox(
+  features: AtlasFeature[],
+  width: number,
+  height: number,
+  padX: number,
+  padY: number,
+): AtlasProjection {
   // 注意层级：featureRings 返回的是「环的数组」，projectCoordinate 只接受「点」。
   // 早期写成 featureRings(feature).map(projectCoordinate) 会把整个环当成点，
   // point[0] / point[1] 变成数组，包围盒直接算出 NaN。
@@ -142,7 +155,7 @@ export function buildProjection(features: AtlasFeature[]): AtlasProjection {
   );
   if (projected.length === 0) {
     return {
-      position: () => [ATLAS_PAD_X, ATLAS_PAD_Y],
+      position: () => [padX, padY],
       path: () => '',
     };
   }
@@ -152,11 +165,11 @@ export function buildProjection(features: AtlasFeature[]): AtlasProjection {
   const maxX = Math.max(...xs);
   const minY = Math.min(...ys);
   const maxY = Math.max(...ys);
-  const scale = Math.min(ATLAS_WIDTH / (maxX - minX || 1), ATLAS_HEIGHT / (maxY - minY || 1));
+  const scale = Math.min(width / (maxX - minX || 1), height / (maxY - minY || 1));
 
   const position = (point: number[]): [number, number] => {
     const [x, y] = projectCoordinate(point);
-    return [ATLAS_PAD_X + (x - minX) * scale, ATLAS_PAD_Y + (y - minY) * scale];
+    return [padX + (x - minX) * scale, padY + (y - minY) * scale];
   };
 
   const path = (feature: AtlasFeature): string =>
@@ -168,5 +181,51 @@ export function buildProjection(features: AtlasFeature[]): AtlasProjection {
       )
       .join(' ');
 
+  return { position, path };
+}
+
+/** 主图投影：全国/省级视图共用同一绘图区。 */
+export function buildProjection(features: AtlasFeature[]): AtlasProjection {
+  return buildProjectionWithBox(features, ATLAS_WIDTH, ATLAS_HEIGHT, ATLAS_PAD_X, ATLAS_PAD_Y);
+}
+
+export interface GeoBounds {
+  minLongitude: number;
+  minLatitude: number;
+  maxLongitude: number;
+  maxLatitude: number;
+}
+
+/**
+ * 用固定经纬度范围做投影。
+ *
+ * 全国主图不能直接按要素包围盒算：海南省要素包含南海岛礁，最南到北纬 3.8°，
+ * 会把大陆压得很小。这里固定到「大陆 + 台湾 + 海南岛」的范围，南海诸岛由附图展示。
+ */
+export function buildProjectionFromBounds(
+  features: AtlasFeature[],
+  bounds: GeoBounds,
+  width: number,
+  height: number,
+  padX: number,
+  padY: number,
+): AtlasProjection {
+  const minX = bounds.minLongitude;
+  const maxX = bounds.maxLongitude;
+  const minY = projectCoordinate([0, bounds.maxLatitude])[1];
+  const maxY = projectCoordinate([0, bounds.minLatitude])[1];
+  const scale = Math.min(width / (maxX - minX || 1), height / (maxY - minY || 1));
+  const position = (point: number[]): [number, number] => {
+    const [x, y] = projectCoordinate(point);
+    return [padX + (x - minX) * scale, padY + (y - minY) * scale];
+  };
+  const path = (feature: AtlasFeature): string =>
+    featureRings(feature)
+      .map(
+        (ring) =>
+          ring.map((point, index) => `${index ? 'L' : 'M'}${position(point).join(',')}`).join(' ') +
+          'Z',
+      )
+      .join(' ');
   return { position, path };
 }

@@ -1058,3 +1058,16 @@ button.media-cross {
   color: var(--color-text);
   border-radius: var(--radius-sm);
 }
+
+.memory-atlas .atlas-panel {
+  padding: 72px 0 0;
+  box-sizing: border-box;
+}
+.memory-atlas .atlas-svg {
+  height: 100%;
+}
+@media (max-width: 600px) {
+  .memory-atlas .atlas-panel {
+    padding-top: 64px;
+  }
+}

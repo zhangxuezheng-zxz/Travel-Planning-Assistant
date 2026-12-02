@@ -1372,3 +1372,10 @@
   box-shadow: 0 0 0 2px #fffdf8;
   z-index: 1;
 }
+
+/* 足迹页需要更大的地图：桌面端把手机框放宽成平板框，移动端保持全宽。 */
+@media (min-width: 700px) {
+  .app-shell:has(.memory-atlas) {
+    max-width: min(860px, 94vw);
+  }
+}

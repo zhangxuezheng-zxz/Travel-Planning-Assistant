@@ -353,3 +353,53 @@
   font-size: 11px;
   font-style: normal;
 }
+
+.atlas-inset {
+  position: absolute;
+  right: 16px;
+  bottom: 23%;
+  z-index: 3;
+  width: clamp(100px, 18%, 150px);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 10px #0001);
+}
+.atlas-inset svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.atlas-inset-bg {
+  fill: #fdfcf7;
+  stroke: #d8dfcf;
+}
+.atlas-inset path {
+  vector-effect: non-scaling-stroke;
+}
+.atlas-inset-dash {
+  fill: #6d7f60;
+  stroke: #3f4f38;
+  stroke-width: 1;
+}
+.atlas-inset-island {
+  fill: #a9bd97;
+  stroke: #3f4f38;
+  stroke-width: 0.6;
+}
+.atlas-inset-label {
+  fill: #4d5946;
+  font-size: 10px;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .atlas-inset {
+    width: 112px;
+    right: 8px;
+    bottom: 24%;
+  }
+}
+
+@media (min-width: 700px) {
+  .atlas-inset {
+    right: 20px;
+  }
+}
