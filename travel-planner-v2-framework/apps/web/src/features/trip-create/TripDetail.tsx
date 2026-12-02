@@ -485,7 +485,7 @@ function TripSchedule({
       setFootprintLines(syncSummary(result));
     } catch (error) {
       if (error instanceof TripApiError && error.status === 404) {
-        setFootprintError('行程已被删除，无法关联足迹。');
+        setFootprintError('无法关联：行程不存在或已被删除；若行程仍在，请确认后端已更新。');
       } else if (error instanceof TripApiError && error.status === 422) {
         setFootprintError('请先完成行程规划，再关联足迹。');
       } else {
