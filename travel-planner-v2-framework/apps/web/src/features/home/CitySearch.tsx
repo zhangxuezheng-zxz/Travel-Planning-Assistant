@@ -67,7 +67,6 @@ export default function CitySearch({
                   }}
                 >
                   <span>{city.name}</span>
-                  <small>{city.adcode}</small>
                 </button>
               </li>
             ))
