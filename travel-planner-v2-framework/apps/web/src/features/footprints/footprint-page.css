@@ -1,6 +1,6 @@
-/*
- * 足迹页自身的补充样式。
- * 地图样式分别在 atlas-map.css（V1 的 .atlas-*，本页在用）与 footprint-map.css（D 的组件）。
+﻿/*
+ * 瓒宠抗椤佃嚜韬殑琛ュ厖鏍峰紡銆?
+ * 鍦板浘鏍峰紡鍒嗗埆鍦?atlas-map.css锛圴1 鐨?.atlas-*锛屾湰椤靛湪鐢級涓?footprint-map.css锛圖 鐨勭粍浠讹級銆?
  */
 
 .footprint-page-summary {
@@ -48,7 +48,7 @@
   font-size: 13px;
 }
 
-/* 足迹页子导航 */
+/* 瓒宠抗椤靛瓙瀵艰埅 */
 .footprint-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -72,7 +72,7 @@
   color: #fff;
 }
 
-/* 地图工具栏与年份筛选 */
+/* 鍦板浘宸ュ叿鏍忎笌骞翠唤绛涢€?*/
 .footprint-toolbar {
   display: flex;
   align-items: center;
@@ -98,7 +98,7 @@
   font-size: 12px;
 }
 
-/* 足迹列表 */
+/* 瓒宠抗鍒楄〃 */
 .footprint-entries {
   list-style: none;
   margin: 0;
@@ -221,7 +221,7 @@
   font-family: inherit;
 }
 
-/* 旅行手账 */
+/* 鏃呰鎵嬭处 */
 .journal-heading {
   display: flex;
   align-items: flex-start;
@@ -298,7 +298,7 @@
   white-space: pre-wrap;
 }
 
-/* 手账配图 */
+/* 鎵嬭处閰嶅浘 */
 .journal-media-field {
   display: flex;
   flex-direction: column;
@@ -373,7 +373,7 @@
   cursor: not-allowed;
 }
 
-/* 记录足迹：新建按钮与已有媒体 */
+/* 璁板綍瓒宠抗锛氭柊寤烘寜閽笌宸叉湁濯掍綋 */
 .footprint-entry-toolbar {
   margin: 4px 0 14px;
 }
@@ -393,7 +393,7 @@
   align-items: flex-start;
 }
 
-/* 足迹地图：点亮统计与省市清单 */
+/* 瓒宠抗鍦板浘锛氱偣浜粺璁′笌鐪佸競娓呭崟 */
 .footprint-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -455,7 +455,7 @@
   font-size: 10px;
 }
 
-/* 地图点击点位后的到访记录面板 */
+/* 鍦板浘鐐瑰嚮鐐逛綅鍚庣殑鍒拌璁板綍闈㈡澘 */
 .location-panel {
   margin-top: 14px;
   padding: 14px;
@@ -1060,7 +1060,7 @@ button.media-cross {
 }
 
 .memory-atlas .atlas-panel {
-  padding: 72px 0 0;
+  padding: 88px 0 0;
   box-sizing: border-box;
 }
 .memory-atlas .atlas-svg {
@@ -1068,6 +1068,6 @@ button.media-cross {
 }
 @media (max-width: 600px) {
   .memory-atlas .atlas-panel {
-    padding-top: 64px;
+    padding-top: 76px;
   }
 }
