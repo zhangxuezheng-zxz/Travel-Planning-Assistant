@@ -1,4 +1,4 @@
-import { locateDevice } from '../../lib/device-preferences';
+import { locateDevice, permission } from '../../lib/device-preferences';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Destination, PageResult, Place } from '@travel/shared';
 import type { ApiClient } from '../../lib/api-client';
@@ -96,7 +96,7 @@ export default function HomePage({ client }: HomePageProps) {
         if (attempt.current === id)
           locationFailed(
             e.code === 1
-              ? '未获得定位权限。'
+              ? '未获得定位权限，请在浏览器地址栏允许定位，或直接搜索城市。'
               : e.code === 3
                 ? '定位超时。'
                 : '暂时无法获取当前位置。',
@@ -106,7 +106,8 @@ export default function HomePage({ client }: HomePageProps) {
     );
   }, [client]);
   useEffect(() => {
-    locate();
+    // 只有用户之前允许过定位才自动定位；否则先把城市搜索交给用户，避免每次打开都被权限弹窗和失败信息打扰。
+    if (permission('location') === 'yes') locate();
     return () => {
       attempt.current++;
     };
