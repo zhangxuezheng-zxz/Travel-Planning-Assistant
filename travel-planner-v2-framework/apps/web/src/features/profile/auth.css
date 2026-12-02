@@ -42,6 +42,20 @@
   display: grid;
   gap: 16px;
 }
+.auth-page .workspace-primary {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px 18px;
+  background: var(--color-brand, #356b52);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.auth-page .workspace-primary:hover:not(:disabled) {
+  background: var(--color-brand-strong, #24503d);
+}
 .auth-page label {
   display: grid;
   gap: 8px;
