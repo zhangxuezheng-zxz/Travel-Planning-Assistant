@@ -1,4 +1,4 @@
-/* 旅行助手首页（HomePage）与城市名片（CityPostcard）的样式。 */
+/* 鏃呰鍔╂墜棣栭〉锛圚omePage锛変笌鍩庡競鍚嶇墖锛圕ityPostcard锛夌殑鏍峰紡銆?*/
 
 .home-page {
   min-height: calc(100vh - 160px);
@@ -10,7 +10,7 @@
   margin-top: 26px;
 }
 
-/* 城市卡片网格 */
+/* 鍩庡競鍗＄墖缃戞牸 */
 .city-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -31,7 +31,7 @@
   border-radius: 20px;
 }
 
-/* 城市名片 */
+/* 鍩庡競鍚嶇墖 */
 .city-postcard {
   display: flex;
   flex-direction: column;
@@ -81,7 +81,7 @@
   color: #65756a;
 }
 
-/* 城市景点列表 */
+/* 鍩庡競鏅偣鍒楄〃 */
 .place-list {
   list-style: none;
   margin: 0;
@@ -123,7 +123,7 @@
   font-size: 11px;
 }
 
-/* 定位结果与旅行灵感对话框 */
+/* 瀹氫綅缁撴灉涓庢梾琛岀伒鎰熷璇濇 */
 .located-city {
   margin: 12px 0 0;
   color: #304b39;
@@ -158,7 +158,7 @@
   font-size: 11px;
 }
 
-/* 一轮对话：气泡 + 可能存在的降级说明，整体靠左或靠右对齐。 */
+/* 涓€杞璇濓細姘旀场 + 鍙兘瀛樺湪鐨勯檷绾ц鏄庯紝鏁翠綋闈犲乏鎴栭潬鍙冲榻愩€?*/
 .chat-turn {
   display: flex;
   flex-direction: column;
@@ -249,19 +249,34 @@
 
 .chat-quick-prompts {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 6px;
-  padding: 8px 10px 0;
+  padding: 6px 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chat-quick-prompts::-webkit-scrollbar {
+  display: none;
 }
 
 .chat-quick-prompts button {
-  padding: 6px 9px;
-  border: 1px solid #e5ebdf;
-  border-radius: 999px;
-  background: var(--color-surface-muted);
-  color: #526548;
-  font-size: 11px;
+  flex: 0 0 auto;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-brand, #35644f);
+  font-size: 9px;
+  line-height: 1.4;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+/* .explore-home button 的 font:inherit 会覆盖字号，这里提高一级优先级。 */
+.explore-home .chat-quick-prompts button {
+  font-size: 9px;
+  line-height: 1.4;
 }
 
 .explore-home {
@@ -370,10 +385,10 @@
   background: #38684e;
   color: white;
 }
-.explore-pin[data-kind='美食'] {
+.explore-pin[data-kind='缇庨'] {
   background: #8a583b;
 }
-.explore-pin[data-kind='住宿'] {
+.explore-pin[data-kind='浣忓'] {
   background: #67594e;
 }
 .explore-pin[aria-pressed='true'] {
