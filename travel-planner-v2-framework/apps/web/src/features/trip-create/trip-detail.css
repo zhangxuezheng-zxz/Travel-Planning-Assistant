@@ -1425,3 +1425,49 @@ body:has(.app-shell .trip-detail) {
   background: #205d46;
   color: white;
 }
+
+.trip-detail-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.trip-detail .trip-footprint-button {
+  padding: 5px 10px;
+  border: 1px solid var(--trip-action);
+  border-radius: 6px;
+  background: var(--trip-action);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.trip-detail .trip-footprint-button:disabled {
+  opacity: 0.65;
+}
+
+.trip-detail .trip-footprint-inline {
+  margin: 0 17px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--trip-line);
+  border-radius: 8px;
+  background: var(--trip-surface);
+  color: var(--trip-ink);
+  font-size: 13px;
+}
+
+.trip-detail .trip-footprint-inline p {
+  margin: 2px 0;
+}
+
+.trip-detail .trip-footprint-link {
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--trip-action);
+  font-size: 13px;
+  font-weight: 600;
+}

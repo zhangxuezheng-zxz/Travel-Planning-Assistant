@@ -843,10 +843,41 @@ function TripSchedule({
                 {visibleDays.reduce((total, day) => total + day.stops.length, 0)} 个地点
               </p>
             </div>
-            <button className="trip-view-all" type="button" onClick={() => showDay(null)}>
-              查看全部
-            </button>
+            <div className="trip-detail-header-actions">
+              <button
+                className="trip-footprint-button"
+                type="button"
+                disabled={footprintBusy}
+                onClick={() => void linkFootprints()}
+              >
+                {footprintBusy ? '正在关联…' : footprintActionLabel(footprintOverview)}
+              </button>
+              <button className="trip-view-all" type="button" onClick={() => showDay(null)}>
+                查看全部
+              </button>
+            </div>
           </header>
+          {footprintError && (
+            <p className="trip-add-error trip-footprint-inline" role="alert">
+              {footprintError}
+            </p>
+          )}
+          {footprintLines && !footprintError && (
+            <div className="trip-footprint-inline" role="status">
+              {footprintLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+              <button
+                type="button"
+                className="trip-footprint-link"
+                onClick={() => {
+                  window.dispatchEvent(new CustomEvent(OPEN_FOOTPRINTS_EVENT));
+                }}
+              >
+                查看足迹 <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          )}
           {modePicker}
         </div>
         <div
