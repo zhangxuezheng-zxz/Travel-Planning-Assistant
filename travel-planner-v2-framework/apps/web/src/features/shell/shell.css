@@ -1429,6 +1429,11 @@
   min-height: 0;
 }
 
+/* 底部导航已在 app-main 之外，行程页不再需要为它预留 88px 内边距。 */
+.app-main .suixin-trips.is-embedded {
+  padding-bottom: 0;
+}
+
 /* 棣栭〉 AI 瀵硅瘽鍥哄畾鍦ㄦ渶涓嬬锛岄殢鍩庡競鎼滅储涓€璧峰父椹汇€?*/
 .app-shell .explore-home {
   padding-bottom: min(54dvh, 430px);
