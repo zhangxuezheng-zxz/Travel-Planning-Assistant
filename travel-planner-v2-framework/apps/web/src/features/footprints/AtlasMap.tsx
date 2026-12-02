@@ -407,13 +407,35 @@ export default function AtlasMap({
  * 一个固定附图，既符合地图习惯，也让主图更大。
  */
 function SouthChinaSeaInset() {
+  const [open, setOpen] = useState(true);
   const features = southChinaSea.features as AtlasFeature[];
   const projection = useMemo(
     () => buildProjectionWithBox(features, INSET_WIDTH, INSET_HEIGHT, INSET_PAD, INSET_PAD),
     [features],
   );
+  if (!open) {
+    return (
+      <button
+        type="button"
+        className="atlas-inset-toggle"
+        aria-expanded="false"
+        onClick={() => setOpen(true)}
+      >
+        南海诸岛
+      </button>
+    );
+  }
   return (
     <div className="atlas-inset" aria-label="南海诸岛附图">
+      <button
+        type="button"
+        className="atlas-inset-close"
+        aria-label="隐藏南海诸岛附图"
+        title="隐藏南海诸岛附图"
+        onClick={() => setOpen(false)}
+      >
+        ×
+      </button>
       <svg viewBox={`0 0 ${INSET_WIDTH} ${INSET_HEIGHT}`} role="img" aria-label="南海诸岛">
         <rect
           className="atlas-inset-bg"
