@@ -14,6 +14,7 @@ import type {
   ScheduleDay,
   Trip,
   TripActivity,
+  TripFootprintsOverview,
   TripStayList,
 } from '@travel/shared';
 import TripAddDialog from './TripAddDialog';
@@ -34,7 +35,14 @@ import { scheduleMinutes } from './trip-day';
 import TripPackingPanel from './TripPackingPanel';
 import { sheetHeightsFor, snapSheet, type SheetState } from './trip-sheet';
 import type { TripDraftApi } from './trip-draft-client';
+import { TripApiError } from './trip-draft-client';
 import { tripErrorMessage } from './trip-errors';
+import {
+  OPEN_FOOTPRINTS_EVENT,
+  footprintActionLabel,
+  footprintProgress,
+  syncSummary,
+} from './trip-footprints';
 import {
   dayStartBounds,
   changeDayStart,
@@ -147,6 +155,10 @@ function TripSchedule({
     };
   }, [api, trip.id, stayReload]);
   const [visited, setVisited] = useState<Set<string>>(() => new Set());
+  const [footprintOverview, setFootprintOverview] = useState<TripFootprintsOverview | null>(null);
+  const [footprintLines, setFootprintLines] = useState<string[] | null>(null);
+  const [footprintError, setFootprintError] = useState('');
+  const [footprintBusy, setFootprintBusy] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedLeg, setSelectedLeg] = useState<string | null>(null);
   const [draft, setDraft] = useState<LocalDay[] | null>(null);
@@ -443,6 +455,45 @@ function TripSchedule({
     void saveState(trip.id, { visited: [...next] }).catch(() => {
       setProgressError('游览进度保存失败，请检查网络后重试。');
     });
+  }
+
+  // 打开行程时读一次关联状态，用于显示“已关联 N/M”；失败不打扰用户，点击按钮时还会再请求。
+  useEffect(() => {
+    if (trip.status !== 'planned') return;
+    let active = true;
+    void api
+      .getFootprintLinks(trip.id)
+      .then((value) => {
+        if (active) setFootprintOverview(value);
+      })
+      .catch(() => {
+        if (active) setFootprintOverview(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [api, trip.id, trip.status]);
+
+  async function linkFootprints() {
+    if (footprintBusy) return;
+    setFootprintBusy(true);
+    setFootprintError('');
+    setFootprintLines(null);
+    try {
+      const result = await api.syncFootprints(trip.id);
+      setFootprintOverview(result);
+      setFootprintLines(syncSummary(result));
+    } catch (error) {
+      if (error instanceof TripApiError && error.status === 404) {
+        setFootprintError('行程已被删除，无法关联足迹。');
+      } else if (error instanceof TripApiError && error.status === 422) {
+        setFootprintError('请先完成行程规划，再关联足迹。');
+      } else {
+        setFootprintError(tripErrorMessage(error));
+      }
+    } finally {
+      setFootprintBusy(false);
+    }
   }
   const focusStop = useCallback((id: string, trigger?: HTMLButtonElement) => {
     if (!id.startsWith('trip-stay:') && trigger) stopTrigger.current = trigger;
@@ -1534,6 +1585,45 @@ function TripSchedule({
               saveState={saveToolState}
               isUniqueLegacyOwner={isUniqueLegacyOwner}
             />
+          }
+          footprintPanel={
+            <div className="trip-tools-form trip-footprint-panel">
+              <p className="trip-tool-note">
+                按行程日期和地点生成足迹；同一天同一景点已经记录过的不会重复创建。
+              </p>
+              {footprintProgress(footprintOverview) && (
+                <p className="trip-footprint-progress">{footprintProgress(footprintOverview)}</p>
+              )}
+              <button
+                type="button"
+                className="workspace-primary"
+                disabled={footprintBusy}
+                onClick={() => void linkFootprints()}
+              >
+                {footprintBusy ? '正在关联…' : footprintActionLabel(footprintOverview)}
+              </button>
+              {footprintError && (
+                <p className="trip-add-error" role="alert">
+                  {footprintError}
+                </p>
+              )}
+              {footprintLines && (
+                <div className="trip-footprint-result" role="status">
+                  {footprintLines.map((line) => (
+                    <p key={line}>{line}</p>
+                  ))}
+                  <button
+                    type="button"
+                    className="trip-tool-link"
+                    onClick={() => {
+                      window.dispatchEvent(new CustomEvent(OPEN_FOOTPRINTS_EVENT));
+                    }}
+                  >
+                    查看足迹 <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              )}
+            </div>
           }
         />
       )}

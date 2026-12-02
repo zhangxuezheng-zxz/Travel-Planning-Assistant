@@ -1,5 +1,6 @@
 import { locateDevice, permission, preferredFont } from '../../lib/device-preferences';
 import { useTimedReminders } from '../trip-create/use-timed-reminders';
+import { OPEN_FOOTPRINTS_EVENT } from '../trip-create/trip-footprints';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import type { PublicUser } from '@travel/shared';
 import type { ApiClient } from '../../lib/api-client';
@@ -86,6 +87,12 @@ export default function AppShell({
   const [message, setMessage] = useState('');
   const [packingPending, setPackingPending] = useState(false);
   useTimedReminders(client, user.id, setMessage, setPackingPending);
+  // 行程页关联足迹成功后，“查看足迹”通过窗口事件切换到底部导航的足迹页。
+  useEffect(() => {
+    const openFootprints = () => setTab('footprints');
+    window.addEventListener(OPEN_FOOTPRINTS_EVENT, openFootprints);
+    return () => window.removeEventListener(OPEN_FOOTPRINTS_EVENT, openFootprints);
+  }, []);
   useEffect(() => {
     if (!message) return;
     const timer = window.setTimeout(() => setMessage(''), 3500);

@@ -22,6 +22,12 @@ const tools = [
     icon: 'M4 5h5a3 3 0 0 1 3 3v12a4 4 0 0 0-3-2H4zM20 5h-5a3 3 0 0 0-3 3v12a4 4 0 0 1 3-2h5z',
   },
   {
+    id: 'footprint',
+    label: '足迹',
+    title: '关联到足迹',
+    icon: 'M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Zm0-8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+  },
+  {
     id: 'share',
     label: '分享',
     title: '分享行程',
@@ -74,9 +80,11 @@ export default function TripTools({
   onSelectLeg,
   modePicker,
   preparation,
+  footprintPanel,
 }: {
   trip: Trip;
   preparation?: ReactNode;
+  footprintPanel?: ReactNode;
   cityName?: string;
   packingPanel: ReactNode;
   stayPanel: ReactNode;
@@ -267,6 +275,7 @@ export default function TripTools({
             </div>
           )}
           {active === 'packing' && packingPanel}
+          {active === 'footprint' && footprintPanel}
           {active === 'departure' && <div className="trip-tools-form">{preparation}</div>}
           {feedback && (
             <p className="trip-tools-feedback" role="status">

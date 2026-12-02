@@ -296,3 +296,35 @@
   align-items: center;
   gap: 10px;
 }
+
+.trip-footprint-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.trip-footprint-panel .workspace-primary {
+  width: 100%;
+}
+
+.trip-footprint-progress {
+  margin: 0;
+  color: var(--trip-muted);
+  font-size: 13px;
+}
+
+.trip-footprint-result {
+  display: grid;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--trip-line);
+}
+
+.trip-footprint-result p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.trip-footprint-result .trip-tool-link {
+  justify-self: start;
+  margin-top: 4px;
+}
