@@ -15,6 +15,8 @@ import type {
   PackingList,
   AddPackingItems,
   PackingReminder,
+  TripFootprintsOverview,
+  TripFootprintsSyncResult,
 } from '@travel/shared';
 import type {
   CreateTripRequest,
@@ -77,6 +79,10 @@ export interface TripDraftApi {
   removeActivity(id: string, expectedRevision: number, activityId: string): Promise<Trip>;
   addScenic(id: string, expectedRevision: number, placeId: string, date: string): Promise<Trip>;
   removeScenic(id: string, expectedRevision: number, placeId: string): Promise<Trip>;
+  /** 查询行程站点的足迹关联状态；不写数据。 */
+  getFootprintLinks(id: string): Promise<TripFootprintsOverview>;
+  /** 一键关联足迹；幂等，重复调用只会补齐。 */
+  syncFootprints(id: string): Promise<TripFootprintsSyncResult>;
 
   create(input: CreateTripRequest): Promise<Trip>;
   get(id: string): Promise<Trip>;
@@ -271,6 +277,8 @@ export function createTripDraftApi(options: {
         `${resource(id)}/scenic-stops/${encodeURIComponent(placeId)}?expectedRevision=${expectedRevision}`,
         'DELETE',
       ),
+    getFootprintLinks: (id) => request(resource(id) + '/footprints'),
+    syncFootprints: (id) => request(resource(id) + '/footprints', 'POST'),
     create: (input) => request('/trips', 'POST', input),
     get: (id) => request(resource(id)),
     list: (page = 1, pageSize = 20) => request(`/trips?page=${page}&pageSize=${pageSize}`),
