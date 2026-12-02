@@ -246,7 +246,8 @@ test('trip footprints sync over real HTTP/PostgreSQL', { skip: !databaseUrl }, a
 
     const map = await request('/footprints/map?includeLocations=true', undefined, token, 'GET');
     assert.equal(map.status, 200);
-    assert.equal(map.body.locations.length, 4);
+    const mappedIds = new Set(map.body.locations.flatMap((item) => item.entryIds ?? []));
+    assert.equal(mappedIds.size, 4, '四条足迹都应出现在地图数据里');
     assert.ok(
       map.body.cities.some((item) => item.cityAdcode === cityInfo.city_adcode),
       '足迹必须带行政区才能点亮城市',
