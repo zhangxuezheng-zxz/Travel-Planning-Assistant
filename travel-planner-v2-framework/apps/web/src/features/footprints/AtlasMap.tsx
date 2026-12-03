@@ -156,6 +156,7 @@ export default function AtlasMap({
             name: feature.properties.name,
             point: projection.position(point),
             area,
+            feature,
           },
         ];
       })
@@ -356,18 +357,38 @@ export default function AtlasMap({
           );
         })}
 
-        {labels.map(({ code, name, point: [x, y] }) => (
-          <text
-            key={code}
-            className="atlas-label"
-            x={x}
-            y={y}
-            dominantBaseline="central"
-            style={{ fontSize: font }}
-          >
-            {name}
-          </text>
-        ))}
+        {labels.map(({ code, name, point: [x, y], feature }) => {
+          const select = onSelectRegion ? () => onSelectRegion(code, name, feature) : undefined;
+          return (
+            <text
+              key={code}
+              className="atlas-label"
+              x={x}
+              y={y}
+              dominantBaseline="central"
+              role={select ? 'button' : undefined}
+              tabIndex={select ? 0 : undefined}
+              onClick={select}
+              style={{
+                fontSize: font,
+                pointerEvents: select ? 'auto' : 'none',
+                cursor: select ? 'pointer' : undefined,
+              }}
+              onKeyDown={
+                select
+                  ? (event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        select();
+                      }
+                    }
+                  : undefined
+              }
+            >
+              {name}
+            </text>
+          );
+        })}
         {visibleLocations.map((location) => {
           const [x, y] = projection.position([location.longitude, location.latitude]);
           return (
