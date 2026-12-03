@@ -302,7 +302,7 @@ export default function AtlasMap({
         ref={svgRef}
         className="atlas-svg"
         viewBox={`${view.x} ${view.y} ${VIEW_W / view.scale} ${VIEW_H / view.scale}`}
-        preserveAspectRatio="xMidYMin meet"
+        preserveAspectRatio="xMidYMid meet"
         tabIndex={0}
         onKeyDown={(e) => {
           if (['+', '=', '-'].includes(e.key)) {

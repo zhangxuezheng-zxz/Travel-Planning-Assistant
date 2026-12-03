@@ -7,6 +7,7 @@ import { ChatModule } from './chat/chat.module';
 import { ConfigModule } from './config/config.module';
 import { DatabaseModule } from './database/database.module';
 import { FootprintsModule } from './footprints/footprints.module';
+import { GeoModule } from './geo/geo.module';
 import { HealthModule } from './health/health.module';
 import { JournalsModule } from './journals/journals.module';
 import { MediaModule } from './media/media.module';
@@ -41,6 +42,7 @@ import { UsersModule } from './users/users.module';
     JournalsModule,
     MediaModule,
     ChatModule,
+    GeoModule,
   ],
 })
 export class AppModule {}

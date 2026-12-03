@@ -9,3 +9,5 @@ docs/history/acceptance/
 docs/acceptance/
 # liuyan 分支 V1 前端快照，按原样保存，不参与格式门禁（见该目录 README）。
 apps/web/legacy-v1/
+# DataV 原始行政区 GeoJSON，保持下载原样，避免格式化产生无关巨 diff。
+apps/web/src/features/footprints/china-provinces.json

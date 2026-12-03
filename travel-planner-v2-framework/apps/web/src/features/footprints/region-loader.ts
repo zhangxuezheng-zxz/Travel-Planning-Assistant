@@ -2,8 +2,8 @@
  * 行政区 GeoJSON 的加载与缓存。
  *
  * 数据源是阿里 DataV.GeoAtlas（`areas_v3/bound/{adcode}_full.json`）：
- * - `100000` → 全国 34 个省级行政区；
- * - 省级 adcode（如 `330000`）→ 该省的下级市/区。
+ * - `100000` → 全国 34 个省级行政区，随应用打包；
+ * - 省级 adcode（如 `330000`）→ 该省的下级市/区，由服务端代理拉取并缓存。
  *
  * 为什么用它：高德底图需要浏览器 Key，而这块只需要一份公开的 GeoJSON，
  * 所以「画地图 + 按坐标判断省份」在没有 Key 的环境里也能工作。
@@ -14,14 +14,18 @@
 
 import type { AtlasGeo } from './atlas-geo';
 
-const ENDPOINT = 'https://geo.datav.aliyun.com/areas_v3/bound';
+const ENDPOINT = '/api/geo/regions';
 const cache = new Map<string, Promise<AtlasGeo>>();
 
 export function atlasRegionUrl(adcode: string): string {
-  return `${ENDPOINT}/${adcode}_full.json`;
+  return `${ENDPOINT}/${adcode}`;
 }
 
 export function loadAtlasRegions(adcode: string, timeoutMs = 12000): Promise<AtlasGeo> {
+  if (adcode === '100000') {
+    // 全国省级边界随应用打包，避免部署环境访问不到 DataV 时中国地图空白。
+    return import('./china-provinces.json').then((module) => module.default as AtlasGeo);
+  }
   if (adcode === '710000') {
     // DataV has no county layer for Taiwan. Simplified from g0v/twgeojson, twCounty2010.
     return import('./taiwan-counties.json').then((module) => module.default as AtlasGeo);

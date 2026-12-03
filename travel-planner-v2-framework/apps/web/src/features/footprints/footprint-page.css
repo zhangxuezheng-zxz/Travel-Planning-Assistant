@@ -1,4 +1,4 @@
-﻿/*
+/*
  * 瓒宠抗椤佃嚜韬殑琛ュ厖鏍峰紡銆?
  * 鍦板浘鏍峰紡鍒嗗埆鍦?atlas-map.css锛圴1 鐨?.atlas-*锛屾湰椤靛湪鐢級涓?footprint-map.css锛圖 鐨勭粍浠讹級銆?
  */
@@ -649,7 +649,7 @@
   background: transparent;
 }
 .memory-atlas .atlas-region {
-  fill: color-mix(in srgb, var(--color-border) 75%, var(--color-background)) !important;
+  fill: color-mix(in srgb, var(--color-border) 55%, var(--color-text-muted) 45%) !important;
   stroke: var(--color-surface);
 }
 .memory-atlas .atlas-region.visited {
