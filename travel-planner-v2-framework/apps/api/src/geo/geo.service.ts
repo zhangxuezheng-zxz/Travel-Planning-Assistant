@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ApiError } from '../common/api-error';
 
-interface AtlasGeo {
+export interface AtlasGeo {
   features: unknown[];
 }
 
