@@ -251,7 +251,7 @@ test('real PostgreSQL: migrations, idempotent seed, directory SQL, HTTP persiste
           );
           assert.equal(result.unassignedPlaceIds.length, 0);
           assert.ok(result.warnings.some((w) => w.code === 'ROUTE_ESTIMATED'));
-          assert.ok(result.warnings.some((w) => w.code === 'ROUTE_UNAVAILABLE_SEPARATED'));
+          assert.ok(result.warnings.some((w) => w.code === 'GEO_CLUSTERED'));
           assert.deepEqual(
             await noKeyApp
               .get(PROPOSAL_READER)
