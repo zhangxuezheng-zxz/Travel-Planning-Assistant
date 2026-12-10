@@ -59,8 +59,8 @@ test('long unplaceable item does not block later places, empty days remain prese
   const input = { ...fixture.requests.recommendationRequest, pace: 'relaxed' };
   const result = fixedPlan(input, places);
   assert.deepEqual(result.unassignedPlaceIds, [places[0].id]);
-  assert.equal(result.days[0].items.length, 2);
-  assert.equal(result.days[1].items.length, 0);
+  assert.equal(result.days.flatMap((day) => day.items).length, 2);
+  assert.equal(result.days.length, 2);
   assert.equal(result.days[0].items[0].travelTimeSource, 'none');
 });
 test('daily count, exact budget, rest and transport are enforced for each pace', () => {
@@ -198,5 +198,5 @@ test('no-key demo can separate distant stops into different days without inventi
   );
   assert.equal(proposal.unassignedPlaceIds.length, 0);
   assert.equal(proposal.days[1].items[0].travelTimeSource, 'none');
-  assert.ok(proposal.warnings.some((w) => w.code === 'ROUTE_UNAVAILABLE_SEPARATED'));
+  assert.ok(proposal.warnings.some((w) => w.code === 'GEO_CLUSTERED'));
 });

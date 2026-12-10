@@ -1,4 +1,7 @@
 import { Module } from '@nestjs/common';
+import { TransportTicketsController } from './transport-tickets.controller';
+import { TransportTicketsService } from './transport-tickets.service';
+import { TripLogisticsService } from './trip-logistics.service';
 import { AuthModule } from '../auth/auth.module';
 import { DatabaseModule } from '../database/database.module';
 import { FootprintsModule } from '../footprints/footprints.module';
@@ -26,6 +29,7 @@ import { ConfigModule } from '../config/config.module';
 @Module({
   imports: [AuthModule, DatabaseModule, FootprintsModule, ConfigModule],
   controllers: [
+    TransportTicketsController,
     TripsController,
     TripAdditionsController,
     TripStaysController,
@@ -33,6 +37,8 @@ import { ConfigModule } from '../config/config.module';
     TripFootprintsController,
   ],
   providers: [
+    TransportTicketsService,
+    TripLogisticsService,
     TripsService,
     TripChatContextService,
     TripStaysService,

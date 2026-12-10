@@ -29,7 +29,8 @@ export type TripReminder = {
     | 'flight-ticket-back'
     | 'packing'
     | 'departure'
-    | 'flight-checkin';
+    | 'flight-checkin'
+    | 'transport-departure';
   tripId: string;
 };
 

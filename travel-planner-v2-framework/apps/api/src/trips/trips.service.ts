@@ -9,7 +9,8 @@ import { ProposalReader } from './proposal-reader';
 import type { PlanningInput, ScheduleDay } from '@travel/shared' with {
   'resolution-mode': 'import',
 };
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
+import { TripLogisticsService } from './trip-logistics.service';
 import { ApiError } from '../common/api-error';
 import { validateSchedule as validateProposalSchedule } from '../recommendations/rule-planner';
 import { TripCatalog } from './trip-catalog';
@@ -26,6 +27,7 @@ export class TripsService {
     private readonly repository: TripRepository,
     private readonly catalog: TripCatalog,
     private readonly proposals: ProposalReader,
+    @Optional() private readonly logistics?: TripLogisticsService,
   ) {}
   async create(ownerId: string, input: CreateTripRequest) {
     await this.catalog.assertCityExists(input.cityId);
@@ -36,6 +38,26 @@ export class TripsService {
   }
   list(ownerId: string, page: number, pageSize: number) {
     return this.repository.list(ownerId, page, pageSize);
+  }
+  async logisticsDetails(ownerId: string, id: string) {
+    const trip = await this.repository.get(ownerId, id);
+    return this.logistics!.details(
+      trip,
+      await this.catalog.getCityPlaces(trip.planningInput.cityId),
+    );
+  }
+  replan(ownerId: string, id: string, expectedRevision: number) {
+    return this.repository.mutate(ownerId, id, expectedRevision, async (current) => {
+      if (current.status !== 'planned')
+        throw new ApiError('INVALID_SCHEDULE', '请先确认行程方案', 422);
+      const next = await this.logistics!.replan(
+        current,
+        await this.catalog.getCityPlaces(current.planningInput.cityId),
+      );
+      await this.checkSchedule(next, next.days, 'proposal');
+      assertActivitiesFit(next);
+      return next;
+    });
   }
   remove(ownerId: string, id: string, revision: number) {
     return this.repository.remove(ownerId, id, revision);
@@ -82,10 +104,17 @@ export class TripsService {
         throw new ApiError('UNASSIGNED_PLACES', '仍有未安排景点，请增加天数或减少景点', 422, {
           placeIds: proposal.unassignedPlaceIds,
         });
-      await this.checkSchedule(current, proposal.days, 'proposal');
+      let next: Trip = { ...current, status: 'planned', days: structuredClone(proposal.days) };
+      if (this.logistics) {
+        const places = await this.catalog.getCityPlaces(current.planningInput.cityId);
+        const details = await this.logistics.details(next, places);
+        if (details.tickets.length || details.days.some((day) => day.origin))
+          next = await this.logistics.replan(next, places);
+      }
+      await this.checkSchedule(next, next.days, 'proposal');
       // 目录校验可能耗时，在实际写入前再次核对方案有效期。
       await this.proposals.getOwnedProposal(proposalId, ownerId);
-      return { ...current, status: 'planned', days: structuredClone(proposal.days) };
+      return next;
     });
   }
   updateSchedule(ownerId: string, id: string, expectedRevision: number, days: ScheduleDay[]) {
@@ -110,6 +139,8 @@ export class TripsService {
       if (expected.size)
         throw new ApiError('INVALID_SCHEDULE', '安排需覆盖所有已选景点且不能重复', 422);
 
+      const next = { ...current, days: structuredClone(days) };
+      assertActivitiesFit(next);
       await this.checkSchedule(
         {
           ...current,
@@ -120,8 +151,6 @@ export class TripsService {
         },
         editedDays,
       );
-      const next = { ...current, days: structuredClone(days) };
-      assertActivitiesFit(next);
       return next;
     });
   }
@@ -238,6 +267,7 @@ export class TripsService {
         422,
       );
     }
+    if (this.logistics) await this.logistics.assertFits({ ...current, days }, places);
   }
   private resetIfChanged(current: Trip, next: Trip, acknowledged?: boolean): Trip {
     const normalize = (trip: Trip) => ({

@@ -150,7 +150,15 @@ export default function AppShell({
             className={`nav-item ${tab === item.id ? 'active' : ''}`}
             aria-current={tab === item.id ? 'page' : undefined}
             aria-label={item.id === 'trips' && packingPending ? '行程，有未装好的行李' : item.label}
-            onClick={() => setTab(item.id)}
+            title={
+              item.id === 'trips' && packingPending
+                ? '尚未结束的行程中有行李未装好，进入行程查看行李清单'
+                : item.label
+            }
+            onClick={() => {
+              setTab(item.id);
+              if (item.id === 'trips') window.dispatchEvent(new Event('travel-reminders-changed'));
+            }}
           >
             <span className="nav-icon" aria-hidden="true">
               {item.id === 'trips' && packingPending && <i className="nav-packing-dot" />}
@@ -167,7 +175,7 @@ export default function AppShell({
                 <path d={item.icon} />
               </svg>
             </span>
-            {item.label}
+            {item.id === 'trips' && packingPending ? '行程·待打包' : item.label}
           </button>
         ))}
       </nav>

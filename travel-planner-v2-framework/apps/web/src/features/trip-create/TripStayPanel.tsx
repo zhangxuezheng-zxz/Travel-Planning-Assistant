@@ -13,6 +13,7 @@ export default function TripStayPanel({
   onLocate,
   loadError,
   onReload,
+  onPlan,
 }: {
   trip: Trip;
   api: TripDraftApi;
@@ -21,12 +22,17 @@ export default function TripStayPanel({
   onLocate: (id: string) => void;
   loadError: string;
   onReload: () => void;
+  onPlan?: () => void;
 }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [address, setAddress] = useState('');
+  const defaultCheckOut =
+    trip.planningInput.endDate === trip.planningInput.startDate
+      ? nextStayDate(trip.planningInput.endDate ?? '')
+      : (trip.planningInput.endDate ?? '');
   const [checkIn, setCheckIn] = useState(trip.planningInput.startDate ?? '');
-  const [checkOut, setCheckOut] = useState(nextStayDate(trip.planningInput.endDate ?? ''));
+  const [checkOut, setCheckOut] = useState(defaultCheckOut);
   const [poiId, setPoiId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<FootprintPlaceSearchResult[]>([]);
@@ -72,7 +78,7 @@ export default function TripStayPanel({
     setQuery('');
     setDeleting(null);
     setCheckIn(trip.planningInput.startDate ?? '');
-    setCheckOut(nextStayDate(trip.planningInput.endDate ?? ''));
+    setCheckOut(defaultCheckOut);
   }
   function edit(stay: TripStay) {
     setEditing(stay.id);
@@ -80,7 +86,7 @@ export default function TripStayPanel({
     setAddress(stay.address);
     setPoiId(stay.location?.poiId ?? null);
     setCheckIn(stay.checkInDate ?? trip.planningInput.startDate ?? '');
-    setCheckOut(stay.checkOutDate ?? nextStayDate(trip.planningInput.endDate ?? ''));
+    setCheckOut(stay.checkOutDate ?? defaultCheckOut);
     setMessage('');
     setQuery('');
   }
@@ -131,7 +137,20 @@ export default function TripStayPanel({
   }
   return (
     <div className="trip-stays">
-      <p className="trip-tool-note">按夜晚安排住宿，中途换酒店也可以。退房当天不计入前一晚住宿。</p>
+      <ol className="trip-stay-steps" aria-label="设置酒店的步骤">
+        <li>
+          <strong>选日期</strong>
+          <span>填写入住与退房日期，中途换酒店可分段添加。</span>
+        </li>
+        <li>
+          <strong>定位酒店</strong>
+          <span>输入酒店名后，点选下方搜索结果；只填写文字无法计算路线。</span>
+        </li>
+        <li>
+          <strong>保存并更新安排</strong>
+          <span>保存后更新每日路线，景点会结合酒店和交通就近安排。</span>
+        </li>
+      </ol>
       {loadError && (
         <div role="alert">
           {loadError}{' '}
@@ -298,6 +317,20 @@ export default function TripStayPanel({
           </p>
         )}
       </form>
+      {value.items.some((stay) => stay.location) && onPlan && (
+        <div className="trip-stay-next">
+          <strong>酒店已定位，接下来更新每天的路线</strong>
+          <p>换酒店当天从前一晚的住处出发。更新前会请你确认，现有安排不会直接被替换。</p>
+          <button
+            type="button"
+            className="workspace-primary"
+            disabled={busy || !!loadError}
+            onClick={onPlan}
+          >
+            按酒店更新行程 →
+          </button>
+        </div>
+      )}
     </div>
   );
 }

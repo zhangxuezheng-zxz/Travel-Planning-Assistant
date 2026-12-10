@@ -7,6 +7,7 @@ export default tseslint.config(
     ignores: [
       '**/dist/**',
       '**/node_modules/**',
+      '**/.data/**',
       'coverage/**',
       // liuyan 分支 V1 前端快照，按原样保存，不参与 lint 门禁（见该目录 README）。
       'apps/web/legacy-v1/**',
@@ -55,6 +56,7 @@ export default tseslint.config(
   {
     files: ['packages/shared/*.cjs'],
     languageOptions: { sourceType: 'commonjs', globals: { module: 'readonly' } },
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   prettier,
 );

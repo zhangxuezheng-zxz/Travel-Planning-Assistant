@@ -1,4 +1,10 @@
 export type * as BPlaces from './b-places.js';
+export type {
+  TransportTicket,
+  TransportTicketInput,
+  TripLogistics,
+  LogisticsDay,
+} from './transport.js';
 export type * as BRecommendations from './b-recommendations.js';
 export type { TripChatPlace, TripChatContext, TripChatContextPage } from './trip-chat-context.js';
 export type {

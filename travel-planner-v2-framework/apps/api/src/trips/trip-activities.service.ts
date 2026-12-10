@@ -1,4 +1,6 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Optional } from '@nestjs/common';
+import { TripLogisticsService } from './trip-logistics.service';
+import { TripCatalog } from './trip-catalog';
 import { randomUUID } from 'node:crypto';
 import type { Trip, TripActivityInput, TripActivity } from '@travel/shared' with {
   'resolution-mode': 'import',
@@ -21,6 +23,8 @@ export class TripActivitiesService {
     private readonly repository: TripRepository,
     private readonly locations: AmapLocationService,
     private readonly db: DatabaseService,
+    @Optional() private readonly logistics?: TripLogisticsService,
+    @Optional() private readonly catalog?: TripCatalog,
   ) {}
   private planned(trip: Trip, expected?: number) {
     if (trip.status !== 'planned')
@@ -88,6 +92,11 @@ export class TripActivitiesService {
         activities: [...(trip.activities ?? []).filter((item) => item.id !== activityId), activity],
       };
       assertActivitiesFit(next);
+      if (this.logistics && this.catalog)
+        await this.logistics.assertFits(
+          next,
+          await this.catalog.getCityPlaces(next.planningInput.cityId),
+        );
       return next;
     });
   }

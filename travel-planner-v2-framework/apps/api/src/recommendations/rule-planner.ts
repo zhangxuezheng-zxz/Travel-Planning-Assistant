@@ -8,6 +8,7 @@ import type {
 } from '../b/types';
 import { calendarDates, planningInput } from '../b/validation';
 import { invalid, unavailable } from '../b/errors';
+import { spatialGroups, distance } from '@travel/shared/trip-logistics';
 
 export const PACE_POLICY: Readonly<
   Record<Pace, { start: number; end: number; rest: number; maxPlaces: number }>
@@ -89,11 +90,12 @@ export function validateSchedule(
   if (seen.size !== input.selectedPlaceIds.length) invalid('日程遗漏已选景点', 'INVALID_SCHEDULE');
 }
 
-// Pure, deterministic first-fit planning. Network/SQL/clock/IDs stay in the orchestrator.
+// 按真实坐标分组后排程；网络、SQL 与时钟由外层负责。
 export function planRule(
   rawInput: PlanningInput,
   places: Place[],
   routes: ReadonlyMap<string, RoutePreview | null>,
+  preferSuggestedOrder = false,
 ) {
   const input = planningInput(rawInput),
     policy = PACE_POLICY[input.pace];
@@ -115,10 +117,31 @@ export function planRule(
   }));
   const unassignedPlaceIds: string[] = [],
     warnings: TravelWarning[] = [];
-  for (const place of selected) {
+  const groups = spatialGroups(selected, days.length, policy.maxPlaces);
+  if (preferSuggestedOrder) {
+    const positions = new Map(selected.map((place, index) => [place.id, index]));
+    for (const group of groups) group.sort((a, b) => positions.get(a.id)! - positions.get(b.id)!);
+  }
+  const preferredDay = new Map(
+    groups.flatMap((group, index) => group.map((place) => [place.id, index] as const)),
+  );
+  for (const place of groups.flat()) {
     let assigned = false;
     let unknownRoute = false;
-    for (const day of days) {
+    const candidates = days
+      .map((day, index) => ({
+        day,
+        index,
+        cost:
+          preferredDay.get(place.id) === index
+            ? -1
+            : Math.min(
+                ...day.items.map((item) => distance(byId.get(item.placeId), place) ?? 1e6),
+                1e5,
+              ),
+      }))
+      .sort((a, b) => a.cost - b.cost || a.index - b.index);
+    for (const { day } of candidates) {
       const previous = day.items.at(-1);
       const end = previous ? minutes(previous.startTime) + previous.durationMinutes : policy.start;
       if (
@@ -152,7 +175,7 @@ export function planRule(
         durationMinutes: place.suggestedDurationMinutes,
         travelMinutesFromPrevious: route?.durationMinutes ?? 0,
         travelTimeSource: route?.source ?? 'none',
-        reason: `${matches.length ? `匹配主题：${matches.join('、')}` : '按已选景点顺序安排'}；${previous ? '已计入交通与休息。' : '未包含未知首站出发地的交通。'}`,
+        reason: `${matches.length ? `匹配主题：${matches.join('、')}` : '按真实坐标聚类，优先安排附近景点'}；${previous ? '已计入交通与休息。' : '未设置酒店时，首站出发交通待补。'}`,
       });
       if (route)
         warnings.push(
@@ -178,6 +201,12 @@ export function planRule(
       });
     }
   }
+  if (selected.length)
+    warnings.push({
+      code: 'GEO_CLUSTERED',
+      message: '已按真实坐标就近分天，并在每日时长与景点数量限制内安排；可按酒店与交通票重新规划。',
+      placeIds: selected.map((p) => p.id),
+    });
   if (selected.length)
     warnings.push({
       code: 'OPENING_HOURS_UNVERIFIED',

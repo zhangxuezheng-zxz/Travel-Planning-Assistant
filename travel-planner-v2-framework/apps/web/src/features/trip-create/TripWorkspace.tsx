@@ -19,6 +19,7 @@ import { createTripDraftApi, fromServerTrip, type TripDraftApi } from './trip-dr
 import { tripErrorMessage } from './trip-errors';
 import './trip-workspace.css';
 import TripListRow from './TripListRow';
+import { packingAttention } from './packing-reminder';
 import { notifyHost, tripEntryKey, type TripEntry, type TripHostEvents } from './host-integration';
 
 // 正式软件只需注入当前用户和取 token 的函数；登录页、导航仍由宿主负责。
@@ -665,6 +666,12 @@ export default function TripWorkspace({
               <section className="workspace-empty">还没有行程，创建你的第一份旅行计划。</section>
             )}
             <div className="journey-list">
+              {list?.items.some((trip) => packingAttention(trip) > 0) && (
+                <p className="journey-packing-explainer">
+                  <strong>出发前，别忘了整理行李</strong>
+                  标有“未装好”的行程还有待打包物品，进入行程后点“查看行李”。全部勾选后红点消失。
+                </p>
+              )}
               {list?.items.map((trip) => (
                 <TripListRow
                   key={trip.id}

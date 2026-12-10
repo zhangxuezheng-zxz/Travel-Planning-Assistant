@@ -24,6 +24,59 @@ const {
   outingProgress,
 } = mod.exports;
 
+test('酒店作为每日路线起点，首段为酒店到首站，保持景点计数和顺序不变且可跳高德', () => {
+  const place = {
+    id: 'place',
+    name: '景点',
+    cityId: 'city',
+    coordinates: { longitude: 116.4, latitude: 39.9, coordinateSystem: 'GCJ-02' },
+  };
+  const trip = {
+    planningInput: { cityId: 'city', transportMode: 'driving' },
+    days: [
+      {
+        date: '2026-12-31',
+        items: [
+          {
+            placeId: 'place',
+            position: 0,
+            startTime: '10:00',
+            durationMinutes: 60,
+            travelMinutesFromPrevious: 0,
+            travelTimeSource: 'none',
+          },
+        ],
+      },
+    ],
+    activities: [],
+  };
+  const stay = {
+    id: 'hotel',
+    name: '出发酒店',
+    address: '酒店地址',
+    location: { longitude: 116.3, latitude: 39.9 },
+  };
+  const context = [{ date: '2026-12-31', start: 540, origin: stay }];
+  const day = buildDays(trip, [place], savedOrder(trip), undefined, 'driving', context)[0];
+  assert.equal(day.stops.length, 1);
+  assert.equal(day.legs.length, 1);
+  assert.equal(day.legs[0].from.place.id, 'trip-stay:hotel');
+  assert.equal(day.legs[0].to.place.id, 'place');
+  assert.deepEqual(Object.keys(day.origin.place.coordinates).sort(), [
+    'coordinateSystem',
+    'latitude',
+    'longitude',
+  ]);
+  const url = new URL(navigationUrl(place, 'driving', day.origin.place));
+  assert.ok(url.searchParams.get('from').includes('出发酒店'));
+  assert.ok(url.searchParams.get('to').includes('景点'));
+  const noLocation = buildDays(trip, [place], savedOrder(trip), undefined, 'driving', [
+    { ...context[0], origin: { ...stay, location: null } },
+  ])[0];
+  assert.equal(noLocation.legs.length, 0);
+  assert.equal(noLocation.origin, null);
+});
+
 test('出游模式包含只有活动的日期，完成后正常推进而不是提示空行程', () => {
   const activity = {
     id: 'activity',

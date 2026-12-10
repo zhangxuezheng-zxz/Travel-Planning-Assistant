@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import type { TripList, TripStateDocument } from '@travel/shared';
+import type { TripList, TripStateDocument, TransportTicket } from '@travel/shared';
+import { ticketReminders } from '@travel/shared/trip-logistics';
 import type { ApiClient } from '../../lib/api-client';
-import { buildPackingReminder } from './packing-reminder';
+import { buildPackingReminder, packingAttention } from './packing-reminder';
 import {
   buildReminders,
   readReminderSettings,
@@ -35,11 +36,16 @@ export function useTimedReminders(
             const result = await client.request<TripList>(`/trips?page=${page}&pageSize=100`);
             if (!active) return;
             for (const trip of result.items) {
-              if ((trip.packingPendingCount ?? 0) > 0) packingPending = true;
+              if (packingAttention(trip, new Date(now)) > 0) packingPending = true;
               const { startDate, endDate, transportMode, themes } = trip.planningInput;
               if (trip.status !== 'planned' || !startDate || !endDate) continue;
               const state = await client.request<TripStateDocument>(`/trips/${trip.id}/state`);
               if (!active) return;
+              const tickets = await client.request<{ items: TransportTicket[] }>(
+                `/trips/${trip.id}/transport-tickets`,
+              );
+              if (!active) return;
+              upcoming.push(...ticketReminders(trip.id, tickets.items));
               const settings = readReminderSettings(state.reminders, transportMode);
               const packing = buildPackingReminder(
                 trip.id,

@@ -40,6 +40,20 @@ export class TripsController {
   getState(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
     return this.state.get(user.userId, uuid(id, 'id'));
   }
+  @Get(':id/logistics')
+  logistics(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    return this.trips.logisticsDetails(user.userId, uuid(id, 'id'));
+  }
+  @Post(':id/replan')
+  @HttpCode(200)
+  replan(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Body(new JsonBodyPipe()) body: Record<string, unknown>,
+  ) {
+    rejectUnknownFields(body, ['expectedRevision']);
+    return this.trips.replan(user.userId, uuid(id, 'id'), revision(body.expectedRevision));
+  }
   @Put(':id/state')
   @HttpCode(200)
   saveState(

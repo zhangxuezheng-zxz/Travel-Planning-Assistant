@@ -9,6 +9,7 @@ export interface RecommendationWarning {
   placeIds?: string[];
 }
 export interface RecommendationPlace {
+  coordinates?: { longitude: number; latitude: number; coordinateSystem: 'GCJ-02' } | null;
   id: string;
   cityId: string;
   name: string;

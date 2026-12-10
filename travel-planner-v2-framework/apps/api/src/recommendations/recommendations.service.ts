@@ -41,11 +41,11 @@ export class RecommendationsService implements ProposalReader {
     const routes = new Map<string, RoutePreview | null>();
     const signal = AbortSignal.timeout(this.config.values.generationTimeoutMs);
     let calls = 0;
-    const compute = async (candidate: typeof input) => {
+    const compute = async (candidate: typeof input, preferSuggestedOrder = false) => {
       for (;;) {
         if (signal.aborted) unavailable('推荐计算超时，请减少景点后重试');
         try {
-          return planRule(candidate, selected, routes);
+          return planRule(candidate, selected, routes, preferSuggestedOrder);
         } catch (error) {
           if (!(error instanceof RouteNeeded)) throw error;
           let route: RoutePreview | null;
@@ -83,7 +83,7 @@ export class RecommendationsService implements ProposalReader {
       suggestion.order.some((id, index) => id !== input.selectedPlaceIds[index])
     ) {
       try {
-        const candidate = await compute({ ...input, selectedPlaceIds: suggestion.order });
+        const candidate = await compute({ ...input, selectedPlaceIds: suggestion.order }, true);
         const travel = (plan: typeof planned) =>
           plan.days
             .flatMap((d) => d.items)

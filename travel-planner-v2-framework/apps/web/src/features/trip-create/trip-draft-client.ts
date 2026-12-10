@@ -17,6 +17,9 @@ import type {
   PackingReminder,
   TripFootprintsOverview,
   TripFootprintsSyncResult,
+  TransportTicket,
+  TransportTicketInput,
+  TripLogistics,
 } from '@travel/shared';
 import type {
   CreateTripRequest,
@@ -56,6 +59,18 @@ export interface TripDraftApi {
   updateSchedule(id: string, expectedRevision: number, days: ScheduleDay[]): Promise<Trip>;
   getState(id: string): Promise<TripStateDocument>;
   listStays(id: string): Promise<TripStayList>;
+  getLogistics(id: string): Promise<TripLogistics>;
+  replan(id: string, expectedRevision: number): Promise<Trip>;
+  saveTransportTicket(
+    id: string,
+    input: TransportTicketInput,
+    ticketId?: string,
+  ): Promise<{ items: TransportTicket[] }>;
+  removeTransportTicket(
+    id: string,
+    ticketId: string,
+    expectedRevision: number,
+  ): Promise<{ items: TransportTicket[] }>;
   getPackingSuggestions(id: string, signal?: AbortSignal): Promise<PackingSuggestions>;
   getPacking(id: string): Promise<PackingList>;
   savePackingReminder(id: string, settings: PackingReminder): Promise<PackingList>;
@@ -219,6 +234,24 @@ export function createTripDraftApi(options: {
       request(resource(id) + '/schedule', 'PUT', { expectedRevision, days }),
     getState: (id) => request(resource(id) + '/state'),
     listStays: (id) => request(resource(id) + '/stays'),
+    getLogistics: (id) => request(resource(id) + '/logistics'),
+    replan: (id, expectedRevision) =>
+      request(resource(id) + '/replan', 'POST', { expectedRevision }),
+    saveTransportTicket: (id, input, ticketId) =>
+      request(
+        resource(id) + '/transport-tickets' + (ticketId ? '/' + encodeURIComponent(ticketId) : ''),
+        ticketId ? 'PATCH' : 'POST',
+        input,
+      ),
+    removeTransportTicket: (id, ticketId, expectedRevision) =>
+      request(
+        resource(id) +
+          '/transport-tickets/' +
+          encodeURIComponent(ticketId) +
+          '?expectedRevision=' +
+          expectedRevision,
+        'DELETE',
+      ),
     getPackingSuggestions: (id, signal) =>
       request(resource(id) + '/packing-suggestions', 'GET', undefined, signal),
     getPacking: (id) => request(resource(id) + '/packing-items'),

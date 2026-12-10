@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
     ],
     // 工作区CJS引擎更新后，旧预编译缓存曾导致页面白屏；开发启动时重新生成。
     optimizeDeps: {
-      include: ['@travel/shared/recommendation-engine'],
+      include: ['@travel/shared/recommendation-engine', '@travel/shared/trip-logistics'],
       force: mode === 'development',
     },
     server: {

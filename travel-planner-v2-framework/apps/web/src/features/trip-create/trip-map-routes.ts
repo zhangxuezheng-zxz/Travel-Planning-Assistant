@@ -1,4 +1,13 @@
-import type { BPlaces, Place, Trip, TripActivity, ScheduleItem, ScheduleDay } from '@travel/shared';
+import type {
+  BPlaces,
+  Place,
+  Trip,
+  TripActivity,
+  ScheduleItem,
+  ScheduleDay,
+  LogisticsDay,
+  TripStay,
+} from '@travel/shared';
 import type { LocalDay } from '../../data/planner';
 
 const dayColors = ['#217552', '#335cb3', '#a85221', '#8b499e', '#167883', '#a03e58'];
@@ -56,6 +65,30 @@ export function savedOrder(trip: Trip): LocalDay[] {
       .map((item) => item.placeId),
   }));
 }
+export function hotelAsPlace(stay: TripStay, cityId: string): Place | null {
+  if (!stay.location) return null;
+  return {
+    id: 'trip-stay:' + stay.id,
+    cityId,
+    name: stay.name,
+    address: stay.address,
+    description: '',
+    category: '住宿',
+    source: 'amap',
+    sourceUrl: '',
+    verifiedAt: '',
+    district: '',
+    categories: [],
+    excursion: false,
+    suggestedDurationMinutes: 0,
+    openingHours: null,
+    coordinates: {
+      longitude: stay.location.longitude,
+      latitude: stay.location.latitude,
+      coordinateSystem: 'GCJ-02',
+    },
+  };
+}
 
 export function buildDays(
   trip: Trip,
@@ -63,6 +96,7 @@ export function buildDays(
   order: LocalDay[],
   preview?: ScheduleDay[],
   mode: BPlaces.RouteMode = trip.planningInput.transportMode,
+  logistics: LogisticsDay[] = [],
 ) {
   const byId = new Map(places.map((place) => [place.id, place]));
   // 排不下的景点不会出现在预览中，仍需保留原站点资料，避免地图/卡片读取空时间。
@@ -99,8 +133,28 @@ export function buildDays(
         : {}),
       number: ++number,
     }));
-    const legs = stops.slice(1).map((to, position) => {
-      const from = stops[position]!;
+    const context = logistics.find((item) => item.date === day.date);
+    const hotel = context?.origin ? hotelAsPlace(context.origin, trip.planningInput.cityId) : null;
+    const origin = hotel
+      ? {
+          place: hotel,
+          placeId: hotel.id,
+          position: -1,
+          number: 0,
+          startTime:
+            String(Math.floor(context!.start / 60)).padStart(2, '0') +
+            ':' +
+            String(context!.start % 60).padStart(2, '0'),
+          durationMinutes: 0,
+          travelMinutesFromPrevious: 0,
+          travelTimeSource: 'none' as const,
+          reason: '从酒店出发',
+          activity: undefined as TripActivity | undefined,
+        }
+      : null;
+    const legs = stops.flatMap((to, position) => {
+      const from = position ? stops[position - 1]! : origin;
+      if (!from) return [];
       const key = JSON.stringify([
         mode,
         from.placeId,
@@ -108,9 +162,9 @@ export function buildDays(
         from.place?.coordinates,
         to.place?.coordinates,
       ]);
-      return { key, from, to };
+      return [{ key, from, to }];
     });
-    return { date: day.date, number: index + 1, color, stops, legs };
+    return { date: day.date, number: index + 1, color, stops, legs, origin };
   });
 }
 

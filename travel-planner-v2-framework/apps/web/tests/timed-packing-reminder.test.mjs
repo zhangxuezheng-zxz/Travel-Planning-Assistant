@@ -3,12 +3,16 @@ import { setImmediate } from 'node:timers';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { createRequire } from 'node:module';
 const compile = (file) =>
   ts.transpileModule(
     readFileSync(new URL('../src/features/trip-create/' + file, import.meta.url), 'utf8'),
     { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } },
   ).outputText;
 const modules = {};
+modules['@travel/shared/trip-logistics'] = createRequire(import.meta.url)(
+  '@travel/shared/trip-logistics',
+);
 for (const file of ['trip-reminders.ts', 'packing-reminder.ts']) {
   const mod = { exports: {} };
   new Function('module', 'exports', compile(file))(mod, mod.exports);
@@ -66,28 +70,31 @@ test('已开启的行李提醒独立于交通提醒开关，到时只提示一�
       packingReminder: { enabled: true, remindAt: new Date(Date.now() - 1000).toISOString() },
       reminders: null,
     };
+    let transportTickets = [];
     const client = {
       request: async (url) =>
-        url.includes('/state')
-          ? state
-          : {
-              items: [
-                {
-                  id: 'trip',
-                  title: '北京',
-                  status: 'planned',
-                  packingPendingCount: state.packing.filter((item) => !item.packed).length,
-                  planningInput: {
-                    startDate: today,
-                    endDate: today,
-                    transportMode: 'walking',
-                    themes: [],
+        url.includes('/transport-tickets')
+          ? { items: transportTickets }
+          : url.includes('/state')
+            ? state
+            : {
+                items: [
+                  {
+                    id: 'trip',
+                    title: '北京',
+                    status: 'planned',
+                    packingPendingCount: state.packing.filter((item) => !item.packed).length,
+                    planningInput: {
+                      startDate: today,
+                      endDate: today,
+                      transportMode: 'walking',
+                      themes: [],
+                    },
                   },
-                },
-              ],
-              pageSize: 100,
-              total: 1,
-            },
+                ],
+                pageSize: 100,
+                total: 1,
+              },
     };
     mod.exports.useTimedReminders(
       client,
@@ -119,6 +126,30 @@ test('已开启的行李提醒独立于交通提醒开关，到时只提示一�
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(badges.at(-1), true);
     assert.equal(notifications.length, 1);
+    // 新增交通票后立即刷新提醒；完成提醒后再次刷新，不留下旧队列。
+    transportTickets = [
+      {
+        id: 'transport',
+        type: 'train',
+        number: 'G100',
+        departureStation: '北京南',
+        arrivalStation: '上海虹桥',
+        departureAt: new Date(Date.now() + 59000).toISOString(),
+        reminderLeadMinutes: 1,
+        reminderEnabled: true,
+        reminderCompleted: false,
+        completed: false,
+      },
+    ];
+    refresh();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(notifications.length, 2);
+    assert.match(notifications[1], /G100/);
+    transportTickets[0].reminderCompleted = true;
+    refresh();
+    await new Promise((resolve) => setImmediate(resolve));
+    await tick();
+    assert.equal(notifications.length, 2);
   } finally {
     if (cleanup) cleanup();
     for (const [key, value] of Object.entries(real)) {

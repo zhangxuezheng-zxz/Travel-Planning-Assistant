@@ -172,6 +172,8 @@ test('local HTTP model adapter sends strict schema, validates completion and enf
   }
 });
 test('model suggestion is re-planned and adopted only when it improves a valid schedule', async () => {
+  // 单日同组验证模型调序；多日行程现在会先按真实坐标分组。
+  const oneDayInput = { ...input, endDate: input.startDate };
   const { service, geo, advisor } = serviceFixture();
   const order = [input.selectedPlaceIds[0], input.selectedPlaceIds[2], input.selectedPlaceIds[1]];
   advisor.suggest = async () => ({ order });
@@ -184,7 +186,7 @@ test('model suggestion is re-planned and adopted only when it improves a valid s
     source: 'provider',
     warnings: [],
   });
-  const result = await service.generate(input, fixture.actors.primary.userId);
+  const result = await service.generate(oneDayInput, fixture.actors.primary.userId);
   assert.equal(result.source, 'llm-assisted');
   assert.deepEqual(
     result.days[0].items.map((item) => item.placeId),
@@ -193,6 +195,7 @@ test('model suggestion is re-planned and adopted only when it improves a valid s
   assert.deepEqual(result.inputSnapshot.selectedPlaceIds, input.selectedPlaceIds);
 });
 test('bad model candidate route cannot destroy the already computed baseline proposal', async () => {
+  const oneDayInput = { ...input, endDate: input.startDate };
   const { service, geo, advisor } = serviceFixture();
   advisor.suggest = async () => ({ order: [...input.selectedPlaceIds].reverse() });
   geo.route = async (from) => {
@@ -200,7 +203,7 @@ test('bad model candidate route cannot destroy the already computed baseline pro
       throw new Error('model candidate route failure');
     return { durationMinutes: 45, source: 'estimate', warnings: [] };
   };
-  const result = await service.generate(input, fixture.actors.primary.userId);
+  const result = await service.generate(oneDayInput, fixture.actors.primary.userId);
   assert.equal(result.source, 'rule');
   assert.equal(result.unassignedPlaceIds.length, 0);
   assert.ok(result.warnings.some((w) => w.code === 'MODEL_FALLBACK'));

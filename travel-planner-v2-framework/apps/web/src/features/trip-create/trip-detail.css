@@ -1206,6 +1206,45 @@ body:has(.app-shell .trip-detail) {
   padding-bottom: max(16px, env(safe-area-inset-bottom));
   -webkit-overflow-scrolling: touch;
 }
+.trip-sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trip-sheet-actions > button {
+  border: 1px solid var(--trip-line);
+  border-radius: 6px;
+  background: var(--trip-surface);
+  color: var(--trip-action);
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.trip-detail-agenda .trip-sheet-actions .trip-view-all {
+  padding: 6px 2px;
+  border-color: transparent;
+}
+.trip-agenda-days > .trip-mode-picker {
+  flex-wrap: wrap;
+  padding: 10px 12px;
+}
+.trip-logistics-bar > summary {
+  cursor: pointer;
+  color: var(--trip-action);
+  font-weight: 600;
+}
+.trip-logistics-bar > summary small {
+  color: #9d5a40;
+  font-size: 11px;
+  font-weight: 400;
+}
+.trip-logistics-bar[open] > summary {
+  margin-bottom: 10px;
+}
+.trip-detail-agenda.sheet-collapsed .trip-agenda-days {
+  visibility: hidden;
+}
 .trip-detail .trip-traffic-summary {
   padding: 10px;
   background: var(--color-surface-muted);

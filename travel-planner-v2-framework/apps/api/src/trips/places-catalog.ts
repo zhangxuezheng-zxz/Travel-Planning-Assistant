@@ -10,6 +10,8 @@ interface PlaceRow {
   name: string;
   categories: string[];
   suggested_duration_minutes: number;
+  longitude: string | number | null;
+  latitude: string | number | null;
 }
 
 /**
@@ -50,7 +52,7 @@ export class BPlacesCatalog extends TripCatalog {
   async getCityPlaces(cityId: string): Promise<RecommendationPlace[]> {
     await this.assertCityExists(cityId);
     const result = await this.database.query<PlaceRow>(
-      `SELECT id, city_id, name, categories, suggested_duration_minutes
+      `SELECT id, city_id, name, categories, suggested_duration_minutes,longitude,latitude
        FROM places WHERE city_id = $1 ORDER BY id`,
       [cityId],
     );
@@ -64,6 +66,14 @@ export class BPlacesCatalog extends TripCatalog {
       categories: row.categories as RecommendationPlace['categories'],
       suggestedDurationMinutes: row.suggested_duration_minutes,
       excursion: false,
+      coordinates:
+        row.longitude !== null && row.latitude !== null
+          ? {
+              longitude: Number(row.longitude),
+              latitude: Number(row.latitude),
+              coordinateSystem: 'GCJ-02',
+            }
+          : null,
     }));
   }
 }

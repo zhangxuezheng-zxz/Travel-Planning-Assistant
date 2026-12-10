@@ -9,6 +9,10 @@
     "./recommendation-engine": {
       "types": "./recommendation-engine.d.cts",
       "default": "./recommendation-engine.cjs"
+    },
+    "./trip-logistics": {
+      "types": "./trip-logistics.d.cts",
+      "default": "./trip-logistics.cjs"
     }
   },
   "scripts": {

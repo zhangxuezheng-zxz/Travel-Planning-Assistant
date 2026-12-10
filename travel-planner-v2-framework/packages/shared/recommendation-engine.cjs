@@ -1,4 +1,5 @@
-// 浏览器本地预览与服务端共用同一套可解释规则；无实时交通、坐标或大模型依赖。
+// 浏览器本地预览与服务端共用规则；交通估算与实时路线分开展示。
+const { spatialGroups, journeyMinutes } = require('./trip-logistics.cjs');
 const settings = {
   relaxed: { start: 600, budget: 480, count: 2, rest: 30 },
   standard: { start: 540, budget: 540, count: 3, rest: 15 },
@@ -54,6 +55,8 @@ function rankPlaces(places, input) {
 }
 function transfer(a, b, mode) {
   if (!a) return 0;
+  const geographic = journeyMinutes(a, b, mode);
+  if (geographic !== null) return geographic;
   // 仅为行政区级预留假设，不能解读为已查询的距离或路线。
   const same = a.district === b.district;
   return mode === 'walking'
@@ -73,7 +76,7 @@ function warnings(places, input, unassigned) {
     {
       code: 'RULE_ESTIMATES',
       message:
-        '规则规划：按行政区分组；交通预留为固定假设，首站未含住宿出发交通，未查询实时路线、开放时间或预约。',
+        '规则规划：有坐标时按地理距离分组并估算交通；缺少坐标时使用行政区预留。首段酒店交通由行程页补充，开放时间及预约请另行核对。',
     },
   ];
   result.push({
@@ -160,6 +163,15 @@ function generatePlan(places, input) {
     throw new Error('Invalid selections');
   const rankings = new Map(rankPlaces(places, input).map((r) => [r.placeId, r.score]));
   const groups = ds.map((date) => ({ date, placeIds: [] }));
+  if (input.selectedPlaceIds.every((id) => map.get(id).coordinates)) {
+    const clustered = spatialGroups(
+      input.selectedPlaceIds.map((id) => map.get(id)),
+      ds.length,
+    );
+    for (const [index, group] of clustered.entries())
+      groups[index].placeIds = group.map((p) => p.id);
+    return pack(groups, places, input);
+  }
   const candidates = input.selectedPlaceIds
     .map((id) => map.get(id))
     .sort(

@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import type { BPlaces, Trip, TripStay } from '@travel/shared';
 import './trip-tools.css';
 
@@ -76,18 +76,22 @@ export default function TripTools({
   transportMode,
   packingPanel,
   stayPanel,
+  transportPanel,
   stays,
   onSelectLeg,
   modePicker,
   preparation,
   footprintPanel,
+  openRequest,
 }: {
   trip: Trip;
   preparation?: ReactNode;
   footprintPanel?: ReactNode;
+  openRequest?: { id: 'stay' | 'packing'; version: number };
   cityName?: string;
   packingPanel: ReactNode;
   stayPanel: ReactNode;
+  transportPanel: ReactNode;
   stays: TripStay[];
   guidePlace?: string;
   days: SharedDay[];
@@ -101,7 +105,16 @@ export default function TripTools({
   const panelId = useId();
   const buttons = useRef(new Map<ToolId, HTMLButtonElement>());
   const shareField = useRef<HTMLTextAreaElement>(null);
-  const [active, setActive] = useState<ToolId | null>(null);
+  const [active, setActive] = useState<ToolId | null>(openRequest?.id ?? null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!openRequest) return;
+    setActive(openRequest.id);
+    const timer = window.requestAnimationFrame(() =>
+      heading.current?.focus({ preventScroll: true }),
+    );
+    return () => window.cancelAnimationFrame(timer);
+  }, [openRequest]);
   const [feedback, setFeedback] = useState('');
   const [guideQuery, setGuideQuery] = useState('');
   function closePanel() {
@@ -197,48 +210,53 @@ export default function TripTools({
           aria-labelledby={`${panelId}-title`}
         >
           <header className="trip-tools-heading">
-            <h2 id={`${panelId}-title`}>{tools.find((tool) => tool.id === active)?.title}</h2>
+            <h2 id={`${panelId}-title`} ref={heading} tabIndex={-1}>
+              {tools.find((tool) => tool.id === active)?.title}
+            </h2>
             <button type="button" aria-label="关闭工具面板" onClick={closePanel}>
               ×
             </button>
           </header>
           {active === 'stay' && stayPanel}
           {active === 'traffic' && (
-            <div className="trip-tools-form">
-              <p className="trip-tool-note">{trafficScope}</p>
-              <p className="trip-tool-total">{trafficSummary}</p>
-              {modePicker}
-              {trafficLegs.length > 0 && (
-                <ul className="trip-tool-list">
-                  {trafficLegs.map(({ id, label, duration, lines, details, navigation }) => (
-                    <li key={id}>
-                      <button
-                        type="button"
-                        className="trip-tool-leg"
-                        onClick={() => {
-                          onSelectLeg(id);
-                          closePanel();
-                        }}
-                      >
-                        <span>{label}</span>
-                        <small>{duration}</small>
-                      </button>
-                      {lines && <p className="trip-tool-line-names">{lines}</p>}
-                      {details}
-                      {navigation && (
-                        <a
-                          className="trip-tool-route-link"
-                          href={navigation}
-                          target="_blank"
-                          rel="noreferrer"
+            <div>
+              {transportPanel}
+              <div className="trip-tools-form">
+                <p className="trip-tool-note">{trafficScope}</p>
+                <p className="trip-tool-total">{trafficSummary}</p>
+                {modePicker}
+                {trafficLegs.length > 0 && (
+                  <ul className="trip-tool-list">
+                    {trafficLegs.map(({ id, label, duration, lines, details, navigation }) => (
+                      <li key={id}>
+                        <button
+                          type="button"
+                          className="trip-tool-leg"
+                          onClick={() => {
+                            onSelectLeg(id);
+                            closePanel();
+                          }}
                         >
-                          在高德查看{transportMode === 'transit' ? '公交' : ''}路线 ↗
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
+                          <span>{label}</span>
+                          <small>{duration}</small>
+                        </button>
+                        {lines && <p className="trip-tool-line-names">{lines}</p>}
+                        {details}
+                        {navigation && (
+                          <a
+                            className="trip-tool-route-link"
+                            href={navigation}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            在高德查看{transportMode === 'transit' ? '公交' : ''}路线 ↗
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
           )}
           {active === 'guide' && (

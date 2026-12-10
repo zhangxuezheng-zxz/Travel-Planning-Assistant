@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Trip } from '@travel/shared';
 import { dateRange } from '../../data/planner';
+import { packingAttention } from './packing-reminder';
 
 function dateLabel(start: string | null, end: string | null) {
   function parts(value: string) {
@@ -82,7 +83,7 @@ export default function TripListRow({
     .filter(Boolean)
     .join(' · ');
   const draft = trip.status === 'draft';
-  const pending = trip.packingPendingCount ?? 0;
+  const pending = packingAttention(trip);
   return (
     <article className="journey-row">
       <button

@@ -2,6 +2,133 @@
   padding: 18px;
   color: var(--ink, #20372e);
 }
+.trip-stay-steps {
+  list-style: none;
+  counter-reset: stay-step;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  gap: 13px;
+}
+.trip-stay-steps li {
+  counter-increment: stay-step;
+  position: relative;
+  padding-left: 30px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.trip-stay-steps li::before {
+  content: counter(stay-step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #e8eee2;
+  color: #36664b;
+  font-size: 11px;
+}
+.trip-stay-steps strong,
+.trip-stay-steps span {
+  display: block;
+}
+.trip-stay-steps span {
+  color: #728071;
+}
+.trip-stay-next {
+  margin-top: 18px;
+  padding: 14px;
+  background: #edf2e6;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.trip-stay-next p {
+  color: #6a7865;
+  font-size: 12px;
+}
+.trip-stay-guide {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  max-width: 360px;
+  padding: 17px;
+  box-sizing: border-box;
+  background: #fffdf6f5;
+  border: 1px solid #d5dfcf;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px #2d432b18;
+}
+.trip-stay-guide-step {
+  color: #76866d;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.trip-detail .trip-stay-guide {
+  top: max(120px, calc(env(safe-area-inset-top) + 108px));
+  z-index: 13;
+}
+@media (max-height: 600px) {
+  .trip-detail .trip-stay-guide {
+    padding: 10px 14px;
+  }
+  .trip-stay-guide p {
+    display: none;
+  }
+  .trip-stay-guide h3 {
+    font-size: 14px;
+    margin-block: 4px 8px;
+  }
+}
+.trip-stay-guide h3 {
+  margin: 8px 18px 7px 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #294b36;
+}
+.trip-stay-guide p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.75;
+  color: #73806c;
+}
+.trip-stay-guide > div {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trip-stay-guide button {
+  border: 1px solid #cfdbca;
+  border-radius: 6px;
+  background: #fffdf7;
+  color: #42684e;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.trip-stay-guide button.workspace-primary {
+  background: #32674d;
+  color: white;
+  border-color: #32674d;
+}
+.trip-stay-guide .trip-stay-guide-dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 0;
+  padding: 2px 7px;
+  font-size: 19px;
+  background: transparent;
+}
+.trip-setup-shortcuts {
+  margin: 8px 0;
+}
 .trip-stays .trip-tools-form {
   padding: 0;
 }
@@ -51,12 +178,17 @@
 }
 .trip-stay-dates {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
   gap: 12px;
+}
+.trip-stay-dates label {
+  min-width: 0;
 }
 .trip-stay-dates input {
   min-width: 0;
   width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
 }
 .trip-stay-editor {
   border-top: 1px solid #dce5db;
