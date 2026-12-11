@@ -1,0 +1,37 @@
+- main:
+  - button "返回我的行程"
+  - heading "我的旅行" [level=1]
+  - paragraph: 北京市 · 12月20日–12月21日
+  - region "每日行程":
+    - button "拖动查看每日行程"
+    - heading "每日行程" [level=2]
+    - paragraph: 全部日期 · 2 个地点
+    - button "查看全部"
+    - button "展开行程"
+  - region "地图与路线":
+    - button "向前滚动日期"
+    - navigation "选择行程日期":
+      - button "总览" [pressed]
+      - button "第 1 天 2026-12-20": 第 1 天
+      - button "第 2 天 2026-12-21": 第 2 天
+    - button "向后滚动日期"
+    - region "酒店设置引导":
+      - button "稍后设置酒店": ×
+      - text: 完善行程 · 住宿
+      - heading "今晚住哪里？先为旅程选个落脚点" [level=3]
+      - paragraph: 还有 2 天未设置已定位的出发酒店。填写入住日期并点选搜索结果，地图就能接上酒店到首站的路线。
+      - button "设置出发酒店 →"
+      - button "稍后再说"
+    - region "行程路线地图":
+      - iframe
+      - button "景山公园": "1"
+      - button "北海公园": "2"
+      - img
+      - text: © 2026 AutoNavi - GS(2025)5996号
+    - paragraph: 这段日程的地图只显示景点位置。
+  - button "展开行程工具"
+- navigation "主导航":
+  - button "旅行助手"
+  - button "行程"
+  - button "足迹"
+  - button "我的"

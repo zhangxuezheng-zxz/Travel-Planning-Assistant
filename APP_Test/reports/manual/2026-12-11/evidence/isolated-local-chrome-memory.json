@@ -1,0 +1,3402 @@
+{
+  "base": "http://localhost:5173",
+  "channel": "chrome",
+  "mode": "memory",
+  "startedAt": "2026-12-11T12:33:36.028Z",
+  "checks": [
+    {
+      "id": "SMK-01",
+      "status": "passed",
+      "detail": {
+        "screenshot": "isolated-local-chrome-memory-login.png",
+        "title": "随心行"
+      }
+    },
+    {
+      "id": "SMK-04",
+      "status": "passed",
+      "detail": {
+        "screenshot": "isolated-local-chrome-memory-trips.png"
+      }
+    },
+    {
+      "id": "SMK-11",
+      "status": "passed",
+      "detail": {
+        "screenshot": "isolated-local-chrome-memory-memory.png",
+        "title": "Issue46-isolated-local-chrome-memory"
+      }
+    }
+  ],
+  "console": [],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992416756
+    },
+    {
+      "method": "GET",
+      "path": "/src/main.tsx",
+      "status": 200,
+      "time": 1796992416789
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/client",
+      "status": 200,
+      "time": 1796992416790
+    },
+    {
+      "method": "GET",
+      "path": "/@react-refresh",
+      "status": 200,
+      "time": 1796992416792
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992416800
+    },
+    {
+      "method": "GET",
+      "path": "/src/style.css",
+      "status": 200,
+      "time": 1796992416820
+    },
+    {
+      "method": "GET",
+      "path": "/src/App.tsx",
+      "status": 200,
+      "time": 1796992416821
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/node_modules/vite/dist/client/env.mjs",
+      "status": 200,
+      "time": 1796992416821
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992416822
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-D_VPPNh8.js?v=a976892d",
+      "status": 200,
+      "time": 1796992416830
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/AppShell.tsx",
+      "status": 200,
+      "time": 1796992416838
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/host-integration.ts",
+      "status": 200,
+      "time": 1796992416838
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/session-client.ts",
+      "status": 200,
+      "time": 1796992416839
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/rolldown-runtime-B8NLbhFH.js?v=a976892d",
+      "status": 200,
+      "time": 1796992416839
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/api-client.ts",
+      "status": 200,
+      "time": 1796992416840
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/AuthPage.tsx",
+      "status": 200,
+      "time": 1796992416840
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/device-preferences.ts",
+      "status": 200,
+      "time": 1796992416847
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-footprints.ts",
+      "status": 200,
+      "time": 1796992416849
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/use-timed-reminders.ts",
+      "status": 200,
+      "time": 1796992416849
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/branding.ts",
+      "status": 200,
+      "time": 1796992416851
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/VerificationCode.tsx",
+      "status": 200,
+      "time": 1796992416851
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/shell.css",
+      "status": 200,
+      "time": 1796992416851
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-draft-client.ts",
+      "status": 200,
+      "time": 1796992416851
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/auth.css",
+      "status": 200,
+      "time": 1796992416852
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom_client.js?v=d5bf2998",
+      "status": 200,
+      "time": 1796992416858
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/packing-reminder.ts",
+      "status": 200,
+      "time": 1796992416859
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_trip-logistics.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992416860
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-reminders.ts",
+      "status": 200,
+      "time": 1796992416860
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom-DicOZP_c.js?v=a976892d",
+      "status": 200,
+      "time": 1796992416863
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992416956
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992416977
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripWorkspace.tsx",
+      "status": 200,
+      "time": 1796992416996
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/travel-preferences.ts",
+      "status": 200,
+      "time": 1796992417013
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner.ts",
+      "status": 200,
+      "time": 1796992417015
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner-storage.ts",
+      "status": 200,
+      "time": 1796992417015
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/recommendation-flow.ts",
+      "status": 200,
+      "time": 1796992417018
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-errors.ts",
+      "status": 200,
+      "time": 1796992417018
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-workspace.css",
+      "status": 200,
+      "time": 1796992417018
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripListRow.tsx",
+      "status": 200,
+      "time": 1796992417018
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/NewTripPage.tsx",
+      "status": 200,
+      "time": 1796992417018
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDetail.tsx",
+      "status": 200,
+      "time": 1796992417019
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_recommendation-engine.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992417038
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992417041
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripCover.tsx",
+      "status": 200,
+      "time": 1796992417042
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/coords.ts",
+      "status": 200,
+      "time": 1796992417043
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripAddDialog.tsx",
+      "status": 200,
+      "time": 1796992417044
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/selection.ts",
+      "status": 200,
+      "time": 1796992417044
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDayTimeline.tsx",
+      "status": 200,
+      "time": 1796992417044
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-create.css",
+      "status": 200,
+      "time": 1796992417044
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripMap.tsx",
+      "status": 200,
+      "time": 1796992417045
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/beijing.ts",
+      "status": 200,
+      "time": 1796992417045
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.ts",
+      "status": 200,
+      "time": 1796992417045
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/RouteDisclosure.tsx",
+      "status": 200,
+      "time": 1796992417046
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransportPanel.tsx",
+      "status": 200,
+      "time": 1796992417047
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripStayPanel.tsx",
+      "status": 200,
+      "time": 1796992417047
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.ts",
+      "status": 200,
+      "time": 1796992417047
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-booking.ts",
+      "status": 200,
+      "time": 1796992417047
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTools.tsx",
+      "status": 200,
+      "time": 1796992417048
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPlaceCard.tsx",
+      "status": 200,
+      "time": 1796992417049
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-sheet.ts",
+      "status": 200,
+      "time": 1796992417049
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/visit-hours.ts",
+      "status": 200,
+      "time": 1796992417050
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-schedule-preview.ts",
+      "status": 200,
+      "time": 1796992417050
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-map-routes.ts",
+      "status": 200,
+      "time": 1796992417050
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPackingPanel.tsx",
+      "status": 200,
+      "time": 1796992417050
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.css",
+      "status": 200,
+      "time": 1796992417050
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-detail.css",
+      "status": 200,
+      "time": 1796992417050
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPreparation.tsx",
+      "status": 200,
+      "time": 1796992417050
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/beijing-cover.jpg?import",
+      "status": 200,
+      "time": 1796992417059
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/hangzhou-cover.jpg?import",
+      "status": 200,
+      "time": 1796992417060
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-cover.css",
+      "status": 200,
+      "time": 1796992417060
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-additions.css",
+      "status": 200,
+      "time": 1796992417060
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/map-adapter.ts",
+      "status": 200,
+      "time": 1796992417061
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992417156
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteInstructions.tsx",
+      "status": 200,
+      "time": 1796992417156
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteSteps.tsx",
+      "status": 200,
+      "time": 1796992417169
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-tools.css",
+      "status": 200,
+      "time": 1796992417170
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransitSteps.tsx",
+      "status": 200,
+      "time": 1796992417170
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-packing-panel.css",
+      "status": 200,
+      "time": 1796992417171
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.css",
+      "status": 200,
+      "time": 1796992417171
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transport.css",
+      "status": 200,
+      "time": 1796992417171
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/PackingReminderCard.tsx",
+      "status": 200,
+      "time": 1796992417171
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-preparation.css",
+      "status": 200,
+      "time": 1796992417172
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transit.css",
+      "status": 200,
+      "time": 1796992417178
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/state",
+      "status": 200,
+      "time": 1796992417202
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/packages/shared/data/beijing.json?import",
+      "status": 200,
+      "time": 1796992417211
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/transport-tickets",
+      "status": 200,
+      "time": 1796992417235
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992417351
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992417360
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992417388
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992417400
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992417404
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992417449
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992417457
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992417508
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992417514
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992417549
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992417607
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992417625
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992417679
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992417732
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992417779
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992417863
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992418432
+    },
+    {
+      "method": "GET",
+      "path": "/src/main.tsx",
+      "status": 200,
+      "time": 1796992418459
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/client",
+      "status": 200,
+      "time": 1796992418463
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992418463
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom_client.js?v=d5bf2998",
+      "status": 200,
+      "time": 1796992418463
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992418463
+    },
+    {
+      "method": "GET",
+      "path": "/@react-refresh",
+      "status": 200,
+      "time": 1796992418463
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-D_VPPNh8.js?v=a976892d",
+      "status": 200,
+      "time": 1796992418463
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/rolldown-runtime-B8NLbhFH.js?v=a976892d",
+      "status": 200,
+      "time": 1796992418465
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom-DicOZP_c.js?v=a976892d",
+      "status": 200,
+      "time": 1796992418465
+    },
+    {
+      "method": "GET",
+      "path": "/src/style.css",
+      "status": 200,
+      "time": 1796992418465
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/node_modules/vite/dist/client/env.mjs",
+      "status": 200,
+      "time": 1796992418465
+    },
+    {
+      "method": "GET",
+      "path": "/src/App.tsx",
+      "status": 200,
+      "time": 1796992418465
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/AuthPage.tsx",
+      "status": 200,
+      "time": 1796992418478
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/api-client.ts",
+      "status": 200,
+      "time": 1796992418480
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/session-client.ts",
+      "status": 200,
+      "time": 1796992418480
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/host-integration.ts",
+      "status": 200,
+      "time": 1796992418480
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/AppShell.tsx",
+      "status": 200,
+      "time": 1796992418480
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/branding.ts",
+      "status": 200,
+      "time": 1796992418487
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/auth.css",
+      "status": 200,
+      "time": 1796992418489
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/VerificationCode.tsx",
+      "status": 200,
+      "time": 1796992418489
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/device-preferences.ts",
+      "status": 200,
+      "time": 1796992418490
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-draft-client.ts",
+      "status": 200,
+      "time": 1796992418490
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-footprints.ts",
+      "status": 200,
+      "time": 1796992418490
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/use-timed-reminders.ts",
+      "status": 200,
+      "time": 1796992418490
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/shell.css",
+      "status": 200,
+      "time": 1796992418490
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_trip-logistics.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992418490
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/packing-reminder.ts",
+      "status": 200,
+      "time": 1796992418492
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-reminders.ts",
+      "status": 200,
+      "time": 1796992418493
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992418582
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992418613
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripWorkspace.tsx",
+      "status": 200,
+      "time": 1796992418621
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/travel-preferences.ts",
+      "status": 200,
+      "time": 1796992418632
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner.ts",
+      "status": 200,
+      "time": 1796992418633
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner-storage.ts",
+      "status": 200,
+      "time": 1796992418633
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-errors.ts",
+      "status": 200,
+      "time": 1796992418634
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-workspace.css",
+      "status": 200,
+      "time": 1796992418634
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/recommendation-flow.ts",
+      "status": 200,
+      "time": 1796992418634
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_recommendation-engine.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992418634
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripListRow.tsx",
+      "status": 200,
+      "time": 1796992418634
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/NewTripPage.tsx",
+      "status": 200,
+      "time": 1796992418634
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDetail.tsx",
+      "status": 200,
+      "time": 1796992418635
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/beijing.ts",
+      "status": 200,
+      "time": 1796992418648
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/selection.ts",
+      "status": 200,
+      "time": 1796992418658
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.ts",
+      "status": 200,
+      "time": 1796992418659
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/packages/shared/data/beijing.json?import",
+      "status": 304,
+      "time": 1796992418659
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-create.css",
+      "status": 200,
+      "time": 1796992418659
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDayTimeline.tsx",
+      "status": 200,
+      "time": 1796992418660
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/coords.ts",
+      "status": 200,
+      "time": 1796992418660
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-booking.ts",
+      "status": 200,
+      "time": 1796992418660
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripCover.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripAddDialog.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripMap.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/RouteDisclosure.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.ts",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripStayPanel.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTools.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransportPanel.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-sheet.ts",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPlaceCard.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPreparation.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/visit-hours.ts",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPackingPanel.tsx",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-schedule-preview.ts",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.css",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-map-routes.ts",
+      "status": 200,
+      "time": 1796992418663
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-detail.css",
+      "status": 200,
+      "time": 1796992418664
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/beijing-cover.jpg?import",
+      "status": 200,
+      "time": 1796992418673
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992418674
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/hangzhou-cover.jpg?import",
+      "status": 200,
+      "time": 1796992418675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-additions.css",
+      "status": 200,
+      "time": 1796992418675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-cover.css",
+      "status": 200,
+      "time": 1796992418675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteInstructions.tsx",
+      "status": 200,
+      "time": 1796992418675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteSteps.tsx",
+      "status": 200,
+      "time": 1796992418675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/map-adapter.ts",
+      "status": 200,
+      "time": 1796992418675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-preparation.css",
+      "status": 200,
+      "time": 1796992418675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransitSteps.tsx",
+      "status": 200,
+      "time": 1796992418678
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.css",
+      "status": 200,
+      "time": 1796992418678
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transport.css",
+      "status": 200,
+      "time": 1796992418678
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-packing-panel.css",
+      "status": 200,
+      "time": 1796992418678
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-tools.css",
+      "status": 200,
+      "time": 1796992418678
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/PackingReminderCard.tsx",
+      "status": 200,
+      "time": 1796992418680
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transit.css",
+      "status": 200,
+      "time": 1796992418680
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992418786
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/state",
+      "status": 200,
+      "time": 1796992418822
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/transport-tickets",
+      "status": 200,
+      "time": 1796992418864
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992418978
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992418985
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992419018
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992419028
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992419028
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992419068
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992419078
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992419114
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992419123
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992419165
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992419211
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992419223
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992419283
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992419350
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992419454
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992419520
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992420156
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/client",
+      "status": 200,
+      "time": 1796992420177
+    },
+    {
+      "method": "GET",
+      "path": "/src/main.tsx",
+      "status": 200,
+      "time": 1796992420178
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992420179
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom_client.js?v=d5bf2998",
+      "status": 200,
+      "time": 1796992420179
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992420179
+    },
+    {
+      "method": "GET",
+      "path": "/@react-refresh",
+      "status": 200,
+      "time": 1796992420179
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-D_VPPNh8.js?v=a976892d",
+      "status": 200,
+      "time": 1796992420180
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/rolldown-runtime-B8NLbhFH.js?v=a976892d",
+      "status": 200,
+      "time": 1796992420180
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom-DicOZP_c.js?v=a976892d",
+      "status": 200,
+      "time": 1796992420180
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/node_modules/vite/dist/client/env.mjs",
+      "status": 200,
+      "time": 1796992420180
+    },
+    {
+      "method": "GET",
+      "path": "/src/style.css",
+      "status": 200,
+      "time": 1796992420181
+    },
+    {
+      "method": "GET",
+      "path": "/src/App.tsx",
+      "status": 200,
+      "time": 1796992420181
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/session-client.ts",
+      "status": 200,
+      "time": 1796992420190
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/api-client.ts",
+      "status": 200,
+      "time": 1796992420190
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/AuthPage.tsx",
+      "status": 200,
+      "time": 1796992420190
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/host-integration.ts",
+      "status": 200,
+      "time": 1796992420190
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/AppShell.tsx",
+      "status": 200,
+      "time": 1796992420190
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/branding.ts",
+      "status": 200,
+      "time": 1796992420197
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/device-preferences.ts",
+      "status": 200,
+      "time": 1796992420198
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/auth.css",
+      "status": 200,
+      "time": 1796992420198
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/VerificationCode.tsx",
+      "status": 200,
+      "time": 1796992420198
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-draft-client.ts",
+      "status": 200,
+      "time": 1796992420198
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-footprints.ts",
+      "status": 200,
+      "time": 1796992420198
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/use-timed-reminders.ts",
+      "status": 200,
+      "time": 1796992420198
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/shell.css",
+      "status": 200,
+      "time": 1796992420198
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_trip-logistics.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992420198
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/packing-reminder.ts",
+      "status": 200,
+      "time": 1796992420200
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-reminders.ts",
+      "status": 200,
+      "time": 1796992420201
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992420241
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992420270
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripWorkspace.tsx",
+      "status": 200,
+      "time": 1796992420276
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/travel-preferences.ts",
+      "status": 200,
+      "time": 1796992420287
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner.ts",
+      "status": 200,
+      "time": 1796992420288
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner-storage.ts",
+      "status": 200,
+      "time": 1796992420289
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-errors.ts",
+      "status": 200,
+      "time": 1796992420289
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_recommendation-engine.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992420289
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/recommendation-flow.ts",
+      "status": 200,
+      "time": 1796992420289
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-workspace.css",
+      "status": 200,
+      "time": 1796992420289
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripListRow.tsx",
+      "status": 200,
+      "time": 1796992420289
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/NewTripPage.tsx",
+      "status": 200,
+      "time": 1796992420289
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDetail.tsx",
+      "status": 200,
+      "time": 1796992420291
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/beijing.ts",
+      "status": 200,
+      "time": 1796992420299
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripCover.tsx",
+      "status": 200,
+      "time": 1796992420306
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/selection.ts",
+      "status": 200,
+      "time": 1796992420306
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripAddDialog.tsx",
+      "status": 200,
+      "time": 1796992420307
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDayTimeline.tsx",
+      "status": 200,
+      "time": 1796992420307
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/coords.ts",
+      "status": 200,
+      "time": 1796992420307
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-create.css",
+      "status": 200,
+      "time": 1796992420307
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripMap.tsx",
+      "status": 200,
+      "time": 1796992420309
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTools.tsx",
+      "status": 200,
+      "time": 1796992420309
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.ts",
+      "status": 200,
+      "time": 1796992420309
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/RouteDisclosure.tsx",
+      "status": 200,
+      "time": 1796992420309
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-booking.ts",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPlaceCard.tsx",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripStayPanel.tsx",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransportPanel.tsx",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPreparation.tsx",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.ts",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-sheet.ts",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPackingPanel.tsx",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/visit-hours.ts",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-schedule-preview.ts",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-map-routes.ts",
+      "status": 200,
+      "time": 1796992420311
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992420392
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/hangzhou-cover.jpg?import",
+      "status": 200,
+      "time": 1796992420393
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/beijing-cover.jpg?import",
+      "status": 200,
+      "time": 1796992420393
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-cover.css",
+      "status": 200,
+      "time": 1796992420393
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-tools.css",
+      "status": 200,
+      "time": 1796992420393
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-additions.css",
+      "status": 200,
+      "time": 1796992420394
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-detail.css",
+      "status": 200,
+      "time": 1796992420394
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.css",
+      "status": 200,
+      "time": 1796992420394
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteInstructions.tsx",
+      "status": 200,
+      "time": 1796992420394
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.css",
+      "status": 200,
+      "time": 1796992420394
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transport.css",
+      "status": 200,
+      "time": 1796992420394
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteSteps.tsx",
+      "status": 200,
+      "time": 1796992420394
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/map-adapter.ts",
+      "status": 200,
+      "time": 1796992420395
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-preparation.css",
+      "status": 200,
+      "time": 1796992420395
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransitSteps.tsx",
+      "status": 200,
+      "time": 1796992420395
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-packing-panel.css",
+      "status": 200,
+      "time": 1796992420395
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/PackingReminderCard.tsx",
+      "status": 200,
+      "time": 1796992420395
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transit.css",
+      "status": 200,
+      "time": 1796992420404
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992420432
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/packages/shared/data/beijing.json?import",
+      "status": 200,
+      "time": 1796992420442
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/state",
+      "status": 200,
+      "time": 1796992420475
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/transport-tickets",
+      "status": 200,
+      "time": 1796992420525
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992420634
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992420634
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992420671
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992420673
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992420675
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992420774
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992420786
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992420831
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992420849
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992420903
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992420956
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992420975
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992421086
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992421207
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992421280
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992421382
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992421923
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/client",
+      "status": 304,
+      "time": 1796992421943
+    },
+    {
+      "method": "GET",
+      "path": "/src/main.tsx",
+      "status": 304,
+      "time": 1796992421946
+    },
+    {
+      "method": "GET",
+      "path": "/@react-refresh",
+      "status": 304,
+      "time": 1796992421947
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992421947
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom_client.js?v=d5bf2998",
+      "status": 200,
+      "time": 1796992421947
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992421948
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-D_VPPNh8.js?v=a976892d",
+      "status": 200,
+      "time": 1796992421948
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/rolldown-runtime-B8NLbhFH.js?v=a976892d",
+      "status": 200,
+      "time": 1796992421948
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom-DicOZP_c.js?v=a976892d",
+      "status": 200,
+      "time": 1796992421948
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/node_modules/vite/dist/client/env.mjs",
+      "status": 304,
+      "time": 1796992421948
+    },
+    {
+      "method": "GET",
+      "path": "/src/App.tsx",
+      "status": 304,
+      "time": 1796992421948
+    },
+    {
+      "method": "GET",
+      "path": "/src/style.css",
+      "status": 304,
+      "time": 1796992421955
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/AppShell.tsx",
+      "status": 304,
+      "time": 1796992421960
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/AuthPage.tsx",
+      "status": 304,
+      "time": 1796992421960
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/api-client.ts",
+      "status": 304,
+      "time": 1796992421960
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/session-client.ts",
+      "status": 304,
+      "time": 1796992421961
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/host-integration.ts",
+      "status": 304,
+      "time": 1796992421961
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/device-preferences.ts",
+      "status": 304,
+      "time": 1796992421968
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/use-timed-reminders.ts",
+      "status": 304,
+      "time": 1796992421968
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-footprints.ts",
+      "status": 304,
+      "time": 1796992421968
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_trip-logistics.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992421969
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/shell.css",
+      "status": 304,
+      "time": 1796992421970
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/branding.ts",
+      "status": 304,
+      "time": 1796992421970
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/VerificationCode.tsx",
+      "status": 304,
+      "time": 1796992421970
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/auth.css",
+      "status": 304,
+      "time": 1796992421970
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-draft-client.ts",
+      "status": 304,
+      "time": 1796992421970
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/packing-reminder.ts",
+      "status": 304,
+      "time": 1796992421970
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-reminders.ts",
+      "status": 304,
+      "time": 1796992421970
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992422008
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992422027
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripWorkspace.tsx",
+      "status": 304,
+      "time": 1796992422034
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/travel-preferences.ts",
+      "status": 304,
+      "time": 1796992422048
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner.ts",
+      "status": 304,
+      "time": 1796992422048
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner-storage.ts",
+      "status": 304,
+      "time": 1796992422048
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/NewTripPage.tsx",
+      "status": 304,
+      "time": 1796992422049
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDetail.tsx",
+      "status": 304,
+      "time": 1796992422049
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/recommendation-flow.ts",
+      "status": 304,
+      "time": 1796992422049
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_recommendation-engine.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992422049
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-errors.ts",
+      "status": 304,
+      "time": 1796992422049
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-workspace.css",
+      "status": 304,
+      "time": 1796992422049
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripListRow.tsx",
+      "status": 304,
+      "time": 1796992422050
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/beijing.ts",
+      "status": 304,
+      "time": 1796992422062
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/selection.ts",
+      "status": 304,
+      "time": 1796992422065
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/coords.ts",
+      "status": 304,
+      "time": 1796992422067
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-create.css",
+      "status": 304,
+      "time": 1796992422067
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripAddDialog.tsx",
+      "status": 304,
+      "time": 1796992422068
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripCover.tsx",
+      "status": 304,
+      "time": 1796992422068
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDayTimeline.tsx",
+      "status": 304,
+      "time": 1796992422069
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripMap.tsx",
+      "status": 304,
+      "time": 1796992422069
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPlaceCard.tsx",
+      "status": 304,
+      "time": 1796992422070
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTools.tsx",
+      "status": 304,
+      "time": 1796992422071
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripStayPanel.tsx",
+      "status": 304,
+      "time": 1796992422071
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransportPanel.tsx",
+      "status": 304,
+      "time": 1796992422071
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.ts",
+      "status": 304,
+      "time": 1796992422071
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/RouteDisclosure.tsx",
+      "status": 304,
+      "time": 1796992422072
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPreparation.tsx",
+      "status": 304,
+      "time": 1796992422072
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-booking.ts",
+      "status": 304,
+      "time": 1796992422074
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.ts",
+      "status": 304,
+      "time": 1796992422077
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPackingPanel.tsx",
+      "status": 304,
+      "time": 1796992422078
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-sheet.ts",
+      "status": 304,
+      "time": 1796992422079
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-schedule-preview.ts",
+      "status": 304,
+      "time": 1796992422080
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/visit-hours.ts",
+      "status": 304,
+      "time": 1796992422080
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-map-routes.ts",
+      "status": 304,
+      "time": 1796992422081
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-detail.css",
+      "status": 304,
+      "time": 1796992422081
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/packages/shared/data/beijing.json?import",
+      "status": 304,
+      "time": 1796992422085
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.css",
+      "status": 304,
+      "time": 1796992422086
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992422086
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-additions.css",
+      "status": 304,
+      "time": 1796992422086
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/beijing-cover.jpg?import",
+      "status": 304,
+      "time": 1796992422087
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/hangzhou-cover.jpg?import",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-cover.css",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/map-adapter.ts",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-tools.css",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.css",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transport.css",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteInstructions.tsx",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteSteps.tsx",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransitSteps.tsx",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-preparation.css",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-packing-panel.css",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/PackingReminderCard.tsx",
+      "status": 304,
+      "time": 1796992422088
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transit.css",
+      "status": 304,
+      "time": 1796992422092
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992422213
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/state",
+      "status": 200,
+      "time": 1796992422245
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/transport-tickets",
+      "status": 200,
+      "time": 1796992422275
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992422386
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992422393
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992422426
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992422437
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992422443
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992422479
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992422489
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992422534
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992422543
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992422573
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992422614
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992422640
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992422716
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992422759
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992422829
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992422875
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/FootprintPage.tsx",
+      "status": 200,
+      "time": 1796992423528
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/FootprintMapView.tsx",
+      "status": 200,
+      "time": 1796992423534
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/footprint-page.css",
+      "status": 200,
+      "time": 1796992423534
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/AtlasMap.tsx",
+      "status": 200,
+      "time": 1796992423541
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/FootprintList.tsx",
+      "status": 200,
+      "time": 1796992423542
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/memory-title.ts",
+      "status": 200,
+      "time": 1796992423547
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/atlas-geo.ts",
+      "status": 200,
+      "time": 1796992423548
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/FootprintEntryForm.tsx",
+      "status": 200,
+      "time": 1796992423548
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/region-loader.ts",
+      "status": 200,
+      "time": 1796992423564
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/atlas-map.css",
+      "status": 200,
+      "time": 1796992423565
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/geo-error.ts",
+      "status": 200,
+      "time": 1796992423565
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/JournalPage.tsx",
+      "status": 200,
+      "time": 1796992423565
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/compress-image.ts",
+      "status": 200,
+      "time": 1796992423565
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/MediaPreview.tsx",
+      "status": 200,
+      "time": 1796992423566
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/south-china-sea.json?import",
+      "status": 200,
+      "time": 1796992423566
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/countries.json?import",
+      "status": 200,
+      "time": 1796992423573
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992423906
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/china-provinces.json?import",
+      "status": 200,
+      "time": 1796992423911
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992423988
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992423988
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992424033
+    },
+    {
+      "method": "POST",
+      "path": "/api/footprints",
+      "status": 201,
+      "time": 1796992424366
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992424433
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992424446
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992424450
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992424513
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/ab7b8527-2568-4e8c-90de-03d463eebc5e",
+      "status": 200,
+      "time": 1796992424580
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/ab7b8527-2568-4e8c-90de-03d463eebc5e",
+      "status": 200,
+      "time": 1796992424617
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992424624
+    },
+    {
+      "method": "GET",
+      "path": "/src/main.tsx",
+      "status": 200,
+      "time": 1796992424645
+    },
+    {
+      "method": "GET",
+      "path": "/@react-refresh",
+      "status": 200,
+      "time": 1796992424650
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992424651
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom_client.js?v=d5bf2998",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/@vite/client",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-D_VPPNh8.js?v=a976892d",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/rolldown-runtime-B8NLbhFH.js?v=a976892d",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/react-dom-DicOZP_c.js?v=a976892d",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/src/style.css",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/node_modules/vite/dist/client/env.mjs",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/src/App.tsx",
+      "status": 200,
+      "time": 1796992424652
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/AuthPage.tsx",
+      "status": 200,
+      "time": 1796992424664
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/AppShell.tsx",
+      "status": 200,
+      "time": 1796992424664
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/api-client.ts",
+      "status": 200,
+      "time": 1796992424664
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/session-client.ts",
+      "status": 200,
+      "time": 1796992424665
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/host-integration.ts",
+      "status": 200,
+      "time": 1796992424665
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/branding.ts",
+      "status": 200,
+      "time": 1796992424674
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/auth.css",
+      "status": 200,
+      "time": 1796992424675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/VerificationCode.tsx",
+      "status": 200,
+      "time": 1796992424675
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/device-preferences.ts",
+      "status": 200,
+      "time": 1796992424675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-footprints.ts",
+      "status": 200,
+      "time": 1796992424675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/use-timed-reminders.ts",
+      "status": 200,
+      "time": 1796992424675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/shell/shell.css",
+      "status": 200,
+      "time": 1796992424675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-draft-client.ts",
+      "status": 200,
+      "time": 1796992424675
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_trip-logistics.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992424675
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/packing-reminder.ts",
+      "status": 200,
+      "time": 1796992424679
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-reminders.ts",
+      "status": 200,
+      "time": 1796992424679
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992424724
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992424755
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripWorkspace.tsx",
+      "status": 200,
+      "time": 1796992424763
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/profile/travel-preferences.ts",
+      "status": 200,
+      "time": 1796992424777
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner-storage.ts",
+      "status": 200,
+      "time": 1796992424778
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-errors.ts",
+      "status": 200,
+      "time": 1796992424778
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/planner.ts",
+      "status": 200,
+      "time": 1796992424778
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-workspace.css",
+      "status": 200,
+      "time": 1796992424778
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/recommendation-flow.ts",
+      "status": 200,
+      "time": 1796992424779
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripListRow.tsx",
+      "status": 200,
+      "time": 1796992424779
+    },
+    {
+      "method": "GET",
+      "path": "/node_modules/.vite/deps/@travel_shared_recommendation-engine.js?v=566d6b6a",
+      "status": 200,
+      "time": 1796992424779
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/NewTripPage.tsx",
+      "status": 200,
+      "time": 1796992424780
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDetail.tsx",
+      "status": 200,
+      "time": 1796992424780
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/beijing.ts",
+      "status": 200,
+      "time": 1796992424794
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripCover.tsx",
+      "status": 200,
+      "time": 1796992424804
+    },
+    {
+      "method": "GET",
+      "path": "/src/data/selection.ts",
+      "status": 200,
+      "time": 1796992424805
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/coords.ts",
+      "status": 200,
+      "time": 1796992424805
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-create.css",
+      "status": 200,
+      "time": 1796992424805
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripAddDialog.tsx",
+      "status": 200,
+      "time": 1796992424805
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripDayTimeline.tsx",
+      "status": 200,
+      "time": 1796992424806
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripMap.tsx",
+      "status": 200,
+      "time": 1796992424806
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.ts",
+      "status": 200,
+      "time": 1796992424807
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPlaceCard.tsx",
+      "status": 200,
+      "time": 1796992424807
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripStayPanel.tsx",
+      "status": 200,
+      "time": 1796992424807
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTools.tsx",
+      "status": 200,
+      "time": 1796992424807
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransportPanel.tsx",
+      "status": 200,
+      "time": 1796992424807
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-booking.ts",
+      "status": 200,
+      "time": 1796992424807
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/RouteDisclosure.tsx",
+      "status": 200,
+      "time": 1796992424807
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.ts",
+      "status": 200,
+      "time": 1796992424807
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-sheet.ts",
+      "status": 200,
+      "time": 1796992424808
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPackingPanel.tsx",
+      "status": 200,
+      "time": 1796992424808
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/visit-hours.ts",
+      "status": 200,
+      "time": 1796992424809
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-schedule-preview.ts",
+      "status": 200,
+      "time": 1796992424809
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripPreparation.tsx",
+      "status": 200,
+      "time": 1796992424809
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-map-routes.ts",
+      "status": 200,
+      "time": 1796992424809
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-detail.css",
+      "status": 200,
+      "time": 1796992424809
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992424895
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-day.css",
+      "status": 200,
+      "time": 1796992424896
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/hangzhou-cover.jpg?import",
+      "status": 200,
+      "time": 1796992424896
+    },
+    {
+      "method": "GET",
+      "path": "/src/assets/beijing-cover.jpg?import",
+      "status": 200,
+      "time": 1796992424898
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-cover.css",
+      "status": 200,
+      "time": 1796992424898
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-additions.css",
+      "status": 200,
+      "time": 1796992424898
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-stays.css",
+      "status": 200,
+      "time": 1796992424898
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-tools.css",
+      "status": 200,
+      "time": 1796992424899
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transport.css",
+      "status": 200,
+      "time": 1796992424899
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteInstructions.tsx",
+      "status": 200,
+      "time": 1796992424900
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripRouteSteps.tsx",
+      "status": 200,
+      "time": 1796992424900
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/map-adapter.ts",
+      "status": 200,
+      "time": 1796992424900
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-packing-panel.css",
+      "status": 200,
+      "time": 1796992424908
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/TripTransitSteps.tsx",
+      "status": 200,
+      "time": 1796992424909
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-transit.css",
+      "status": 200,
+      "time": 1796992424909
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/trip-preparation.css",
+      "status": 200,
+      "time": 1796992424909
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/trip-create/PackingReminderCard.tsx",
+      "status": 200,
+      "time": 1796992424909
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992424944
+    },
+    {
+      "method": "GET",
+      "path": "/@fs/C:/Users/HONOR/AppData/Local/Codex-Account2/codex-home/worktrees/issue46/Travel-Planning-Assistant/travel-planner-v2-framework/packages/shared/data/beijing.json?import",
+      "status": 200,
+      "time": 1796992424953
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/state",
+      "status": 200,
+      "time": 1796992424983
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/d82a35a3-933d-451f-9923-43d0c9f08c60/transport-tickets",
+      "status": 200,
+      "time": 1796992425022
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992425115
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992425115
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992425149
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992425160
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992425160
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992425196
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992425206
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992425251
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992425261
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992425347
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992425397
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992425428
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992425497
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992425609
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992425679
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992425742
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/FootprintPage.tsx",
+      "status": 304,
+      "time": 1796992426277
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/FootprintMapView.tsx",
+      "status": 304,
+      "time": 1796992426281
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/footprint-page.css",
+      "status": 304,
+      "time": 1796992426282
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/AtlasMap.tsx",
+      "status": 304,
+      "time": 1796992426288
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/FootprintList.tsx",
+      "status": 304,
+      "time": 1796992426288
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/FootprintEntryForm.tsx",
+      "status": 304,
+      "time": 1796992426288
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/atlas-geo.ts",
+      "status": 304,
+      "time": 1796992426289
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/memory-title.ts",
+      "status": 304,
+      "time": 1796992426290
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/countries.json?import",
+      "status": 304,
+      "time": 1796992426290
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/region-loader.ts",
+      "status": 304,
+      "time": 1796992426293
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/south-china-sea.json?import",
+      "status": 304,
+      "time": 1796992426294
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/atlas-map.css",
+      "status": 304,
+      "time": 1796992426294
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/JournalPage.tsx",
+      "status": 304,
+      "time": 1796992426294
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/MediaPreview.tsx",
+      "status": 304,
+      "time": 1796992426294
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/compress-image.ts",
+      "status": 304,
+      "time": 1796992426294
+    },
+    {
+      "method": "GET",
+      "path": "/src/lib/geo-error.ts",
+      "status": 304,
+      "time": 1796992426294
+    },
+    {
+      "method": "GET",
+      "path": "/src/features/footprints/china-provinces.json?import",
+      "status": 304,
+      "time": 1796992426590
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992426660
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992426660
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992426660
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992426660
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/ab7b8527-2568-4e8c-90de-03d463eebc5e",
+      "status": 200,
+      "time": 1796992426739
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/ab7b8527-2568-4e8c-90de-03d463eebc5e",
+      "status": 200,
+      "time": 1796992426757
+    }
+  ],
+  "version": "158.0.8127.108",
+  "finishedAt": "2026-12-11T12:33:47.262Z"
+}

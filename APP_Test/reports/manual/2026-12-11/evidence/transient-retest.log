@@ -1,0 +1,49 @@
+✔ F07 地图拒绝非法年份、省份编码和位置标记参数 (8966.0676ms)
+✖ E2E01 1280像素真实登录到规划确认保存刷新全流程 (12061.9548ms)
+✔ VERIFY11 更换联系方式需要原密码且错误密码不修改账号 (4300.3447ms)
+✔ PROFILE05 新注册用户需要偏好引导且完成状态会持久化 (4064.8421ms)
+✖ ACT05 跨城POI被拒绝而原日程保持不变 (4573.4181ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34174.3706
+
+✖ failing tests:
+
+test at tests\app\core.test.cjs:29:3
+✖ E2E01 1280像素真实登录到规划确认保存刷新全流程 (12061.9548ms)
+  locator.click: Error: strict mode violation: getByRole('button', { name: /^良渚博物院 .*＋$/ }) resolved to 2 elements:
+      1) <button aria-pressed="false">…</button> aka getByRole('button', { name: '良渚博物院 杭州市余杭区良渚街道美丽洲路1号（游客中心） ＋' })
+      2) <button aria-pressed="false">…</button> aka getByRole('button', { name: '良渚博物院 详细地址待核实 ＋' })
+
+  Call log:
+  [2m  - waiting for getByRole('button', { name: /^良渚博物院 .*＋$/ })[22m
+
+      at planning (F:\TPA\test-restore-20261130\APP_Test\tests\app\e2e.cases.cjs:36:18)
+      at async TestContext.<anonymous> (F:\TPA\test-restore-20261130\APP_Test\tests\app\core.test.cjs:34:9) {
+    log: [ "  - waiting for getByRole('button', { name: /^良渚博物院 .*＋$/ })" ]
+  }
+
+test at tests\app\core.test.cjs:29:3
+✖ ACT05 跨城POI被拒绝而原日程保持不变 (4573.4181ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  503 !== 400
+
+      at error (F:\TPA\test-restore-20261130\APP_Test\tests\app\support\world.cjs:42:10)
+      at module.exports.ACT05 (F:\TPA\test-restore-20261130\APP_Test\tests\app\activities.cases.cjs:115:7)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (F:\TPA\test-restore-20261130\APP_Test\tests\app\core.test.cjs:34:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 503,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

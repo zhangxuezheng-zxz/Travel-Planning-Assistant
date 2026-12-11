@@ -1,0 +1,48 @@
+[
+  {
+    "url": "http://120.53.94.209/api/health",
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "travel-planner-api"
+    }
+  },
+  {
+    "url": "http://120.53.94.209/api/ready",
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "database": "ok"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/api/health",
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "travel-planner-api"
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/api/ready",
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "database": "ok"
+    }
+  },
+  {
+    "url": "http://120.53.94.209/api/geo/regions/330000",
+    "status": 200,
+    "body": {
+      "featuresCount": 11
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3000/api/geo/regions/330000",
+    "status": 200,
+    "body": {
+      "featuresCount": 11
+    }
+  }
+]

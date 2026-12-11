@@ -1,0 +1,53 @@
+{
+  "release": "/home/ubuntu/travel-planner/releases/20261211-sjy",
+  "files": [
+    {
+      "path": "apps/api/dist/auth/auth.controller.js",
+      "same": true,
+      "serverSha256": "cba696e011c65042ec5793fb3dbfa45b0520f3df5e1364ce9610e9ba64cc6a43",
+      "mainSha256": "cba696e011c65042ec5793fb3dbfa45b0520f3df5e1364ce9610e9ba64cc6a43"
+    },
+    {
+      "path": "apps/api/dist/recommendations/rule-planner.js",
+      "same": true,
+      "serverSha256": "7320ecd75f493e6c14e01695bb5cf1ce4786bd0114ac03638d9a68f5fb43bd69",
+      "mainSha256": "7320ecd75f493e6c14e01695bb5cf1ce4786bd0114ac03638d9a68f5fb43bd69"
+    },
+    {
+      "path": "apps/api/dist/footprints/footprints.service.js",
+      "same": true,
+      "serverSha256": "2fa3a18fce1e9081865abd5a75310a236f107d1e3b1be9897ff3f4e4ae5a3aaa",
+      "mainSha256": "2fa3a18fce1e9081865abd5a75310a236f107d1e3b1be9897ff3f4e4ae5a3aaa"
+    },
+    {
+      "path": "apps/api/dist/footprints/footprints.controller.js",
+      "same": true,
+      "serverSha256": "36bb09b529627826b01fa8eb09846285515d1a2c8cf4b890afac401b08eee201",
+      "mainSha256": "36bb09b529627826b01fa8eb09846285515d1a2c8cf4b890afac401b08eee201"
+    },
+    {
+      "path": "apps/api/dist/trips/trips.controller.js",
+      "same": true,
+      "serverSha256": "676edfc3ba1fffda24d04db7120c3385075dd5ce0e26fcd0e3f4f66e433e1025",
+      "mainSha256": "676edfc3ba1fffda24d04db7120c3385075dd5ce0e26fcd0e3f4f66e433e1025"
+    },
+    {
+      "path": "apps/api/dist/media/media.controller.js",
+      "same": true,
+      "serverSha256": "f099667a918ee2aef87147d935e6b8ac90a6082dc2d870798bac5b1bff51f080",
+      "mainSha256": "f099667a918ee2aef87147d935e6b8ac90a6082dc2d870798bac5b1bff51f080"
+    },
+    {
+      "path": "package.json",
+      "same": true,
+      "serverSha256": "6459e14955c7aee761f4da2bcb970ebff8c63f1ecc6dfa8157f0441c8c556b1e",
+      "mainSha256": "6459e14955c7aee761f4da2bcb970ebff8c63f1ecc6dfa8157f0441c8c556b1e"
+    },
+    {
+      "path": "package-lock.json",
+      "same": true,
+      "serverSha256": "abb824b85cb461daaf76ac7a051086d5669d96f540891b9fa79485243af3aae1",
+      "mainSha256": "abb824b85cb461daaf76ac7a051086d5669d96f540891b9fa79485243af3aae1"
+    }
+  ]
+}

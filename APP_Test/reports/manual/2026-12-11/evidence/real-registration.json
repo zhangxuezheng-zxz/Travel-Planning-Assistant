@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "environment": "http://120.53.94.209",
+  "method": "真实SMTP + 用户返回邮件验证码 + HTTP注册；不含邮箱、密码、验证码或token",
+  "sendCodeStatus": 200,
+  "registerStatus": 201,
+  "responseFields": [
+    "accessToken",
+    "expiresAt",
+    "user"
+  ],
+  "loginVerified": true
+}

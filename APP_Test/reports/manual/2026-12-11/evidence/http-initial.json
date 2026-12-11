@@ -1,0 +1,44 @@
+[
+  {
+    "url": "http://120.53.94.209",
+    "time": "2026-12-11T12:01:44.431797+00:00",
+    "status": 200,
+    "contentType": "text/html",
+    "body": "<!doctype html>\r\n<html lang=\"zh-CN\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <meta name=\"theme-color\" content=\"#f8f9f3\" />\r\n    <meta name=\"description\" content=\"随心行，按你的节奏规划每一程。\" />\r\n    <title>随心行</title>\r\n    <script type=\"module\" crossorigin src=\"/assets/index-BiNyjKw_.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-CmFPAc9I.css\">\n  </head>\r\n  <body>\r\n    <div id=\"root\"></div>\r\r\n  </body>\r\n</html>\r\n",
+    "elapsedMs": 632
+  },
+  {
+    "url": "http://120.53.94.209/api/health",
+    "time": "2026-12-11T12:01:44.432915+00:00",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "body": "{\"status\":\"ok\",\"service\":\"travel-planner-api\"}",
+    "elapsedMs": 634
+  },
+  {
+    "url": "http://120.53.94.209/api/ready",
+    "time": "2026-12-11T12:01:44.433290+00:00",
+    "status": 200,
+    "contentType": "application/json; charset=utf-8",
+    "body": "{\"status\":\"ready\",\"database\":\"ok\"}",
+    "elapsedMs": 635
+  },
+  {
+    "url": "http://localhost:5173",
+    "time": "2026-12-11T12:01:44.433734+00:00",
+    "error": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+    "elapsedMs": 4694
+  },
+  {
+    "url": "http://127.0.0.1:3000/api/health",
+    "time": "2026-12-11T12:01:44.434074+00:00",
+    "error": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+    "elapsedMs": 2670
+  },
+  {
+    "url": "http://127.0.0.1:3000/api/ready",
+    "time": "2026-12-11T12:01:44.434419+00:00",
+    "error": "<urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>",
+    "elapsedMs": 2670
+  }
+]

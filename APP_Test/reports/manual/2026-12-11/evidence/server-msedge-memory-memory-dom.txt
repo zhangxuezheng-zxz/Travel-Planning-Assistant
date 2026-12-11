@@ -1,0 +1,92 @@
+- main:
+  - button "验收46的个人资料":
+    - text: 验
+    - strong: 验收46
+  - term: 国家
+  - definition: "1"
+  - term: 城市
+  - definition: "1"
+  - term: 回忆
+  - definition: "1"
+  - navigation "地图范围":
+    - button "世界"
+    - button "中国" [pressed]
+  - group "全国足迹分布图":
+    - button "北京市"
+    - button "天津市"
+    - button "河北省"
+    - button "山西省"
+    - button "内蒙古自治区"
+    - button "辽宁省"
+    - button "吉林省"
+    - button "黑龙江省"
+    - button "上海市"
+    - button "江苏省"
+    - button "浙江省"
+    - button "安徽省"
+    - button "福建省"
+    - button "江西省"
+    - button "山东省"
+    - button "河南省"
+    - button "湖北省"
+    - button "湖南省"
+    - button "广东省"
+    - button "广西壮族自治区"
+    - button "海南省"
+    - button "重庆市"
+    - button "四川省"
+    - button "贵州省"
+    - button "云南省"
+    - button "西藏自治区"
+    - button "陕西省"
+    - button "甘肃省"
+    - button "青海省"
+    - button "宁夏回族自治区"
+    - button "新疆维吾尔自治区"
+    - button "台湾省"
+    - button "香港特别行政区"
+    - button "澳门特别行政区"
+    - button "新疆维吾尔自治区"
+    - button "内蒙古自治区"
+    - button "西藏自治区"
+    - button "青海省"
+    - button "黑龙江省"
+    - button "四川省"
+    - button "云南省"
+    - button "吉林省"
+    - button "北京市"
+  - button "隐藏南海诸岛附图": ×
+  - img "南海诸岛"
+  - region "回忆录":
+    - button "展开或收起回忆录"
+    - heading "回忆录" [level=1]
+    - button "＋ 写回忆"
+    - combobox "按到访年份筛选":
+      - option "全部年份" [selected]
+      - option "2026"
+    - combobox "按行程筛选":
+      - option "全部行程" [selected]
+      - option "我的旅行"
+      - option "我的旅行"
+      - option "我的旅行"
+      - option "我的旅行"
+      - option "我的旅行"
+    - searchbox "搜索标签"
+    - region "足迹列表":
+      - list:
+        - listitem:
+          - button "Issue46-server-msedge-memory 2026-12-11 北京市 2026-12-11 验收：合成图片上传并验证刷新后读取。":
+            - strong: Issue46-server-msedge-memory
+            - time: 2026-12-11
+            - text: 北京市
+            - paragraph: 2026-12-11 验收：合成图片上传并验证刷新后读取。
+          - button "放大查看：issue46-synthetic.jpg":
+            - img "issue46-synthetic.jpg"
+          - button "展开"
+          - button "编辑"
+          - button "删除"
+- navigation "主导航":
+  - button "旅行助手"
+  - button "行程"
+  - button "足迹"
+  - button "我的"

@@ -1,0 +1,4918 @@
+{
+  "suiteVersion": "app-core.v2",
+  "total": 286,
+  "passed": 246,
+  "failed": 34,
+  "blocked": 6,
+  "notRun": 0,
+  "harnessErrors": [],
+  "validMeasurement": false,
+  "observedPassRatePercent": 86.01,
+  "passedFractionOfFrozenSet": "246/286",
+  "classification": "incomplete-or-environment-blocked",
+  "cases": [
+    {
+      "id": "V01",
+      "title": "合法输入规范化主题且保留选择顺序",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 668.1884,
+      "reason": null
+    },
+    {
+      "id": "V02",
+      "title": "同日行程包含首尾并返回一个日期",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.6072,
+      "reason": null
+    },
+    {
+      "id": "V03",
+      "title": "闰日及跨月跨年日历递增正确",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.6822,
+      "reason": null
+    },
+    {
+      "id": "V04",
+      "title": "不存在及非标准格式的日期被拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.892,
+      "reason": null
+    },
+    {
+      "id": "V05",
+      "title": "倒置日期范围被拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.5244,
+      "reason": null
+    },
+    {
+      "id": "V06",
+      "title": "日期范围30天接受31天拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.7787,
+      "reason": null
+    },
+    {
+      "id": "V07",
+      "title": "1900和2100边界接受范围外拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.3064,
+      "reason": null
+    },
+    {
+      "id": "V08",
+      "title": "UUID大小写规范化与非法格式拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.3148,
+      "reason": null
+    },
+    {
+      "id": "V09",
+      "title": "一个景点接受空选择拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.7755,
+      "reason": null
+    },
+    {
+      "id": "V10",
+      "title": "120个不同景点接受121个拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.9187,
+      "reason": null
+    },
+    {
+      "id": "V11",
+      "title": "重复及规范化后重复景点被拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.7363,
+      "reason": null
+    },
+    {
+      "id": "V12",
+      "title": "主题枚举去重排序且未知主题拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.7263,
+      "reason": null
+    },
+    {
+      "id": "V13",
+      "title": "主题数组类型与20项上限正确",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.3754,
+      "reason": null
+    },
+    {
+      "id": "V14",
+      "title": "三种节奏接受未知节奏拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.1719,
+      "reason": null
+    },
+    {
+      "id": "V15",
+      "title": "三交通方式接受未知交通拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.2227,
+      "reason": null
+    },
+    {
+      "id": "V16",
+      "title": "客户端ownerId及任意prompt未知字段被拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.8253,
+      "reason": null
+    },
+    {
+      "id": "V17",
+      "title": "仅接受GCJ-02坐标系",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.6919,
+      "reason": null
+    },
+    {
+      "id": "V18",
+      "title": "经纬度极值接受越界非有限数和字符串拒绝",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.7528,
+      "reason": null
+    },
+    {
+      "id": "V19",
+      "title": "分页默认值合法上界和非法数值",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.9863,
+      "reason": null
+    },
+    {
+      "id": "V20",
+      "title": "多值查询与错误类型拒绝且输入对象不可变",
+      "stage": "T2",
+      "layer": "unit",
+      "method": "boundary-values; equivalence-classes; table-driven",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/validation.cases.cjs",
+      "planSection": "3.1",
+      "requirement": "planning.3.1",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 0.9143,
+      "reason": null
+    },
+    {
+      "id": "C01",
+      "title": "真实目录按省市层级筛选",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3951.7131,
+      "reason": null
+    },
+    {
+      "id": "C02",
+      "title": "城市按父省筛选且不匹配父级返回空",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3300.7358,
+      "reason": null
+    },
+    {
+      "id": "C03",
+      "title": "目的地关键词和空结果分页结构",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3311.7505,
+      "reason": null
+    },
+    {
+      "id": "C04",
+      "title": "未知城市和省份不能用作景点查询城市",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3157.6961,
+      "reason": null
+    },
+    {
+      "id": "C05",
+      "title": "景点查询只返回选定城市",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 3237.0684,
+      "reason": "Expected values to be strictly equal:\n\n21 !== 2\n"
+    },
+    {
+      "id": "C06",
+      "title": "景点中文关键词与类别组合过滤",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 3233.4724,
+      "reason": "Expected values to be strictly equal:\n\n3 !== 1\n"
+    },
+    {
+      "id": "C07",
+      "title": "主题匹配排序同分ID稳定且不排除未命中景点",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 3227.2981,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    '30000000-0000-4000-8000-000000000001',\n    '30000000-0000-4000-8000-000000000002',\n+   '85873fdc-34f4-5b4e-9ad9-07826e47d65f',\n+   'e6a08b7d-903e-532b-aa24-2a681d9dbd93',\n+   'f23b3a0d-a18e-5f20-b593-b5f76fbbfe55',\n+   '024b1937-16e1-5bd0-afe5-75d20b439ffe',\n+   '125a17db-0096-55b1-b75c-33c9d650480e',\n+   '24a45f0f-9545-57d5-a5c3-a322a29b01d6',\n+   '25f6f6fc-d4df-5223-9b10-0fdbef8540ca',\n    '30000000-0000-4000-8000-000000000003',\n+   '375d4ab9-9d30-5ed6-bfc6-3f9fa26f48c8',\n+   '38bcae05-b2dc-5432-b2c7-f67441702d74',\n+   '3f51acfe-a17f-51ba-8eb8-3ae2414a334f',\n+   '5eddf4f7-8b19-54c6-9d46-d760fef095c8',\n+   '63b4f43a-1bd8-5f7b-a049-7fd1a3e27df9',\n+   '6e343a4c-285b-59d2-8b0c-916122a9ae5d',\n+   '964ef442-7728-5292-8ddf-8b0534b97017',\n+   '98339444-96ac-56d2-bfbd-8ec15305d146',\n+   'a216b47a-a6b8-51c6-bfb1-d2b80158fd50',\n+   'a35a395d-f8bf-576e-907b-ffc07d1ac874'\n  ]\n"
+    },
+    {
+      "id": "C08",
+      "title": "类别过滤与主题排序先于分页",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 3227.2472,
+      "reason": "Expected values to be strictly equal:\n\n18 !== 2\n"
+    },
+    {
+      "id": "C09",
+      "title": "空页仍保留筛选后的真实总数",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 3262.129,
+      "reason": "Expected values to be strictly equal:\n\n18 !== 2\n"
+    },
+    {
+      "id": "C10",
+      "title": "详情字段完整有效未知UUID返回404",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3155.798,
+      "reason": null
+    },
+    {
+      "id": "C11",
+      "title": "SQL注入字符串按字面量处理且目录未变",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3174.4014,
+      "reason": null
+    },
+    {
+      "id": "C12",
+      "title": "批量查询保留选择顺序并拒绝未知跨城景点",
+      "stage": "T3",
+      "layer": "postgres",
+      "method": "real-SQL; directory-contract; filtering-before-pagination",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/catalog.cases.cjs",
+      "planSection": "3.2",
+      "requirement": "planning.3.2",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 4032.4155,
+      "reason": null
+    },
+    {
+      "id": "P01",
+      "title": "两天三景点基准日程完整合法",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 24.7464,
+      "reason": null
+    },
+    {
+      "id": "P02",
+      "title": "relaxed日上限为两个景点",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 2.2783,
+      "reason": null
+    },
+    {
+      "id": "P03",
+      "title": "standard日上限为三个景点",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.9916,
+      "reason": null
+    },
+    {
+      "id": "P04",
+      "title": "intensive日上限为四个景点",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.6821,
+      "reason": null
+    },
+    {
+      "id": "P05",
+      "title": "三节奏首站开始时间符合契约",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3.7822,
+      "reason": null
+    },
+    {
+      "id": "P06",
+      "title": "所有站点结束时间均在当日预算内",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 12.1652,
+      "reason": null
+    },
+    {
+      "id": "P07",
+      "title": "站间交通分钟实际计入日程",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 1.627,
+      "reason": "Cannot read properties of undefined (reading 'travelMinutesFromPrevious')"
+    },
+    {
+      "id": "P08",
+      "title": "三节奏的休息分钟计入第二站开始时间",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 2.2608,
+      "reason": "Cannot read properties of undefined (reading 'startTime')"
+    },
+    {
+      "id": "P09",
+      "title": "游玩交通休息恰好用尽预算仍可安排",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 2.9406,
+      "reason": null
+    },
+    {
+      "id": "P10",
+      "title": "时间预算多一分钟不可强行塞入",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 4.1379,
+      "reason": null
+    },
+    {
+      "id": "P11",
+      "title": "首站交通为零且不冒充已核实出发段",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 2.7728,
+      "reason": "The input did not match the regular expression /未包含.*首站.*交通/. Input:\n\n'匹配主题：nature；未设置酒店时，首站出发交通待补。'\n"
+    },
+    {
+      "id": "P12",
+      "title": "固定种子组合不重复不捏造不丢失景点",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1459.8013,
+      "reason": null
+    },
+    {
+      "id": "P13",
+      "title": "已安排和未安排集合互斥且并集等于选择",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.4416,
+      "reason": null
+    },
+    {
+      "id": "P14",
+      "title": "未安排景点返回ID与明确警告",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.2972,
+      "reason": null
+    },
+    {
+      "id": "P15",
+      "title": "过长景点不会阻塞后面的可安排项",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 1.3324,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   '30000000-0000-4000-8000-000000000002',\n-   '30000000-0000-4000-8000-000000000003'\n- ]\n"
+    },
+    {
+      "id": "P16",
+      "title": "所有日期含空日保留且每日位置从零连续",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 1.5238,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   1,\n+   1,\n-   2,\n    0,\n-   0\n  ]\n"
+    },
+    {
+      "id": "P17",
+      "title": "未核实开放时间时明确返回警告",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.5752,
+      "reason": null
+    },
+    {
+      "id": "P18",
+      "title": "相同依赖下结果确定且不修改输入数据",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 2.2877,
+      "reason": null
+    },
+    {
+      "id": "P19",
+      "title": "缺失路线但有日期可改日并给出警告",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 5.8624,
+      "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(\n"
+    },
+    {
+      "id": "P20",
+      "title": "必要路线未知时503而不是假称确定排不下",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.2449,
+      "reason": null
+    },
+    {
+      "id": "P21",
+      "title": "120景点30天密集节奏全部覆盖且预算有效",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 168.659,
+      "reason": null
+    },
+    {
+      "id": "P22",
+      "title": "日程验证拒绝重叠遗漏重复非法时间位置和伪造ID",
+      "stage": "T4",
+      "layer": "unit",
+      "method": "pure-function; boundary-values; seeded-properties",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/planner.cases.cjs",
+      "planSection": "3.3",
+      "requirement": "planning.3.3",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 2.9144,
+      "reason": null
+    },
+    {
+      "id": "S01",
+      "title": "初始库向前升级且已应用迁移不重复执行",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3140.8919,
+      "reason": null
+    },
+    {
+      "id": "S02",
+      "title": "种子幂等不创建用户且保留人工景点",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3476.8446,
+      "reason": null
+    },
+    {
+      "id": "S03",
+      "title": "重新生成独立方案ID且保存规范化输入快照",
+      "stage": "T4",
+      "layer": "mixed",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 64.9887,
+      "reason": null
+    },
+    {
+      "id": "S04",
+      "title": "固定生成时间30分钟有效期和毫秒到期边界",
+      "stage": "T4",
+      "layer": "mixed",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3.4573,
+      "reason": null
+    },
+    {
+      "id": "S05",
+      "title": "所有者读取到完整原方案",
+      "stage": "T4",
+      "layer": "mixed",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 2.2563,
+      "reason": null
+    },
+    {
+      "id": "S06",
+      "title": "未知与他人方案均404且不暴露内容",
+      "stage": "T4",
+      "layer": "mixed",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 2.2678,
+      "reason": null
+    },
+    {
+      "id": "S07",
+      "title": "修改生成响应或读取副本不影响保存方案",
+      "stage": "T4",
+      "layer": "mixed",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 2.4259,
+      "reason": null
+    },
+    {
+      "id": "S08",
+      "title": "真实应用连接池重启后仍读同一保存方案",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 5985.4604,
+      "reason": null
+    },
+    {
+      "id": "S09",
+      "title": "无效输入和缺失必要路线均不向真实库写方案",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3774.602,
+      "reason": null
+    },
+    {
+      "id": "S10",
+      "title": "真实插入异常通用500且没有部分方案",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3694.4949,
+      "reason": null
+    },
+    {
+      "id": "S11",
+      "title": "种子失败整体回滚且外键和所有者级联生效",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3378.5969,
+      "reason": null
+    },
+    {
+      "id": "S12",
+      "title": "生成推荐只保存Proposal不写正式Trip",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "ownership; fixed-clock; persistence; transaction-faults",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/proposals.cases.cjs",
+      "planSection": "3.4",
+      "requirement": "planning.3.4",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3271.1459,
+      "reason": null
+    },
+    {
+      "id": "R01",
+      "title": "步行请求路径坐标和cost参数正确",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 12.5264,
+      "reason": null
+    },
+    {
+      "id": "R02",
+      "title": "驾车请求路径和耗时解析正确",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 10.0999,
+      "reason": null
+    },
+    {
+      "id": "R03",
+      "title": "公交使用citycode并可从两点逆地理分别取得",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 29.0903,
+      "reason": null
+    },
+    {
+      "id": "R04",
+      "title": "路线秒数向上取整为正整数分钟",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 18.608,
+      "reason": null
+    },
+    {
+      "id": "R05",
+      "title": "空路径和无效耗时永不转换成成功路线",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 24.9832,
+      "reason": null
+    },
+    {
+      "id": "R06",
+      "title": "HTTP业务状态和损坏JSON均导致受控失败",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 14.4097,
+      "reason": null
+    },
+    {
+      "id": "R07",
+      "title": "地图超时取消及总生成截止有效且不保存",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 86.6471,
+      "reason": null
+    },
+    {
+      "id": "R08",
+      "title": "无Key近距离步行采用明确警告的合理估算",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 4.0976,
+      "reason": null
+    },
+    {
+      "id": "R09",
+      "title": "无Key驾车公交和远距离步行均不伪造路线",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 2.5711,
+      "reason": null
+    },
+    {
+      "id": "R10",
+      "title": "有向路线复用且调用预算耗尽不保存不可靠方案",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 4.0042,
+      "reason": null
+    },
+    {
+      "id": "G01",
+      "title": "逆地理采用供应商返回的有效地点描述",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 7.1575,
+      "reason": null
+    },
+    {
+      "id": "G02",
+      "title": "登记区县映射平台城市及城市级adcode",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 9.6514,
+      "reason": null
+    },
+    {
+      "id": "G03",
+      "title": "未登记区县不按前缀猜城市",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 9.3846,
+      "reason": null
+    },
+    {
+      "id": "G04",
+      "title": "city为空数组但地址有效仍可完成解析",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 9.1517,
+      "reason": null
+    },
+    {
+      "id": "G05",
+      "title": "缺Key无名称及业务错误不能伪造地点",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 12.3058,
+      "reason": null
+    },
+    {
+      "id": "G06",
+      "title": "GPS转换发送源坐标并校验实际返回坐标",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "actual-adapter; local-HTTP; fault-injection",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/geo.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 15.0864,
+      "reason": null
+    },
+    {
+      "id": "M01",
+      "title": "关闭模型不调用网络且规则方案仍完整",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 4.0322,
+      "reason": null
+    },
+    {
+      "id": "M02",
+      "title": "模型启用缺配置或不安全地址启动前拒绝",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 1.2348,
+      "reason": null
+    },
+    {
+      "id": "M03",
+      "title": "实际模型请求含严格Schema与完整选择数量",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 11.605,
+      "reason": null
+    },
+    {
+      "id": "M04",
+      "title": "模型完整原景点排列可被采用为候选",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 9.8313,
+      "reason": null
+    },
+    {
+      "id": "M05",
+      "title": "漏项重复编造景点与额外字段被拒绝",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 23.7581,
+      "reason": null
+    },
+    {
+      "id": "M06",
+      "title": "非法JSON空内容拒绝和截断被拒绝",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 31.8481,
+      "reason": null
+    },
+    {
+      "id": "M07",
+      "title": "HTTP网络和超时均回退且不泄漏供应商信息",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 45.2067,
+      "reason": null
+    },
+    {
+      "id": "M08",
+      "title": "模型候选必须用实际路线重新计算预算",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 4.0301,
+      "reason": null
+    },
+    {
+      "id": "M09",
+      "title": "只有真实改善才采用且输入快照保留原顺序",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 2.6644,
+      "reason": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'rule'\n- 'llm-assisted'\n"
+    },
+    {
+      "id": "M10",
+      "title": "候选路线失败或非法建议回退时基线方案仍可保存",
+      "stage": "T4",
+      "layer": "http-fixture",
+      "method": "structured-output; fault-injection; candidate-replanning",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/model.cases.cjs",
+      "planSection": "3.5",
+      "requirement": "planning.3.5",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 3.7003,
+      "reason": "The expression evaluated to a falsy value:\n\n  assert.ok(result.warnings.some((w) => w.code === \"MODEL_FALLBACK\"))\n"
+    },
+    {
+      "id": "H01",
+      "title": "目的地HTTP筛选分页和校验错误符合契约",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "actual-NestJS; HTTP-contract; identity-matrix",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/http.cases.cjs",
+      "planSection": "3.6",
+      "requirement": "planning.3.6",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 3215.4635,
+      "reason": null
+    },
+    {
+      "id": "H02",
+      "title": "景点HTTP组合筛选主题排序和空页总数",
+      "stage": "T4",
+      "layer": "postgres",
+      "method": "actual-NestJS; HTTP-contract; identity-matrix",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/tdd/http.cases.cjs",
+      "planSection": "3.6",
+      "requirement": "planning.3.6",
+      "timeoutMs": 30000,
+      "status": "failed",
+      "elapsedMs": 3162.7746,
+      "reason": "Expected values to be strictly equal:\n\n18 !== 2\n"
+    },
+    {
+      "id": "H03",
+      "title": "景点详情HTTP完整资源与400和404",
+      "stage": "T4",
+      "layer": "http",
+      "method": "actual-NestJS; HTTP-contract; identity-matrix",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/http.cases.cjs",
+      "planSection": "3.6",
+      "requirement": "planning.3.6",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 22.8163,
+      "reason": null
+    },
+    {
+      "id": "H04",
+      "title": "路线HTTP来源警告和200及400及503正确",
+      "stage": "T4",
+      "layer": "http",
+      "method": "actual-NestJS; HTTP-contract; identity-matrix",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/http.cases.cjs",
+      "planSection": "3.6",
+      "requirement": "planning.3.6",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 26.8392,
+      "reason": null
+    },
+    {
+      "id": "H05",
+      "title": "逆地理HTTP明确城市空值和异常契约",
+      "stage": "T4",
+      "layer": "http",
+      "method": "actual-NestJS; HTTP-contract; identity-matrix",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/http.cases.cjs",
+      "planSection": "3.6",
+      "requirement": "planning.3.6",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 37.4212,
+      "reason": null
+    },
+    {
+      "id": "H06",
+      "title": "推荐HTTP生成完整方案且拒绝伪造所有者",
+      "stage": "T4",
+      "layer": "http",
+      "method": "actual-NestJS; HTTP-contract; identity-matrix",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/http.cases.cjs",
+      "planSection": "3.6",
+      "requirement": "planning.3.6",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 22.806,
+      "reason": null
+    },
+    {
+      "id": "H07",
+      "title": "生产B身份默认拒绝匿名伪造和自报身份",
+      "stage": "T4",
+      "layer": "http",
+      "method": "actual-NestJS; HTTP-contract; identity-matrix",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/http.cases.cjs",
+      "planSection": "3.6",
+      "requirement": "planning.3.6",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 43.8021,
+      "reason": null
+    },
+    {
+      "id": "H08",
+      "title": "HTTP错误有code和message且未知SQL异常不泄漏",
+      "stage": "T4",
+      "layer": "http",
+      "method": "actual-NestJS; HTTP-contract; identity-matrix",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/tdd/http.cases.cjs",
+      "planSection": "3.6",
+      "requirement": "planning.3.6",
+      "timeoutMs": 30000,
+      "status": "passed",
+      "elapsedMs": 26.2404,
+      "reason": null
+    },
+    {
+      "id": "A01",
+      "title": "注册返回用户且不泄露密码或哈希",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3767.7196,
+      "reason": null
+    },
+    {
+      "id": "A02",
+      "title": "已消费的注册验证码不能重用且不新增账号",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3243.6638,
+      "reason": null
+    },
+    {
+      "id": "A03",
+      "title": "注册拒绝无效邮箱缺字段和未知所有者字段",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3250.129,
+      "reason": null
+    },
+    {
+      "id": "A04",
+      "title": "真实注册后登录获得令牌并读取本人资料",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3572.7347,
+      "reason": null
+    },
+    {
+      "id": "A05",
+      "title": "错误密码与不存在账号均不签发令牌",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3373.5923,
+      "reason": null
+    },
+    {
+      "id": "A06",
+      "title": "当前用户接口拒绝匿名随机及篡改令牌",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3520.3307,
+      "reason": null
+    },
+    {
+      "id": "A07",
+      "title": "两用户令牌和私人行程互相隔离",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3644.5117,
+      "reason": null
+    },
+    {
+      "id": "A08",
+      "title": "修改本人昵称持久化且不影响另一用户",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3481.221,
+      "reason": null
+    },
+    {
+      "id": "A09",
+      "title": "资料更新拒绝自报ID邮箱及未知字段",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3548.8449,
+      "reason": null
+    },
+    {
+      "id": "A10",
+      "title": "数据库用户记录不包含明文注册密码",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3460.4648,
+      "reason": null
+    },
+    {
+      "id": "A11",
+      "title": "同一验证码并发注册仅成功一次且不新增重复账号",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3455.8208,
+      "reason": null
+    },
+    {
+      "id": "A12",
+      "title": "登录请求拒绝缺字段及未知身份字段",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3165.8521,
+      "reason": null
+    },
+    {
+      "id": "A13",
+      "title": "真实签发令牌到期后必须重新登录",
+      "stage": "T1",
+      "layer": "http-integration",
+      "method": "real-registration; real-token; equivalence-classes; concurrency; short-token-expiry",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/auth.cases.cjs",
+      "requirement": "application.auth",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3866.6915,
+      "reason": null
+    },
+    {
+      "id": "T01",
+      "title": "新建草稿默认字段完整且revision为1",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 3978.8473,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    cityId: '20000000-0000-4000-8000-000000000002',\n    endDate: null,\n    pace: 'standard',\n+   scheduleMode: 'auto',\n    selectedPlaceIds: [],\n    startDate: null,\n    themes: [],\n    transportMode: 'walking'\n  }\n"
+    },
+    {
+      "id": "T02",
+      "title": "本人行程列表分页不包含另一用户行程",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4021.5444,
+      "reason": null
+    },
+    {
+      "id": "T03",
+      "title": "草稿条件选择与顺序保存后重新读取一致",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4308.4052,
+      "reason": null
+    },
+    {
+      "id": "T04",
+      "title": "日期必须成对提交且拒绝倒置不存在及超30天",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3740.0242,
+      "reason": null
+    },
+    {
+      "id": "T05",
+      "title": "草稿允许同日及成对空日期并规范化主题",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3704.6999,
+      "reason": null
+    },
+    {
+      "id": "T06",
+      "title": "选择拒绝重复未知及跨城景点且保持草稿",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3796.166,
+      "reason": null
+    },
+    {
+      "id": "T07",
+      "title": "PATCH不能绕过选择接口修改selectedPlaceIds或所有者",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3484.7717,
+      "reason": null
+    },
+    {
+      "id": "T08",
+      "title": "版本冲突不覆盖最新行程",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3498.9235,
+      "reason": null
+    },
+    {
+      "id": "T09",
+      "title": "相同revision并发修改只有一个提交成功",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3678.1812,
+      "reason": null
+    },
+    {
+      "id": "T10",
+      "title": "生成推荐不会提前修改正式行程",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3689.8117,
+      "reason": null
+    },
+    {
+      "id": "T11",
+      "title": "确认本人有效方案一次性保存planned日程",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3846.9948,
+      "reason": null
+    },
+    {
+      "id": "T12",
+      "title": "修改草稿后拒绝确认旧输入快照且不写日程",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3895.8013,
+      "reason": null
+    },
+    {
+      "id": "T13",
+      "title": "本人过期方案返回410且草稿不变",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3863.1878,
+      "reason": null
+    },
+    {
+      "id": "T14",
+      "title": "他人方案即使过期也只返回404",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3764.3353,
+      "reason": null
+    },
+    {
+      "id": "T15",
+      "title": "未安排项非空的方案拒绝确认且无部分写入",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 5471.1289,
+      "reason": null
+    },
+    {
+      "id": "T16",
+      "title": "planned修改规划条件须确认重置且只增加一次版本",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4374.7424,
+      "reason": null
+    },
+    {
+      "id": "T17",
+      "title": "planned仅改标题保留既有安排",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4411.6816,
+      "reason": null
+    },
+    {
+      "id": "T18",
+      "title": "planned选择变化须显式重置并清空日程",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4724.1058,
+      "reason": null
+    },
+    {
+      "id": "T19",
+      "title": "手动换日保持景点集合和position并持久化",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4187.4609,
+      "reason": null
+    },
+    {
+      "id": "T20",
+      "title": "手动日程拒绝漏项重复重叠和范围外日期",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4107.9096,
+      "reason": null
+    },
+    {
+      "id": "T21",
+      "title": "草稿不能直接写日程且planned不能再次确认覆盖",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4036.0979,
+      "reason": null
+    },
+    {
+      "id": "T22",
+      "title": "他人行程的读改选择确认和删除均返回404",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3954.734,
+      "reason": null
+    },
+    {
+      "id": "T23",
+      "title": "确认第二条日程写入失败时整个事务回滚",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4024.0672,
+      "reason": null
+    },
+    {
+      "id": "T24",
+      "title": "删除行程保护revision且不删除独立到访手账",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "state-transition; boundary-values; optimistic-locking; fault-injection; rollback",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trips.cases.cjs",
+      "requirement": "application.trips",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 5049.0118,
+      "reason": null
+    },
+    {
+      "id": "D01",
+      "title": "目录景点到访由服务端确认城市与GCJ02坐标",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3586.9543,
+      "reason": null
+    },
+    {
+      "id": "D02",
+      "title": "自定义地点无法确认城市时保留标记不伪造城市",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4387.5756,
+      "reason": null
+    },
+    {
+      "id": "D03",
+      "title": "拒绝未来到访日期及不存在日期且没有新增标记",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4828.8071,
+      "reason": null
+    },
+    {
+      "id": "D04",
+      "title": "同一地点不同日期支持多次到访而不自动去重",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4250.9845,
+      "reason": null
+    },
+    {
+      "id": "D05",
+      "title": "修改到访日期和名称后重新聚合得到新值",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3578.9169,
+      "reason": null
+    },
+    {
+      "id": "D06",
+      "title": "到访更新拒绝更换地点城市坐标及自报身份",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3758.7706,
+      "reason": null
+    },
+    {
+      "id": "D07",
+      "title": "删除到访同时删除相关随笔并移除标记",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3519.9099,
+      "reason": null
+    },
+    {
+      "id": "D08",
+      "title": "他人到访不能更新删除或关联随笔",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3522.75,
+      "reason": null
+    },
+    {
+      "id": "D09",
+      "title": "手动地点拒绝非法坐标及未转换WGS84",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3442.2353,
+      "reason": null
+    },
+    {
+      "id": "D10",
+      "title": "客户端不能指定城市adcode或其他用户所有者",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "CRUD; date-boundaries; ownership-matrix; city-confirmation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/visits.cases.cjs",
+      "requirement": "application.visits",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4356.8359,
+      "reason": null
+    },
+    {
+      "id": "F01",
+      "title": "有正式计划但没有真实到访时地图不点亮",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "aggregation-oracle; filter-combinations; lifecycle",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/footprints.cases.cjs",
+      "requirement": "application.footprints",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3904.5724,
+      "reason": null
+    },
+    {
+      "id": "F02",
+      "title": "同城两次到访逐条删除使计数2到1到0",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "aggregation-oracle; filter-combinations; lifecycle",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/footprints.cases.cjs",
+      "requirement": "application.footprints",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3807.3214,
+      "reason": null
+    },
+    {
+      "id": "F03",
+      "title": "年份过滤的标记与城市计数使用同一集合",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "aggregation-oracle; filter-combinations; lifecycle",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/footprints.cases.cjs",
+      "requirement": "application.footprints",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4150.1187,
+      "reason": null
+    },
+    {
+      "id": "F04",
+      "title": "省份与年份组合筛选保留所属城市及空结果",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "aggregation-oracle; filter-combinations; lifecycle",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/footprints.cases.cjs",
+      "requirement": "application.footprints",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3572.1323,
+      "reason": null
+    },
+    {
+      "id": "F05",
+      "title": "未知城市只形成地点标记而不形成点亮城市",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "aggregation-oracle; filter-combinations; lifecycle",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/footprints.cases.cjs",
+      "requirement": "application.footprints",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3707.3626,
+      "reason": null
+    },
+    {
+      "id": "F06",
+      "title": "地图聚合返回全部标记而非默认20条分页",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "aggregation-oracle; filter-combinations; lifecycle",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/footprints.cases.cjs",
+      "requirement": "application.footprints",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3885.268,
+      "reason": null
+    },
+    {
+      "id": "F07",
+      "title": "地图拒绝非法年份、省份编码和位置标记参数",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "aggregation-oracle; filter-combinations; lifecycle",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/footprints.cases.cjs",
+      "requirement": "application.footprints",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 3149.8977,
+      "reason": "EBUSY: resource busy or locked, open 'F:\\TPA\\test-restore-20261130\\APP_Test\\reports\\app\\20261211122210993-T10-68676\\http-requests.jsonl'"
+    },
+    {
+      "id": "F08",
+      "title": "足迹聚合始终只包含当前用户到访",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "aggregation-oracle; filter-combinations; lifecycle",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/footprints.cases.cjs",
+      "requirement": "application.footprints",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3449.1455,
+      "reason": null
+    },
+    {
+      "id": "J01",
+      "title": "创建随笔后详情与列表可以完整读回",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3503.6244,
+      "reason": null
+    },
+    {
+      "id": "J02",
+      "title": "同一次到访支持多篇独立随笔",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3715.6356,
+      "reason": null
+    },
+    {
+      "id": "J03",
+      "title": "修改标题正文后重新读取一致",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3589.0626,
+      "reason": null
+    },
+    {
+      "id": "J04",
+      "title": "删除随笔保留到访与点亮且其他随笔仍存在",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4763.7059,
+      "reason": null
+    },
+    {
+      "id": "J05",
+      "title": "随笔按到访城市年份及分页正确过滤",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4447.5915,
+      "reason": null
+    },
+    {
+      "id": "J06",
+      "title": "纯文本正文中的HTML和脚本原样保存",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 5347.9389,
+      "reason": null
+    },
+    {
+      "id": "J07",
+      "title": "他人随笔的读取更新和删除均返回404",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4436.729,
+      "reason": null
+    },
+    {
+      "id": "J08",
+      "title": "不存在或他人的到访不能用来创建随笔",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3503.3874,
+      "reason": null
+    },
+    {
+      "id": "J09",
+      "title": "随笔不能更换到访所有者或写入未知字段",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3491.4109,
+      "reason": null
+    },
+    {
+      "id": "J10",
+      "title": "随笔创建数据库故障不留下部分记录或图片关联",
+      "stage": "T7",
+      "layer": "http-database-integration",
+      "method": "CRUD; ownership; text-contract; transaction-fault",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/journals.cases.cjs",
+      "requirement": "application.journals",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3650.2694,
+      "reason": null
+    },
+    {
+      "id": "U01",
+      "title": "真实PNGJPEGWebP上传后授权读取字节与类型正确",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3499.518,
+      "reason": null
+    },
+    {
+      "id": "U02",
+      "title": "10MiB边界图片允许上传且大小准确",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3912.3697,
+      "reason": null
+    },
+    {
+      "id": "U03",
+      "title": "超过10MiB一个字节拒绝且不创建可见随笔",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3854.1331,
+      "reason": null
+    },
+    {
+      "id": "U04",
+      "title": "扩展名和MIME伪装不能把HTML当成图片",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3484.7327,
+      "reason": null
+    },
+    {
+      "id": "U05",
+      "title": "SVG和GIF等非约定实际图片类型拒绝",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3739.9867,
+      "reason": null
+    },
+    {
+      "id": "U06",
+      "title": "上传必须使用单个file字段且拒绝空表单",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3797.5378,
+      "reason": null
+    },
+    {
+      "id": "U07",
+      "title": "私人图片的匿名及跨用户读取删除均拒绝",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3607.1458,
+      "reason": null
+    },
+    {
+      "id": "U08",
+      "title": "仍被随笔引用的图片不能直接删除",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3849.7936,
+      "reason": null
+    },
+    {
+      "id": "U09",
+      "title": "一篇最多9张且拒绝重复图片ID而不留下关联",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4364.1564,
+      "reason": null
+    },
+    {
+      "id": "U10",
+      "title": "他人图片不能用于创建或替换本人随笔关联",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 5006.2724,
+      "reason": null
+    },
+    {
+      "id": "U11",
+      "title": "图片顺序完整替换且解除关联后可以重新关联",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 5375.3807,
+      "reason": null
+    },
+    {
+      "id": "U12",
+      "title": "上传写文件后数据库失败会补偿删除新文件",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3670.9367,
+      "reason": null
+    },
+    {
+      "id": "U13",
+      "title": "媒体元数据不包含服务器存储路径且文件名不能越界",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3503.311,
+      "reason": null
+    },
+    {
+      "id": "U14",
+      "title": "并发关联同一图片只有一篇随笔可以成功",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3877.2976,
+      "reason": null
+    },
+    {
+      "id": "U15",
+      "title": "未关联图片删除后无法再次读取",
+      "stage": "T7",
+      "layer": "file-http-database-integration",
+      "method": "real-file-bytes; size-boundaries; signature-checks; ownership; concurrency; compensation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/media.cases.cjs",
+      "requirement": "application.media",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3533.3476,
+      "reason": null
+    },
+    {
+      "id": "SEC01",
+      "title": "所有业务领域匿名与伪造令牌都返回401",
+      "stage": "T8",
+      "layer": "http-security",
+      "method": "authorization-matrix; SQL-input; error-redaction; CORS",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/security.cases.cjs",
+      "requirement": "application.security",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 2993.5918,
+      "reason": null
+    },
+    {
+      "id": "SEC02",
+      "title": "客户端自报身份请求头不能充当登录",
+      "stage": "T8",
+      "layer": "http-security",
+      "method": "authorization-matrix; SQL-input; error-redaction; CORS",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/security.cases.cjs",
+      "requirement": "application.security",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3491.2883,
+      "reason": null
+    },
+    {
+      "id": "SEC03",
+      "title": "行程搜索和标题中的SQL语句只作为数据保存",
+      "stage": "T8",
+      "layer": "http-security",
+      "method": "authorization-matrix; SQL-input; error-redaction; CORS",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/security.cases.cjs",
+      "requirement": "application.security",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3520.876,
+      "reason": null
+    },
+    {
+      "id": "SEC04",
+      "title": "未知私人UUID与他人资源返回同样404错误类别",
+      "stage": "T8",
+      "layer": "http-security",
+      "method": "authorization-matrix; SQL-input; error-redaction; CORS",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/security.cases.cjs",
+      "requirement": "application.security",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3479.1261,
+      "reason": null
+    },
+    {
+      "id": "SEC05",
+      "title": "数据库异常对外只返回通用错误而不泄露SQL堆栈",
+      "stage": "T8",
+      "layer": "http-security",
+      "method": "authorization-matrix; SQL-input; error-redaction; CORS",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/security.cases.cjs",
+      "requirement": "application.security",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3865.5656,
+      "reason": null
+    },
+    {
+      "id": "SEC06",
+      "title": "图片私有读取接口拒绝URL查询令牌认证",
+      "stage": "T8",
+      "layer": "http-security",
+      "method": "authorization-matrix; SQL-input; error-redaction; CORS",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/security.cases.cjs",
+      "requirement": "application.security",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3381.9377,
+      "reason": null
+    },
+    {
+      "id": "SEC07",
+      "title": "畸形UUID与分页非法类型返回400且不改变私人数据",
+      "stage": "T8",
+      "layer": "http-security",
+      "method": "authorization-matrix; SQL-input; error-redaction; CORS",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/security.cases.cjs",
+      "requirement": "application.security",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3542.9808,
+      "reason": null
+    },
+    {
+      "id": "SEC08",
+      "title": "来源不在白名单时不返回允许跨域来源",
+      "stage": "T8",
+      "layer": "http-security",
+      "method": "authorization-matrix; SQL-input; error-redaction; CORS",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/security.cases.cjs",
+      "requirement": "application.security",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 2926.753,
+      "reason": null
+    },
+    {
+      "id": "DB01",
+      "title": "空测试schema可完整迁移出所有软件业务表",
+      "stage": "T8",
+      "layer": "database-system-integration",
+      "method": "clean-migration; upgrade; restart; concurrency; readiness",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/database.cases.cjs",
+      "requirement": "application.database",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3074.6542,
+      "reason": null
+    },
+    {
+      "id": "DB02",
+      "title": "旧基础schema向前升级且重复迁移种子幂等",
+      "stage": "T8",
+      "layer": "database-system-integration",
+      "method": "clean-migration; upgrade; restart; concurrency; readiness",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/database.cases.cjs",
+      "requirement": "application.database",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3212.653,
+      "reason": null
+    },
+    {
+      "id": "DB03",
+      "title": "重启真实应用后行程到访随笔和图片仍然可读",
+      "stage": "T8",
+      "layer": "database-system-integration",
+      "method": "clean-migration; upgrade; restart; concurrency; readiness",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/database.cases.cjs",
+      "requirement": "application.database",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4274.2684,
+      "reason": null
+    },
+    {
+      "id": "DB04",
+      "title": "同时确认同一草稿只提交一次且日程无重复",
+      "stage": "T8",
+      "layer": "database-system-integration",
+      "method": "clean-migration; upgrade; restart; concurrency; readiness",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/database.cases.cjs",
+      "requirement": "application.database",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4336.3004,
+      "reason": null
+    },
+    {
+      "id": "DB05",
+      "title": "重启后真实账号可重新登录且健康就绪接口可用",
+      "stage": "T8",
+      "layer": "database-system-integration",
+      "method": "clean-migration; upgrade; restart; concurrency; readiness",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/database.cases.cjs",
+      "requirement": "application.database",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3594.102,
+      "reason": null
+    },
+    {
+      "id": "UI01",
+      "title": "验证码注册提交约定字段并进入已登录页面",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 2983.4168,
+      "reason": null
+    },
+    {
+      "id": "UI02",
+      "title": "空行程显示空状态而不是网络错误",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3466.4234,
+      "reason": null
+    },
+    {
+      "id": "UI03",
+      "title": "非法日期在前端阻止生成并保留用户输入",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3303.6027,
+      "reason": null
+    },
+    {
+      "id": "UI04",
+      "title": "保存失败保留表单并停留当前步骤允许重试",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3310.6198,
+      "reason": null
+    },
+    {
+      "id": "UI05",
+      "title": "推荐预览展示估算与开放时间未核实警告",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3372.4958,
+      "reason": null
+    },
+    {
+      "id": "UI06",
+      "title": "存在未安排景点时展示名单并禁用完整确认",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3423.6154,
+      "reason": null
+    },
+    {
+      "id": "UI07",
+      "title": "409冲突提示重新载入且不自动覆盖服务器版本",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3437.4699,
+      "reason": null
+    },
+    {
+      "id": "UI08",
+      "title": "方案过期保留条件并提供重新生成入口",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3431.7952,
+      "reason": null
+    },
+    {
+      "id": "UI09",
+      "title": "401保存失败引导登录而不是展示空行程",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3304.2072,
+      "reason": null
+    },
+    {
+      "id": "UI10",
+      "title": "确认请求进行中禁用按钮并抑制重复点击",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 4218.7402,
+      "reason": null
+    },
+    {
+      "id": "UI11",
+      "title": "景点搜索后返回的旧请求不能覆盖新关键词结果",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3581.1905,
+      "reason": null
+    },
+    {
+      "id": "UI12",
+      "title": "图片上传失败保留正文与其余编辑内容",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3082.7605,
+      "reason": null
+    },
+    {
+      "id": "UI13",
+      "title": "手账纯文本展示不执行正文中的HTML脚本",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3138.62,
+      "reason": null
+    },
+    {
+      "id": "UI14",
+      "title": "私人图片使用Bearer请求和Blob展示且URL不含token",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3460.6302,
+      "reason": null
+    },
+    {
+      "id": "UI15",
+      "title": "390像素手机规划编辑页无横向溢出与运行错误",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3486.2213,
+      "reason": null
+    },
+    {
+      "id": "UI16",
+      "title": "1280像素足迹页面展示标记点亮与随笔入口",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 4530.2762,
+      "reason": null
+    },
+    {
+      "id": "UI17",
+      "title": "地图SDK加载失败仍可读取手账文字列表",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "failed",
+      "elapsedMs": 8254.1922,
+      "reason": "expect(locator).toBeVisible() failed\n\nLocator: locator('.atlas-panel').getByRole('alert')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" locator('.atlas-panel').getByRole('alert') with timeout 5000ms\n  - waiting for locator('.atlas-panel').getByRole('alert')\n"
+    },
+    {
+      "id": "UI18",
+      "title": "更换城市前确认清空旧景点且采用服务器新状态",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3381.9194,
+      "reason": null
+    },
+    {
+      "id": "UI19",
+      "title": "刷新重新登录后从服务器恢复草稿日期与选择",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 3522.0089,
+      "reason": null
+    },
+    {
+      "id": "UI20",
+      "title": "确认仅提交proposalId和expectedRevision不提交可信日程JSON",
+      "stage": "T9",
+      "layer": "browser-controlled-api",
+      "method": "actual-React; controlled-HTTP-fixtures; interaction; failure; viewport",
+      "requires": [
+        "compiled-target",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/ui.cases.cjs",
+      "requirement": "application.ui",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 2988.3717,
+      "reason": null
+    },
+    {
+      "id": "E2E01",
+      "title": "1280像素真实登录到规划确认保存刷新全流程",
+      "stage": "T9",
+      "layer": "browser-real-e2e",
+      "method": "actual-React; actual-createApp; real-login; server-PostgreSQL; upload-download; reload",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/e2e.cases.cjs",
+      "requirement": "application.e2e",
+      "timeoutMs": 150000,
+      "status": "failed",
+      "elapsedMs": 3489.8934,
+      "reason": "EBUSY: resource busy or locked, open 'F:\\TPA\\test-restore-20261130\\APP_Test\\reports\\app\\20261211122210993-T10-68676\\http-requests.jsonl'"
+    },
+    {
+      "id": "E2E02",
+      "title": "390像素真实登录到规划确认保存刷新全流程",
+      "stage": "T9",
+      "layer": "browser-real-e2e",
+      "method": "actual-React; actual-createApp; real-login; server-PostgreSQL; upload-download; reload",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/e2e.cases.cjs",
+      "requirement": "application.e2e",
+      "timeoutMs": 150000,
+      "status": "failed",
+      "elapsedMs": 8818.4511,
+      "reason": "locator.click: Error: strict mode violation: getByRole('button', { name: /^良渚博物院 .*＋$/ }) resolved to 2 elements:\n    1) <button aria-pressed=\"false\">…</button> aka getByRole('button', { name: '良渚博物院 杭州市余杭区良渚街道美丽洲路1号（游客中心） ＋' })\n    2) <button aria-pressed=\"false\">…</button> aka getByRole('button', { name: '良渚博物院 详细地址待核实 ＋' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: /^良渚博物院 .*＋$/ })\u001b[22m\n"
+    },
+    {
+      "id": "E2E03",
+      "title": "1280像素真实到访点亮图文上传与刷新全流程",
+      "stage": "T9",
+      "layer": "browser-real-e2e",
+      "method": "actual-React; actual-createApp; real-login; server-PostgreSQL; upload-download; reload",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/e2e.cases.cjs",
+      "requirement": "application.e2e",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 9903.0894,
+      "reason": null
+    },
+    {
+      "id": "E2E04",
+      "title": "390像素真实到访点亮图文上传与刷新全流程",
+      "stage": "T9",
+      "layer": "browser-real-e2e",
+      "method": "actual-React; actual-createApp; real-login; server-PostgreSQL; upload-download; reload",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db",
+        "playwright-browser",
+        "vite-target"
+      ],
+      "file": "tests/app/e2e.cases.cjs",
+      "requirement": "application.e2e",
+      "timeoutMs": 150000,
+      "status": "passed",
+      "elapsedMs": 9613.8473,
+      "reason": null
+    },
+    {
+      "id": "EX01",
+      "title": "真实开源兼容模型接收prompt并返回完整有效景点排列",
+      "stage": "T10",
+      "layer": "real-external-integration",
+      "method": "actual-adapters; real-provider; prompt-response-evidence",
+      "requires": [
+        "compiled-target",
+        "real-model"
+      ],
+      "file": "tests/app/external.cases.cjs",
+      "requirement": "application.external",
+      "timeoutMs": 150000,
+      "status": "blocked",
+      "elapsedMs": 1.0635,
+      "reason": "BLOCKED: 真实模型专项需显式配置 TPA_APP_REAL_MODEL=1"
+    },
+    {
+      "id": "EX02",
+      "title": "真实模型建议经过实际推荐编排并形成可读取方案",
+      "stage": "T10",
+      "layer": "real-external-integration",
+      "method": "actual-adapters; real-provider; prompt-response-evidence",
+      "requires": [
+        "compiled-target",
+        "real-model"
+      ],
+      "file": "tests/app/external.cases.cjs",
+      "requirement": "application.external",
+      "timeoutMs": 150000,
+      "status": "blocked",
+      "elapsedMs": 0.5136,
+      "reason": "BLOCKED: 真实模型专项需显式配置 TPA_APP_REAL_MODEL=1"
+    },
+    {
+      "id": "EX03",
+      "title": "真实高德步行驾车公交均返回有效路线分钟",
+      "stage": "T10",
+      "layer": "real-external-integration",
+      "method": "actual-adapters; real-provider; prompt-response-evidence",
+      "requires": [
+        "compiled-target",
+        "real-amap"
+      ],
+      "file": "tests/app/external.cases.cjs",
+      "requirement": "application.external",
+      "timeoutMs": 150000,
+      "status": "blocked",
+      "elapsedMs": 2.3602,
+      "reason": "BLOCKED: 真实高德专项需 TPA_APP_REAL_AMAP=1 和服务端 Key"
+    },
+    {
+      "id": "EX04",
+      "title": "真实高德逆地理地点经目录映射为杭州城市",
+      "stage": "T10",
+      "layer": "real-external-integration",
+      "method": "actual-adapters; real-provider; prompt-response-evidence",
+      "requires": [
+        "compiled-target",
+        "real-amap"
+      ],
+      "file": "tests/app/external.cases.cjs",
+      "requirement": "application.external",
+      "timeoutMs": 150000,
+      "status": "blocked",
+      "elapsedMs": 2.5644,
+      "reason": "BLOCKED: 真实高德专项需 TPA_APP_REAL_AMAP=1 和服务端 Key"
+    },
+    {
+      "id": "EX05",
+      "title": "真实GPS转换返回供应商GCJ02坐标",
+      "stage": "T10",
+      "layer": "real-external-integration",
+      "method": "actual-adapters; real-provider; prompt-response-evidence",
+      "requires": [
+        "compiled-target",
+        "real-amap"
+      ],
+      "file": "tests/app/external.cases.cjs",
+      "requirement": "application.external",
+      "timeoutMs": 150000,
+      "status": "blocked",
+      "elapsedMs": 1.3567,
+      "reason": "BLOCKED: 真实高德专项需 TPA_APP_REAL_AMAP=1 和服务端 Key"
+    },
+    {
+      "id": "VERIFY01",
+      "title": "验证码注册成功后邮箱已验证且凭据不出现在用户响应中",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3625.6803,
+      "reason": null
+    },
+    {
+      "id": "VERIFY02",
+      "title": "缺少验证码不能注册且不会新增账号",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3330.982,
+      "reason": null
+    },
+    {
+      "id": "VERIFY03",
+      "title": "错误验证码失败后同一个有效验证码仍可完成注册",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3791.0735,
+      "reason": null
+    },
+    {
+      "id": "VERIFY04",
+      "title": "同一验证码并发提交只有一次能被消费",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3448.4418,
+      "reason": null
+    },
+    {
+      "id": "VERIFY05",
+      "title": "注册用途验证码不能用于重置密码",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4249.605,
+      "reason": null
+    },
+    {
+      "id": "VERIFY06",
+      "title": "过期验证码被拒绝且账号不被创建",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4444.0786,
+      "reason": null
+    },
+    {
+      "id": "VERIFY07",
+      "title": "六十秒内重发验证码被限流而不覆盖原验证码",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4033.9869,
+      "reason": null
+    },
+    {
+      "id": "VERIFY08",
+      "title": "退出登录撤销服务器会话且重复退出成功",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 5592.7339,
+      "reason": null
+    },
+    {
+      "id": "VERIFY09",
+      "title": "修改密码撤销本人全部会话并拒绝旧密码",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4586.0681,
+      "reason": null
+    },
+    {
+      "id": "VERIFY10",
+      "title": "忘记密码通过真实验证码重置并撤销旧会话",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4199.4096,
+      "reason": null
+    },
+    {
+      "id": "VERIFY11",
+      "title": "更换联系方式需要原密码且错误密码不修改账号",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 3668.3355,
+      "reason": "EBUSY: resource busy or locked, open 'F:\\TPA\\test-restore-20261130\\APP_Test\\reports\\app\\20261211122210993-T10-68676\\http-requests.jsonl'"
+    },
+    {
+      "id": "VERIFY12",
+      "title": "验证码错误次数在事务失败后仍被持久化",
+      "stage": "T1",
+      "layer": "http-database-integration",
+      "method": "verification-matrix; one-time-consumption; session-revocation; actual-HTTP",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/verification.cases.cjs",
+      "requirement": "application.verification",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 3966.7856,
+      "reason": "Expected values to be strictly equal:\n\n6 !== 5\n"
+    },
+    {
+      "id": "PROFILE01",
+      "title": "简介常住城市和旅行偏好完整保存并重新读取",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3873.9473,
+      "reason": null
+    },
+    {
+      "id": "PROFILE02",
+      "title": "新行程继承本人旅行偏好而不更改已有行程",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 4014.77,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'nature',\n-   'history'\n- ]\n"
+    },
+    {
+      "id": "PROFILE03",
+      "title": "每日预算接受1和100000边界及null",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4124.551,
+      "reason": null
+    },
+    {
+      "id": "PROFILE04",
+      "title": "非法预算重复主题和枚举不更新资料",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4025.0089,
+      "reason": null
+    },
+    {
+      "id": "PROFILE05",
+      "title": "新注册用户需要偏好引导且完成状态会持久化",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 4359.259,
+      "reason": "EBUSY: resource busy or locked, open 'F:\\TPA\\test-restore-20261130\\APP_Test\\reports\\app\\20261211122210993-T10-68676\\http-requests.jsonl'"
+    },
+    {
+      "id": "PROFILE06",
+      "title": "跳过引导只结束引导而不覆盖已有偏好",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3923.4906,
+      "reason": null
+    },
+    {
+      "id": "PROFILE07",
+      "title": "已完成的偏好引导不能由客户端重置",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4025.706,
+      "reason": null
+    },
+    {
+      "id": "PROFILE08",
+      "title": "账号资料和引导状态互相隔离",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4119.9525,
+      "reason": null
+    },
+    {
+      "id": "PROFILE09",
+      "title": "重启服务后个人资料偏好和引导完成状态不丢失",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4821.291,
+      "reason": null
+    },
+    {
+      "id": "PROFILE10",
+      "title": "个人资料响应禁止缓存且不允许直接自报联系方式验证状态",
+      "stage": "T2",
+      "layer": "http-database-integration",
+      "method": "preference-boundaries; defaults; onboarding-state; restart; isolation",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/profile.cases.cjs",
+      "requirement": "application.profile",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4522.628,
+      "reason": null
+    },
+    {
+      "id": "CHAT01",
+      "title": "对话请求保留合法多轮历史并规范化空白",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3.5645,
+      "reason": null
+    },
+    {
+      "id": "CHAT02",
+      "title": "拒绝客户端system角色和自报用户身份",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 1.4786,
+      "reason": null
+    },
+    {
+      "id": "CHAT03",
+      "title": "消息条数单条长度与总长度边界严格校验",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 1.1994,
+      "reason": null
+    },
+    {
+      "id": "CHAT04",
+      "title": "上下文拒绝未知字段并消除控制字符与重复地点",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 2.0928,
+      "reason": null
+    },
+    {
+      "id": "CHAT05",
+      "title": "关闭对话模型返回明确503且不发网络请求",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 6.7765,
+      "reason": null
+    },
+    {
+      "id": "CHAT06",
+      "title": "实际对话请求含系统约束和用户问题但不发送用户标识",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 12.8732,
+      "reason": null
+    },
+    {
+      "id": "CHAT07",
+      "title": "有效模型回复返回真实文本来源请求号与用量",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 10.5377,
+      "reason": null
+    },
+    {
+      "id": "CHAT08",
+      "title": "拒绝被截断拒答空文本和上游错误而不伪造成功",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 38.2476,
+      "reason": null
+    },
+    {
+      "id": "CHAT09",
+      "title": "实际慢响应超时后返回503且不泄露供应商地址",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 29.6538,
+      "reason": null
+    },
+    {
+      "id": "CHAT10",
+      "title": "对话限频按用户隔离且窗口到期后恢复",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 22.4836,
+      "reason": null
+    },
+    {
+      "id": "CHAT11",
+      "title": "他人行程上下文被拒绝且不会调用模型",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 7.4455,
+      "reason": null
+    },
+    {
+      "id": "CHAT12",
+      "title": "真实行程读取器仅导入本人已保存的日程与地点",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4898.5425,
+      "reason": null
+    },
+    {
+      "id": "CHAT13",
+      "title": "严格准确性模式对编造票价重试后仍拒绝",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 23.3423,
+      "reason": null
+    },
+    {
+      "id": "CHAT14",
+      "title": "准确性检查区分编造票价和普通旅行预算",
+      "stage": "T4",
+      "layer": "service-http-adapter",
+      "method": "actual-chat-service; controlled-HTTP; limits; ownership; accuracy-guard",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/chat.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4.4636,
+      "reason": null
+    },
+    {
+      "id": "ACT01",
+      "title": "活动开始时间时长与跨日输入边界独立校验",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 6.5855,
+      "reason": null
+    },
+    {
+      "id": "ACT02",
+      "title": "草稿不能添加活动且没有部分写入",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 5051.5769,
+      "reason": null
+    },
+    {
+      "id": "ACT03",
+      "title": "添加活动由真实服务保存并只递增一次revision",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 5887.4936,
+      "reason": "POST /trips/fec9e32e-fb91-4ac0-b964-d5a784b643be/activities\n\n503 !== 200\n"
+    },
+    {
+      "id": "ACT04",
+      "title": "活动采用服务端POI解析坐标而不信任客户端",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 4971.2281,
+      "reason": "POST /trips/4d09d55a-39ff-46f7-ac76-2a1b1d64b717/activities\n\n503 !== 200\n"
+    },
+    {
+      "id": "ACT05",
+      "title": "跨城POI被拒绝而原日程保持不变",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 3448.9933,
+      "reason": "EBUSY: resource busy or locked, open 'F:\\TPA\\test-restore-20261130\\APP_Test\\reports\\app\\20261211122210993-T10-68676\\http-requests.jsonl'"
+    },
+    {
+      "id": "ACT06",
+      "title": "活动与景点或其他活动时间冲突不落库",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 5415.2437,
+      "reason": "POST /trips/1091a46c-04d9-4c2a-8ffc-b42d3dd90ac6/activities\n\n503 !== 200\n"
+    },
+    {
+      "id": "ACT07",
+      "title": "活动日期必须位于当前行程范围",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 4676.0467,
+      "reason": "Expected values to be strictly equal:\n\n503 !== 400\n"
+    },
+    {
+      "id": "ACT08",
+      "title": "编辑活动内容保留身份并持久化新时间",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 5351.9993,
+      "reason": "POST /trips/100bf78b-6324-429d-ab93-012df111e856/activities\n\n503 !== 200\n"
+    },
+    {
+      "id": "ACT09",
+      "title": "过期revision不能新增或删除活动",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 5009.5616,
+      "reason": "POST /trips/139bafc2-c5bf-4fca-b101-c8fe4d8d5722/activities\n\n503 !== 200\n"
+    },
+    {
+      "id": "ACT10",
+      "title": "删除活动不删除公共地点或原景点安排",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 4738.6989,
+      "reason": "POST /trips/0ca9e64d-0d73-4984-9d9b-1517cf449e8e/activities\n\n503 !== 200\n"
+    },
+    {
+      "id": "ACT11",
+      "title": "他人行程活动搜索新增修改和删除均被拒绝",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 4645.2143,
+      "reason": "POST /trips/6991b1d1-c4e0-4199-8ba7-3d1bd6423e86/activities\n\n503 !== 200\n"
+    },
+    {
+      "id": "ACT12",
+      "title": "同一revision并发添加活动只允许一次提交",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 4540.6544,
+      "reason": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   503,\n+   503\n-   200,\n-   409\n  ]\n"
+    },
+    {
+      "id": "ACT13",
+      "title": "已规划行程追加数据库景点且保留活动",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "failed",
+      "elapsedMs": 5101.9014,
+      "reason": "POST /trips/07e38f28-2aa7-4dc9-97d1-4c5733377a9c/activities\n\n503 !== 200\n"
+    },
+    {
+      "id": "ACT14",
+      "title": "移除行程景点只改行程而不删除目录数据",
+      "stage": "T5",
+      "layer": "http-database-integration",
+      "method": "actual-API; SQL-concurrency; time-conflicts; controlled-POI-only",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/activities.cases.cjs",
+      "requirement": "application.activities",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4611.8829,
+      "reason": null
+    },
+    {
+      "id": "LUG01",
+      "title": "关闭出行提醒不生成任何日历事件",
+      "stage": "T6",
+      "layer": "frontend-pure-function",
+      "method": "actual-frontend-TypeScript; fixed-clock; boundary-values; calendar-escaping",
+      "requires": [
+        "compiled-target",
+        "target-typescript",
+        "target-frontend-source"
+      ],
+      "file": "tests/app/reminders.cases.cjs",
+      "requirement": "application.reminders",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 284.7033,
+      "reason": null
+    },
+    {
+      "id": "LUG02",
+      "title": "上海日期在UTC跨日边界保持当地日期",
+      "stage": "T6",
+      "layer": "frontend-pure-function",
+      "method": "actual-frontend-TypeScript; fixed-clock; boundary-values; calendar-escaping",
+      "requires": [
+        "compiled-target",
+        "target-typescript",
+        "target-frontend-source"
+      ],
+      "file": "tests/app/reminders.cases.cjs",
+      "requirement": "application.reminders",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 0.8914,
+      "reason": null
+    },
+    {
+      "id": "LUG03",
+      "title": "去返程购票提醒分别按各自日期提前十四天",
+      "stage": "T6",
+      "layer": "frontend-pure-function",
+      "method": "actual-frontend-TypeScript; fixed-clock; boundary-values; calendar-escaping",
+      "requires": [
+        "compiled-target",
+        "target-typescript",
+        "target-frontend-source"
+      ],
+      "file": "tests/app/reminders.cases.cjs",
+      "requirement": "application.reminders",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 0.6645,
+      "reason": null
+    },
+    {
+      "id": "LUG04",
+      "title": "出发前提醒正确应用用户设置的提前小时数",
+      "stage": "T6",
+      "layer": "frontend-pure-function",
+      "method": "actual-frontend-TypeScript; fixed-clock; boundary-values; calendar-escaping",
+      "requires": [
+        "compiled-target",
+        "target-typescript",
+        "target-frontend-source"
+      ],
+      "file": "tests/app/reminders.cases.cjs",
+      "requirement": "application.reminders",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 0.322,
+      "reason": null
+    },
+    {
+      "id": "LUG05",
+      "title": "日历导出正确转义文本而不能注入额外事件",
+      "stage": "T6",
+      "layer": "frontend-pure-function",
+      "method": "actual-frontend-TypeScript; fixed-clock; boundary-values; calendar-escaping",
+      "requires": [
+        "compiled-target",
+        "target-typescript",
+        "target-frontend-source"
+      ],
+      "file": "tests/app/reminders.cases.cjs",
+      "requirement": "application.reminders",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 1.0024,
+      "reason": null
+    },
+    {
+      "id": "LUG06",
+      "title": "季节行李建议包含理由且编号唯一并随季节变化",
+      "stage": "T6",
+      "layer": "frontend-pure-function",
+      "method": "actual-frontend-TypeScript; fixed-clock; boundary-values; calendar-escaping",
+      "requires": [
+        "compiled-target",
+        "target-typescript",
+        "target-frontend-source"
+      ],
+      "file": "tests/app/reminders.cases.cjs",
+      "requirement": "application.reminders",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 0.3048,
+      "reason": null
+    },
+    {
+      "id": "EX06",
+      "title": "真实对话助手完成中文prompt到模型回复并保存证据",
+      "stage": "T10",
+      "layer": "real-external-integration",
+      "method": "real-model; actual-chat-service; prompt-response-evidence",
+      "requires": [
+        "compiled-target",
+        "real-model"
+      ],
+      "file": "tests/app/external.cases.cjs",
+      "requirement": "application.chat",
+      "timeoutMs": 150000,
+      "status": "blocked",
+      "elapsedMs": 0.2256,
+      "reason": "BLOCKED: 真实模型专项需显式配置 TPA_APP_REAL_MODEL=1"
+    },
+    {
+      "id": "STATE01",
+      "title": "新行程附加状态返回空的规范文档",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "actual-state-API; partial-update; SQL-concurrency; restart; explicit-visit-synchronization",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trip-state.cases.cjs",
+      "requirement": "application.trip-state",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4048.6119,
+      "reason": null
+    },
+    {
+      "id": "STATE02",
+      "title": "预约住宿行李和提醒设置保存后完整读回",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "actual-state-API; partial-update; SQL-concurrency; restart; explicit-visit-synchronization",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trip-state.cases.cjs",
+      "requirement": "application.trip-state",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4710.0788,
+      "reason": null
+    },
+    {
+      "id": "STATE03",
+      "title": "部分状态保存不会清空其他已保存字段",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "actual-state-API; partial-update; SQL-concurrency; restart; explicit-visit-synchronization",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trip-state.cases.cjs",
+      "requirement": "application.trip-state",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4032.9894,
+      "reason": null
+    },
+    {
+      "id": "STATE04",
+      "title": "他人不能读取或覆盖行程附加状态",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "actual-state-API; partial-update; SQL-concurrency; restart; explicit-visit-synchronization",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trip-state.cases.cjs",
+      "requirement": "application.trip-state",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 3822.3462,
+      "reason": null
+    },
+    {
+      "id": "STATE05",
+      "title": "并发保存不同状态字段不会互相覆盖",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "actual-state-API; partial-update; SQL-concurrency; restart; explicit-visit-synchronization",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trip-state.cases.cjs",
+      "requirement": "application.trip-state",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4096.878,
+      "reason": null
+    },
+    {
+      "id": "STATE06",
+      "title": "重启真实应用后住宿和打包勾选仍保留",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "actual-state-API; partial-update; SQL-concurrency; restart; explicit-visit-synchronization",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trip-state.cases.cjs",
+      "requirement": "application.trip-state",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4523.9427,
+      "reason": null
+    },
+    {
+      "id": "STATE07",
+      "title": "显式勾选到访幂等同步足迹且取消不影响独立到访",
+      "stage": "T6",
+      "layer": "http-database-integration",
+      "method": "actual-state-API; partial-update; SQL-concurrency; restart; explicit-visit-synchronization",
+      "requires": [
+        "compiled-target",
+        "dedicated-postgresql-test-db"
+      ],
+      "file": "tests/app/trip-state.cases.cjs",
+      "requirement": "application.trip-state",
+      "timeoutMs": 60000,
+      "status": "passed",
+      "elapsedMs": 4671.2566,
+      "reason": null
+    }
+  ]
+}

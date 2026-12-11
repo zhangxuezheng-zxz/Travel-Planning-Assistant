@@ -1,0 +1,1035 @@
+{
+  "base": "http://120.53.94.209",
+  "channel": "chrome",
+  "mode": "errors",
+  "startedAt": "2026-12-11T12:36:23.844Z",
+  "checks": [
+    {
+      "id": "SMK-01",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-chrome-errors-login.png",
+        "title": "随心行"
+      }
+    },
+    {
+      "id": "SMK-04",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-chrome-errors-trips.png"
+      }
+    },
+    {
+      "id": "ERR-03",
+      "status": "passed",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "id": "ERR-08",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-chrome-errors-slow-network.png"
+      }
+    },
+    {
+      "id": "ERR-01",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-chrome-errors-offline-preserves-input.png",
+        "notice": "无法连接服务器，请检查后端是否启动；当前输入已保留。"
+      }
+    },
+    {
+      "id": "ERR-02",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-chrome-errors-expired-session.png"
+      }
+    }
+  ],
+  "console": [],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992584650
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992584684
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992584805
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992584863
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992584880
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796992584904
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796992584919
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796992584920
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796992584920
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992584934
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992584949
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992584985
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992585006
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992585021
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992585035
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796992587500
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992588674
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992588677
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992588687
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992588689
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992588695
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992588715
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992588717
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992588737
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992588741
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992588757
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992588781
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992588795
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992588843
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992588891
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992588931
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992588973
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992589557
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992589601
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992589601
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992589634
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992589649
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796992589657
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796992589657
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796992589657
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796992589657
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796992589657
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992589705
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992589706
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992589723
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992589738
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992589757
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992589771
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992589985
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992589985
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992589999
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992590001
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992590008
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992590024
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992590025
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992590040
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992590042
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992590055
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992590074
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992590075
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992590111
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992590149
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992590181
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992590211
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992590907
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992590930
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992590930
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992590945
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992590957
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796992590964
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796992590965
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796992590965
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796992590965
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796992590965
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992590979
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992590992
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992591007
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992591023
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992591038
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992591051
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992591286
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992591290
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992591303
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992591315
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992591316
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992591331
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992591332
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992591347
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992591353
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992591385
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992591412
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992591426
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992591465
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992591492
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992591511
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992591531
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992592081
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992592106
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992592106
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992592126
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992592136
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796992592141
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796992592142
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796992592142
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796992592142
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796992592142
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992592160
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992592173
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992592191
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992592205
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992592221
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992592238
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992592475
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992592475
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992592492
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992592495
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992592495
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992592508
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992592524
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992592822
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992592841
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992592862
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992592884
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992592890
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992592961
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992593008
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992593049
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992593089
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992593813
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992593867
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992594008
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992594051
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992594052
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796992594082
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796992594083
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796992594083
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796992594122
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992595302
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992595367
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992595386
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992595405
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992595420
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992595565
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796992596703
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596736
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596736
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596737
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596737
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992596769
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992596797
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992596827
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992597097
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992597126
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992597160
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992597191
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992597241
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992597293
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992597332
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992597500
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992598405
+    },
+    {
+      "method": "GET",
+      "path": "/trips/new",
+      "status": 200,
+      "time": 1796992599499
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992599563
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992599564
+    }
+  ],
+  "version": "158.0.8127.108",
+  "finishedAt": "2026-12-11T12:36:40.196Z"
+}

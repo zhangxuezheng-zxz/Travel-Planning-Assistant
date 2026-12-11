@@ -1,0 +1,27 @@
+- main:
+  - heading "旅行助手" [level=1]
+  - button "◎ 北京市"
+  - status: 地图中心暂时不可用，已切换到该城市的景点目录；周边搜索需要配置高德 Key。
+  - text: 城市
+  - searchbox "选择城市"
+  - button "定位"
+  - button "全部" [pressed]
+  - button "景点"
+  - button "美食"
+  - button "住宿"
+  - heading "城市推荐" [level=2]
+  - paragraph: 开启定位后可查看附近地点。
+  - group: 当地出行
+  - group: 城市特色
+  - heading "AI 旅行问答" [level=2]
+  - button "请告诉我附近的好吃的"
+  - button "推荐附近值得去的景点"
+  - button "帮我看看当前行程怎么安排"
+  - button "导入当前行程"
+  - textbox "例如：有什么景点推荐？"
+  - button "发送" [disabled]
+- navigation "主导航":
+  - button "旅行助手"
+  - button "行程"
+  - button "足迹"
+  - button "我的"

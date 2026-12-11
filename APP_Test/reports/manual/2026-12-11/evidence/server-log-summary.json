@@ -1,0 +1,6 @@
+{
+  "scope": "last 2000 nginx access log lines at observation time; not whole release history",
+  "http5xxCount": 0,
+  "stderrPresent": false,
+  "method": "read-only aggregate; raw logs excluded"
+}

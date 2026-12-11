@@ -1,0 +1,6717 @@
+{
+  "base": "http://120.53.94.209",
+  "channel": "msedge",
+  "mode": "soak",
+  "startedAt": "2026-12-11T12:26:34.465Z",
+  "checks": [
+    {
+      "id": "SMK-01",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-msedge-soak-login.png",
+        "title": "随心行"
+      }
+    },
+    {
+      "id": "SMK-04",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-msedge-soak-trips.png"
+      }
+    },
+    {
+      "id": "PERF-02-10MIN",
+      "status": "passed",
+      "detail": {
+        "elapsedMs": 611731,
+        "rounds": 30,
+        "maxOperationMs": 350,
+        "pageErrors": [],
+        "screenshot": "server-msedge-soak-soak.png"
+      }
+    }
+  ],
+  "console": [],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796991995097
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796991995168
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796991995235
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796991995310
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796991995322
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796991995346
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796991995353
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796991995380
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796991995569
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796991996379
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796991996395
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796991996416
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796991996433
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796991996447
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796991996459
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796991999065
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796991999094
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796991999102
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796991999104
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796991999115
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796991999122
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796991999152
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796991999397
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992000095
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992000128
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992000156
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992000189
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992000193
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992000263
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992000307
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992000345
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992000385
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992000948
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992000962
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992000962
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992000984
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992000995
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796992000999
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796992000999
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796992000999
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796992000999
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796992001000
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992001024
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992001033
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992001046
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992001060
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992001072
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992001086
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992001323
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992001324
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992001336
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992001336
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992001342
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992001357
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992001359
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992001372
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992001379
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992001393
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992001408
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992001414
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992001466
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992001506
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992001538
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992001826
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992002445
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992002459
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992002459
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992002471
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992002487
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796992002491
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796992002491
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796992002491
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796992002491
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796992002491
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992002510
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992002522
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992002534
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992002546
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992002565
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992002580
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992002827
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992002831
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992002841
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992002849
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992002853
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992002869
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992002871
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992002884
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992002891
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992002909
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992002929
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992002931
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992002968
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992003003
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992003034
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992003066
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796992003617
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796992003630
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796992003631
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992003642
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796992003654
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796992003657
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796992003657
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796992003657
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796992003657
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796992003657
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992003674
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992003688
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992003701
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992003714
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992003727
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992003740
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992003983
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992003984
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992003996
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992003997
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992003999
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992004016
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992004017
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992004031
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992004034
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992004049
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992004067
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992004071
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992004122
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992004163
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992004438
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992004483
+    },
+    {
+      "method": "GET",
+      "path": "/assets/FootprintPage-BXga7L8d.css",
+      "status": 200,
+      "time": 1796992005117
+    },
+    {
+      "method": "GET",
+      "path": "/assets/FootprintPage-C_Lk1_pU.js",
+      "status": 200,
+      "time": 1796992005224
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992005441
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992005443
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992005455
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992005455
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992005485
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992005485
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992005499
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992005499
+    },
+    {
+      "method": "GET",
+      "path": "/assets/china-provinces-BLdObNQb.js",
+      "status": 200,
+      "time": 1796992005844
+    },
+    {
+      "method": "GET",
+      "path": "/api/geo/regions/330000",
+      "status": 200,
+      "time": 1796992006011
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992006236
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992006236
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992006254
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992006254
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992006297
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992006297
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992006299
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992006315
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992006316
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992006316
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992006327
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992006333
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992006341
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992006346
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992006359
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992006377
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992006381
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992006578
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992006600
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992006617
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992006635
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992006692
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992006745
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992006792
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992006843
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992026359
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026361
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026361
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026361
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992026411
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992026411
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992026439
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992026440
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992026476
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992026476
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992026492
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992026492
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026542
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026543
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026548
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026556
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026558
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992026561
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992026563
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992026576
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992026577
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992026584
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992026591
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992026598
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992026605
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992026607
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992026620
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992026648
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992026651
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992026704
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992026740
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992026773
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992026812
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992046605
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046605
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046621
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046621
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992046661
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992046661
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992046683
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992046684
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992046742
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992046742
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992046757
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992046758
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046799
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046802
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046805
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046815
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992046822
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992046824
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046825
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992046839
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992046839
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992046843
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992046855
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992046856
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992046859
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992046870
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992046872
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992046888
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992046893
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992046920
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992046938
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992046961
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992046982
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992066859
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992066883
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992066883
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992066883
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992066938
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992066940
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992066965
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992066966
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992067027
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992067027
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992067047
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992067047
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992067102
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992067104
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992067109
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992067118
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992067119
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992067120
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992067125
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992067138
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992067142
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992067144
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992067154
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992067158
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992067158
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992067167
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992067171
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992067183
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992067189
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992067213
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992067236
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992067256
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992067278
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087163
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992087184
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087184
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087186
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992087261
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992087261
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992087266
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992087266
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992087322
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992087322
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992087342
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992087342
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087404
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087405
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087412
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087421
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087422
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992087425
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992087428
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992087442
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992087444
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992087446
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992087457
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992087459
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992087471
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992087473
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992087484
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992087502
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992087505
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992087531
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992087560
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992087579
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992087598
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992107491
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107491
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107491
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107491
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992107545
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992107545
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992107570
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992107571
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992107624
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992107625
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992107625
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992107643
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107697
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107702
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107703
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107712
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992107719
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992107721
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107728
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992107736
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992107738
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992107738
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992107752
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992107754
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992107756
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992107769
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992107774
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992107793
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992107795
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992107817
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992107847
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992107867
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992107897
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992127752
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992127767
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992127767
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992127767
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992127813
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992127818
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992127819
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992127820
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992127855
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992127855
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992127872
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992127872
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992127926
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992127928
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992127931
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992127936
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992127941
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992127945
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992127946
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992127962
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992127965
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992127965
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992127977
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992127978
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992127983
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992127992
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992128003
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992128029
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992128036
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992128063
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992128081
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992128099
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992128118
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992147967
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992147987
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992148002
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992148002
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992148052
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992148052
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992148058
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992148058
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992148101
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992148101
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992148119
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992148120
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992148162
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992148164
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992148170
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992148175
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992148177
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992148182
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992148184
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992148194
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992148196
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992148197
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992148210
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992148211
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992148213
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992148230
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992148231
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992148254
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992148257
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992148296
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992148316
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992148340
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992148362
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992168207
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168226
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168226
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168226
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992168277
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992168278
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992168282
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992168282
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992168330
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992168331
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992168353
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992168353
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168409
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168409
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168409
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168419
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168424
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992168426
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992168434
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992168443
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992168447
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992168457
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992168457
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992168468
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992168472
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992168472
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992168483
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992168504
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992168506
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992168531
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992168553
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992168574
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992168594
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188450
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992188470
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188470
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188470
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992188538
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992188538
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992188543
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992188543
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992188595
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992188595
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992188612
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992188612
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188663
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188664
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188669
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188676
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188679
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992188687
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992188688
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992188700
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992188705
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992188705
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992188720
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992188720
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992188725
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992188737
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992188739
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992188755
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992188758
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992188786
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992188808
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992188827
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992188844
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992208712
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992208732
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992208733
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992208734
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992208797
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992208813
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992208818
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992208818
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992208875
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992208875
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992208894
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992208894
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992208942
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992208944
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992208951
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992208966
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992208966
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992208968
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992208971
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992208980
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992208985
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992208987
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992208997
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992209002
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992209003
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992209012
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992209019
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992209028
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992209035
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992209065
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992209086
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992209110
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992209130
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992229035
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229035
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229035
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229035
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992229155
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992229190
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992229199
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992229201
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992229291
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992229292
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992229292
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992229293
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229407
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229410
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229412
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229417
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229424
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992229430
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992229431
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992229444
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992229451
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992229453
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992229465
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992229466
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992229475
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992229481
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992229489
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992229506
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992229512
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992229542
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992229566
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992229586
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992229604
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992249512
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249513
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249513
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249514
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992249633
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992249665
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992249676
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992249677
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992249764
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992249765
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992249765
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992249765
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249883
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249885
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249887
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249898
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249902
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992249903
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992249909
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992249925
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992249928
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992249929
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992249942
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992249946
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992249951
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992249958
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992249964
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992249990
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992249991
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992250023
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992250045
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992250078
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992250100
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992269984
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992269984
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992269984
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992269985
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992270147
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992270147
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992270157
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992270158
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992270251
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992270253
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992270253
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992270254
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992270375
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992270380
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992270381
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992270395
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992270404
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992270405
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992270405
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992270425
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992270428
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992270428
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992270443
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992270446
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992270450
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992270462
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992270469
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992270489
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992270492
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992270522
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992270544
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992270573
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992270593
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992290477
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992290477
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992290477
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992290478
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992290602
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992290604
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992290650
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992290650
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992290768
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992290768
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992290768
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992290768
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992290909
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992290910
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992290916
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992290925
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992290927
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992290935
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992290940
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992290956
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992290958
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992290959
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992290973
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992290978
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992290978
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992290996
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992290998
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992291032
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992291032
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992291058
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992291086
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992291111
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992291138
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992310998
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992310999
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992310999
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992310999
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992311118
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992311118
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992311164
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992311165
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992311254
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992311254
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992311254
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992311254
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992311384
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992311384
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992311386
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992311396
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992311398
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992311404
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992311409
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992311420
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992311421
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992311427
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992311437
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992311443
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992311446
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992311454
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992311466
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992311488
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992311492
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992311518
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992311539
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992311559
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992311589
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331482
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992331483
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331483
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331483
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992331613
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992331613
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992331655
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992331655
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992331749
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992331750
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992331750
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992331750
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331873
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331875
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331876
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331886
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331888
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992331890
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992331898
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992331906
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992331915
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992331917
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992331922
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992331932
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992331939
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992331940
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992331954
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992331978
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992331982
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992332020
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992332041
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992332077
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992332097
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992351965
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992351965
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992351965
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992351966
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992352088
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992352088
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992352129
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992352130
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992352239
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992352239
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992352239
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992352240
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992352328
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992352334
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992352334
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992352346
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992352347
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992352350
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992352353
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992352368
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992352370
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992352374
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992352384
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992352389
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992352396
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992352399
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992352409
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992352429
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992352433
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992352462
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992352483
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992352505
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992352530
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992372456
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992372456
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992372511
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992372512
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992372649
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992372650
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992372660
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992372662
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992372766
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992372766
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992372767
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992372767
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992372901
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992372902
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992372907
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992372914
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992372918
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992372931
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992372934
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992372947
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992372948
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992372949
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992372966
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992372971
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992372978
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992372993
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992372997
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992373015
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992373024
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992373054
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992373073
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992373093
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992373114
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992393017
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393017
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393017
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393017
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992393173
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992393173
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992393185
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992393185
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992393271
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992393271
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992393272
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992393272
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393396
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393398
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393401
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393408
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393412
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992393417
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992393422
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992393432
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992393434
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992393448
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992393449
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992393461
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992393466
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992393468
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992393485
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992393507
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992393508
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992393536
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992393559
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992393581
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992393602
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992413475
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413475
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413475
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413476
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992413554
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992413554
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992413559
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992413559
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992413609
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992413609
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992413628
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992413629
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413697
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413698
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413699
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413710
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413711
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992413716
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992413719
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992413732
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992413733
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992413736
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992413747
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992413751
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992413755
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992413760
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992413767
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992413783
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992413788
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992413815
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992413833
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992414115
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992414406
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992433766
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992433790
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992433790
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992433791
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992433879
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992433880
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992433885
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992433886
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992433943
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992433944
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992433967
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992433967
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992434030
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992434037
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992434037
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992434046
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992434049
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992434059
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992434062
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992434077
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992434082
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992434083
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992434099
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992434103
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992434103
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992434118
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992434120
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992434139
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992434141
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992434174
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992434204
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992434224
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992434242
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992454093
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454093
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454093
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454093
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992454188
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992454188
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992454195
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992454195
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992454250
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992454250
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992454273
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992454273
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454332
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454337
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454338
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454345
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454349
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992454357
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992454358
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992454370
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992454374
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992454376
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992454386
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992454394
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992454395
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992454416
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992454418
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992454441
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992454443
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992454477
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992454497
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992454515
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992454533
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992474386
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992474386
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992474387
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992474556
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992474599
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992474604
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992474612
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992475100
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992475113
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992475128
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992475142
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992475632
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992475949
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992475970
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992475990
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992476015
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992476015
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992476109
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992476166
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992476215
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992476257
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992476305
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992477355
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992477397
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992494614
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494614
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494614
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494614
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992494680
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992494680
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992494704
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992494709
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992494753
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992494753
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992494771
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992494772
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494821
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494822
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494825
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494836
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494837
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992494839
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992494845
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992494856
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992494865
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992494865
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992494870
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992494880
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992494887
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992494887
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992494899
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992494916
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992494919
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992494981
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992495033
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992495105
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992495142
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992514914
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992514914
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992514914
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992514914
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992515028
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992515029
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992515062
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992515062
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992515130
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992515130
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992515131
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992515131
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992515230
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992515232
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992515243
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992515245
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992515249
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992515259
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992515265
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992515275
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992515280
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992515284
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992515294
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992515297
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992515302
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992515312
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992515316
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992515342
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992515344
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992515406
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992515455
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992515499
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992515543
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992535341
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992535342
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992535342
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992535342
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992535461
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992535463
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992535505
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992535506
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992535593
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992535593
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992535593
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992535593
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992535692
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992535697
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992535697
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992535711
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992535713
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992535713
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992535727
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992535743
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992535758
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992536730
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992536747
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992536970
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992536987
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992537030
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992537054
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992537137
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992537138
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992537298
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992537385
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992537461
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992537528
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992555778
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992555779
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992555779
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992555779
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992555861
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992555861
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992555899
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992555899
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992555970
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992555970
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992555996
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992556023
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992556070
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992556084
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992556084
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992556111
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992556112
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992556113
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992556126
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992556128
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992556138
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992556146
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992556146
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992556173
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992556175
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992556180
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992556199
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992556219
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992556236
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992556277
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992556313
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992556359
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992556408
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992576154
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576157
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576157
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576157
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992576233
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992576234
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992576260
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992576270
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992576341
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992576341
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992576371
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992576371
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576442
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576443
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576445
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576456
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576456
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992576461
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992576468
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992576477
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992576481
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992576486
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992576497
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992576502
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992576505
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992576511
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992576522
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992576547
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992576549
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992576583
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992576611
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992576635
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992576659
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/map?includeLocations=true",
+      "status": 200,
+      "time": 1796992596520
+    },
+    {
+      "method": "GET",
+      "path": "/api/journals?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596520
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596521
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596521
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992596605
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992596605
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992596640
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992596640
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992596710
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992596710
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/4b291875-6813-4cfd-b947-47b261313309",
+      "status": 200,
+      "time": 1796992596711
+    },
+    {
+      "method": "GET",
+      "path": "/api/footprints/media/db6e761d-edb8-45eb-851e-3450e34e193d",
+      "status": 200,
+      "time": 1796992596740
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596813
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596817
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992596822
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992597054
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/state",
+      "status": 200,
+      "time": 1796992597061
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=province&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992597069
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/transport-tickets",
+      "status": 200,
+      "time": 1796992597081
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796992597097
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796992597113
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992597192
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992597213
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992597233
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips?page=1&pageSize=20",
+      "status": 200,
+      "time": 1796992597258
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=1&pageSize=100",
+      "status": 200,
+      "time": 1796992597261
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992597275
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992597306
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations?level=city&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992597324
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=2&pageSize=100",
+      "status": 200,
+      "time": 1796992597325
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=3&pageSize=100",
+      "status": 200,
+      "time": 1796992597755
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=4&pageSize=100",
+      "status": 200,
+      "time": 1796992597838
+    },
+    {
+      "method": "GET",
+      "path": "/api/places?cityId=11000000-0000-4000-8000-000000000001&page=5&pageSize=100",
+      "status": 200,
+      "time": 1796992597884
+    }
+  ],
+  "version": "158.0.4370.61",
+  "finishedAt": "2026-12-11T12:36:56.923Z"
+}

@@ -1,0 +1,462 @@
+{
+  "base": "http://120.53.94.209",
+  "channel": "msedge",
+  "mode": "create",
+  "startedAt": "2026-12-11T12:11:01.175Z",
+  "checks": [
+    {
+      "id": "SMK-01",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-msedge-create-login.png",
+        "title": "随心行"
+      }
+    },
+    {
+      "id": "SMK-04",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-msedge-create-trips.png"
+      }
+    },
+    {
+      "id": "SMK-06",
+      "status": "passed",
+      "detail": {
+        "screenshot": "server-msedge-create-saved.png",
+        "url": "http://120.53.94.209/trips"
+      }
+    }
+  ],
+  "console": [],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796991061841
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796991061879
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796991061936
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796991062494
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796991062510
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796991062510
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796991063115
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796991063129
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796991063129
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "time": 1796991063779
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796991063796
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796991063806
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796991063808
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796991063808
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "status": 200,
+      "time": 1796991063821
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "status": 200,
+      "time": 1796991063836
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796991063861
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796991063875
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796991066020
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066045
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066051
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066057
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066068
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066068
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "time": 1796991066079
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-BiNyjKw_.js",
+      "status": 200,
+      "time": 1796991066093
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-CmFPAc9I.css",
+      "status": 200,
+      "time": 1796991066094
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796991066105
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me",
+      "status": 200,
+      "time": 1796991066117
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-eK7-yNE4.js",
+      "status": 200,
+      "time": 1796991066121
+    },
+    {
+      "method": "GET",
+      "path": "/assets/map-adapter-9j-gkLua.js",
+      "status": 200,
+      "time": 1796991066121
+    },
+    {
+      "method": "GET",
+      "path": "/assets/travel-preferences-CVpkxm4p.js",
+      "status": 200,
+      "time": 1796991066121
+    },
+    {
+      "method": "GET",
+      "path": "/assets/hangzhou-cover-DpwhJISX.js",
+      "status": 200,
+      "time": 1796991066122
+    },
+    {
+      "method": "GET",
+      "path": "/assets/TripWorkspace-CotgbNeb.css",
+      "status": 200,
+      "time": 1796991066122
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "status": 200,
+      "time": 1796991066145
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "status": 200,
+      "time": 1796991066154
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066440
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066441
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/state",
+      "status": 200,
+      "time": 1796991066450
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066451
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991066459
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips/a8b3a4aa-809b-4b24-b2de-4bff4599c20f/transport-tickets",
+      "status": 200,
+      "time": 1796991066463
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991067272
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991067285
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991067310
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991067324
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991067333
+    },
+    {
+      "method": "GET",
+      "path": "/api/destinations",
+      "status": 200,
+      "time": 1796991067352
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "status": 200,
+      "time": 1796991067360
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991067361
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991067456
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991067502
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991067542
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991067578
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips",
+      "status": 201,
+      "time": 1796991068673
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e",
+      "status": 200,
+      "time": 1796991068693
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/selections",
+      "status": 200,
+      "time": 1796991068711
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e",
+      "status": 200,
+      "time": 1796991068829
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/selections",
+      "status": 200,
+      "time": 1796991068849
+    },
+    {
+      "method": "POST",
+      "path": "/api/recommendations/itinerary",
+      "status": 200,
+      "time": 1796991068867
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e",
+      "status": 200,
+      "time": 1796991068975
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/selections",
+      "status": 200,
+      "time": 1796991068990
+    },
+    {
+      "method": "POST",
+      "path": "/api/recommendations/itinerary",
+      "status": 200,
+      "time": 1796991069005
+    },
+    {
+      "method": "POST",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/apply-proposal",
+      "status": 200,
+      "time": 1796991069035
+    },
+    {
+      "method": "PUT",
+      "path": "/api/trips/57c7d1ff-015e-43a5-bdd0-923bbe8c1b4e/schedule",
+      "status": 200,
+      "time": 1796991069062
+    },
+    {
+      "method": "GET",
+      "path": "/api/trips",
+      "status": 200,
+      "time": 1796991069088
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991069090
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991069148
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991069194
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991069237
+    },
+    {
+      "method": "GET",
+      "path": "/api/places",
+      "status": 200,
+      "time": 1796991069275
+    }
+  ],
+  "version": "158.0.4370.61",
+  "finishedAt": "2026-12-11T12:11:09.399Z"
+}
