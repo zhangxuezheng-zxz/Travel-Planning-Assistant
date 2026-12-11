@@ -179,21 +179,25 @@ export default function FootprintEntryForm({
   }
 
   function addTag(value: string) {
-    const tag = value.trim();
-    if (!tag) return;
-    if (tag.length > 20) {
-      setMessage('单个标签最多 20 字。');
-      return;
+    const parts = value
+      .split(/[,，]/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+    if (!parts.length) return;
+    const next = [...tags];
+    for (const tag of parts) {
+      if (tag.length > 20) {
+        setMessage('单个标签最多 20 字。');
+        return;
+      }
+      if (next.includes(tag)) continue;
+      if (next.length >= 10) {
+        setMessage('最多添加 10 个标签。');
+        break;
+      }
+      next.push(tag);
     }
-    if (tags.includes(tag)) {
-      setTagDraft('');
-      return;
-    }
-    if (tags.length >= 10) {
-      setMessage('最多添加 10 个标签。');
-      return;
-    }
-    setTags([...tags, tag]);
+    setTags(next);
     setTagDraft('');
     setMessage('');
   }
@@ -212,14 +216,17 @@ export default function FootprintEntryForm({
       body.set('latitude', latitude);
       body.set('coordinateSystem', coordinateSystem);
       const normalizedTags = [...tags];
-      const draft = tagDraft.trim();
-      if (
-        draft &&
-        draft.length <= 20 &&
-        normalizedTags.length < 10 &&
-        !normalizedTags.includes(draft)
-      )
-        normalizedTags.push(draft);
+      for (const draft of tagDraft
+        .split(/[,，]/)
+        .map((item) => item.trim())
+        .filter(Boolean)) {
+        if (draft.length > 20) {
+          setMessage('单个标签最多 20 字。');
+          return;
+        }
+        if (!normalizedTags.includes(draft) && normalizedTags.length < 10)
+          normalizedTags.push(draft);
+      }
       if (normalizedTags.length > 10 || normalizedTags.some((tag) => tag.length > 20)) {
         setMessage('标签最多 10 个，每个最多 20 字。');
         return;
