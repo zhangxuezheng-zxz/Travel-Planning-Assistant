@@ -301,7 +301,7 @@ test('footprintInputForStop and locationForStop produce map-ready fields', () =>
     recordedOn: '2026-11-28',
     text: '来自行程「杭州三日」',
     title: '西湖',
-    tags: [],
+    tags: ['杭州三日'],
   });
   const withPoi = footprintInputForStop(activity, 'x'.repeat(80));
   assert.equal(withPoi.poiId, 'B0FFG12345');

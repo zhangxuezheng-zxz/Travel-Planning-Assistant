@@ -17,6 +17,7 @@ import {
   locationForStop,
   stopLinkKey,
   summarize,
+  tripTitleTag,
   type CatalogPlaceRow,
   type CityAdcodes,
   type FootprintCandidate,
@@ -133,6 +134,12 @@ const moveLinkedFootprint = `UPDATE footprint_entries
       updated_at = CURRENT_TIMESTAMP
   WHERE id = $1 AND owner_id = $2`;
 
+/** 首次建立关联时把行程名加为普通标签；已经存在的关联不再重复补，尊重用户删除。 */
+const addTripTitleTag = `UPDATE footprint_entries
+  SET tags = array_append(tags, $3), updated_at = CURRENT_TIMESTAMP
+  WHERE id = $1 AND owner_id = $2
+    AND cardinality(tags) < 10 AND NOT ($3 = ANY(tags))`;
+
 /**
  * 行程一键关联足迹。
  *
@@ -191,6 +198,7 @@ export class TripFootprintsService {
         if (item.state === 'existing' && item.candidate) {
           footprintId = item.candidate.id;
           await this.backfill(client, ownerId, item.stop, footprintId);
+          await this.addTripTitle(client, ownerId, footprintId, trip.title);
           linkedExisting += 1;
         } else {
           const entry = await this.footprints.insertEntryWithClient(
@@ -364,6 +372,16 @@ export class TripFootprintsService {
         [tripId, stop.kind, stop.date, stop.id],
       );
     }
+  }
+
+  private async addTripTitle(
+    client: PoolClient,
+    ownerId: string,
+    footprintId: string,
+    title: string,
+  ): Promise<void> {
+    const tag = tripTitleTag(title);
+    if (tag) await client.query(addTripTitleTag, [footprintId, ownerId, tag]);
   }
 
   private async backfill(

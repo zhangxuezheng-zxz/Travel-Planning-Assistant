@@ -278,6 +278,11 @@ export function summarize(
   };
 }
 
+/** 行程名作为普通标签随一键关联写入；后续用户可编辑或删除。 */
+export function tripTitleTag(title: string): string {
+  return clip(title, 20);
+}
+
 /** 内部构造足迹输入；不经过 HTTP 校验，但字段已是合法值。 */
 export function footprintInputForStop(stop: TripStop, tripTitle: string): ValidatedFootprintInput {
   const title = clip(tripTitle, 60);
@@ -288,7 +293,7 @@ export function footprintInputForStop(stop: TripStop, tripTitle: string): Valida
     recordedOn: stop.date,
     text: title ? `来自行程「${title}」` : '来自行程',
     title: stop.title || clip(stop.name, 120) || '行程足迹',
-    tags: [],
+    tags: [tripTitleTag(tripTitle)].filter(Boolean),
     ...(stop.poiId ? { poiId: stop.poiId } : {}),
   };
 }

@@ -310,7 +310,6 @@ export default function FootprintMapView({
                   <FootprintList
                     items={entries}
                     journals={data.journals}
-                    trips={data.trips}
                     client={client}
                     onChanged={changed}
                     onEdit={(e) => {

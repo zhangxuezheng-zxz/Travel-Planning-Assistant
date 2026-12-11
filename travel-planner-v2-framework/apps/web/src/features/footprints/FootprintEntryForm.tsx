@@ -91,7 +91,8 @@ export default function FootprintEntryForm({
   );
   const [title, setTitle] = useState(editing?.title ?? '');
   const [text, setText] = useState(editing?.text ?? '');
-  const [tags, setTags] = useState((editing?.tags ?? []).join('、'));
+  const [tags, setTags] = useState<string[]>(editing?.tags ?? []);
+  const [tagDraft, setTagDraft] = useState('');
   const [files, setFiles] = useState<File[]>([]);
   const [removedMediaIds, setRemovedMediaIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -177,6 +178,29 @@ export default function FootprintEntryForm({
     }
   }
 
+  function addTag(value: string) {
+    const tag = value.trim();
+    if (!tag) return;
+    if (tag.length > 20) {
+      setMessage('单个标签最多 20 字。');
+      return;
+    }
+    if (tags.includes(tag)) {
+      setTagDraft('');
+      return;
+    }
+    if (tags.length >= 10) {
+      setMessage('最多添加 10 个标签。');
+      return;
+    }
+    setTags([...tags, tag]);
+    setTagDraft('');
+    setMessage('');
+  }
+  function removeTag(tag: string) {
+    setTags(tags.filter((item) => item !== tag));
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage('');
@@ -187,14 +211,15 @@ export default function FootprintEntryForm({
       body.set('longitude', longitude);
       body.set('latitude', latitude);
       body.set('coordinateSystem', coordinateSystem);
-      const normalizedTags = [
-        ...new Set(
-          tags
-            .split(/[,，]/)
-            .map((tag) => tag.trim())
-            .filter(Boolean),
-        ),
-      ];
+      const normalizedTags = [...tags];
+      const draft = tagDraft.trim();
+      if (
+        draft &&
+        draft.length <= 20 &&
+        normalizedTags.length < 10 &&
+        !normalizedTags.includes(draft)
+      )
+        normalizedTags.push(draft);
       if (normalizedTags.length > 10 || normalizedTags.some((tag) => tag.length > 20)) {
         setMessage('标签最多 10 个，每个最多 20 字。');
         return;
@@ -254,17 +279,40 @@ export default function FootprintEntryForm({
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
-          <label className="footprint-tags-input">
+          <div className="footprint-tags-input">
             <span>标签</span>
-            <input
-              aria-label="足迹标签"
-              placeholder="用逗号分隔，如：蜜月、北京、美食"
-              value={tags}
-              maxLength={220}
-              onChange={(event) => setTags(event.target.value)}
-            />
-            <small>最多 10 个标签，会自动去重和去掉空格。</small>
-          </label>
+            <div className="footprint-tag-editor">
+              {tags.map((tag) => (
+                <span className="footprint-tag-editable" key={tag}>
+                  # {tag}
+                  <button
+                    type="button"
+                    aria-label={`删除标签 ${tag}`}
+                    onClick={() => removeTag(tag)}
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+              <input
+                aria-label="添加足迹标签"
+                placeholder={tags.length ? '继续添加标签' : '输入标签，如：蜜月、北京、美食'}
+                value={tagDraft}
+                maxLength={20}
+                onChange={(event) => setTagDraft(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ',' || event.key === '，') {
+                    event.preventDefault();
+                    addTag(tagDraft);
+                  }
+                }}
+              />
+              <button type="button" className="secondary-button" onClick={() => addTag(tagDraft)}>
+                添加
+              </button>
+            </div>
+            <small>最多 10 个标签；回车或逗号添加，点 × 删除。行程关联会自动带上行程名标签。</small>
+          </div>
         </div>
         <section className="memory-attachments" aria-label="照片与视频">
           <div className="memory-attachment-heading">
