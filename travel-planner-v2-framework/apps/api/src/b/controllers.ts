@@ -80,7 +80,7 @@ export class BController {
 }
 
 export function homeExplore(client: AmapClient, body: unknown) {
-  const value = object(body, ['coordinates', 'adcode']);
+  const value = object(body, ['coordinates', 'adcode', 'radiusKm']);
   if (value.adcode !== undefined) {
     if (
       value.coordinates !== undefined ||
@@ -90,5 +90,8 @@ export function homeExplore(client: AmapClient, body: unknown) {
       invalid('城市代码无效');
     return client.cityCenter(value.adcode);
   }
-  return client.nearby(coordinates(value.coordinates));
+  const radiusKm = value.radiusKm === undefined ? 10 : Number(value.radiusKm);
+  if (!Number.isInteger(radiusKm) || radiusKm < 1 || radiusKm > 50)
+    invalid('radiusKm 必须是 1 到 50 的整数');
+  return client.nearby(coordinates(value.coordinates), radiusKm);
 }

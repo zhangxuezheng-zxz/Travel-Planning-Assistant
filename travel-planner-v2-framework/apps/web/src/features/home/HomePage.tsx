@@ -9,6 +9,12 @@ import { distanceLabel, type NearbyPlace, type Point } from './nearby';
 import HomeChatPanel from './HomeChatPanel';
 import './home.css';
 const filters = ['全部', '景点', '美食', '住宿'] as const;
+type ExploreMode = 'nearby' | 'city';
+const CITY_RADIUS_KM = 50;
+const NEARBY_RADIUS_KM = 10;
+function samePoint(a: Point, b: Point) {
+  return Math.abs(a.longitude - b.longitude) < 0.0002 && Math.abs(a.latitude - b.latitude) < 0.0002;
+}
 export interface HomePageProps {
   client: ApiClient;
 }
@@ -28,6 +34,7 @@ export default function HomePage({ client }: HomePageProps) {
     [selected, select] = useState<string | null>(null);
   const attempt = useRef(0);
   const [manual, setManual] = useState(false);
+  const [mode, setMode] = useState<ExploreMode>('nearby');
   const [locating, setLocating] = useState(false);
   async function chooseCity(id: string) {
     const dest = cities.find((c) => c.id === id);
@@ -35,10 +42,12 @@ export default function HomePage({ client }: HomePageProps) {
     const request = ++attempt.current;
     // 先切换城市：地图/周边依赖高德，不能因为地图不可用就让选择失败。
     setManual(true);
+    setMode('city');
     setCityId(id);
     setLocatedId(id);
     setLocation(dest.name);
     setLocationMsg('');
+    select(null);
     try {
       const center = await client.request<Point>('/home/explore', {
         body: { adcode: dest.adcode },
@@ -75,6 +84,7 @@ export default function HomePage({ client }: HomePageProps) {
         if (attempt.current !== id) return;
         const gcj = wgs84ToGcj02(coords.longitude, coords.latitude);
         setManual(false);
+        setMode('nearby');
         setPoint(gcj);
         select(null);
         setLocation('当前位置');
@@ -165,12 +175,13 @@ export default function HomePage({ client }: HomePageProps) {
   useEffect(() => {
     if (!point) return;
     let active = true;
+    const radiusKm = mode === 'city' ? CITY_RADIUS_KM : NEARBY_RADIUS_KM;
     setItems([]);
     select(null);
-    setSearchMsg('正在查找附近地点…');
+    setSearchMsg(mode === 'city' ? '正在查找城市地点…' : '正在查找附近地点…');
     client
       .request<{ items: NearbyPlace[]; failed: boolean }>('/home/explore', {
-        body: { coordinates: { ...point, coordinateSystem: 'GCJ-02' } },
+        body: { coordinates: { ...point, coordinateSystem: 'GCJ-02' }, radiusKm },
       })
       .then((r) => {
         if (active) {
@@ -184,7 +195,7 @@ export default function HomePage({ client }: HomePageProps) {
     return () => {
       active = false;
     };
-  }, [client, point, retry]);
+  }, [client, point, retry, mode]);
   const visible = useMemo(
     () => items.filter((p) => p.kind !== '车站' && (filter === '全部' || p.kind === filter)),
     [items, filter],
@@ -199,6 +210,16 @@ export default function HomePage({ client }: HomePageProps) {
     select(id);
     setExpanded(false);
   }, []);
+  const handleCenterChange = useCallback(
+    (next: Point) => {
+      if (point && samePoint(point, next)) return;
+      setManual(true);
+      setMode('nearby');
+      setPoint(next);
+      select(null);
+    },
+    [point],
+  );
   return (
     <main className="home-page explore-home">
       <header className="explore-header">
@@ -247,6 +268,7 @@ export default function HomePage({ client }: HomePageProps) {
           items={visible}
           selected={selected}
           onSelect={choose}
+          onCenterChange={handleCenterChange}
         />
       )}
       {current && (
@@ -254,7 +276,8 @@ export default function HomePage({ client }: HomePageProps) {
           <div>
             <h3>{current.name}</h3>
             <p>
-              {current.intro} · 直线{distanceLabel(current.distance)}
+              {current.intro} · {mode === 'city' ? '距市中心' : '直线'}
+              {distanceLabel(current.distance)}
             </p>
           </div>
           <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
@@ -276,8 +299,8 @@ export default function HomePage({ client }: HomePageProps) {
       )}
       <section className="explore-section">
         <div className="explore-heading">
-          <h2>{manual ? '城市中心附近' : '附近推荐'}</h2>
-          {point && <small>方圆 3 公里</small>}
+          <h2>{mode === 'city' ? '城市推荐' : manual ? '地图中心附近' : '附近推荐'}</h2>
+          {point && <small>{mode === 'city' ? '整座城市' : '10 公里'}</small>}
         </div>
         {searchMsg && (
           <p role="status">
@@ -303,13 +326,25 @@ export default function HomePage({ client }: HomePageProps) {
                     <strong>{p.name}</strong>
                     <small>{p.intro}</small>
                   </span>
-                  <small>{distanceLabel(p.distance)}</small>
+                  <small>
+                    {mode === 'city'
+                      ? `距市中心 ${distanceLabel(p.distance)}`
+                      : distanceLabel(p.distance)}
+                  </small>
                 </button>
               </li>
             ))}
           </ul>
         ) : (
-          !searchMsg && <p>{point ? '附近暂无该分类地点。' : '开启定位后可查看附近地点。'}</p>
+          !searchMsg && (
+            <p>
+              {point
+                ? mode === 'city'
+                  ? '该城市暂无该分类地点。'
+                  : '附近暂无该分类地点。'
+                : '开启定位后可查看附近地点。'}
+            </p>
+          )
         )}
         {visible.length > 4 && (
           <button className="explore-more" onClick={() => setAllResults(!allResults)}>

@@ -158,7 +158,8 @@ export class AmapClient {
       unavailable('未能取得城市中心位置');
     return { longitude: center[0], latitude: center[1] };
   }
-  async nearby(center: Coordinates) {
+  async nearby(center: Coordinates, radiusKm = 10) {
+    const radiusMeters = Math.min(50, Math.max(1, radiusKm)) * 1000;
     const categories = { 景点: '110000', 美食: '050000', 住宿: '100000', 车站: '150500|150700' };
     const groups = await Promise.allSettled(
       Object.entries(categories).map(async ([kind, types], index) => {
@@ -167,8 +168,8 @@ export class AmapClient {
         const data = await this.request('/v3/place/around', {
           location: point(center),
           types,
-          radius: '3000',
-          offset: '8',
+          radius: String(radiusMeters),
+          offset: '25',
           page: '1',
           sortrule: 'distance',
         });
@@ -182,7 +183,7 @@ export class AmapClient {
             !nonempty(p.name) ||
             !nonempty(p.id) ||
             !Number.isFinite(distance) ||
-            distance > 3000
+            distance > radiusMeters
           )
             return [];
           return [

@@ -31,12 +31,14 @@ export default function ExploreMap({
   items,
   selected,
   onSelect,
+  onCenterChange,
 }: {
   point: Point;
   userPosition: boolean;
   items: NearbyPlace[];
   selected: string | null;
   onSelect: (id: string) => void;
+  onCenterChange?: (point: Point) => void;
 }) {
   const initialCenter = useRef(point);
   const el = useRef<HTMLDivElement>(null);
@@ -69,6 +71,22 @@ export default function ExploreMap({
   useEffect(() => {
     if (live && point) live.map.setZoomAndCenter(15, [point.longitude, point.latitude]);
   }, [live, point]);
+  useEffect(() => {
+    if (!live || !onCenterChange) return;
+    const handleMoveEnd = () => {
+      const center = live.map.getCenter();
+      const next = { longitude: center.getLng(), latitude: center.getLat() };
+      // setZoomAndCenter 也会触发 moveend；中心没变时不要回写，避免请求循环。
+      if (
+        Math.abs(next.longitude - point.longitude) < 0.0002 &&
+        Math.abs(next.latitude - point.latitude) < 0.0002
+      )
+        return;
+      onCenterChange(next);
+    };
+    live.map.on('moveend', handleMoveEnd);
+    return () => live.map.off('moveend', handleMoveEnd);
+  }, [live, onCenterChange, point]);
   useEffect(() => {
     if (!live || !userPosition) return;
     const dot = document.createElement('span');

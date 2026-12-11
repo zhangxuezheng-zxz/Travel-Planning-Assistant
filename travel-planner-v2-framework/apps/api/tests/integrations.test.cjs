@@ -283,3 +283,35 @@ test('步行、自驾与骑行详情请求导航字段，返回各自路段的�
     ]);
   }
 });
+test('nearby uses the requested radius and drops places outside it', async () => {
+  const { client, calls } = clientWith({
+    status: '1',
+    infocode: '10000',
+    pois: [
+      {
+        id: 'near-place',
+        name: '附近地点',
+        location: '120.100000,30.100000',
+        distance: '4000',
+        type: '餐饮服务;中餐厅',
+        address: '附近路 1 号',
+      },
+      {
+        id: 'far-place',
+        name: '很远地点',
+        location: '120.200000,30.200000',
+        distance: '12000',
+        type: '餐饮服务;中餐厅',
+        address: '很远路 1 号',
+      },
+    ],
+  });
+  const result = await client.nearby({ longitude: 120, latitude: 30 }, 10);
+  assert.equal(calls.length, 4);
+  assert.ok(calls.every((url) => url.searchParams.get('radius') === '10000'));
+  assert.ok(calls.every((url) => url.searchParams.get('offset') === '25'));
+  assert.deepEqual(
+    result.items.map((item) => item.id),
+    ['near-place'],
+  );
+});

@@ -75,7 +75,10 @@ interface AmapRouteService {
 
 interface AmapMap {
   on(event: 'click', handler: (event: AmapClickEvent) => void): void;
+  on(event: 'moveend', handler: () => void): void;
   off(event: 'click', handler: (event: AmapClickEvent) => void): void;
+  off(event: 'moveend', handler: () => void): void;
+  getCenter(): { getLng(): number; getLat(): number };
   setCenter(center: [number, number]): void;
   setZoom(zoom: number): void;
   setZoomAndCenter(zoom: number, center: [number, number], immediately?: boolean): void;
