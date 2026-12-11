@@ -141,6 +141,60 @@ export interface AtlasProjection {
   path(feature: AtlasFeature): string;
 }
 
+/** 缺少标注坐标时，在投影后的最大陆块内选取标签位置。 */
+export function featureLabelGeometry(feature: AtlasFeature, projection: AtlasProjection) {
+  let mainPolygon: [number, number][][] = [];
+  let mainArea = 0;
+  let area = 0;
+  for (const polygon of featurePolygons(feature)) {
+    const projected = polygon.map((ring) => ring.map(projection.position));
+    const [outer] = projected;
+    if (!outer || outer.length < 3) continue;
+    const polygonArea =
+      Math.abs(
+        outer.reduce((sum, [x, y], index) => {
+          const [nextX, nextY] = outer[(index + 1) % outer.length]!;
+          return sum + x * nextY - y * nextX;
+        }, 0),
+      ) / 2;
+    area += polygonArea;
+    if (polygonArea > mainArea) {
+      mainArea = polygonArea;
+      mainPolygon = projected;
+    }
+  }
+  const anchor = feature.properties.centroid ?? feature.properties.center;
+  if (anchor) return { area, point: projection.position(anchor) };
+  const outer = mainPolygon[0];
+  if (!outer) return { area, point: null };
+  const rows = outer.map(([, y]) => y);
+  const top = Math.min(...rows);
+  const bottom = Math.max(...rows);
+  let point: [number, number] | null = null;
+  let widest = 0;
+  for (const fraction of [0.5, 0.35, 0.65, 0.2, 0.8]) {
+    const y = top + (bottom - top) * fraction;
+    const intersections = [];
+    for (const ring of mainPolygon) {
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [x1, y1] = ring[j]!;
+        const [x2, y2] = ring[i]!;
+        if (y1 > y === y2 > y) continue;
+        intersections.push(x1 + ((y - y1) * (x2 - x1)) / (y2 - y1));
+      }
+    }
+    intersections.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < intersections.length; i += 2) {
+      const left = intersections[i]!;
+      const right = intersections[i + 1]!;
+      if (right - left <= widest) continue;
+      widest = right - left;
+      point = [(left + right) / 2, y];
+    }
+  }
+  return { area, point };
+}
+
 /**
  * 按所有要素的包围盒做等比缩放，映射到指定绘图区。
  * 没有点时返回恒等映射，避免出现 NaN 路径。

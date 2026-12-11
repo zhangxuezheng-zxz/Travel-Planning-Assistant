@@ -19,8 +19,9 @@ export interface HomePageProps {
   client: ApiClient;
 }
 export default function HomePage({ client }: HomePageProps) {
-  const [point, setPoint] = useState<Point | null>(null),
-    [location, setLocation] = useState(''),
+  const [point, setPoint] = useState<Point | null>(null);
+  const [mapCenter, setMapCenter] = useState<Point | null>(null);
+  const [location, setLocation] = useState(''),
     [locationMsg, setLocationMsg] = useState('');
   const [cityId, setCityId] = useState(''),
     [locatedId, setLocatedId] = useState(''),
@@ -53,6 +54,7 @@ export default function HomePage({ client }: HomePageProps) {
         body: { adcode: dest.adcode },
       });
       if (request !== attempt.current) return;
+      setMapCenter(center);
       setPoint(center);
     } catch {
       if (request === attempt.current) {
@@ -85,6 +87,7 @@ export default function HomePage({ client }: HomePageProps) {
         const gcj = wgs84ToGcj02(coords.longitude, coords.latitude);
         setManual(false);
         setMode('nearby');
+        setMapCenter(gcj);
         setPoint(gcj);
         select(null);
         setLocation('当前位置');
@@ -261,9 +264,10 @@ export default function HomePage({ client }: HomePageProps) {
           </button>
         ))}
       </div>
-      {point && (
+      {point && mapCenter && (
         <ExploreMap
-          point={point}
+          center={mapCenter}
+          searchPoint={point}
           userPosition={!manual}
           items={visible}
           selected={selected}
@@ -390,7 +394,6 @@ export default function HomePage({ client }: HomePageProps) {
         ))}
       </details>
       <section className="explore-chat">
-        <h2>AI 旅行问答</h2>
         <HomeChatPanel
           cityNames={new Map(cities.map((city) => [city.id, city.name]))}
           client={client}

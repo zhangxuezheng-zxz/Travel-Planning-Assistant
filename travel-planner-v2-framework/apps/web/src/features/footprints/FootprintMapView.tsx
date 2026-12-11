@@ -237,46 +237,75 @@ export default function FootprintMapView({
             <h1>{editing === undefined ? '回忆录' : editing ? '编辑回忆' : '写回忆'}</h1>
             {editing === undefined && selection && <small>{selection.name}</small>}
           </div>
-          {editing === undefined && (
-            <div className="memory-drawer-actions">
+          {editing ? (
+            <div className="memory-drawer-actions memory-edit-actions">
               <button
                 type="button"
-                className="memory-tag-search-toggle"
-                aria-label={searchOpen ? '关闭标签搜索' : '搜索标签'}
-                aria-expanded={searchOpen}
-                aria-controls="memory-tag-search"
-                onClick={() => {
-                  setSearchOpen(!searchOpen);
-                  if (searchOpen) setTagQuery('');
-                  else setHeight((current) => Math.max(current, 72));
-                }}
+                className="memory-edit-cancel"
+                onClick={() => setEditing(undefined)}
               >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="10.5" cy="10.5" r="6" />
-                  <path d="m15 15 4.5 4.5" />
-                </svg>
+                取消
               </button>
-              <button
-                className="primary-button memory-compose"
-                onClick={() => {
-                  setEditing(null);
-                  setHeight(89);
-                }}
-              >
-                ＋ 写回忆
+              <button type="submit" className="memory-edit-save" form="footprint-entry-form">
+                保存修改
               </button>
             </div>
+          ) : (
+            editing === undefined && (
+              <div className="memory-drawer-actions">
+                <button
+                  type="button"
+                  className="memory-tag-search-toggle"
+                  aria-label={searchOpen ? '关闭标签搜索' : '搜索标签'}
+                  aria-expanded={searchOpen}
+                  aria-controls="memory-tag-search"
+                  onClick={() => {
+                    setSearchOpen(!searchOpen);
+                    if (searchOpen) setTagQuery('');
+                    else setHeight((current) => Math.max(current, 72));
+                  }}
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="10.5" cy="10.5" r="6" />
+                    <path d="m15 15 4.5 4.5" />
+                  </svg>
+                </button>
+                <button
+                  className="primary-button memory-compose"
+                  onClick={() => {
+                    setEditing(null);
+                    setHeight(89);
+                  }}
+                >
+                  ＋ 写回忆
+                </button>
+              </div>
+            )
           )}
         </div>
+        {editing === undefined && (
+          <div className="memory-tag-search" id="memory-tag-search" hidden={!searchOpen}>
+            {searchOpen && (
+              <input
+                autoFocus
+                aria-label="搜索回忆标签"
+                type="search"
+                placeholder="输入标签"
+                value={tagQuery}
+                onChange={(event) => setTagQuery(event.target.value)}
+              />
+            )}
+          </div>
+        )}
         <div className="memory-scroll" key={editing === undefined ? 'list' : 'editor'}>
           {editing !== undefined ? (
             <FootprintEntryForm
@@ -294,18 +323,6 @@ export default function FootprintMapView({
             />
           ) : (
             <>
-              <div className="memory-tag-search" id="memory-tag-search" hidden={!searchOpen}>
-                {searchOpen && (
-                  <input
-                    autoFocus
-                    aria-label="搜索回忆标签"
-                    type="search"
-                    placeholder="输入标签"
-                    value={tagQuery}
-                    onChange={(event) => setTagQuery(event.target.value)}
-                  />
-                )}
-              </div>
               {error && (
                 <p role="alert">
                   {error} <button onClick={changed}>重试</button>
@@ -345,17 +362,6 @@ export default function FootprintMapView({
                     journals={data.journals}
                     client={client}
                     onChanged={changed}
-                    onTagsChanged={(id, tags) =>
-                      setData(
-                        (current) =>
-                          current && {
-                            ...current,
-                            entries: current.entries.map((entry) =>
-                              entry.id === id ? { ...entry, tags } : entry,
-                            ),
-                          },
-                      )
-                    }
                     onEdit={(e) => {
                       setEditing(e);
                       setHeight(89);

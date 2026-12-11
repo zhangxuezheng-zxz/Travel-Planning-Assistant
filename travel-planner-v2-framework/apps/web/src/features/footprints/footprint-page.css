@@ -116,7 +116,10 @@
 }
 
 .footprint-entry-main {
-  display: block;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
   width: 100%;
   text-align: left;
   background: none;
@@ -127,6 +130,17 @@
   cursor: pointer;
 }
 
+.memory-entry-number {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+  font-size: 12px;
+  font-weight: 600;
+}
 .memory-entry-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) fit-content(45%);
@@ -159,10 +173,20 @@
 }
 
 .footprint-entry-main p {
+  grid-column: 1 / -1;
+  display: -webkit-box;
+  overflow: hidden;
   color: #56685a;
   font-size: 13px;
   margin: 6px 0 0;
   white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.footprint-entry[data-expanded='true'] .footprint-entry-main p {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
 }
 
 .footprint-media-badge {
@@ -715,6 +739,23 @@
 .memory-drawer-title h1 {
   margin: 0;
 }
+.memory-drawer-title .memory-edit-actions {
+  gap: 6px;
+}
+.memory-drawer-title .memory-edit-actions button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font-size: var(--text-caption);
+}
+.memory-drawer-title .memory-edit-actions .memory-edit-save {
+  border-color: var(--color-brand-strong);
+  color: var(--color-brand-strong);
+  font-weight: 600;
+}
 .memory-drawer-title small {
   color: var(--color-text-muted);
 }
@@ -943,18 +984,18 @@ button.media-cross {
   border-top: 1px solid var(--color-border);
   padding-top: 12px;
 }
-.memory-editor .memory-writing :is(input, textarea) {
+.memory-editor .memory-writing > :is(input, textarea) {
   border: 0;
   background: transparent;
   padding: 6px 2px;
   color: inherit;
   font: inherit;
 }
-.memory-editor .memory-writing input {
-  font-size: var(--text-page);
+.memory-editor .memory-writing > .memory-entry-title-input {
+  font-size: 18px;
   font-weight: 500;
 }
-.memory-editor .memory-writing textarea {
+.memory-editor .memory-writing > textarea {
   line-height: 1.7;
   resize: vertical;
 }
@@ -1006,6 +1047,11 @@ button.media-cross {
 .memory-editor legend {
   padding: 0;
   margin-bottom: 8px;
+}
+.memory-editor legend small {
+  color: var(--color-text-muted);
+  font-size: var(--text-caption);
+  font-weight: 400;
 }
 .memory-editor .place-search {
   grid-template-columns: minmax(0, 1fr) auto;
@@ -1087,17 +1133,17 @@ button.media-cross {
   line-height: 1.4;
 }
 .footprint-tag {
-  color: #21513f;
-  background: #e7f2eb;
+  color: var(--color-brand-strong);
+  background: var(--color-brand-soft);
 }
 .footprint-tags-input {
   display: grid;
   gap: 0.35rem;
   margin-top: 0.5rem;
-  color: #375448;
+  color: var(--color-text);
+  font-size: 0.85rem;
 }
 .footprint-tags-input > span {
-  font-size: 0.85rem;
   font-weight: 600;
 }
 .footprint-tag-editor {
@@ -1106,14 +1152,31 @@ button.media-cross {
   align-items: center;
   gap: 0.35rem;
 }
-.footprint-tag-editor input {
-  flex: 1;
-  min-width: 9rem;
+.footprint-tag-controls {
+  display: flex;
+  flex-basis: 100%;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 18rem;
+  min-width: 0;
+}
+.footprint-form .footprint-tag-controls :is(input, button) {
   box-sizing: border-box;
-  padding: 0.55rem 0.65rem;
-  border: 1px solid #b7cdc2;
-  border-radius: 0.5rem;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
   font: inherit;
+}
+.footprint-form .footprint-tag-controls input {
+  flex: 1;
+  min-width: 0;
+  background: var(--color-surface);
+}
+.footprint-form .footprint-tag-controls button {
+  flex: none;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
 }
 .footprint-tag-editable {
   display: inline-flex;
@@ -1121,8 +1184,8 @@ button.media-cross {
   gap: 0.2rem;
   border-radius: 999px;
   padding: 0.2rem 0.3rem 0.2rem 0.6rem;
-  color: #21513f;
-  background: #e7f2eb;
+  color: var(--color-brand-strong);
+  background: var(--color-brand-soft);
   font-size: 0.8rem;
 }
 .footprint-tag-editable button {
@@ -1131,14 +1194,14 @@ button.media-cross {
   width: 1.25rem;
   height: 1.25rem;
   padding: 0;
-  color: #21513f;
+  color: var(--color-brand-strong);
   background: transparent;
   cursor: pointer;
   font-size: 1rem;
   line-height: 1;
 }
 .footprint-tags-input small {
-  color: #6a7d73;
+  color: var(--color-text-muted);
   font-size: 0.75rem;
 }
 .memory-drawer-actions {
@@ -1161,38 +1224,43 @@ button.media-cross {
 .memory-tag-search-toggle[aria-expanded='true'] {
   background: var(--color-brand-soft);
 }
-.memory-tag-search input,
-.memory-tag-editor input {
+.memory-tag-search {
+  flex: none;
+  padding: 3px var(--page-gutter) 8px;
+}
+.memory-tag-search input {
+  display: block;
   box-sizing: border-box;
-  width: 100%;
-  max-width: 32rem;
-  min-height: 40px;
-  padding: 6px 10px;
+  width: min(100%, 15rem);
+  min-height: 32px;
+  padding: 4px 8px;
   border: 1px solid var(--color-border);
   border-radius: 8px;
   background: var(--color-surface);
   color: var(--color-text);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--text-caption);
 }
-.memory-tag-editor {
-  display: grid;
-  gap: 8px;
-  margin-top: 10px;
-}
-.memory-tag-editor label {
-  display: grid;
-  gap: 4px;
+.memory-tag-search input:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
 }
 .footprint-entry .memory-entry-tags {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  max-height: 26px;
   gap: 6px;
   margin: 4px 0 8px;
   padding: 0;
   list-style: none;
 }
+.footprint-entry[data-expanded='true'] .memory-entry-tags {
+  flex-wrap: wrap;
+  max-height: none;
+}
 .memory-entry-tags li {
+  flex: none;
   padding: 3px 8px;
   border-radius: 99px;
   background: var(--color-brand-soft);

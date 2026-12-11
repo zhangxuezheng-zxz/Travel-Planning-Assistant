@@ -1,5 +1,6 @@
 import type { Theme, TravelPreferences, TripPace, TransportMode } from '@travel/shared';
 import { themeLabels, paceLabels, transportLabels } from './travel-preferences';
+import { TravelIcon } from './travel-icons';
 
 interface Props {
   section?: 'profile' | 'preferences';
@@ -25,7 +26,7 @@ export default function ProfileFields({
     <fieldset className="profile-preferences" disabled={disabled}>
       {section !== 'preferences' && (
         <>
-          <label>
+          <label className={section === 'profile' ? 'profile-inline-field' : undefined}>
             常住城市
             <input
               maxLength={100}
@@ -35,8 +36,11 @@ export default function ProfileFields({
               autoComplete="address-level2"
             />
           </label>
-          <label>
-            个人简介
+          <label className="profile-bio-field">
+            <span className="profile-label-row">
+              <span>个人简介</span>
+              <small>{bio.length}/300</small>
+            </span>
             <textarea
               maxLength={300}
               rows={3}
@@ -44,14 +48,13 @@ export default function ProfileFields({
               placeholder="喜欢怎样的旅行，或记下自己的出行习惯"
               onChange={(event) => setBio(event.target.value)}
             />
-            <small>{bio.length}/300</small>
           </label>
         </>
       )}
       {section !== 'profile' && (
         <>
           <fieldset className="profile-theme-options">
-            <legend>喜欢的旅行主题（可多选）</legend>
+            <legend>旅行主题（可多选）</legend>
             {(Object.keys(themeLabels) as Theme[]).map((theme) => (
               <label key={theme}>
                 <input
@@ -66,7 +69,8 @@ export default function ProfileFields({
                     })
                   }
                 />
-                {themeLabels[theme]}
+                <TravelIcon name={theme} />
+                <span>{themeLabels[theme]}</span>
               </label>
             ))}
           </fieldset>

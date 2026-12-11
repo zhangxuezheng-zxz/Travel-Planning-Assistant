@@ -1,6 +1,6 @@
 .trip-stays {
   padding: 18px;
-  color: var(--ink, #20372e);
+  color: var(--trip-text);
 }
 .trip-stay-steps {
   list-style: none;
@@ -27,8 +27,8 @@
   width: 21px;
   height: 21px;
   border-radius: 50%;
-  background: #e8eee2;
-  color: #36664b;
+  background: var(--trip-selection);
+  color: var(--trip-action);
   font-size: 11px;
 }
 .trip-stay-steps strong,
@@ -36,18 +36,18 @@
   display: block;
 }
 .trip-stay-steps span {
-  color: #728071;
+  color: var(--trip-muted);
 }
 .trip-stay-next {
   margin-top: 18px;
   padding: 14px;
-  background: #edf2e6;
+  background: var(--trip-selection);
   border-radius: 9px;
   font-size: 13px;
   line-height: 1.7;
 }
 .trip-stay-next p {
-  color: #6a7865;
+  color: var(--trip-muted);
   font-size: 12px;
 }
 .trip-stay-guide {
@@ -59,13 +59,13 @@
   max-width: 360px;
   padding: 17px;
   box-sizing: border-box;
-  background: #fffdf6f5;
-  border: 1px solid #d5dfcf;
+  background: color-mix(in srgb, var(--trip-surface) 96%, transparent);
+  border: 1px solid var(--trip-line);
   border-radius: 12px;
-  box-shadow: 0 6px 20px #2d432b18;
+  box-shadow: 0 6px 20px rgb(36 52 43 / 10%);
 }
 .trip-stay-guide-step {
-  color: #76866d;
+  color: var(--trip-muted);
   font-size: 11px;
   letter-spacing: 0.08em;
 }
@@ -89,13 +89,13 @@
   margin: 8px 18px 7px 0;
   font-size: 16px;
   line-height: 1.5;
-  color: #294b36;
+  color: var(--trip-text);
 }
 .trip-stay-guide p {
   margin: 0 0 12px;
   font-size: 12px;
   line-height: 1.75;
-  color: #73806c;
+  color: var(--trip-muted);
 }
 .trip-stay-guide > div {
   display: flex;
@@ -103,19 +103,19 @@
   flex-wrap: wrap;
 }
 .trip-stay-guide button {
-  border: 1px solid #cfdbca;
+  border: 1px solid var(--trip-line);
   border-radius: 6px;
-  background: #fffdf7;
-  color: #42684e;
+  background: var(--trip-surface);
+  color: var(--trip-action);
   padding: 8px 10px;
   font: inherit;
   font-size: 12px;
   cursor: pointer;
 }
 .trip-stay-guide button.workspace-primary {
-  background: #32674d;
+  background: var(--trip-action);
   color: white;
-  border-color: #32674d;
+  border-color: var(--trip-action);
 }
 .trip-stay-guide .trip-stay-guide-dismiss {
   position: absolute;
@@ -139,9 +139,9 @@
 }
 .trip-stay-entry {
   padding: 16px;
-  border: 1px solid #dce5db;
+  border: 1px solid var(--trip-line);
   border-radius: 12px;
-  background: #f8faf5;
+  background: var(--trip-surface);
 }
 .trip-stay-entry h4 {
   margin: 8px 0 6px;
@@ -155,7 +155,7 @@
 .trip-stay-eyebrow,
 .trip-stay-entry small {
   font-size: 12px;
-  color: #63786a;
+  color: var(--trip-muted);
 }
 .trip-stay-entry-actions {
   display: flex;
@@ -166,14 +166,14 @@
 .trip-stay-entry-actions button,
 .trip-stay-delete button {
   padding: 7px 12px;
-  border: 1px solid #cedbce;
+  border: 1px solid var(--trip-line);
   border-radius: 7px;
-  background: white;
+  background: var(--trip-surface);
   color: inherit;
   cursor: pointer;
 }
 .trip-stay-entry-actions .workspace-primary {
-  background: #256147;
+  background: var(--trip-action);
   color: white;
 }
 .trip-stay-dates {
@@ -191,18 +191,18 @@
   min-height: 44px;
 }
 .trip-stay-editor {
-  border-top: 1px solid #dce5db;
+  border-top: 1px solid var(--trip-line);
   padding-top: 18px !important;
 }
 .trip-stay-feedback,
 .trip-stays-empty {
   line-height: 1.7;
-  color: #5a7061;
+  color: var(--trip-muted);
 }
 .trip-stay-delete {
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid #dce5db;
+  border-top: 1px solid var(--trip-line);
 }
 .trip-stay-delete button {
   margin-right: 8px;
@@ -210,8 +210,8 @@
 .trip-day-stay {
   margin: 10px 0 14px;
   padding: 10px 12px;
-  border-left: 3px solid #82749b;
-  background: #f3f0f6;
+  border-left: 3px solid var(--trip-action);
+  background: var(--trip-selection);
   border-radius: 0 7px 7px 0;
   font-size: 13px;
   line-height: 1.7;
@@ -221,14 +221,14 @@
   border: 0;
   background: transparent;
   padding: 0;
-  color: #594779;
+  color: var(--trip-action);
   text-align: left;
   cursor: pointer;
   font: inherit;
 }
 .trip-day-stay small {
   display: block;
-  color: #7a7184;
+  color: var(--trip-muted);
 }
 .trip-stays button:disabled {
   opacity: 0.55;

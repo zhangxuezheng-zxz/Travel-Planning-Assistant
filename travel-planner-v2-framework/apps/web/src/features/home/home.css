@@ -99,7 +99,7 @@
 
 .place-item strong {
   display: block;
-  color: #304b39;
+  color: var(--color-text, #304b39);
   font-size: 14px;
 }
 
@@ -126,7 +126,7 @@
 /* 瀹氫綅缁撴灉涓庢梾琛岀伒鎰熷璇濇 */
 .located-city {
   margin: 12px 0 0;
-  color: #304b39;
+  color: var(--color-brand-strong);
   font-size: 13px;
   font-weight: 500;
 }
@@ -189,14 +189,14 @@
 }
 
 .chat-message.is-assistant {
-  background: #f0f2e7;
-  color: #304b39;
+  background: var(--color-brand-soft);
+  color: var(--color-text);
 }
 
 .chat-message.is-pending {
   align-self: flex-start;
-  background: #f0f2e7;
-  color: #8a978b;
+  background: var(--color-brand-soft);
+  color: var(--color-text-muted);
   font-style: italic;
 }
 
@@ -507,8 +507,18 @@
 .explore-chat .chat-messages:has(.chat-hint) {
   display: none;
 }
-.chat-trip-picker {
-  margin: 8px 0;
+.chat-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chat-heading h2 {
+  margin: 0;
+}
+.chat-heading button {
+  flex: none;
+  white-space: nowrap;
 }
 .chat-trip-toolbar {
   display: flex;
@@ -530,7 +540,7 @@
   padding: 7px 0;
 }
 .chat-trip-list {
-  max-height: 15rem;
+  max-height: min(15rem, 20dvh);
   overflow: auto;
   border-block: 1px solid var(--color-border);
   padding: 4px 0;

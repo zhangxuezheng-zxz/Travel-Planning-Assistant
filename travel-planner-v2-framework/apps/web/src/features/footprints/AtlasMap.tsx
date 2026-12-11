@@ -11,7 +11,7 @@ import {
   buildProjectionWithBox,
   countByFeature,
   featureAt,
-  featurePolygons,
+  featureLabelGeometry,
   isNineDashFeature,
   pinScaleForZoom,
   type AtlasGeo,
@@ -67,7 +67,7 @@ export default function AtlasMap({
   locations,
   onSelectRegion,
   onSelectLocation,
-  showLabels = adcode !== 'world',
+  showLabels = true,
 }: AtlasMapProps) {
   const [geo, setGeo] = useState<AtlasGeo | null>(null);
   const [loading, setLoading] = useState(true);
@@ -133,37 +133,26 @@ export default function AtlasMap({
     [geo, visibleLocations, mainFeatures],
   );
 
+  const world = adcode === 'world';
   const [pixelScale, setPixelScale] = useState(0.48);
   const candidates = useMemo(() => {
     if (!geo || !projection || !showLabels) return [];
     return mainFeatures
       .flatMap((feature) => {
-        const point = feature.properties.centroid ?? feature.properties.center;
-        if (!point || !feature.properties.name) return [];
-        let area = 0;
-        for (const [ring] of featurePolygons(feature)) {
-          const points = ring.map(projection.position);
-          let twiceArea = 0;
-          points.forEach(([x, y], index) => {
-            const [nx, ny] = points[(index + 1) % points.length];
-            twiceArea += x * ny - y * nx;
-          });
-          area += Math.abs(twiceArea) / 2;
+        const code = String(feature.properties.adcode);
+        const name = feature.properties.name;
+        if (!name || (!world && !feature.properties.centroid && !feature.properties.center)) {
+          return [];
         }
-        return [
-          {
-            code: String(feature.properties.adcode),
-            name: feature.properties.name,
-            point: projection.position(point),
-            area,
-            feature,
-          },
-        ];
+        const { area, point } = featureLabelGeometry(feature, projection);
+        return point
+          ? [{ code, name, text: world && code === 'CHN' ? '中国' : name, point, area, feature }]
+          : [];
       })
       .sort((a, b) => b.area - a.area);
-  }, [geo, mainFeatures, projection, showLabels]);
+  }, [geo, mainFeatures, projection, showLabels, world]);
   const unitsPerPixel = 1 / (view.scale * pixelScale);
-  const font = Math.min(16, 11 + Math.log2(view.scale)) * unitsPerPixel;
+  const font = Math.min(16, (world ? 10 : 11) + Math.log2(view.scale)) * unitsPerPixel;
   // 足迹钉随缩放非线性变大：既不会在全国视图挤成一团，放大后也不会还是小小的。
   const pinGrowth = pinScaleForZoom(view.scale);
   const labels = useMemo(() => {
@@ -175,17 +164,17 @@ export default function AtlasMap({
     });
     return candidates.filter((label) => {
       const [x, y] = label.point;
-      const w = ((label.name.length + 0.5) * font) / 2,
-        h = font * 0.72;
+      const w = ((label.text.length + 0.5) * font) / 2,
+        h = font * (world ? 0.57 : 0.72);
       if (
-        label.area < 4 * w * h ||
+        label.area < (world ? 1.5 : 4) * w * h ||
         occupied.some((box) => Math.abs(x - box.x) < w + box.w && Math.abs(y - box.y) < h + box.h)
       )
         return false;
       occupied.push({ x, y, w, h });
       return true;
     });
-  }, [candidates, font, projection, view.scale, visibleLocations]);
+  }, [candidates, font, projection, view.scale, visibleLocations, world]);
   const retry = useCallback(() => setRetryToken((value) => value + 1), []);
 
   const zoomBy = useCallback((factor: number, cx = 0.5, cy = 0.5) => {
@@ -357,12 +346,13 @@ export default function AtlasMap({
           );
         })}
 
-        {labels.map(({ code, name, point: [x, y], feature }) => {
+        {labels.map(({ code, name, text, point: [x, y], feature }) => {
           const select = onSelectRegion ? () => onSelectRegion(code, name, feature) : undefined;
           return (
             <text
               key={code}
               className="atlas-label"
+              aria-label={select ? name : undefined}
               x={x}
               y={y}
               dominantBaseline="central"
@@ -385,7 +375,7 @@ export default function AtlasMap({
                   : undefined
               }
             >
-              {name}
+              {text}
             </text>
           );
         })}
@@ -429,25 +419,41 @@ export default function AtlasMap({
  */
 function SouthChinaSeaInset() {
   const [open, setOpen] = useState(true);
-  const features = southChinaSea.features as AtlasFeature[];
-  const projection = useMemo(
-    () => buildProjectionWithBox(features, INSET_WIDTH, INSET_HEIGHT, INSET_PAD, INSET_PAD),
-    [features],
-  );
+  const preview = useRef<HTMLDialogElement>(null);
   if (!open) {
     return (
-      <button
-        type="button"
-        className="atlas-inset-toggle"
-        aria-expanded="false"
-        onClick={() => setOpen(true)}
-      >
+      <button type="button" className="atlas-inset-toggle" onClick={() => setOpen(true)}>
         南海诸岛
       </button>
     );
   }
   return (
-    <div className="atlas-inset" aria-label="南海诸岛附图">
+    <div className="atlas-inset">
+      <button
+        type="button"
+        className="atlas-inset-preview"
+        aria-label="放大南海诸岛附图"
+        aria-haspopup="dialog"
+        onClick={() => preview.current?.showModal()}
+      >
+        <SouthChinaSeaMap />
+        <span className="atlas-inset-caption">
+          南海诸岛
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="6" />
+            <path d="m14.5 14.5 5 5M8 10h4m-2-2v4" />
+          </svg>
+        </span>
+      </button>
       <button
         type="button"
         className="atlas-inset-close"
@@ -455,33 +461,76 @@ function SouthChinaSeaInset() {
         title="隐藏南海诸岛附图"
         onClick={() => setOpen(false)}
       >
-        ×
+        <InsetCloseIcon />
       </button>
-      <svg viewBox={`0 0 ${INSET_WIDTH} ${INSET_HEIGHT}`} role="img" aria-label="南海诸岛">
-        <rect
-          className="atlas-inset-bg"
-          x="0"
-          y="0"
-          width={INSET_WIDTH}
-          height={INSET_HEIGHT}
-          rx="10"
-        />
-        {features.map((feature) => (
-          <path
-            key={String(feature.properties.adcode)}
-            d={projection.path(feature)}
-            className={isNineDashFeature(feature) ? 'atlas-inset-dash' : 'atlas-inset-island'}
-          />
-        ))}
-        <text
-          className="atlas-inset-label"
-          x={INSET_WIDTH / 2}
-          y={INSET_HEIGHT - 10}
-          textAnchor="middle"
-        >
-          南海诸岛
-        </text>
-      </svg>
+      <dialog
+        ref={preview}
+        className="atlas-inset-dialog"
+        aria-label="南海诸岛放大图"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) preview.current?.close();
+        }}
+      >
+        <div className="atlas-inset-dialog-content">
+          <header>
+            <h2>南海诸岛</h2>
+            <button
+              type="button"
+              className="atlas-inset-close"
+              aria-label="关闭南海诸岛放大图"
+              onClick={() => preview.current?.close()}
+            >
+              <InsetCloseIcon />
+            </button>
+          </header>
+          <SouthChinaSeaMap />
+        </div>
+      </dialog>
     </div>
+  );
+}
+
+const seaFeatures = southChinaSea.features as AtlasFeature[];
+const seaProjection = buildProjectionWithBox(
+  seaFeatures,
+  INSET_WIDTH - INSET_PAD * 2,
+  INSET_HEIGHT - INSET_PAD * 2,
+  INSET_PAD,
+  INSET_PAD,
+);
+
+function SouthChinaSeaMap() {
+  return (
+    <svg
+      className="atlas-inset-map"
+      viewBox={`0 0 ${INSET_WIDTH} ${INSET_HEIGHT}`}
+      role="img"
+      aria-label="南海诸岛"
+    >
+      {seaFeatures.map((feature) => (
+        <path
+          key={String(feature.properties.adcode)}
+          d={seaProjection.path(feature)}
+          className={isNineDashFeature(feature) ? 'atlas-inset-dash' : 'atlas-inset-island'}
+        />
+      ))}
+    </svg>
+  );
+}
+
+function InsetCloseIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="m4 4 8 8m0-8-8 8" />
+    </svg>
   );
 }

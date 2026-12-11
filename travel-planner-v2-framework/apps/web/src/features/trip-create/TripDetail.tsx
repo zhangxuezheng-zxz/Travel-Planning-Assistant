@@ -1275,7 +1275,6 @@ function TripSchedule({
                     >
                       <span
                         className="trip-day-indicator"
-                        style={{ color: day.color }}
                         aria-hidden="true"
                       >
                         {expanded ? (

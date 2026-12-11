@@ -148,6 +148,14 @@ export default function ProfilePage({ user, client, onSignOut, onUpdated }: Prof
     };
   }, [client]);
 
+  function cancelEditing() {
+    setDisplayName(current.displayName ?? '');
+    setBio(current.bio ?? '');
+    setHomeCity(current.homeCity ?? '');
+    setPreferences(defaultPreferences(current.travelPreferences));
+    setEditing(false);
+  }
+
   async function save(event: React.FormEvent) {
     event.preventDefault();
     if (saving || loading) return;
@@ -250,10 +258,23 @@ export default function ProfilePage({ user, client, onSignOut, onUpdated }: Prof
           </div>
 
           {editing && (
-            <form className="settings-card profile-form" onSubmit={(event) => void save(event)}>
-              <h3>{editing === 'profile' ? '编辑资料' : '旅行偏好'}</h3>
+            <form
+              className={`settings-card profile-form profile-form-compact ${editing === 'profile' ? 'profile-form-editing' : 'profile-form-preferences'}`}
+              onSubmit={(event) => void save(event)}
+            >
+              <div className="profile-form-header">
+                <h3>{editing === 'profile' ? '编辑资料' : '旅行偏好'}</h3>
+                <div className="profile-form-header-actions">
+                  <button type="button" disabled={saving} onClick={cancelEditing}>
+                    取消
+                  </button>
+                  <button type="submit" disabled={saving}>
+                    {saving ? '保存中…' : '保存'}
+                  </button>
+                </div>
+              </div>
               {editing === 'profile' && (
-                <label>
+                <label className="profile-inline-field">
                   昵称
                   <input
                     value={displayName}
@@ -275,24 +296,6 @@ export default function ProfilePage({ user, client, onSignOut, onUpdated }: Prof
                 setPreferences={setPreferences}
                 disabled={saving}
               />
-              <div className="profile-actions">
-                <button
-                  type="button"
-                  disabled={saving}
-                  onClick={() => {
-                    setDisplayName(current.displayName ?? '');
-                    setBio(current.bio ?? '');
-                    setHomeCity(current.homeCity ?? '');
-                    setPreferences(defaultPreferences(current.travelPreferences));
-                    setEditing(false);
-                  }}
-                >
-                  取消
-                </button>
-                <button type="submit" disabled={saving}>
-                  {saving ? '正在保存…' : '保存资料'}
-                </button>
-              </div>
             </form>
           )}
 

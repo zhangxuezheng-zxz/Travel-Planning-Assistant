@@ -18,6 +18,7 @@ const {
   pointInRing,
   featureContains,
   featureAt,
+  featureLabelGeometry,
   countByFeature,
   buildProjection,
   buildProjectionWithBox,
@@ -184,4 +185,21 @@ test('足迹钉随缩放非线性变大并封顶', () => {
   assert.ok(pinScaleForZoom(4) > 1 && pinScaleForZoom(4) < 1.5);
   assert.ok(pinScaleForZoom(16) > pinScaleForZoom(4));
   assert.equal(pinScaleForZoom(1000), 2.2);
+});
+
+test('无中心坐标的国家在最大陆块内部标注，避开岛屿和洞', () => {
+  const country = {
+    properties: { adcode: 'ABC', name: '测试国家' },
+    geometry: {
+      type: 'MultiPolygon',
+      coordinates: [[square(100, 0, 1)], [square(0, 0, 10), square(3, 3, 4)]],
+    },
+  };
+  const projection = buildProjection([country]);
+  const { area, point } = featureLabelGeometry(country, projection);
+  const [x, y] = point;
+  const projected = country.geometry.coordinates[1].map((ring) => ring.map(projection.position));
+  assert.ok(area > 0);
+  assert.ok(pointInRing(x, y, projected[0]));
+  assert.equal(pointInRing(x, y, projected[1]), false);
 });

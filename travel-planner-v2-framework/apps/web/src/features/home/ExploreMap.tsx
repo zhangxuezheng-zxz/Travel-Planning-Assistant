@@ -26,21 +26,23 @@ export function HomeIcon({ kind }: { kind: Kind }) {
 }
 type SDK = Awaited<ReturnType<typeof loadAmap>>;
 export default function ExploreMap({
-  point,
+  center,
+  searchPoint,
   userPosition,
   items,
   selected,
   onSelect,
   onCenterChange,
 }: {
-  point: Point;
+  center: Point;
+  searchPoint: Point;
   userPosition: boolean;
   items: NearbyPlace[];
   selected: string | null;
   onSelect: (id: string) => void;
   onCenterChange?: (point: Point) => void;
 }) {
-  const initialCenter = useRef(point);
+  const initialCenter = useRef(center);
   const el = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState<{ sdk: SDK; map: InstanceType<SDK['Map']> } | null>(null);
   const [failed, setFailed] = useState(false),
@@ -56,6 +58,8 @@ export default function ExploreMap({
             center: [initialCenter.current.longitude, initialCenter.current.latitude],
             viewMode: '2D',
             resizeEnable: true,
+            scrollWheel: true,
+            touchZoom: true,
           });
           setLive({ sdk, map });
         }
@@ -69,37 +73,38 @@ export default function ExploreMap({
     };
   }, [attempt]);
   useEffect(() => {
-    if (live && point) live.map.setZoomAndCenter(15, [point.longitude, point.latitude]);
-  }, [live, point]);
+    // 只有选城或重新定位才重置视图。地图交互更新的是周边搜索坐标。
+    live?.map.setZoomAndCenter(15, [center.longitude, center.latitude], true);
+  }, [live, center]);
   useEffect(() => {
     if (!live || !onCenterChange) return;
     const handleMoveEnd = () => {
       const center = live.map.getCenter();
       const next = { longitude: center.getLng(), latitude: center.getLat() };
-      // setZoomAndCenter 也会触发 moveend；中心没变时不要回写，避免请求循环。
+      // 程序定位到搜索中心也会触发 moveend；同一处无需重复搜索。
       if (
-        Math.abs(next.longitude - point.longitude) < 0.0002 &&
-        Math.abs(next.latitude - point.latitude) < 0.0002
+        Math.abs(next.longitude - searchPoint.longitude) < 0.0002 &&
+        Math.abs(next.latitude - searchPoint.latitude) < 0.0002
       )
         return;
       onCenterChange(next);
     };
     live.map.on('moveend', handleMoveEnd);
     return () => live.map.off('moveend', handleMoveEnd);
-  }, [live, onCenterChange, point]);
+  }, [live, onCenterChange, searchPoint]);
   useEffect(() => {
     if (!live || !userPosition) return;
     const dot = document.createElement('span');
     dot.className = 'explore-position';
     const marker = new live.sdk.Marker({
-      position: [point.longitude, point.latitude],
+      position: [center.longitude, center.latitude],
       content: dot,
       anchor: 'center',
       title: '当前位置',
       map: live.map,
     });
     return () => marker.setMap(null);
-  }, [live, point, userPosition]);
+  }, [live, center, userPosition]);
   useEffect(() => {
     if (!live) return;
     const markers = items.map((p) => {

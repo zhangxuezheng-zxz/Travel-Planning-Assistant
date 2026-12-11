@@ -140,7 +140,7 @@
   grid-template-rows: auto;
   align-items: center;
   border-radius: 7px;
-  background: #f7f0e5;
+  background: color-mix(in srgb, var(--trip-action) 8%, var(--trip-surface));
 }
 
 .trip-day-heading > * {
@@ -221,6 +221,7 @@
 
 .trip-day-indicator {
   display: grid;
+  color: var(--trip-action);
   place-items: center;
   inline-size: 12px;
   flex: 0 0 12px;
@@ -1647,7 +1648,7 @@ body:has(.app-shell .trip-detail) {
   background: white;
   border-radius: 1rem;
   padding: 0.35rem 0.75rem;
-  color: #25493b;
+  color: var(--trip-text);
   cursor: pointer;
 }
 .trip-mode-picker button[aria-pressed='true'] {
@@ -1662,17 +1663,17 @@ body:has(.app-shell .trip-detail) {
   gap: 0.4rem 0.6rem;
   margin: 0.6rem 0;
   padding: 0.55rem 0.7rem;
-  border: 1px solid #cfe0d6;
+  border: 1px solid var(--trip-line);
   border-radius: 0.6rem;
-  background: #f7fbf8;
+  background: color-mix(in srgb, var(--trip-action) 7%, var(--trip-surface));
 }
 .trip-schedule-mode span {
   font-weight: 600;
-  color: #25493b;
+  color: var(--trip-text);
 }
 .trip-schedule-mode small {
   flex-basis: 100%;
-  color: #63766d;
+  color: var(--trip-muted);
 }
 .trip-stop-quick-duration {
   display: inline-flex;

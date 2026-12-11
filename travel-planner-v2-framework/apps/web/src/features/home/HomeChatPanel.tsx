@@ -28,12 +28,15 @@ export interface HomeChatPanelProps {
 export default function HomeChatPanel(props: HomeChatPanelProps) {
   const [trip, setTrip] = useState<Trip | null>(null);
   return (
-    <Conversation
-      key={trip?.id ?? props.cityId ?? 'home'}
-      {...props}
-      trip={trip}
-      setTrip={setTrip}
-    />
+    <>
+      <ChatTripPicker
+        client={props.client}
+        selected={trip}
+        onSelect={setTrip}
+        cityNames={props.cityNames}
+      />
+      <Conversation key={trip?.id ?? props.cityId ?? 'home'} {...props} trip={trip} />
+    </>
   );
 }
 function Conversation({
@@ -42,10 +45,8 @@ function Conversation({
   cityName,
   places,
   nearbyNames,
-  cityNames,
   trip,
-  setTrip,
-}: HomeChatPanelProps & { trip: Trip | null; setTrip: (trip: Trip | null) => void }) {
+}: HomeChatPanelProps & { trip: Trip | null }) {
   const [messages, setMessages] = useState<Bubble[]>([]);
   const [input, setInput] = useState('');
   const quickPrompts = trip
@@ -169,7 +170,6 @@ function Conversation({
           </button>
         ))}
       </div>
-      <ChatTripPicker client={client} selected={trip} onSelect={setTrip} cityNames={cityNames} />
       {trip && messages.some((m) => m.role === 'assistant' && !m.degraded) && (
         <a className="chat-trip-edit" href={tripEntryPath({ view: 'edit', tripId: trip.id })}>
           查看行程并手动调整

@@ -18,7 +18,7 @@
 }
 .atlas-panel {
   padding: 22px;
-  background: #fdfcf7;
+  background: var(--color-surface);
   border: 1px solid #e3e2d7;
   border-radius: 20px;
 }
@@ -112,7 +112,7 @@
   max-width: 75%;
   border: 1px solid #dce0d3;
   border-radius: 10px;
-  background: #fffdf8;
+  background: var(--color-surface);
   color: inherit;
   font: inherit;
 }
@@ -142,7 +142,7 @@
   width: 22px;
   height: 12px;
   border-radius: 4px;
-  border: 1px solid #d8dfcf;
+  border: 1px solid var(--color-border);
 }
 .atlas-coming {
   min-height: 300px;
@@ -186,7 +186,7 @@
   padding: 8px 12px;
   border: 1px solid #dce0d3;
   border-radius: 8px;
-  background: #fffdf8;
+  background: var(--color-surface);
   color: #526548;
   font: inherit;
 }
@@ -363,22 +363,74 @@
   pointer-events: auto;
   filter: drop-shadow(0 4px 10px #0001);
 }
-.atlas-inset-close {
+.atlas-panel .atlas-inset-preview {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-color: var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text);
+  cursor: zoom-in;
+}
+.atlas-inset-caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 0 4px 6px;
+  font-size: 11px;
+}
+.atlas-panel .atlas-inset-close {
   position: absolute;
   z-index: 1;
-  top: -8px;
-  right: -8px;
-  width: 22px;
-  height: 22px;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
   padding: 0;
-  border: 1px solid #d8dfcf;
-  border-radius: 50%;
-  background: #fdfcf7;
-  color: #4d5946;
-  font-size: 14px;
-  line-height: 18px;
-  cursor: pointer;
-  box-shadow: 0 2px 6px #0001;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-surface);
+  color: var(--color-brand-strong);
+}
+.atlas-inset-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.atlas-inset-dialog::backdrop {
+  background: rgb(21 42 35 / 45%);
+}
+.atlas-inset-dialog-content {
+  padding: 12px;
+}
+.atlas-inset-dialog header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.atlas-inset-dialog h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.atlas-inset-dialog .atlas-inset-close {
+  position: static;
+  width: 36px;
+  height: 36px;
+}
+.atlas-inset-dialog .atlas-inset-map {
+  max-height: min(65dvh, 500px);
 }
 .atlas-inset-toggle {
   position: absolute;
@@ -386,40 +438,35 @@
   right: 16px;
   bottom: 23%;
   padding: 6px 10px;
-  border: 1px solid #d8dfcf;
+  border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: #fdfcf7;
-  color: #4d5946;
+  background: var(--color-surface);
+  color: var(--color-brand-strong);
   font-size: 11px;
   cursor: pointer;
   box-shadow: 0 4px 10px #0001;
 }
-.atlas-inset svg {
+.atlas-inset-map {
   display: block;
   width: 100%;
   height: auto;
 }
 .atlas-inset-bg {
-  fill: #fdfcf7;
-  stroke: #d8dfcf;
+  fill: var(--color-surface);
+  stroke: var(--color-border);
 }
 .atlas-inset path {
   vector-effect: non-scaling-stroke;
 }
 .atlas-inset-dash {
-  fill: #6d7f60;
-  stroke: #3f4f38;
+  fill: var(--color-brand);
+  stroke: var(--color-brand-strong);
   stroke-width: 1;
 }
 .atlas-inset-island {
-  fill: #a9bd97;
-  stroke: #3f4f38;
+  fill: color-mix(in srgb, var(--color-brand) 35%, var(--color-surface));
+  stroke: var(--color-brand-strong);
   stroke-width: 0.6;
-}
-.atlas-inset-label {
-  fill: #4d5946;
-  font-size: 10px;
-  font-weight: 500;
 }
 @media (max-width: 600px) {
   .atlas-inset {

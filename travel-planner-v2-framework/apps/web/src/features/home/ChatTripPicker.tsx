@@ -43,10 +43,8 @@ export default function ChatTripPicker({
   }
   return (
     <div className="chat-trip-picker">
-      <div className="chat-trip-toolbar">
-        {selected && (
-          <span>已导入 · {tripLabel(selected, cityNames.get(selected.planningInput.cityId))}</span>
-        )}
+      <div className="chat-heading">
+        <h2>AI 旅行问答</h2>
         <button
           type="button"
           aria-expanded={open}
@@ -55,14 +53,17 @@ export default function ChatTripPicker({
             setOpen(!open);
           }}
         >
-          {selected ? '切换行程' : '导入当前行程'}
+          {selected ? '切换行程' : '导入行程'}
         </button>
-        {selected && (
+      </div>
+      {selected && (
+        <div className="chat-trip-toolbar">
+          <span>已导入 · {tripLabel(selected, cityNames.get(selected.planningInput.cityId))}</span>
           <button type="button" onClick={() => choose(null)}>
             取消导入
           </button>
-        )}
-      </div>
+        </div>
+      )}
       {open && (
         <section className="chat-trip-list" aria-label="选择行程">
           {error ? (

@@ -5,6 +5,101 @@
  * 而「修改昵称」表单里的「取消 / 保存」是两个并排的小按钮，因此在下面按更高优先级覆盖。
  */
 
+.profile-form-compact {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.profile-form-compact .profile-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.profile-form-compact .profile-form-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.profile-form-compact .profile-form-header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+.profile-form-compact .profile-form-header-actions button {
+  display: inline-flex;
+  width: auto;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+.profile-form-compact .profile-form-header-actions button[type='submit'] {
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+.profile-form-compact .profile-form-header-actions button:disabled {
+  opacity: 0.6;
+}
+.profile-form-editing .profile-inline-field {
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  font-size: 13px;
+}
+.profile-form-editing .profile-inline-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.profile-form-editing .profile-bio-field {
+  gap: 6px;
+  margin-top: 0;
+}
+.profile-form-editing .profile-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.profile-form-editing .profile-label-row small {
+  color: #859183;
+  font-size: 11px;
+}
+.profile-form-editing .profile-bio-field textarea {
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+.profile-form-compact .profile-preferences {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+.profile-form-compact.profile-form-editing .profile-preferences > .profile-inline-field {
+  margin-top: 0;
+}
+.profile-form-compact.profile-form-editing .profile-preferences > label:not(.profile-inline-field) {
+  margin-top: 0;
+}
+.profile-form-compact .profile-preferences textarea {
+  background: var(--color-surface, #fffdf8);
+}
+
 .profile-edit {
   border: 0;
   padding: 0;
@@ -21,10 +116,10 @@
 }
 .profile-form textarea,
 .profile-form select {
-  border: 1px solid #dce4d3;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: white;
-  color: #263b30;
+  background: var(--color-surface);
+  color: var(--color-text);
   padding: 11px 14px;
   font: inherit;
   box-sizing: border-box;
@@ -48,7 +143,7 @@
 }
 .profile-theme-options legend {
   font-size: 12px;
-  color: #56685a;
+  color: var(--color-text-muted);
   margin-bottom: 8px;
 }
 .profile-theme-options label {
@@ -56,13 +151,14 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  border: 1px solid #dce4d3;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 8px 10px;
 }
 .profile-theme-options label:has(input:checked) {
-  background: #edf3e8;
-  border-color: #8ca087;
+  background: var(--color-brand-soft);
+  border-color: var(--color-brand);
+  color: var(--color-brand-strong);
 }
 .profile-theme-options input {
   accent-color: var(--color-brand, #587d65);
@@ -150,22 +246,22 @@
   display: grid;
   gap: 8px;
   margin-top: 10px;
-  color: #56685a;
+  color: var(--color-text-muted);
   font-size: 11px;
 }
 
 .profile-form input {
   padding: 11px 14px;
-  border: 1px solid #dce4d3;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  background: #fff;
-  color: #263b30;
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 13px;
 }
 
 .profile-form input:disabled {
-  background: #f4f6f1;
-  color: #9aa397;
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
 }
 
 .profile-hint {
@@ -195,10 +291,10 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  border: 1px solid #dce4d3;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  background: #fff;
-  color: #56685a;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -240,10 +336,10 @@
 
 .pref-row select {
   padding: 6px 10px;
-  border: 1px solid #dce4d3;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: #fff;
-  color: #263b30;
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 12px;
 }
 
@@ -508,4 +604,85 @@
   border-radius: 8px;
   background: var(--color-surface);
   font: inherit;
+}
+
+.profile-form-preferences .profile-preferences {
+  gap: 12px;
+}
+.profile-form-preferences .profile-theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.profile-form-preferences .profile-theme-options legend {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.profile-form-preferences .profile-theme-options label {
+  display: flex;
+  min-width: 0;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin: 0;
+  padding: 4px 5px;
+  border-color: var(--color-border);
+  border-radius: 10px;
+  color: var(--color-text);
+  background: transparent;
+  font-size: 11px;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+.profile-form-preferences .profile-theme-options label svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.profile-form-preferences .profile-theme-options label input {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-brand-strong);
+}
+.profile-form-preferences .profile-theme-options label span {
+  min-width: 0;
+  white-space: nowrap;
+}
+.profile-form-preferences .profile-theme-options label:has(input:checked) {
+  border-color: var(--color-brand-strong);
+  color: white;
+  background: var(--color-brand-strong);
+}
+.profile-form-preferences .profile-theme-options label:has(input:checked) input {
+  accent-color: white;
+}
+.profile-form-preferences .profile-preference-grid {
+  gap: 8px;
+}
+.profile-form-preferences .profile-preference-grid label,
+.profile-form-preferences .profile-preferences > label {
+  gap: 5px;
+  margin-top: 0;
+}
+.profile-form-preferences .profile-preference-grid select,
+.profile-form-preferences .profile-preferences > label input {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.profile-form-preferences .profile-hint {
+  margin: 0;
+  line-height: 1.5;
+}
+@media (max-width: 380px) {
+  .profile-form-preferences .profile-theme-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

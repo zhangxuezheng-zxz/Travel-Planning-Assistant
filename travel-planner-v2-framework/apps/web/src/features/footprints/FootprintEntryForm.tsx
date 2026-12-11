@@ -80,15 +80,7 @@ export default function FootprintEntryForm({
     ];
   });
   const selectedPlace = selectedPlaces[0];
-  const [locationMessage, setLocationMessage] = useState(
-    editing
-      ? editing.placeName
-        ? `正在编辑：${editing.placeName}`
-        : editing.placeAddress
-          ? `正在编辑：${editing.placeAddress}`
-          : '正在编辑已保存的足迹。'
-      : '正在获取当前位置…',
-  );
+  const [locationMessage, setLocationMessage] = useState(editing ? '' : '正在获取当前位置…');
   const [title, setTitle] = useState(editing?.title ?? '');
   const [text, setText] = useState(editing?.text ?? '');
   const [tags, setTags] = useState<string[]>(editing?.tags ?? []);
@@ -269,9 +261,10 @@ export default function FootprintEntryForm({
 
   return (
     <section className="memory-editor" aria-label="回忆内容">
-      <form className="footprint-form" onSubmit={submit}>
+      <form id="footprint-entry-form" className="footprint-form" onSubmit={submit}>
         <div className="memory-writing">
           <input
+            className="memory-entry-title-input"
             aria-label="回忆标题（可选）"
             placeholder="标题（可选）"
             value={title}
@@ -287,7 +280,10 @@ export default function FootprintEntryForm({
             onChange={(event) => setText(event.target.value)}
           />
           <div className="footprint-tags-input">
-            <span>标签</span>
+            <div className="footprint-tags-heading">
+              <span>标签</span>
+              <small>（行程关联会自动带上行程名标签）</small>
+            </div>
             <div className="footprint-tag-editor">
               {tags.map((tag) => (
                 <span className="footprint-tag-editable" key={tag}>
@@ -301,24 +297,25 @@ export default function FootprintEntryForm({
                   </button>
                 </span>
               ))}
-              <input
-                aria-label="添加足迹标签"
-                placeholder={tags.length ? '继续添加标签' : '输入标签，如：蜜月、北京、美食'}
-                value={tagDraft}
-                maxLength={20}
-                onChange={(event) => setTagDraft(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ',' || event.key === '，') {
-                    event.preventDefault();
-                    addTag(tagDraft);
-                  }
-                }}
-              />
-              <button type="button" className="secondary-button" onClick={() => addTag(tagDraft)}>
-                添加
-              </button>
+              <div className="footprint-tag-controls">
+                <input
+                  aria-label="添加足迹标签"
+                  placeholder={tags.length ? '继续添加标签' : '输入标签，如：蜜月、北京、美食'}
+                  value={tagDraft}
+                  maxLength={20}
+                  onChange={(event) => setTagDraft(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ',' || event.key === '，') {
+                      event.preventDefault();
+                      addTag(tagDraft);
+                    }
+                  }}
+                />
+                <button type="button" onClick={() => addTag(tagDraft)}>
+                  添加
+                </button>
+              </div>
             </div>
-            <small>最多 10 个标签；回车或逗号添加，点 × 删除。行程关联会自动带上行程名标签。</small>
           </div>
         </div>
         <section className="memory-attachments" aria-label="照片与视频">
@@ -396,7 +393,9 @@ export default function FootprintEntryForm({
           />
         </label>
         <fieldset className="coordinate-fields">
-          <legend>位置（必填）</legend>
+          <legend>
+            位置<small>（必填；搜索并添加景点；可多选）</small>
+          </legend>
           <div className="place-search">
             {selectedPlaces.length > 0 && (
               <ul className="selected-memory-places" aria-label="已选景点">
@@ -416,22 +415,20 @@ export default function FootprintEntryForm({
                 ))}
               </ul>
             )}
-            <label>
-              搜索并添加景点（可多选）
-              <input
-                type="search"
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
-                    event.preventDefault();
-                    if (placeKeyword.trim()) void searchPlaces();
-                  }
-                }}
-                maxLength={80}
-                value={placeKeyword}
-                onChange={(event) => setPlaceKeyword(event.target.value)}
-                placeholder="例如：故宫博物院"
-              />
-            </label>
+            <input
+              type="search"
+              aria-label="搜索并添加景点"
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+                  event.preventDefault();
+                  if (placeKeyword.trim()) void searchPlaces();
+                }
+              }}
+              maxLength={80}
+              value={placeKeyword}
+              onChange={(event) => setPlaceKeyword(event.target.value)}
+              placeholder="例如：故宫博物院"
+            />
             <button
               type="button"
               disabled={!placeKeyword.trim()}
@@ -457,7 +454,7 @@ export default function FootprintEntryForm({
               </ul>
             )}
           </div>
-          <p role="status">{locationMessage}</p>
+          {locationMessage && <p role="status">{locationMessage}</p>}
           <details className="memory-coordinates">
             <summary>手动填写坐标</summary>
             <div>
@@ -517,16 +514,18 @@ export default function FootprintEntryForm({
             </small>
           </details>
         </fieldset>
-        <div className="footprint-actions">
-          {onCancel && (
-            <button type="button" className="secondary-button" disabled={busy} onClick={onCancel}>
-              取消
+        {!editing && (
+          <div className="footprint-actions">
+            {onCancel && (
+              <button type="button" className="secondary-button" disabled={busy} onClick={onCancel}>
+                取消
+              </button>
+            )}
+            <button type="submit" className="primary-button" disabled={busy}>
+              {busy ? '正在保存…' : '保存回忆'}
             </button>
-          )}
-          <button type="submit" className="primary-button" disabled={busy}>
-            {busy ? '正在保存…' : editing ? '保存修改' : '保存回忆'}
-          </button>
-        </div>
+          </div>
+        )}
         {message && (
           <p className="footprint-message" role="status">
             {message}
