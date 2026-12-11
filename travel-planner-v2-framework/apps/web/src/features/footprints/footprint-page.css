@@ -1141,3 +1141,62 @@ button.media-cross {
   color: #6a7d73;
   font-size: 0.75rem;
 }
+.memory-drawer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.memory-tag-search-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-brand);
+  cursor: pointer;
+}
+.memory-tag-search-toggle[aria-expanded='true'] {
+  background: var(--color-brand-soft);
+}
+.memory-tag-search input,
+.memory-tag-editor input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 32rem;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;
+}
+.memory-tag-editor {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.memory-tag-editor label {
+  display: grid;
+  gap: 4px;
+}
+.footprint-entry .memory-entry-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.memory-entry-tags li {
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

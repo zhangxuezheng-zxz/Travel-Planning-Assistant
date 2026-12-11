@@ -1,0 +1,142 @@
+.trip-swipe {
+  --trip-action-width: min(78%, 13rem);
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.trip-swipe-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  background: var(--trip-swipe-background, #fff);
+  touch-action: pan-y;
+  transition: transform 160ms ease-out;
+}
+.trip-swipe-content > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+[data-trip-sort-item] .trip-swipe-content {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.trip-swipe[data-open='true'] .trip-swipe-content {
+  transform: translateX(calc(-1 * var(--trip-action-width)));
+}
+.trip-swipe-actions {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  width: var(--trip-action-width);
+  background: var(--trip-swipe-background, #fff);
+}
+.trip-swipe .trip-swipe-actions > button,
+.trip-swipe button.trip-swipe-toggle {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.trip-swipe .trip-swipe-actions > button {
+  flex: 1;
+}
+.trip-swipe .trip-swipe-actions > .trip-swipe-complete {
+  background: #d9eae1;
+  color: #295d47;
+}
+.trip-swipe .trip-swipe-actions > .trip-swipe-top {
+  background: #e0e9ee;
+  color: #32566a;
+}
+.trip-swipe .trip-swipe-actions > .trip-swipe-bottom {
+  background: #f3e8d4;
+  color: #765729;
+}
+.trip-swipe .trip-swipe-actions > .trip-swipe-delete {
+  background: #f4e1dc;
+  color: #923d35;
+}
+.trip-swipe-actions svg {
+  inline-size: 21px;
+  block-size: 21px;
+}
+.trip-swipe button.trip-swipe-toggle {
+  flex: 0 0 44px;
+  color: #65796c;
+}
+.trip-swipe-toggle svg {
+  inline-size: 15px;
+  block-size: 15px;
+}
+.trip-swipe-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.trip-swipe .trip-swipe-actions > button:disabled,
+.trip-swipe button.trip-swipe-toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.trip-swipe :is(button, input):focus-visible {
+  outline: 2px solid var(--color-brand, #256d4f);
+  outline-offset: -3px;
+}
+.trip-order-number {
+  align-self: center;
+  flex: 0 0 2ch;
+  min-inline-size: 2ch;
+  text-align: center;
+  color: var(--color-brand-strong, #24503d);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.trip-order-number[data-completed='true'] {
+  color: var(--color-text-muted, #616e65);
+}
+[data-trip-sort-item] {
+  position: relative;
+}
+[data-sort-dragging] {
+  z-index: 2;
+}
+[data-sort-dragging] .trip-swipe {
+  cursor: grabbing;
+  transform: translateY(var(--trip-sort-offset, 0px));
+  box-shadow: 0 4px 12px #203a2b24;
+}
+[data-sort-dragging] .trip-swipe-content {
+  background: var(--color-brand-soft, #eaf0e9);
+}
+[data-sort-dragging] .trip-swipe-content button {
+  cursor: grabbing;
+}
+[data-sort-drop]::after {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  border-top: 2px solid var(--color-brand, #256d4f);
+  content: '';
+  pointer-events: none;
+}
+[data-sort-drop='before']::after {
+  inset-block-start: 0;
+}
+[data-sort-drop='after']::after {
+  inset-block-end: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-swipe-content {
+    transition: none;
+  }
+}

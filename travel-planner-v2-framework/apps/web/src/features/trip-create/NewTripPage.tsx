@@ -90,6 +90,11 @@ export interface NewTripPageProps {
   onComplete?: (result: TripCreateResult) => void | Promise<void>;
   initialState?: PlannerState;
   initialView?: 'wizard' | 'trip';
+  onAcceptRecommendation?: (input: {
+    proposal: Proposal;
+    draft: PlanningDraft;
+    title: string;
+  }) => Promise<void>;
   initialStep?: number;
   storage?: TripDraftStorage;
   initialSchedule?: ScheduleDay[];
@@ -122,6 +127,7 @@ export default function NewTripPage({
   onComplete,
   initialState,
   initialView = 'wizard',
+  onAcceptRecommendation,
 
   storage = browserDraftStorage,
   initialSchedule,
@@ -140,6 +146,7 @@ export default function NewTripPage({
   const byId = new Map(places.map((place) => [place.id, place]));
   const [initial] = useState(() => initialState ?? storage.load());
   const [draft, setDraft] = useState(initial.draft);
+  const [planningTitle, setPlanningTitle] = useState(initial.trip?.title ?? initialTitle);
   const [trip, setTrip] = useState<LocalTrip | null>(initial.trip);
   const [view, setView] = useState<'wizard' | 'trip'>(
     initialView === 'trip' && initial.trip ? 'trip' : 'wizard',
@@ -301,13 +308,16 @@ export default function NewTripPage({
       setError('请至少选择一个景点，再生成行程。');
       return;
     }
+    if (onAcceptRecommendation && !planningTitle.trim()) {
+      setError('请填写行程名称。');
+      return;
+    }
     setGenerating(true);
     setError('');
     const generatingRevision = inputRevision.current;
     try {
-      const plan = onGenerateProposal
-        ? await onGenerateProposal(structuredClone(draft))
-        : generatePlan(places, input);
+      const proposal = await onGenerateProposal?.(structuredClone(draft));
+      const plan = proposal ?? generatePlan(places, input);
       if (generatingRevision !== inputRevision.current) {
         setError('规划条件已变化，请按最新选择重新生成。');
         return;
@@ -318,6 +328,11 @@ export default function NewTripPage({
             plan.unassignedPlaceIds.map((id) => byId.get(id)?.name ?? id).join('、') +
             '。请增加天数、调整节奏或减少景点。',
         );
+        return;
+      }
+      if (proposal && onAcceptRecommendation) {
+        await onAcceptRecommendation({ proposal, draft, title: planningTitle.trim() });
+        onBack();
         return;
       }
       setPreviewInfo({ warnings: plan.warnings, source: plan.source });
@@ -437,9 +452,7 @@ export default function NewTripPage({
       />
       <span>
         <strong>允许重新规划</strong>
-        <small>
-          修改规划条件或景点会替换每日安排，并清空已添加的活动。仅改名称或顺序无需勾选。
-        </small>
+        <small>修改规划条件或景点会替换每日安排，并清空已添加的活动。</small>
       </span>
     </label>
   );
@@ -455,11 +468,25 @@ export default function NewTripPage({
             <div className="wizard-main">
               <header className="wizard-header">
                 <h1>{pageTitle}</h1>
-                <button className="icon-button" aria-label="关闭创建流程并保留草稿" onClick={leave}>
+                <button
+                  className="icon-button"
+                  aria-label={onAcceptRecommendation ? '返回行程详情' : '关闭创建流程并保留草稿'}
+                  onClick={leave}
+                >
                   <Icon name="close" />
                 </button>
               </header>
               <div className="wizard-body quick-create">
+                {onAcceptRecommendation && (
+                  <label className="field-label">
+                    行程名称
+                    <input
+                      value={planningTitle}
+                      maxLength={120}
+                      onChange={(event) => setPlanningTitle(event.target.value)}
+                    />
+                  </label>
+                )}
                 <label className="field-label" htmlFor="city">
                   目的地
                 </label>
@@ -667,7 +694,7 @@ export default function NewTripPage({
                 <span className={saved ? 'save-status' : 'save-status error'} role="status">
                   {saved ? '草稿已保存至本浏览器' : '本地保存失败，请勿关闭页面'}
                 </span>
-                {onSaveDraft && (
+                {onSaveDraft && !onAcceptRecommendation && (
                   <button
                     className="secondary"
                     disabled={savingDraft}
@@ -677,7 +704,11 @@ export default function NewTripPage({
                   </button>
                 )}
                 <button className="primary" disabled={generating} onClick={() => void next()}>
-                  {generating ? '正在生成…' : '生成行程'}
+                  {generating
+                    ? '正在生成…'
+                    : onAcceptRecommendation
+                      ? '重新生成并保存'
+                      : '生成行程'}
                 </button>
               </footer>
             </div>

@@ -256,6 +256,22 @@ export function validateFootprintUpdate(
   };
 }
 
+export function validateFootprintTags(value: unknown): string[] {
+  if (!Array.isArray(value) || value.length > 10) {
+    throw new BadRequestException('一条回忆最多可添加 10 个标签');
+  }
+  const tags = new Map<string, string>();
+  for (const raw of value) {
+    const tag = typeof raw === 'string' ? raw.trim() : '';
+    if (!tag || Array.from(tag).length > 24) {
+      throw new BadRequestException('每个标签须为 1 至 24 个字符');
+    }
+    const key = tag.toLowerCase();
+    if (!tags.has(key)) tags.set(key, tag);
+  }
+  return [...tags.values()];
+}
+
 export function validateUpload(file: UploadedMedia): ValidatedUpload {
   const { buffer } = file;
   const detectedMimeType = detectMimeType(buffer);

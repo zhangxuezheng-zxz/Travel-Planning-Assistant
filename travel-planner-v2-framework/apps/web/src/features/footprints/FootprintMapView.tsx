@@ -47,6 +47,7 @@ export default function FootprintMapView({
   const [scope, setScope] = useState(NATIONAL_ADCODE);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [year, setYear] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const [tagQuery, setTagQuery] = useState('');
   const [tripFilter, setTripFilter] = useState('');
   const [editing, setEditing] = useState<FootprintEntry | null | undefined>(undefined);
@@ -98,15 +99,13 @@ export default function FootprintMapView({
       ).size,
     [data],
   );
+  const tag = tagQuery.trim().replace(/^#/, '').toLowerCase();
   const entries =
     data?.entries.filter(
       (e) =>
         (!selection || selection.matches(e)) &&
         e.recordedOn.startsWith(year) &&
-        (!tagQuery.trim() ||
-          (e.tags ?? []).some((tag) =>
-            tag.toLocaleLowerCase().includes(tagQuery.trim().toLocaleLowerCase()),
-          )) &&
+        (!tag || e.tags?.some((value) => value.toLowerCase().includes(tag))) &&
         (!tripFilter || (e.tripIds ?? []).includes(tripFilter)),
     ) ?? [];
   function select(value: Selection) {
@@ -239,15 +238,43 @@ export default function FootprintMapView({
             {editing === undefined && selection && <small>{selection.name}</small>}
           </div>
           {editing === undefined && (
-            <button
-              className="primary-button memory-compose"
-              onClick={() => {
-                setEditing(null);
-                setHeight(89);
-              }}
-            >
-              ＋ 写回忆
-            </button>
+            <div className="memory-drawer-actions">
+              <button
+                type="button"
+                className="memory-tag-search-toggle"
+                aria-label={searchOpen ? '关闭标签搜索' : '搜索标签'}
+                aria-expanded={searchOpen}
+                aria-controls="memory-tag-search"
+                onClick={() => {
+                  setSearchOpen(!searchOpen);
+                  if (searchOpen) setTagQuery('');
+                  else setHeight((current) => Math.max(current, 72));
+                }}
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="10.5" cy="10.5" r="6" />
+                  <path d="m15 15 4.5 4.5" />
+                </svg>
+              </button>
+              <button
+                className="primary-button memory-compose"
+                onClick={() => {
+                  setEditing(null);
+                  setHeight(89);
+                }}
+              >
+                ＋ 写回忆
+              </button>
+            </div>
           )}
         </div>
         <div className="memory-scroll" key={editing === undefined ? 'list' : 'editor'}>
@@ -267,6 +294,18 @@ export default function FootprintMapView({
             />
           ) : (
             <>
+              <div className="memory-tag-search" id="memory-tag-search" hidden={!searchOpen}>
+                {searchOpen && (
+                  <input
+                    autoFocus
+                    aria-label="搜索回忆标签"
+                    type="search"
+                    placeholder="输入标签"
+                    value={tagQuery}
+                    onChange={(event) => setTagQuery(event.target.value)}
+                  />
+                )}
+              </div>
               {error && (
                 <p role="alert">
                   {error} <button onClick={changed}>重试</button>
@@ -298,20 +337,25 @@ export default function FootprintMapView({
                         </option>
                       ))}
                     </select>
-                    <input
-                      type="search"
-                      aria-label="搜索标签"
-                      placeholder="搜索标签"
-                      value={tagQuery}
-                      onChange={(e) => setTagQuery(e.target.value)}
-                    />
                     {selection && <button onClick={() => setSelection(null)}>查看全部地点</button>}
                   </div>
                   <FootprintList
                     items={entries}
+                    emptyMessage={tag ? '没有找到匹配标签的回忆。' : undefined}
                     journals={data.journals}
                     client={client}
                     onChanged={changed}
+                    onTagsChanged={(id, tags) =>
+                      setData(
+                        (current) =>
+                          current && {
+                            ...current,
+                            entries: current.entries.map((entry) =>
+                              entry.id === id ? { ...entry, tags } : entry,
+                            ),
+                          },
+                      )
+                    }
                     onEdit={(e) => {
                       setEditing(e);
                       setHeight(89);

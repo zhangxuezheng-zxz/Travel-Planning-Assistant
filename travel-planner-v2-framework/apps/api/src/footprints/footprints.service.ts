@@ -235,6 +235,17 @@ export class FootprintsService {
     };
   }
 
+  async updateTags(ownerId: string, entryId: string, tags: string[]): Promise<{ tags: string[] }> {
+    const result = await this.database.query<{ tags: string[] }>(
+      `UPDATE footprint_entries SET tags = $3, updated_at = CURRENT_TIMESTAMP
+       WHERE id = $1 AND owner_id = $2 RETURNING tags`,
+      [entryId, ownerId, tags],
+    );
+    const row = result.rows[0];
+    if (!row) throw new NotFoundException({ code: 'NOT_FOUND', message: 'Footprint not found' });
+    return row;
+  }
+
   async getById(ownerId: string, entryId: string): Promise<FootprintEntry> {
     const result = await this.database.query<EntryRow>(
       `SELECT id, title, text_content, longitude, latitude, coordinate_system,

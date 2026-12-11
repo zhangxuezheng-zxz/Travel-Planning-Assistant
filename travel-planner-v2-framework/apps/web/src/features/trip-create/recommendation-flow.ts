@@ -1,5 +1,5 @@
 import { scheduleGroups } from '@travel/shared/recommendation-engine';
-import type { PlanningInput, Trip, RecommendationPlace } from '@travel/shared';
+import type { PlanningInput, Proposal, Trip, RecommendationPlace } from '@travel/shared';
 import type { PlanningDraft } from '../../data/planner';
 import type { TripCreateResult } from './NewTripPage';
 import {
@@ -42,14 +42,17 @@ export function createRecommendationFlow(
       throw error;
     }
   }
-  async function generate(draft: PlanningDraft) {
-    await save({ title: current?.title ?? '我的旅行', draft });
+  function preview(draft: PlanningDraft) {
     return api.generateProposal({
       ...toDraftPlanningInput(draft),
       startDate: draft.startDate,
       endDate: draft.endDate,
       selectedPlaceIds: draft.selectedPlaceIds,
     });
+  }
+  async function generate(draft: PlanningDraft) {
+    await save({ title: current?.title ?? '我的旅行', draft });
+    return preview(draft);
   }
   async function complete(result: TripCreateResult) {
     let draftSaved = false;
@@ -112,7 +115,27 @@ export function createRecommendationFlow(
     current = await api.updateSchedule(current.id, current.revision, plan.days);
     pendingSchedule = false;
   }
+  async function acceptRecommendation({
+    proposal,
+    draft,
+    title,
+  }: {
+    proposal: Proposal;
+    draft: PlanningDraft;
+    title: string;
+  }) {
+    if (proposal.unassignedPlaceIds.length) throw new Error('服务端仍有未安排景点，请重新调整');
+    await save({ title, draft });
+    if (current?.status === 'draft') {
+      current = await api.applyProposal(current.id, current.revision, proposal.proposalId);
+      pendingSchedule = false;
+    }
+  }
+
   return {
+    onPreviewRecommendation: (draft: PlanningDraft) => exclusive(() => preview(draft)),
+    onAcceptRecommendation: (input: Parameters<typeof acceptRecommendation>[0]) =>
+      exclusive(() => acceptRecommendation(input)),
     onSaveDraft: (input: Parameters<typeof save>[0]) => exclusive(() => save(input)),
     onGenerateProposal: (draft: PlanningDraft) => exclusive(() => generate(draft)),
     onComplete: (result: TripCreateResult) => exclusive(() => complete(result)),

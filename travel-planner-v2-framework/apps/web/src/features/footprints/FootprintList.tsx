@@ -1,5 +1,5 @@
 import JournalPage from './JournalPage';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import type { FootprintEntry, Journal } from '@travel/shared';
 import { ApiError, type ApiClient } from '../../lib/api-client';
 
@@ -10,6 +10,8 @@ export interface FootprintListProps {
   items: FootprintEntry[];
   journals: Journal[];
   onChanged: () => void;
+  onTagsChanged?: (id: string, tags: string[]) => void;
+  emptyMessage?: string;
   /** 点击「编辑」时交给宿主，用统一表单打开（预填）。 */
   onEdit?: (entry: FootprintEntry) => void;
 }
@@ -19,12 +21,44 @@ export default function FootprintList({
   items,
   journals,
   onChanged,
+  onTagsChanged,
+  emptyMessage = '这里还没有回忆。',
   onEdit,
 }: FootprintListProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [tagEditor, setTagEditor] = useState<{ id: string; text: string; error: string } | null>(
+    null,
+  );
+
+  async function saveTags(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!tagEditor || busy) return;
+    const { id, text } = tagEditor;
+    const tags = text
+      .split(/[,，、\n]/)
+      .map((tag) => tag.trim())
+      .filter(Boolean);
+    setBusy(true);
+    try {
+      const result = await client.request<{ tags: string[] }>(`/footprints/${id}/tags`, {
+        method: 'PATCH',
+        body: { tags },
+      });
+      onTagsChanged?.(id, result.tags);
+      setTagEditor(null);
+    } catch (failure) {
+      setTagEditor({
+        id,
+        text,
+        error: failure instanceof ApiError ? failure.message : '标签保存失败，请重试。',
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function remove(entry: FootprintEntry) {
     setBusy(true);
@@ -51,7 +85,7 @@ export default function FootprintList({
 
       {items.length === 0 ? (
         <div className="empty-journal">
-          <span>这里还没有回忆。</span>
+          <span>{emptyMessage}</span>
         </div>
       ) : (
         <ul className="footprint-entries">
@@ -101,16 +135,13 @@ export default function FootprintList({
                   </span>
                   {entry.text && <p>{entry.text}</p>}
                 </button>
-                {(entry.tags ?? []).length > 0 && (
-                  <div className="footprint-taxonomy" aria-label="标签">
-                    {(entry.tags ?? []).map((tag) => (
-                      <span className="footprint-tag" key={tag}>
-                        # {tag}
-                      </span>
+                {!!entry.tags?.length && (
+                  <ul className="memory-entry-tags" aria-label="回忆标签">
+                    {entry.tags.map((tag) => (
+                      <li key={tag}>#{tag}</li>
                     ))}
-                  </div>
+                  </ul>
                 )}
-
                 {shown.length > 0 && (
                   <div
                     className="memory-gallery"
@@ -151,6 +182,23 @@ export default function FootprintList({
                   >
                     编辑
                   </button>
+                  {onTagsChanged && (
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      disabled={busy}
+                      aria-expanded={tagEditor?.id === entry.id}
+                      onClick={() =>
+                        setTagEditor(
+                          tagEditor?.id === entry.id
+                            ? null
+                            : { id: entry.id, text: entry.tags?.join('，') ?? '', error: '' },
+                        )
+                      }
+                    >
+                      编辑标签
+                    </button>
+                  )}
                   {confirmId === entry.id ? (
                     <>
                       <button
@@ -182,6 +230,36 @@ export default function FootprintList({
                   )}
                 </div>
 
+                {tagEditor?.id === entry.id && (
+                  <form className="memory-tag-editor" onSubmit={(event) => void saveTags(event)}>
+                    <label>
+                      回忆标签
+                      <input
+                        autoFocus
+                        placeholder="用逗号分隔标签"
+                        value={tagEditor.text}
+                        onChange={(event) =>
+                          setTagEditor({ id: entry.id, text: event.target.value, error: '' })
+                        }
+                        disabled={busy}
+                      />
+                    </label>
+                    <div className="footprint-actions">
+                      <button
+                        className="secondary-button"
+                        type="button"
+                        disabled={busy}
+                        onClick={() => setTagEditor(null)}
+                      >
+                        取消
+                      </button>
+                      <button className="primary-button" type="submit" disabled={busy}>
+                        {busy ? '正在保存…' : '保存标签'}
+                      </button>
+                    </div>
+                    {tagEditor.error && <p role="alert">{tagEditor.error}</p>}
+                  </form>
+                )}
                 {expandedId === entry.id && (
                   <div className="footprint-entry-detail">
                     <JournalPage

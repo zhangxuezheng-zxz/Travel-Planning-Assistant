@@ -22,14 +22,10 @@ export default function TripCover({
   trip,
   city,
   onBack,
-  onEdit,
-  editDisabled,
 }: {
   trip?: Trip;
   city?: Destination;
   onBack: () => void;
-  onEdit: () => void;
-  editDisabled: boolean;
 }) {
   const coverCode = city?.adcode === '110100' ? '110000' : city?.adcode;
   const photo = coverCode && photos[coverCode];
@@ -66,16 +62,6 @@ export default function TripCover({
               <path d="m14 5-7 7 7 7" />
             </svg>
           </button>
-          {trip && (
-            <button
-              className="trip-cover-edit"
-              type="button"
-              onClick={onEdit}
-              disabled={editDisabled}
-            >
-              编辑行程
-            </button>
-          )}
         </div>
         <div className="trip-cover-body">
           <div>

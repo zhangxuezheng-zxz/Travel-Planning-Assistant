@@ -90,13 +90,28 @@ export function hotelAsPlace(stay: TripStay, cityId: string): Place | null {
   };
 }
 
+export function routeLegKey(
+  mode: BPlaces.RouteMode,
+  from: { placeId: string; place?: Place },
+  to: { placeId: string; place?: Place },
+) {
+  return JSON.stringify([
+    mode,
+    from.placeId,
+    to.placeId,
+    from.place?.coordinates,
+    to.place?.coordinates,
+  ]);
+}
+
 export function buildDays(
   trip: Trip,
   places: Place[],
   order: LocalDay[],
   preview?: ScheduleDay[],
-  mode: BPlaces.RouteMode = trip.planningInput.transportMode,
+  defaultMode: BPlaces.RouteMode = trip.planningInput.transportMode,
   logistics: LogisticsDay[] = [],
+  legModes?: ReadonlyMap<string, BPlaces.RouteMode>,
 ) {
   const byId = new Map(places.map((place) => [place.id, place]));
   // 排不下的景点不会出现在预览中，仍需保留原站点资料，避免地图/卡片读取空时间。
@@ -155,14 +170,9 @@ export function buildDays(
     const legs = stops.flatMap((to, position) => {
       const from = position ? stops[position - 1]! : origin;
       if (!from) return [];
-      const key = JSON.stringify([
-        mode,
-        from.placeId,
-        to.placeId,
-        from.place?.coordinates,
-        to.place?.coordinates,
-      ]);
-      return [{ key, from, to }];
+      const id = JSON.stringify([day.date, from.placeId, to.placeId]);
+      const mode = legModes?.get(id) ?? defaultMode;
+      return [{ id, key: routeLegKey(mode, from, to), mode, from, to }];
     });
     return { date: day.date, number: index + 1, color, stops, legs, origin };
   });
@@ -202,11 +212,11 @@ export function summarizeRoutes(
 
 export function formatRouteSummary(
   summary: ReturnType<typeof summarizeRoutes>,
-  transport: BPlaces.RouteMode,
+  transport?: BPlaces.RouteMode,
 ) {
   const { count, minutes, known, pending, estimates } = summary;
   if (!count) return '无站间交通';
-  const segments = `${count} 段${transportNames[transport]}`;
+  const segments = `${count} 段${transport ? transportNames[transport] : '路线'}`;
   if (!known) return `${segments} · ${pending ? '查询中' : '暂无耗时'}`;
   const duration = `约 ${minutes} 分钟${estimates ? '（含估算）' : ''}`;
   return known === count

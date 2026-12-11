@@ -16,14 +16,25 @@ export function previewScheduleChanges(
   places: Place[],
   order: LocalDay[],
   changedDates: ReadonlySet<string>,
+  durations: Readonly<Record<string, number>> = {},
 ) {
   const { startDate, endDate } = trip.planningInput;
   if (!startDate || !endDate) throw new Error('行程缺少完整日期');
   const groups = order.map((day) =>
     changedDates.has(day.date) ? day : { date: day.date, placeIds: [] },
   );
+  const savedDurations = new Map(
+    trip.days.flatMap((day) =>
+      day.items.map((item) => [item.placeId, item.durationMinutes] as const),
+    ),
+  );
+  const scheduledPlaces = places.map((place) => ({
+    ...place,
+    suggestedDurationMinutes:
+      durations[place.id] ?? savedDurations.get(place.id) ?? place.suggestedDurationMinutes,
+  }));
   const plan = scheduleGroups(
-    places,
+    scheduledPlaces,
     {
       ...trip.planningInput,
       startDate,

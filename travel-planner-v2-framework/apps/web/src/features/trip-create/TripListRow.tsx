@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
 import type { Trip } from '@travel/shared';
 import { dateRange } from '../../data/planner';
 import { packingAttention } from './packing-reminder';
+import TripSwipeActions, { TripOrderNumber, TripSwipeButton } from './TripSwipeActions';
 
 function dateLabel(start: string | null, end: string | null) {
   function parts(value: string) {
@@ -20,11 +20,19 @@ function dateLabel(start: string | null, end: string | null) {
 
 interface Props {
   trip: Trip;
+  number: number;
   city?: string;
   names: ReadonlyMap<string, string>;
   disabled: boolean;
   confirming: boolean;
   deleting: boolean;
+  deleteError: string;
+  completed: boolean;
+  canMoveUp: boolean;
+  canMoveDown: boolean;
+  onComplete(complete: boolean): void;
+  onMove(position: 'top' | 'bottom'): void;
+  onReorder(target: string): void;
   onView(): void;
   onEdit(): void;
   onDelete(): void;
@@ -34,28 +42,25 @@ interface Props {
 
 export default function TripListRow({
   trip,
+  number,
   city,
   names,
   disabled,
   confirming,
   deleting,
+  deleteError,
+  completed,
+  canMoveUp,
+  canMoveDown,
+  onComplete,
+  onMove,
+  onReorder,
   onView,
   onEdit,
   onDelete,
   onCancel,
   onConfirm,
 }: Props) {
-  const [menu, setMenu] = useState(false);
-  const actions = useRef<HTMLDivElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (!menu) return;
-    const dismiss = (e: PointerEvent) => {
-      if (!actions.current?.contains(e.target as Node)) setMenu(false);
-    };
-    document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
-  }, [menu]);
   const { startDate, endDate, selectedPlaceIds } = trip.planningInput;
   const days = dateRange(startDate ?? '', endDate ?? '').length;
   const destination = city?.replace(/市$/, '');
@@ -85,76 +90,98 @@ export default function TripListRow({
   const draft = trip.status === 'draft';
   const pending = packingAttention(trip);
   return (
-    <article className="journey-row">
-      <button
-        className="journey-body"
+    <article
+      className="journey-row"
+      data-completed={completed}
+      data-trip-sort-item={!completed && !disabled ? trip.id : undefined}
+    >
+      <TripSwipeActions
+        label={title}
         disabled={disabled}
-        aria-label={`${draft ? '继续填写' : '查看行程'}${title}${pending > 0 ? `，还有${pending}件行李未装好` : ''}`}
-        onClick={draft ? onEdit : onView}
-      >
-        <span className="journey-title">
-          {title}
-          {pending > 0 && (
-            <span
-              className="journey-packing-dot"
-              role="img"
-              aria-label={`${pending}件行李未装好`}
-              title={`还有${pending}件行李未装好`}
+        onReorder={completed ? undefined : onReorder}
+        actions={
+          <>
+            <TripSwipeButton
+              action="complete"
+              label={`${completed ? '取消完成' : '完成'}${title}`}
+              pressed={completed}
+              disabled={draft}
+              onClick={() => onComplete(!completed)}
             />
-          )}
-          {draft && <small>草稿</small>}
-        </span>
-        <span className="journey-meta">{metadata}</span>
-        {pending > 0 && <span className="journey-packing-note">还有 {pending} 件行李未装好</span>}
-        {preview && <span className="journey-preview">{preview}</span>}
-      </button>
-      <div
-        className="journey-actions"
-        ref={actions}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') {
-            setMenu(false);
-            trigger.current?.focus();
-          }
-        }}
+            <TripSwipeButton
+              action="top"
+              label={`置顶${title}`}
+              disabled={!canMoveUp}
+              onClick={() => onMove('top')}
+            />
+            <TripSwipeButton
+              action="bottom"
+              label={`置底${title}`}
+              disabled={!canMoveDown}
+              onClick={() => onMove('bottom')}
+            />
+            <TripSwipeButton action="delete" label={`删除${title}`} onClick={onDelete} />
+          </>
+        }
       >
-        <button disabled={disabled} aria-label={`编辑行程${title}`} onClick={onEdit}>
-          编辑
-        </button>
         <button
-          ref={trigger}
+          className="journey-body"
           disabled={disabled}
-          aria-label={`${title}的更多操作`}
-          aria-expanded={menu}
-          onClick={() => setMenu(!menu)}
+          aria-label={`${draft ? '继续填写' : '查看行程'}${title}${completed ? '，已完成' : ''}${pending > 0 ? `，还有${pending}件行李未装好` : ''}`}
+          onClick={draft ? onEdit : onView}
         >
-          •••
+          <TripOrderNumber number={number} completed={completed} />
+          <span className="journey-text">
+            <span className="journey-title">
+              <span className="journey-name">{title}</span>
+              {pending > 0 && (
+                <span
+                  className="journey-packing-dot"
+                  role="img"
+                  aria-label={`${pending}件行李未装好`}
+                  title={`还有${pending}件行李未装好`}
+                />
+              )}
+              {draft && <small>草稿</small>}
+            </span>
+            <span className="journey-meta">{metadata}</span>
+            {pending > 0 && (
+              <span className="journey-packing-note">还有 {pending} 件行李未装好</span>
+            )}
+            {preview && <span className="journey-preview">{preview}</span>}
+          </span>
         </button>
-        {menu && (
-          <div className="journey-menu">
+      </TripSwipeActions>
+      {confirming && (
+        <section
+          className="journey-confirm"
+          aria-label={`删除${title}`}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && !deleting) onCancel();
+          }}
+        >
+          <div>
+            <p>确定删除这份行程？</p>
+            <small>删除后无法恢复。</small>
+          </div>
+          <div className="journey-confirm-actions">
+            <button type="button" autoFocus disabled={deleting} onClick={onCancel}>
+              取消
+            </button>
             <button
-              onClick={() => {
-                setMenu(false);
-                onDelete();
-              }}
+              type="button"
+              className="journey-confirm-delete"
+              disabled={deleting}
+              onClick={onConfirm}
             >
-              删除行程
+              {deleting ? '正在删除…' : '确认删除行程'}
             </button>
           </div>
-        )}
-      </div>
-      {confirming && (
-        <section className="journey-confirm" aria-label={`删除${title}`}>
-          <p>删除“{title}”？行程安排将无法恢复。</p>
-          <button autoFocus disabled={deleting} onClick={onCancel}>
-            取消
-          </button>
-          <button className="workspace-danger" disabled={deleting} onClick={onConfirm}>
-            {deleting ? '正在删除…' : '确认删除行程'}
-          </button>
+          {deleteError && (
+            <p className="journey-confirm-error" role="alert">
+              {deleteError}
+            </p>
+          )}
         </section>
       )}
     </article>

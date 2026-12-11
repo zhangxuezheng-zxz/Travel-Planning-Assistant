@@ -27,6 +27,7 @@ import {
   MAX_UPLOAD_BYTES,
   assertUploadTotalSize,
   validateFootprintInput,
+  validateFootprintTags,
   validateFootprintUpdate,
   validateUpload,
   type UploadedMedia,
@@ -136,6 +137,16 @@ export class FootprintsController {
     @Param('id', new ParseUUIDPipe()) entryId: string,
   ) {
     return this.footprints.getById(user.userId, entryId);
+  }
+
+  @Patch(':id/tags')
+  @UseGuards(AuthGuard)
+  updateTags(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', new ParseUUIDPipe()) entryId: string,
+    @Body('tags') tags: unknown,
+  ) {
+    return this.footprints.updateTags(user.userId, entryId, validateFootprintTags(tags));
   }
 
   @Patch(':id')

@@ -5,13 +5,6 @@
   line-height: 1.5;
 }
 
-.trip-day-timeline summary {
-  width: fit-content;
-  color: var(--trip-action);
-  cursor: pointer;
-  font-weight: 500;
-}
-
 .trip-timeline-range {
   display: flex;
   justify-content: space-between;
@@ -54,6 +47,7 @@
   gap: 2px 10px;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
 .trip-timeline-totals li::before {
@@ -68,9 +62,7 @@
 .trip-detail-day .trip-timeline-times {
   display: grid;
   gap: 2px;
-  margin: 6px 0 0;
-  padding-top: 5px;
-  border-top: 1px solid var(--trip-line);
+  margin: 8px 0 0;
 }
 
 .trip-timeline-times li {
@@ -182,30 +174,17 @@
   color: #79421c;
 }
 
-.trip-stop-complete {
-  display: grid;
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  cursor: pointer;
-}
-
-.trip-stop-complete input {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--trip-action);
-}
-
-.trip-stop[data-completed='true'] strong {
+.trip-stop[data-completed='true'] {
   color: var(--trip-muted);
+}
+
+.trip-stop[data-completed='true'] .trip-stop-name {
   text-decoration: line-through;
 }
 
 @container suixin (max-width: 740px) {
   .trip-outing-actions a,
-  .trip-detail .trip-outing-actions button,
-  .trip-stop-complete {
+  .trip-detail .trip-outing-actions button {
     min-height: 44px;
   }
 }

@@ -50,6 +50,7 @@ const tools = [
 type ToolId = (typeof tools)[number]['id'];
 interface TrafficLeg {
   id: string;
+  mode: BPlaces.RouteMode;
   label: string;
   duration: string;
   lines: string;
@@ -73,13 +74,11 @@ export default function TripTools({
   trafficScope,
   trafficSummary,
   trafficLegs,
-  transportMode,
   packingPanel,
   stayPanel,
   transportPanel,
   stays,
   onSelectLeg,
-  modePicker,
   preparation,
   footprintPanel,
   openRequest,
@@ -98,9 +97,7 @@ export default function TripTools({
   trafficScope: string;
   trafficSummary: string;
   trafficLegs: TrafficLeg[];
-  transportMode: BPlaces.RouteMode;
   onSelectLeg: (id: string) => void;
-  modePicker: ReactNode;
 }) {
   const panelId = useId();
   const buttons = useRef(new Map<ToolId, HTMLButtonElement>());
@@ -224,36 +221,37 @@ export default function TripTools({
               <div className="trip-tools-form">
                 <p className="trip-tool-note">{trafficScope}</p>
                 <p className="trip-tool-total">{trafficSummary}</p>
-                {modePicker}
                 {trafficLegs.length > 0 && (
                   <ul className="trip-tool-list">
-                    {trafficLegs.map(({ id, label, duration, lines, details, navigation }) => (
-                      <li key={id}>
-                        <button
-                          type="button"
-                          className="trip-tool-leg"
-                          onClick={() => {
-                            onSelectLeg(id);
-                            closePanel();
-                          }}
-                        >
-                          <span>{label}</span>
-                          <small>{duration}</small>
-                        </button>
-                        {lines && <p className="trip-tool-line-names">{lines}</p>}
-                        {details}
-                        {navigation && (
-                          <a
-                            className="trip-tool-route-link"
-                            href={navigation}
-                            target="_blank"
-                            rel="noreferrer"
+                    {trafficLegs.map(
+                      ({ id, mode, label, duration, lines, details, navigation }) => (
+                        <li key={id}>
+                          <button
+                            type="button"
+                            className="trip-tool-leg"
+                            onClick={() => {
+                              onSelectLeg(id);
+                              closePanel();
+                            }}
                           >
-                            在高德查看{transportMode === 'transit' ? '公交' : ''}路线 ↗
-                          </a>
-                        )}
-                      </li>
-                    ))}
+                            <span>{label}</span>
+                            <small>{duration}</small>
+                          </button>
+                          {lines && <p className="trip-tool-line-names">{lines}</p>}
+                          {details}
+                          {navigation && (
+                            <a
+                              className="trip-tool-route-link"
+                              href={navigation}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              在高德查看{mode === 'transit' ? '公交' : ''}路线 ↗
+                            </a>
+                          )}
+                        </li>
+                      ),
+                    )}
                   </ul>
                 )}
               </div>

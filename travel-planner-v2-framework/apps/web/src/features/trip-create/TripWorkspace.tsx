@@ -85,6 +85,40 @@ function validCachedState(value: PlannerState, places: Place[], cityId: string):
   );
 }
 
+type JourneyPreferences = { order: string[]; completed: string[] };
+
+const journeyPageSize = 20;
+
+async function listJourneys(api: TripDraftApi): Promise<TripList> {
+  const first = await api.list(1, 100);
+  const items = [...first.items];
+  for (let page = 2; items.length < first.total; page += 1) {
+    const next = await api.list(page, first.pageSize);
+    if (!next.items.length) break;
+    items.push(...next.items);
+  }
+  const uniqueItems = [...new Map(items.map((trip) => [trip.id, trip])).values()];
+  return { items: uniqueItems, total: uniqueItems.length, page: 1, pageSize: journeyPageSize };
+}
+
+function readJourneyPreferences(key: string): JourneyPreferences {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(key) ?? 'null',
+    ) as Partial<JourneyPreferences> | null;
+    return {
+      order: (Array.isArray(saved?.order) ? saved.order : []).filter(
+        (id) => typeof id === 'string',
+      ),
+      completed: (Array.isArray(saved?.completed) ? saved.completed : []).filter(
+        (id) => typeof id === 'string',
+      ),
+    };
+  } catch {
+    return { order: [], completed: [] };
+  }
+}
+
 function TripEditor({
   api,
   resource,
@@ -199,7 +233,15 @@ function TripEditor({
       city={{ id: city.id, name: city.name }}
       initialState={initial}
       initialTitle={resource?.title}
-      pageTitle={readOnly ? '查看行程' : resource ? '编辑行程' : '新建行程'}
+      pageTitle={
+        readOnly
+          ? '查看行程'
+          : resource?.status === 'planned'
+            ? '修改规划条件'
+            : resource
+              ? '继续填写'
+              : '新建行程'
+      }
       readOnly={readOnly}
       cities={cities}
       provinces={provinces}
@@ -209,7 +251,25 @@ function TripEditor({
           : (next) => onCityChange(next, flow.getCurrentTrip())
       }
       reverseGeocode={resource ? undefined : api.reverseGeocode}
-      initialView={resource?.status === 'planned' && initialStep === 0 ? 'trip' : 'wizard'}
+      initialView={readOnly && resource?.status === 'planned' ? 'trip' : 'wizard'}
+      onAcceptRecommendation={
+        resource?.status === 'planned' && !readOnly
+          ? async (input) => {
+              try {
+                await flow.onAcceptRecommendation(input);
+              } catch (error) {
+                storage.save(lastState.current);
+                throw error;
+              }
+              notifyHost(events.onSaved, flow.getCurrentTrip()!);
+              try {
+                sessionStorage.removeItem(`travel:editing:${ownerId}:${resource.id}`);
+              } catch {
+                // Saved on the server even when browser storage is unavailable.
+              }
+            }
+          : undefined
+      }
       initialStep={initialStep}
       initialSchedule={
         resource &&
@@ -248,6 +308,7 @@ function TripEditor({
         }
       }}
       onGenerateProposal={async (draft) => {
+        if (resource?.status === 'planned' && !readOnly) return flow.onPreviewRecommendation(draft);
         try {
           const proposal = await flow.onGenerateProposal(draft);
           notifyHost(events.onDraftSaved, flow.getCurrentTrip()!);
@@ -300,9 +361,57 @@ export default function TripWorkspace({
   const [cities, setCities] = useState<Destination[]>([]);
   const [provinces, setProvinces] = useState<Destination[]>([]);
   const [cityError, setCityError] = useState('');
+  const journeyPreferencesKey = `travel:journey-preferences:${user.id}`;
+  const [journeyPreferences, setJourneyPreferences] = useState(() =>
+    readJourneyPreferences(journeyPreferencesKey),
+  );
+  const [journeyPreferencesError, setJourneyPreferencesError] = useState('');
+  const [selectedPage, setPage] = useState(1);
+  const { activeTrips, orderedTrips } = useMemo(() => {
+    const orderById = new Map(journeyPreferences.order.map((id, index) => [id, index]));
+    const tripsById = new Map(list?.items.map((trip) => [trip.id, trip]));
+    const completed = new Set(journeyPreferences.completed);
+    const activeTrips = (list?.items ?? [])
+      .filter((trip) => !completed.has(trip.id))
+      .sort((a, b) => (orderById.get(a.id) ?? Infinity) - (orderById.get(b.id) ?? Infinity));
+    const completedTrips = Array.from(completed, (id) => tripsById.get(id)).filter(
+      (trip): trip is Trip => trip !== undefined,
+    );
+    return { activeTrips, orderedTrips: [...activeTrips, ...completedTrips] };
+  }, [list, journeyPreferences]);
+  const activeIds = activeTrips.map((trip) => trip.id);
+  const page = Math.min(
+    selectedPage,
+    Math.max(1, Math.ceil(orderedTrips.length / journeyPageSize)),
+  );
+  const pageTrips = orderedTrips.slice((page - 1) * journeyPageSize, page * journeyPageSize);
+
+  function saveJourneyPreferences(next: JourneyPreferences) {
+    setJourneyPreferences(next);
+    try {
+      localStorage.setItem(journeyPreferencesKey, JSON.stringify(next));
+      setJourneyPreferencesError('');
+    } catch {
+      setJourneyPreferencesError('当前浏览器无法保存行程顺序和完成状态。');
+    }
+  }
+
+  function moveJourney(id: string, index: number) {
+    const source = activeIds.indexOf(id);
+    if (source < 0 || index < 0 || index >= activeIds.length || source === index) return;
+    const order = [...activeIds];
+    order.splice(source, 1);
+    order.splice(index, 0, id);
+    saveJourneyPreferences({
+      ...journeyPreferences,
+      order: [...order, ...journeyPreferences.order.filter((id) => !activeIds.includes(id))],
+    });
+    setPage(Math.floor(index / journeyPageSize) + 1);
+  }
+
   const [deletion, setDeletion] = useState<Trip | null>(null);
   const [deleting, setDeleting] = useState(false);
-  const [page, setPage] = useState(1);
+  const [deleteError, setDeleteError] = useState('');
   const [refresh, setRefresh] = useState(0);
   const [editor, setEditor] = useState<{
     resource: Trip | null;
@@ -399,13 +508,11 @@ export default function TripWorkspace({
     let active = true;
     setLoading(true);
     setListError('');
-    Promise.all([api.list(page), api.getPlaces(city.id)])
+    Promise.all([listJourneys(api), api.getPlaces(city.id)])
       .then(([data, catalog]) => {
         if (active) {
           setList(data);
           setPlaces(catalog);
-          if (page > 1 && !data.items.length)
-            setPage(Math.max(1, Math.ceil(data.total / data.pageSize)));
         }
       })
       .catch((error) => {
@@ -417,7 +524,7 @@ export default function TripWorkspace({
     return () => {
       active = false;
     };
-  }, [api, page, refresh, editor, opening, city]);
+  }, [api, refresh, editor, opening, city]);
   const [otherPlaces, setOtherPlaces] = useState<Place[]>([]);
   useEffect(() => {
     if (editor || opening) return;
@@ -427,7 +534,7 @@ export default function TripWorkspace({
       if (document.hidden || busy) return;
       busy = true;
       try {
-        const next = await api.list(page);
+        const next = await listJourneys(api);
         if (active) setList(next);
       } catch {
         /* 保留已显示的状态，稍后重试。 */
@@ -444,25 +551,31 @@ export default function TripWorkspace({
       window.removeEventListener('travel-reminders-changed', update);
       document.removeEventListener('visibilitychange', update);
     };
-  }, [api, page, editor, opening]);
-  useEffect(() => {
-    let active = true;
-    const cityIds = new Set(
-      list?.items
+  }, [api, editor, opening]);
+  const otherCityIds = Array.from(
+    new Set(
+      pageTrips
         .filter(
           (trip) =>
-            trip.planningInput.selectedPlaceIds.length || trip.days.some((day) => day.items.length),
+            trip.planningInput.cityId !== city?.id &&
+            (trip.planningInput.selectedPlaceIds.length ||
+              trip.days.some((day) => day.items.length)),
         )
         .map((trip) => trip.planningInput.cityId),
-    );
-    if (city) cityIds.delete(city.id);
-    Promise.all(Array.from(cityIds, (id) => api.getPlaces(id).catch(() => []))).then((groups) => {
+    ),
+  )
+    .sort()
+    .join(',');
+  useEffect(() => {
+    let active = true;
+    const cityIds = otherCityIds ? otherCityIds.split(',') : [];
+    Promise.all(cityIds.map((id) => api.getPlaces(id).catch(() => []))).then((groups) => {
       if (active) setOtherPlaces(groups.flat());
     });
     return () => {
       active = false;
     };
-  }, [api, list, city]);
+  }, [api, otherCityIds]);
   const placeNames = useMemo(
     () => new Map([...otherPlaces, ...(places ?? [])].map((place) => [place.id, place.name])),
     [places, otherPlaces],
@@ -513,7 +626,7 @@ export default function TripWorkspace({
   async function remove() {
     if (!deletion || deleting) return;
     setDeleting(true);
-    setError('');
+    setDeleteError('');
     try {
       await api.remove(deletion.id, deletion.revision);
       notifyHost(onDeleted, deletion);
@@ -525,7 +638,7 @@ export default function TripWorkspace({
       setDeletion(null);
       setRefresh((v) => v + 1);
     } catch (error) {
-      setError(tripErrorMessage(error));
+      setDeleteError(tripErrorMessage(error));
     } finally {
       setDeleting(false);
     }
@@ -586,7 +699,7 @@ export default function TripWorkspace({
           cities={cities}
           routeCache={routeCache}
           onBack={back}
-          onEdit={() => void open(detailId)}
+          onEditPlanning={() => void open(detailId)}
           editDisabled={!city}
           editError={error}
           onSaved={onSaved}
@@ -606,7 +719,9 @@ export default function TripWorkspace({
           locationAttempted={locationAttempted}
           ownerId={user.id}
           preferences={user.travelPreferences}
-          onBack={back}
+          onBack={
+            editor.resource?.status === 'planned' ? () => openDetails(editor.resource!.id) : back
+          }
           places={places}
           city={city}
           cities={cities}
@@ -665,29 +780,57 @@ export default function TripWorkspace({
             {list?.items.length === 0 && (
               <section className="workspace-empty">还没有行程，创建你的第一份旅行计划。</section>
             )}
-            <div className="journey-list">
+            {journeyPreferencesError && (
+              <p role="alert" className="workspace-error">
+                {journeyPreferencesError}
+              </p>
+            )}
+            <div className="journey-list" data-trip-sort-list>
               {list?.items.some((trip) => packingAttention(trip) > 0) && (
                 <p className="journey-packing-explainer">
                   <strong>出发前，别忘了整理行李</strong>
                   标有“未装好”的行程还有待打包物品，进入行程后点“查看行李”。全部勾选后红点消失。
                 </p>
               )}
-              {list?.items.map((trip) => (
-                <TripListRow
-                  key={trip.id}
-                  trip={trip}
-                  city={cities.find((item) => item.id === trip.planningInput.cityId)?.name}
-                  names={placeNames}
-                  disabled={opening || !!deletion}
-                  confirming={deletion?.id === trip.id}
-                  deleting={deleting}
-                  onView={() => openDetails(trip.id)}
-                  onEdit={() => void open(trip.id)}
-                  onDelete={() => setDeletion(trip)}
-                  onCancel={() => setDeletion(null)}
-                  onConfirm={() => void remove()}
-                />
-              ))}
+              {pageTrips.map((trip, pageIndex) => {
+                const index = activeIds.indexOf(trip.id);
+                return (
+                  <TripListRow
+                    key={trip.id}
+                    trip={trip}
+                    number={(page - 1) * journeyPageSize + pageIndex + 1}
+                    city={cities.find((item) => item.id === trip.planningInput.cityId)?.name}
+                    names={placeNames}
+                    disabled={opening || !!deletion}
+                    confirming={deletion?.id === trip.id}
+                    deleting={deleting}
+                    deleteError={deleteError}
+                    completed={journeyPreferences.completed.includes(trip.id)}
+                    canMoveUp={index > 0}
+                    canMoveDown={index >= 0 && index < activeIds.length - 1}
+                    onMove={(position) =>
+                      moveJourney(trip.id, position === 'top' ? 0 : activeIds.length - 1)
+                    }
+                    onReorder={(target) => moveJourney(trip.id, activeIds.indexOf(target))}
+                    onComplete={(completed) =>
+                      saveJourneyPreferences({
+                        ...journeyPreferences,
+                        completed: completed
+                          ? [...new Set([...journeyPreferences.completed, trip.id])]
+                          : journeyPreferences.completed.filter((id) => id !== trip.id),
+                      })
+                    }
+                    onView={() => openDetails(trip.id)}
+                    onEdit={() => void open(trip.id)}
+                    onDelete={() => {
+                      setDeleteError('');
+                      setDeletion(trip);
+                    }}
+                    onCancel={() => setDeletion(null)}
+                    onConfirm={() => void remove()}
+                  />
+                );
+              })}
             </div>
             {list && list.total > list.pageSize && (
               <nav className="workspace-pagination" aria-label="行程分页">

@@ -240,7 +240,6 @@ function validateSchedule(places, input, days) {
         !/^([01]\d|2[0-3]):[0-5]\d$/.test(item.startTime) ||
         !Number.isInteger(item.durationMinutes) ||
         item.durationMinutes <= 0 ||
-        (!free && item.durationMinutes < p.suggestedDurationMinutes) ||
         !Number.isInteger(item.travelMinutesFromPrevious) ||
         item.travelMinutesFromPrevious < 0 ||
         typeof item.reason !== 'string' ||
