@@ -98,7 +98,10 @@ function warnings(places, input, unassigned) {
 }
 function pack(groups, places, input) {
   const map = new Map(places.map((p) => [p.id, p])),
-    cfg = settings[input.pace];
+    cfg = settings[input.pace],
+    free = input.scheduleMode === 'free',
+    startBase = free ? 480 : cfg.start,
+    endLimit = free ? 1440 : cfg.start + cfg.budget;
   const selected = new Set(input.selectedPlaceIds),
     used = new Set(),
     unassigned = [];
@@ -115,15 +118,15 @@ function pack(groups, places, input) {
         gap = items.length ? cfg.rest : 0;
       const end = elapsed + travel + gap + p.suggestedDurationMinutes;
       if (
-        items.length >= cfg.count ||
-        end > cfg.budget ||
+        items.length >= (free ? 100 : cfg.count) ||
+        startBase + end > endLimit ||
         (p.excursion && items.length) ||
         last?.excursion
       ) {
         unassigned.push(id);
         continue;
       }
-      const start = cfg.start + elapsed + travel + gap;
+      const start = startBase + elapsed + travel + gap;
       const matched = p.categories.filter((t) => input.themes.includes(t));
       items.push({
         placeId: id,
@@ -212,14 +215,19 @@ function generatePlan(places, input) {
 function validateSchedule(places, input, days) {
   const expected = dates(input),
     cfg = settings[input.pace],
+    free = input.scheduleMode === 'free',
     selected = new Set(input.selectedPlaceIds),
     seen = new Set();
   if (days.length !== expected.length) throw new Error('日期不完整');
   for (let d = 0; d < days.length; d++) {
     const day = days[d];
-    if (day.date !== expected[d] || !Array.isArray(day.items) || day.items.length > cfg.count)
+    if (
+      day.date !== expected[d] ||
+      !Array.isArray(day.items) ||
+      day.items.length > (free ? 100 : cfg.count)
+    )
       throw new Error('每日安排不合法');
-    let previousEnd = cfg.start;
+    let previousEnd = 0;
     let previousPlace = null;
     for (let i = 0; i < day.items.length; i++) {
       const item = day.items[i],
@@ -231,7 +239,8 @@ function validateSchedule(places, input, days) {
         item.position !== i ||
         !/^([01]\d|2[0-3]):[0-5]\d$/.test(item.startTime) ||
         !Number.isInteger(item.durationMinutes) ||
-        item.durationMinutes < p.suggestedDurationMinutes ||
+        item.durationMinutes <= 0 ||
+        (!free && item.durationMinutes < p.suggestedDurationMinutes) ||
         !Number.isInteger(item.travelMinutesFromPrevious) ||
         item.travelMinutesFromPrevious < 0 ||
         typeof item.reason !== 'string' ||
@@ -241,6 +250,7 @@ function validateSchedule(places, input, days) {
       if (
         (i === 0 && (item.travelMinutesFromPrevious !== 0 || item.travelTimeSource !== 'none')) ||
         (i > 0 &&
+          !free &&
           (!['estimate', 'provider'].includes(item.travelTimeSource) ||
             item.travelMinutesFromPrevious < transfer(previousPlace, p, input.transportMode)))
       )
@@ -251,7 +261,7 @@ function validateSchedule(places, input, days) {
         end = start + item.durationMinutes;
       if (
         start < previousEnd + item.travelMinutesFromPrevious + (i ? cfg.rest : 0) ||
-        end > cfg.start + cfg.budget
+        end > (free ? 1440 : cfg.start + cfg.budget)
       )
         throw new Error('时间重叠或超出每日预算');
       seen.add(item.placeId);

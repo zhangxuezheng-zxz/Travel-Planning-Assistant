@@ -28,6 +28,10 @@ export interface FootprintEntry {
   cityName: string | null;
   cityAdcode: string | null;
   recordedOn: string;
+  /** 用户自定义标签，已去空格、去重，最多 10 个。 */
+  tags: string[];
+  /** 通过“一键关联”产生的行程 ID，按行程分类用。 */
+  tripIds: string[];
   /** 该足迹附带的媒体（图片/视频），按 position 排序，最多 100 个。 */
   media: FootprintMedia[];
   createdAt: string;
@@ -42,6 +46,7 @@ export interface CreateFootprintInput {
   latitude: number;
   coordinateSystem: CoordinateSystem;
   recordedOn: string;
+  tags?: string[];
 }
 
 export interface FootprintListPage {

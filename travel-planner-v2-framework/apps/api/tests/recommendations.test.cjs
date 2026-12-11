@@ -200,3 +200,23 @@ test('no-key demo can separate distant stops into different days without inventi
   assert.equal(proposal.days[1].items[0].travelTimeSource, 'none');
   assert.ok(proposal.warnings.some((w) => w.code === 'GEO_CLUSTERED'));
 });
+test('schedule validator allows pre-9 starts and free-mode custom durations', () => {
+  const input = fixture.requests.recommendationRequest;
+  const original = fixedPlan();
+  const early = structuredClone(original.days);
+  early[0].items[0].startTime = '08:00';
+  assert.doesNotThrow(() =>
+    validateSchedule(input, fixture.places, early, original.unassignedPlaceIds),
+  );
+
+  const short = structuredClone(original.days);
+  short[0].items[0].durationMinutes = 15;
+  assert.doesNotThrow(() =>
+    validateSchedule(
+      { ...input, scheduleMode: 'free' },
+      fixture.places,
+      short,
+      original.unassignedPlaceIds,
+    ),
+  );
+});

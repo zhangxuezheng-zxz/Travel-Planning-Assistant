@@ -1,6 +1,6 @@
 import JournalPage from './JournalPage';
 import { useState } from 'react';
-import type { FootprintEntry, Journal } from '@travel/shared';
+import type { FootprintEntry, Journal, Trip } from '@travel/shared';
 import { ApiError, type ApiClient } from '../../lib/api-client';
 
 import { FootprintMediaView, JournalMediaView } from './MediaPreview';
@@ -9,6 +9,8 @@ export interface FootprintListProps {
   client: ApiClient;
   items: FootprintEntry[];
   journals: Journal[];
+  /** 全部行程，用于把 tripIds 显示成行程名。 */
+  trips?: Trip[];
   onChanged: () => void;
   /** 点击「编辑」时交给宿主，用统一表单打开（预填）。 */
   onEdit?: (entry: FootprintEntry) => void;
@@ -18,6 +20,7 @@ export default function FootprintList({
   client,
   items,
   journals,
+  trips = [],
   onChanged,
   onEdit,
 }: FootprintListProps) {
@@ -71,6 +74,9 @@ export default function FootprintList({
                 ),
               ].join('、') || entry.placeAddress;
             const linked = journals.filter((j) => j.footprintId === entry.id);
+            const tripNames = (entry.tripIds ?? [])
+              .map((id) => trips.find((trip) => trip.id === id)?.title)
+              .filter((title): title is string => Boolean(title));
             const gallery = [
               ...entry.media.map((media) => (
                 <FootprintMediaView key={media.id} client={client} media={media} />
@@ -101,6 +107,20 @@ export default function FootprintList({
                   </span>
                   {entry.text && <p>{entry.text}</p>}
                 </button>
+                {((entry.tags ?? []).length > 0 || tripNames.length > 0) && (
+                  <div className="footprint-taxonomy" aria-label="标签与行程分类">
+                    {(entry.tags ?? []).map((tag) => (
+                      <span className="footprint-tag" key={tag}>
+                        # {tag}
+                      </span>
+                    ))}
+                    {tripNames.map((title) => (
+                      <span className="footprint-trip" key={title}>
+                        行程 · {title}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 {shown.length > 0 && (
                   <div

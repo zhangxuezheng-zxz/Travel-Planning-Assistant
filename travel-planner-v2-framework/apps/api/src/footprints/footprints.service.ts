@@ -39,6 +39,8 @@ interface EntryRow {
   province_adcode: string | null;
   city_name: string | null;
   city_adcode: string | null;
+  tags: string[];
+  trip_ids?: string[];
   recorded_on: string;
   created_at: Date;
   updated_at: Date;
@@ -186,17 +188,36 @@ export class FootprintsService {
     year: number | null,
     page: number,
     pageSize: number,
+    tag: string | null = null,
+    tripId: string | null = null,
   ): Promise<FootprintListPage> {
-    const filter = year === null ? '' : ' AND EXTRACT(YEAR FROM e.recorded_on) = $2';
-    const filterValues: unknown[] = year === null ? [ownerId] : [ownerId, year];
+    const conditions = ['e.owner_id = $1'];
+    const filterValues: unknown[] = [ownerId];
+    if (year !== null) {
+      filterValues.push(year);
+      conditions.push(`EXTRACT(YEAR FROM e.recorded_on) = $${filterValues.length}`);
+    }
+    if (tag) {
+      filterValues.push(`%${tag}%`);
+      conditions.push(
+        `EXISTS (SELECT 1 FROM unnest(e.tags) AS footprint_tag WHERE footprint_tag ILIKE $${filterValues.length})`,
+      );
+    }
+    if (tripId) {
+      filterValues.push(tripId);
+      conditions.push(
+        `EXISTS (SELECT 1 FROM trip_footprint_links l WHERE l.footprint_id = e.id AND l.owner_id = e.owner_id AND l.trip_id = $${filterValues.length})`,
+      );
+    }
+    const where = conditions.join(' AND ');
     const countResult = await this.database.query<{ total: string | number }>(
-      `SELECT COUNT(*) AS total FROM footprint_entries e WHERE e.owner_id = $1${filter}`,
+      `SELECT COUNT(*) AS total FROM footprint_entries e WHERE ${where}`,
       filterValues,
     );
     const offset = (page - 1) * pageSize;
     const rowsResult = await this.database.query<EntryRow>(
       `${entrySelect}
-       WHERE e.owner_id = $1${filter}
+       WHERE ${where}
        ORDER BY e.recorded_on DESC, e.created_at DESC, e.id
        LIMIT $${filterValues.length + 1} OFFSET $${filterValues.length + 2}`,
       [...filterValues, pageSize, offset],
@@ -218,7 +239,7 @@ export class FootprintsService {
     const result = await this.database.query<EntryRow>(
       `SELECT id, title, text_content, longitude, latitude, coordinate_system,
               place_name, place_address, poi_id, map_longitude, map_latitude,
-              province_name, province_adcode, city_name, city_adcode,
+              province_name, province_adcode, city_name, city_adcode, tags,
               recorded_on::text AS recorded_on, created_at, updated_at
        FROM footprint_entries
        WHERE id = $1 AND owner_id = $2`,
@@ -264,7 +285,7 @@ export class FootprintsService {
         const ownedEntry = await client.query<EntryRow>(
           `SELECT id, title, text_content, longitude, latitude, coordinate_system,
                   place_name, place_address, poi_id, map_longitude, map_latitude,
-                  province_name, province_adcode, city_name, city_adcode,
+                  province_name, province_adcode, city_name, city_adcode, tags,
                   recorded_on::text AS recorded_on, created_at, updated_at
            FROM footprint_entries WHERE id = $1 AND owner_id = $2 FOR UPDATE`,
           [entryId, ownerId],
@@ -384,7 +405,7 @@ export class FootprintsService {
     const result = await this.database.query<EntryRow>(
       `SELECT id, title, text_content, longitude, latitude, coordinate_system,
               place_name, place_address, poi_id, map_longitude, map_latitude,
-              province_name, province_adcode, city_name, city_adcode,
+              province_name, province_adcode, city_name, city_adcode, tags,
               recorded_on::text AS recorded_on, created_at, updated_at
        FROM footprint_entries
        WHERE owner_id = $1
@@ -463,11 +484,11 @@ export class FootprintsService {
       `INSERT INTO footprint_entries
          (id, owner_id, text_content, longitude, latitude, coordinate_system, recorded_on,
           place_name, place_address, poi_id, map_longitude, map_latitude,
-          province_name, province_adcode, city_name, city_adcode, title, catalog_place_id)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
+          province_name, province_adcode, city_name, city_adcode, title, catalog_place_id, tags)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19)
        RETURNING id, title, text_content, longitude, latitude, coordinate_system,
                  place_name, place_address, poi_id, map_longitude, map_latitude,
-                 province_name, province_adcode, city_name, city_adcode,
+                 province_name, province_adcode, city_name, city_adcode, tags,
                  recorded_on::text AS recorded_on, created_at, updated_at`,
       [
         id,
@@ -488,6 +509,7 @@ export class FootprintsService {
         location.cityAdcode,
         input.title ?? null,
         catalogPlaceId,
+        input.tags,
       ],
     );
     return result.rows[0];
@@ -506,11 +528,11 @@ export class FootprintsService {
            recorded_on = $7, place_name = $8, place_address = $9, poi_id = $10,
            map_longitude = $11, map_latitude = $12, province_name = $13,
            province_adcode = $14, city_name = $15, city_adcode = $16, title = $17,
-           updated_at = CURRENT_TIMESTAMP
+           tags = $18, updated_at = CURRENT_TIMESTAMP
        WHERE id = $1 AND owner_id = $2
        RETURNING id, title, text_content, longitude, latitude, coordinate_system,
                  place_name, place_address, poi_id, map_longitude, map_latitude,
-                 province_name, province_adcode, city_name, city_adcode,
+                 province_name, province_adcode, city_name, city_adcode, tags,
                  recorded_on::text AS recorded_on, created_at, updated_at`,
       [
         id,
@@ -530,6 +552,7 @@ export class FootprintsService {
         location.cityName,
         location.cityAdcode,
         input.title ?? null,
+        input.tags,
       ],
     );
     const entry = result.rows[0];
@@ -630,7 +653,9 @@ export class FootprintsService {
 
 const entrySelect = `SELECT e.id, e.title, e.text_content, e.longitude, e.latitude, e.coordinate_system,
        e.place_name, e.place_address, e.poi_id, e.map_longitude, e.map_latitude,
-       e.province_name, e.province_adcode, e.city_name, e.city_adcode,
+       e.province_name, e.province_adcode, e.city_name, e.city_adcode, e.tags,
+       COALESCE((SELECT jsonb_agg(DISTINCT l.trip_id) FROM trip_footprint_links l
+         WHERE l.footprint_id = e.id AND l.owner_id = e.owner_id), '[]'::jsonb) AS trip_ids,
        e.recorded_on::text AS recorded_on, e.created_at, e.updated_at
        FROM footprint_entries e`;
 
@@ -676,6 +701,8 @@ function toFootprintEntry(entry: EntryRow, media: MediaRow[]): FootprintEntry {
     provinceAdcode: entry.province_adcode,
     cityName: entry.city_name,
     cityAdcode: entry.city_adcode,
+    tags: entry.tags ?? [],
+    tripIds: entry.trip_ids ?? [],
     recordedOn: entry.recorded_on,
     media: mappedMedia,
     createdAt: entry.created_at.toISOString(),

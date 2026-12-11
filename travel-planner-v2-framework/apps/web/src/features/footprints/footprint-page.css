@@ -1071,3 +1071,49 @@ button.media-cross {
     padding-top: 76px;
   }
 }
+
+.footprint-taxonomy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0 0.75rem 0.45rem;
+}
+.footprint-tag,
+.footprint-trip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.16rem 0.55rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.footprint-tag {
+  color: #21513f;
+  background: #e7f2eb;
+}
+.footprint-trip {
+  color: #5b4b7a;
+  background: #f0ecf8;
+}
+.footprint-tags-input {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  color: #375448;
+}
+.footprint-tags-input span {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.footprint-tags-input input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #b7cdc2;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+.footprint-tags-input small {
+  color: #6a7d73;
+  font-size: 0.75rem;
+}

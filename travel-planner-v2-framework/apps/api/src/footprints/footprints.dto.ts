@@ -27,8 +27,9 @@ export const MAX_FOOTPRINT_MEDIA = 100;
  */
 export const MAX_FOOTPRINT_TOTAL_BYTES = 300 * 1024 * 1024;
 
-export interface ValidatedFootprintInput extends Omit<CreateFootprintInput, 'text'> {
+export interface ValidatedFootprintInput extends Omit<CreateFootprintInput, 'text' | 'tags'> {
   text: string | null;
+  tags: string[];
 }
 
 export interface ValidatedUpload {
@@ -54,6 +55,37 @@ export function currentShanghaiDate(now = new Date()): string {
   return `${values.year}-${values.month}-${values.day}`;
 }
 
+/** 标签既支持 JSON 数组（multipart 常用），也支持逗号分隔字符串。 */
+export function parseTags(value: unknown): string[] {
+  if (value === undefined || value === null || value === '') return [];
+  let raw: unknown = value;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[')) {
+      try {
+        raw = JSON.parse(trimmed);
+      } catch {
+        throw new BadRequestException('标签格式不正确');
+      }
+    } else {
+      raw = trimmed.split(',');
+    }
+  }
+  if (!Array.isArray(raw) || raw.length > 10) {
+    throw new BadRequestException('标签必须是最多 10 个的数组');
+  }
+  const tags: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== 'string') throw new BadRequestException('标签必须是文字');
+    const tag = item.trim();
+    if (!tag) continue;
+    if (tag.length > 20) throw new BadRequestException('单个标签最多 20 字');
+    if (!tags.includes(tag)) tags.push(tag);
+  }
+  return tags;
+}
+
 export function validateFootprintInput(
   body: Record<string, unknown>,
   hasFile: boolean,
@@ -67,6 +99,7 @@ export function validateFootprintInput(
     'coordinateSystem',
     'recordedOn',
     'poiId',
+    'tags',
   ]);
   if (Object.keys(body).some((field) => !allowedFields.has(field))) {
     throw new BadRequestException('包含未支持的足迹字段');
@@ -89,6 +122,7 @@ export function validateFootprintInput(
   const title = typeof body.title === 'string' ? body.title.trim() : '';
   if (title.length > 120) throw new BadRequestException('标题最多 120 字');
   const text = typeof body.text === 'string' ? body.text.trim() : '';
+  const tags = parseTags(body.tags);
 
   if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
     throw new BadRequestException('经度必须是 -180 到 180 之间的数字');
@@ -124,6 +158,7 @@ export function validateFootprintInput(
     recordedOn,
     ...(body.title !== undefined ? { title: title || null } : {}),
     text: text || null,
+    tags,
     ...(poiId ? { poiId } : {}),
   };
 }
@@ -142,6 +177,7 @@ export function validateFootprintUpdate(
     'coordinateSystem',
     'recordedOn',
     'poiId',
+    'tags',
     'removeMedia',
     'removeMediaIds',
   ]);
@@ -183,6 +219,7 @@ export function validateFootprintUpdate(
     coordinateSystem: existing.coordinateSystem,
     recordedOn: existing.recordedOn,
     text: existing.text ?? '',
+    tags: existing.tags,
   };
   const coordinatesChanged =
     hasLongitude &&
@@ -201,6 +238,7 @@ export function validateFootprintUpdate(
     'recordedOn',
     'title',
     'text',
+    'tags',
   ] as const) {
     if (body[field] !== undefined) merged[field] = body[field];
   }

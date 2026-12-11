@@ -7,6 +7,7 @@ export interface PlanningInput {
   themes: Theme[];
   pace: Pace;
   transportMode: TransportMode;
+  scheduleMode?: 'auto' | 'free';
   selectedPlaceIds: string[];
 }
 export interface ScheduleItem {

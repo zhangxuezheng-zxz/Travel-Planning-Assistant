@@ -49,7 +49,15 @@ export function patchInput(value: Record<string, unknown>): UpdateTripRequest {
   if ('title' in value) result.title = requiredString(value.title, 'title', 1, 120);
   if ('planningInput' in value) {
     const p = new JsonBodyPipe().transform(value.planningInput);
-    rejectUnknownFields(p, ['cityId', 'startDate', 'endDate', 'themes', 'pace', 'transportMode']);
+    rejectUnknownFields(p, [
+      'cityId',
+      'startDate',
+      'endDate',
+      'themes',
+      'pace',
+      'transportMode',
+      'scheduleMode',
+    ]);
     const input: Partial<Omit<DraftPlanningInput, 'selectedPlaceIds'>> = {};
     if ('cityId' in p) input.cityId = uuid(p.cityId, 'cityId');
     if ('startDate' in p !== 'endDate' in p) bad('startDate/endDate');
@@ -76,6 +84,10 @@ export function patchInput(value: Record<string, unknown>): UpdateTripRequest {
       if (!['walking', 'transit', 'driving'].includes(p.transportMode as string))
         bad('transportMode');
       input.transportMode = p.transportMode as DraftPlanningInput['transportMode'];
+    }
+    if ('scheduleMode' in p) {
+      if (!['auto', 'free'].includes(p.scheduleMode as string)) bad('scheduleMode');
+      input.scheduleMode = p.scheduleMode as DraftPlanningInput['scheduleMode'];
     }
     result.planningInput = input;
   }

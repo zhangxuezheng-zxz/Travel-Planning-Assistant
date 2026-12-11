@@ -19,7 +19,7 @@ function load(path) {
   );
   return module.exports;
 }
-const { changeDayStart, dayStartBounds, previewScheduleChanges } = load(
+const { changeDayStart, changeStopDuration, dayStartBounds, previewScheduleChanges } = load(
   fileURLToPath(new URL('../src/features/trip-create/trip-schedule-preview.ts', import.meta.url)),
 );
 const { buildDays } = load(
@@ -152,11 +152,11 @@ test('修改一天出发时间整体平移景点时段，保留路段、游览�
   assert.equal(days[0].items[1].durationMinutes, 60);
   assert.deepEqual(days[1], trip.days[1]);
   assert.deepEqual(trip, snapshot);
-  assert.deepEqual(dayStartBounds(trip, '2026-12-01'), { min: '09:00', max: '15:15' });
+  assert.deepEqual(dayStartBounds(trip, '2026-12-01'), { min: '00:00', max: '15:15' });
 });
-test('出发时间超出接口时间窗或与固定活动冲突时拒绝保存', () => {
+test('出发时间超出接口时间窗或与固定活动冲突时拒绝保存，并允许 9 点前出发', () => {
   const trip = fixture();
-  assert.throws(() => changeDayStart(trip, '2026-12-01', '08:30'), /可选范围/);
+  assert.equal(changeDayStart(trip, '2026-12-01', '08:30')[0].items[0].startTime, '08:30');
   assert.throws(() => changeDayStart(trip, '2026-12-01', '23:50'), /可选范围/);
   assert.throws(() => changeDayStart(trip, '2026-12-01', 'garbage'), /可选范围/);
   assert.throws(() => changeDayStart(trip, '2026-12-01', '10:30'), /午餐.*冲突/);
@@ -180,4 +180,15 @@ test('自定义出发时间保存后，调序预览继续使用当天已保存�
   assert.equal(preview.days[0].items[0].startTime, '10:30');
   assert.equal(preview.days[0].items[1].startTime, '12:15');
   assert.equal(trip.days[0].items[0].startTime, '10:30');
+});
+
+test('自由模式可修改单个景点时长并顺延后续景点', () => {
+  const trip = fixture();
+  trip.planningInput.scheduleMode = 'free';
+  trip.activities = [];
+  trip.days[0].items = [item('a'), item('b', 1, '10:45')];
+  const days = changeStopDuration(trip, '2026-12-01', 'a', 30);
+  assert.equal(days[0].items[0].durationMinutes, 30);
+  assert.equal(days[0].items[1].startTime, '10:15');
+  assert.throws(() => changeStopDuration(trip, '2026-12-01', 'a', 10), /15–720/);
 });

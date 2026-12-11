@@ -43,6 +43,8 @@ export class FootprintsController {
     @Query('year') yearQuery?: string,
     @Query('page') pageQuery?: string,
     @Query('pageSize') pageSizeQuery?: string,
+    @Query('tag') tagQuery?: string,
+    @Query('tripId') tripIdQuery?: string,
   ) {
     const year = parseOptionalInteger(yearQuery, 'year', 1000, 9999);
     const page = parseOptionalInteger(pageQuery, 'page', 1, Number.MAX_SAFE_INTEGER) ?? 1;
@@ -50,7 +52,23 @@ export class FootprintsController {
     if (!Number.isSafeInteger((page - 1) * pageSize)) {
       throw new BadRequestException('page and pageSize exceed the supported range');
     }
-    return this.footprints.list(user.userId, year, page, pageSize);
+    const tag = tagQuery?.trim() || null;
+    if (tag && tag.length > 20) throw new BadRequestException('tag must be at most 20 characters');
+    const tripId = tripIdQuery?.trim() || null;
+    if (
+      tripId &&
+      !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(tripId)
+    ) {
+      throw new BadRequestException('tripId must be a UUID');
+    }
+    return this.footprints.list(
+      user.userId,
+      year,
+      page,
+      pageSize,
+      tag,
+      tripId?.toLowerCase() ?? null,
+    );
   }
 
   @Post()
@@ -63,7 +81,7 @@ export class FootprintsController {
   async create(
     @CurrentUser() user: AuthenticatedUser,
     @Body() body: Record<string, unknown>,
-    @UploadedFiles() files: UploadedMedia[],
+    @UploadedFiles() files: UploadedMedia[] = [],
   ): Promise<FootprintEntry> {
     const input = validateFootprintInput(body, files.length > 0);
     assertUploadTotalSize(files);
@@ -131,7 +149,7 @@ export class FootprintsController {
     @CurrentUser() user: AuthenticatedUser,
     @Param('id', new ParseUUIDPipe()) entryId: string,
     @Body() body: Record<string, unknown>,
-    @UploadedFiles() files: UploadedMedia[],
+    @UploadedFiles() files: UploadedMedia[] = [],
   ) {
     const existing = await this.footprints.getById(user.userId, entryId);
     const update = validateFootprintUpdate(body, files.length > 0, existing);

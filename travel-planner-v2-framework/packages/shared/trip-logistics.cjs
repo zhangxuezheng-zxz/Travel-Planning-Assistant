@@ -131,12 +131,14 @@ function departureStay(stays, date, firstDate) {
 }
 function dayWindows(trip, tickets = [], stays = []) {
   const cfg = policy[trip.planningInput.pace];
+  const free = trip.planningInput.scheduleMode === 'free';
   return dates(trip.planningInput.startDate, trip.planningInput.endDate).map((date) => {
     const midnight = Date.parse(date + 'T00:00:00+08:00');
+    const firstItem = trip.days.find((entry) => entry.date === date)?.items[0];
     const day = {
       date,
-      start: cfg.start,
-      end: cfg.end,
+      start: free ? (firstItem ? minutes(firstItem.startTime) : 480) : cfg.start,
+      end: free ? 1440 : cfg.end,
       blocked: [],
       origin: departureStay(stays, date, trip.planningInput.startDate),
       firstTransferMinutes: null,

@@ -288,6 +288,7 @@ export function footprintInputForStop(stop: TripStop, tripTitle: string): Valida
     recordedOn: stop.date,
     text: title ? `来自行程「${title}」` : '来自行程',
     title: stop.title || clip(stop.name, 120) || '行程足迹',
+    tags: [],
     ...(stop.poiId ? { poiId: stop.poiId } : {}),
   };
 }

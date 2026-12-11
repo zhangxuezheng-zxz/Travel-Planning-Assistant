@@ -8,6 +8,8 @@ export interface DraftPlanningInput {
   themes: Theme[];
   pace: TripPace;
   transportMode: TransportMode;
+  /** auto：按节奏预算排程；free：允许自定义每日起止和单个景点时长。 */
+  scheduleMode?: 'auto' | 'free';
   selectedPlaceIds: string[];
 }
 export interface ScheduleItem {

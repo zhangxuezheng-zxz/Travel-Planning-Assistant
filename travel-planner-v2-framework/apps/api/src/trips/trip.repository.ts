@@ -33,6 +33,7 @@ interface TripRow {
   themes: Trip['planningInput']['themes'];
   pace: Trip['planningInput']['pace'];
   transport_mode: Trip['planningInput']['transportMode'];
+  schedule_mode?: 'auto' | 'free';
   selected_place_ids: string[];
   days: Trip['days'];
   activities?: Trip['activities'];
@@ -40,7 +41,7 @@ interface TripRow {
   updated_at: Date;
 }
 const columns = `id, owner_id, title, city_id, revision, status, start_date::text, end_date::text,
- themes, pace, transport_mode, selected_place_ids, days, created_at, updated_at,
+ themes, pace, transport_mode, schedule_mode, selected_place_ids, days, created_at, updated_at,
  (SELECT COALESCE(jsonb_agg(jsonb_build_object(
    'id', a.id, 'title', a.title, 'notes', a.notes, 'date', a.date::text,
    'startTime', to_char(a.start_time, 'HH24:MI'), 'durationMinutes', a.duration_minutes,
@@ -49,7 +50,7 @@ const columns = `id, owner_id, title, city_id, revision, status, start_date::tex
  ) ORDER BY a.date, a.start_time, a.id), '[]'::jsonb)
  FROM trip_activities a WHERE a.trip_id = trip_resources.id) AS activities`;
 const baseColumns = `id, owner_id, title, city_id, revision, status, start_date::text, end_date::text,
- themes, pace, transport_mode, created_at, updated_at`;
+ themes, pace, transport_mode, schedule_mode, created_at, updated_at`;
 function map(row: TripRow): Trip {
   return {
     ...(row.packing_pending_count === undefined
@@ -67,6 +68,7 @@ function map(row: TripRow): Trip {
       themes: row.themes,
       pace: row.pace,
       transportMode: row.transport_mode,
+      scheduleMode: row.schedule_mode ?? 'auto',
       selectedPlaceIds: row.selected_place_ids,
     },
     days: row.days,
@@ -157,8 +159,8 @@ export class PostgresTripRepository extends TripRepository {
       const p = next.planningInput;
       const updated = await client.query<TripRow>(
         `UPDATE trips SET title=$4, city_id=$5, start_date=$6, end_date=$7,
-        themes=$8::jsonb, pace=$9, transport_mode=$10,
-        status=$11, revision=revision+1, updated_at=clock_timestamp()
+        themes=$8::jsonb, pace=$9, transport_mode=$10, schedule_mode=$11,
+        status=$12, revision=revision+1, updated_at=clock_timestamp()
         WHERE owner_id=$1 AND id=$2 AND revision=$3 RETURNING ${baseColumns}`,
         [
           ownerId,
@@ -171,6 +173,7 @@ export class PostgresTripRepository extends TripRepository {
           JSON.stringify(p.themes),
           p.pace,
           p.transportMode,
+          p.scheduleMode ?? 'auto',
           next.status,
         ],
       );

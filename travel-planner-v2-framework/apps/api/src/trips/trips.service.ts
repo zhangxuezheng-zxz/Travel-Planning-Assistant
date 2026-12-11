@@ -270,10 +270,11 @@ export class TripsService {
     if (this.logistics) await this.logistics.assertFits({ ...current, days }, places);
   }
   private resetIfChanged(current: Trip, next: Trip, acknowledged?: boolean): Trip {
-    const normalize = (trip: Trip) => ({
-      ...trip.planningInput,
-      themes: [...trip.planningInput.themes].sort(),
-    });
+    const normalize = (trip: Trip) => {
+      const planningInput = { ...trip.planningInput };
+      delete planningInput.scheduleMode;
+      return { ...planningInput, themes: [...planningInput.themes].sort() };
+    };
     const changed = JSON.stringify(normalize(current)) !== JSON.stringify(normalize(next));
     if (changed && current.status === 'planned') {
       if (!acknowledged)

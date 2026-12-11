@@ -1464,3 +1464,38 @@ body:has(.app-shell .trip-detail) {
   background: #205d46;
   color: white;
 }
+
+.trip-schedule-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 0.6rem 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cfe0d6;
+  border-radius: 0.6rem;
+  background: #f7fbf8;
+}
+.trip-schedule-mode span {
+  font-weight: 600;
+  color: #25493b;
+}
+.trip-schedule-mode small {
+  flex-basis: 100%;
+  color: #63766d;
+}
+.trip-stop-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.4rem;
+  color: #4d6358;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.trip-stop-duration input {
+  width: 4.2rem;
+  padding: 0.2rem 0.3rem;
+  border: 1px solid #b7cdc2;
+  border-radius: 0.35rem;
+}

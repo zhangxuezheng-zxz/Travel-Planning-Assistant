@@ -78,6 +78,7 @@ export function planningInput(value: unknown): PlanningInput {
     'themes',
     'pace',
     'transportMode',
+    'scheduleMode',
     'selectedPlaceIds',
   ]);
   calendarDates(input.startDate, input.endDate);
@@ -97,6 +98,9 @@ export function planningInput(value: unknown): PlanningInput {
     themes: [...new Set(input.themes.map((theme) => enumeration(theme, THEMES)))].sort(),
     pace: enumeration(input.pace, ['relaxed', 'standard', 'intensive']),
     transportMode: enumeration(input.transportMode, MODES),
+    ...(input.scheduleMode === undefined
+      ? {}
+      : { scheduleMode: enumeration(input.scheduleMode, ['auto', 'free']) as 'auto' | 'free' }),
     selectedPlaceIds,
   };
 }

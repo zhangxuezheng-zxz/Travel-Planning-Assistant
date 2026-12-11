@@ -5,6 +5,7 @@ import type {
   FootprintMapLocation,
   Journal,
   PublicUser,
+  Trip,
 } from '@travel/shared';
 import type { ApiClient } from '../../lib/api-client';
 import AtlasMap, { NATIONAL_ADCODE } from './AtlasMap';
@@ -39,12 +40,15 @@ export default function FootprintMapView({
     map: FootprintMapData;
     entries: FootprintEntry[];
     journals: Journal[];
+    trips: Trip[];
   } | null>(null);
   const [version, setVersion] = useState(0);
   const [error, setError] = useState('');
   const [scope, setScope] = useState(NATIONAL_ADCODE);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [year, setYear] = useState('');
+  const [tagQuery, setTagQuery] = useState('');
+  const [tripFilter, setTripFilter] = useState('');
   const [editing, setEditing] = useState<FootprintEntry | null | undefined>(undefined);
   const [height, setHeight] = useState(19);
   const container = useRef<HTMLElement>(null);
@@ -59,8 +63,9 @@ export default function FootprintMapView({
       }),
       readAll<FootprintEntry>(client, '/footprints', controller.signal),
       readAll<Journal>(client, '/journals', controller.signal),
+      readAll<Trip>(client, '/trips', controller.signal),
     ])
-      .then(([map, entries, journals]) => {
+      .then(([map, entries, journals, trips]) => {
         if (!controller.signal.aborted)
           setData({
             map,
@@ -72,6 +77,7 @@ export default function FootprintMapView({
                   b.createdAt.localeCompare(a.createdAt),
               ),
             journals,
+            trips,
           });
       })
       .catch((e: Error) => {
@@ -94,7 +100,14 @@ export default function FootprintMapView({
   );
   const entries =
     data?.entries.filter(
-      (e) => (!selection || selection.matches(e)) && e.recordedOn.startsWith(year),
+      (e) =>
+        (!selection || selection.matches(e)) &&
+        e.recordedOn.startsWith(year) &&
+        (!tagQuery.trim() ||
+          (e.tags ?? []).some((tag) =>
+            tag.toLocaleLowerCase().includes(tagQuery.trim().toLocaleLowerCase()),
+          )) &&
+        (!tripFilter || (e.tripIds ?? []).includes(tripFilter)),
     ) ?? [];
   function select(value: Selection) {
     setSelection(value);
@@ -273,11 +286,31 @@ export default function FootprintMapView({
                         <option key={y}>{y}</option>
                       ))}
                     </select>
+                    <select
+                      aria-label="按行程筛选"
+                      value={tripFilter}
+                      onChange={(e) => setTripFilter(e.target.value)}
+                    >
+                      <option value="">全部行程</option>
+                      {data.trips.map((trip) => (
+                        <option key={trip.id} value={trip.id}>
+                          {trip.title}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="search"
+                      aria-label="搜索标签"
+                      placeholder="搜索标签"
+                      value={tagQuery}
+                      onChange={(e) => setTagQuery(e.target.value)}
+                    />
                     {selection && <button onClick={() => setSelection(null)}>查看全部地点</button>}
                   </div>
                   <FootprintList
                     items={entries}
                     journals={data.journals}
+                    trips={data.trips}
                     client={client}
                     onChanged={changed}
                     onEdit={(e) => {

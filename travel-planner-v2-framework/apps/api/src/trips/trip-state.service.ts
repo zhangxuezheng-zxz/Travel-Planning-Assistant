@@ -244,6 +244,7 @@ export class TripStateService {
       coordinateSystem: 'GCJ-02',
       recordedOn,
       text: `${row.name}（行程打卡）`,
+      tags: [],
     };
     try {
       const entry = await this.footprints.createResolved(ownerId, input, {

@@ -91,6 +91,7 @@ export default function FootprintEntryForm({
   );
   const [title, setTitle] = useState(editing?.title ?? '');
   const [text, setText] = useState(editing?.text ?? '');
+  const [tags, setTags] = useState((editing?.tags ?? []).join('、'));
   const [files, setFiles] = useState<File[]>([]);
   const [removedMediaIds, setRemovedMediaIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -186,6 +187,19 @@ export default function FootprintEntryForm({
       body.set('longitude', longitude);
       body.set('latitude', latitude);
       body.set('coordinateSystem', coordinateSystem);
+      const normalizedTags = [
+        ...new Set(
+          tags
+            .split(/[,，]/)
+            .map((tag) => tag.trim())
+            .filter(Boolean),
+        ),
+      ];
+      if (normalizedTags.length > 10 || normalizedTags.some((tag) => tag.length > 20)) {
+        setMessage('标签最多 10 个，每个最多 20 字。');
+        return;
+      }
+      body.set('tags', JSON.stringify(normalizedTags));
       body.set(
         'text',
         text.trim() ||
@@ -240,6 +254,17 @@ export default function FootprintEntryForm({
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
+          <label className="footprint-tags-input">
+            <span>标签</span>
+            <input
+              aria-label="足迹标签"
+              placeholder="用逗号分隔，如：蜜月、北京、美食"
+              value={tags}
+              maxLength={220}
+              onChange={(event) => setTags(event.target.value)}
+            />
+            <small>最多 10 个标签，会自动去重和去掉空格。</small>
+          </label>
         </div>
         <section className="memory-attachments" aria-label="照片与视频">
           <div className="memory-attachment-heading">

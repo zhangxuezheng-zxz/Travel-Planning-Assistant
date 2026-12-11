@@ -43,14 +43,17 @@ export function validateSchedule(
   unassigned: string[] = [],
 ) {
   const dates = calendarDates(input.startDate, input.endDate),
-    policy = PACE_POLICY[input.pace];
+    policy = PACE_POLICY[input.pace],
+    free = input.scheduleMode === 'free';
   if (days.length !== dates.length || days.some((day, index) => day.date !== dates[index]))
     invalid('日程日期不完整', 'INVALID_SCHEDULE');
   const byId = new Map(places.map((p) => [p.id, p]));
   const seen = new Set<string>();
   for (const day of days) {
-    if (day.items.length > policy.maxPlaces) invalid('超出每日景点上限', 'INVALID_SCHEDULE');
-    let end = policy.start;
+    if (day.items.length > (free ? 100 : policy.maxPlaces))
+      invalid('超出每日景点上限', 'INVALID_SCHEDULE');
+    // 不再把 policy.start（标准 9:00）作为下限；手动行程可早于 9 点出发。
+    let end = 0;
     day.items.forEach((item, i) => {
       const place = byId.get(item.placeId);
       if (
@@ -75,7 +78,7 @@ export function validateSchedule(
       const start = minutes(item.startTime);
       if (
         start < end + (i ? policy.rest + item.travelMinutesFromPrevious : 0) ||
-        start + item.durationMinutes > policy.end
+        start + item.durationMinutes > (free ? 1440 : policy.end)
       )
         invalid('日程超预算或时间重叠', 'INVALID_SCHEDULE');
       end = start + item.durationMinutes;
@@ -98,7 +101,11 @@ export function planRule(
   preferSuggestedOrder = false,
 ) {
   const input = planningInput(rawInput),
-    policy = PACE_POLICY[input.pace];
+    policy = PACE_POLICY[input.pace],
+    free = input.scheduleMode === 'free',
+    startBase = free ? 480 : policy.start,
+    endLimit = free ? 1440 : policy.end,
+    maxPlaces = free ? 100 : policy.maxPlaces;
   const byId = new Map(places.map((p) => [p.id, p]));
   const selected = input.selectedPlaceIds.map((id) => {
     const p = byId.get(id);
@@ -117,7 +124,7 @@ export function planRule(
   }));
   const unassignedPlaceIds: string[] = [],
     warnings: TravelWarning[] = [];
-  const groups = spatialGroups(selected, days.length, policy.maxPlaces);
+  const groups = spatialGroups(selected, days.length, maxPlaces);
   if (preferSuggestedOrder) {
     const positions = new Map(selected.map((place, index) => [place.id, index]));
     for (const group of groups) group.sort((a, b) => positions.get(a.id)! - positions.get(b.id)!);
@@ -143,10 +150,10 @@ export function planRule(
       .sort((a, b) => a.cost - b.cost || a.index - b.index);
     for (const { day } of candidates) {
       const previous = day.items.at(-1);
-      const end = previous ? minutes(previous.startTime) + previous.durationMinutes : policy.start;
+      const end = previous ? minutes(previous.startTime) + previous.durationMinutes : startBase;
       if (
-        day.items.length >= policy.maxPlaces ||
-        end + (previous ? policy.rest : 0) + place.suggestedDurationMinutes > policy.end
+        day.items.length >= maxPlaces ||
+        end + (previous ? policy.rest : 0) + place.suggestedDurationMinutes > endLimit
       )
         continue;
       let route: RoutePreview | undefined;
@@ -166,7 +173,7 @@ export function planRule(
           invalid('交通估时不合法');
       }
       const start = end + (previous ? policy.rest + route!.durationMinutes : 0);
-      if (start + place.suggestedDurationMinutes > policy.end) continue;
+      if (start + place.suggestedDurationMinutes > endLimit) continue;
       const matches = place.categories.filter((category) => input.themes.includes(category));
       day.items.push({
         placeId: place.id,

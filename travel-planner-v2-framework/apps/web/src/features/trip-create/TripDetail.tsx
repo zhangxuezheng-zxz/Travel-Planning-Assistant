@@ -48,6 +48,7 @@ import {
 import {
   dayStartBounds,
   changeDayStart,
+  changeStopDuration,
   previewScheduleChanges,
   scheduleWindow,
 } from './trip-schedule-preview';
@@ -737,6 +738,42 @@ function TripSchedule({
       setSaving(false);
     }
   }
+  const freeMode = trip.planningInput.scheduleMode === 'free';
+  async function toggleFreeMode() {
+    if (saving || draft || editDisabled) return;
+    setSaving(true);
+    setSaveError('');
+    setSaved(false);
+    try {
+      onMutated(
+        await api.update(trip.id, {
+          expectedRevision: trip.revision,
+          planningInput: { scheduleMode: freeMode ? 'auto' : 'free' },
+        }),
+      );
+      setSaved(true);
+    } catch (error) {
+      setSaveError(tripErrorMessage(error));
+    } finally {
+      setSaving(false);
+    }
+  }
+  async function saveStopDuration(dayDate: string, placeId: string, value: string) {
+    if (saving || draft || editDisabled) return;
+    const duration = Number(value);
+    if (duration === itemsByPlace.get(placeId)?.durationMinutes) return;
+    setSaving(true);
+    setSaveError('');
+    setSaved(false);
+    try {
+      await onSaveSchedule(changeStopDuration(trip, dayDate, placeId, duration));
+      setSaved(true);
+    } catch (error) {
+      setSaveError(tripErrorMessage(error));
+    } finally {
+      setSaving(false);
+    }
+  }
   async function replanJourney() {
     if (saving || draft || editDisabled) return;
     setSaving(true);
@@ -925,6 +962,20 @@ function TripSchedule({
               )}
             </summary>
             <p>先设置酒店，再按住处和交通安排每天的游览。</p>
+            <label className="trip-schedule-mode">
+              <input
+                type="checkbox"
+                checked={freeMode}
+                disabled={saving || Boolean(draft) || editDisabled}
+                onChange={() => void toggleFreeMode()}
+              />
+              <span>自由安排时间</span>
+              <small>
+                {freeMode
+                  ? '可修改单个景点游览时长，出发时间可早于 9 点。'
+                  : '按当前节奏自动预留游览、交通和休息时间。'}
+              </small>
+            </label>
             <div className="trip-setup-shortcuts">
               <button type="button" onClick={() => openTool('stay')}>
                 设置酒店
@@ -1239,13 +1290,6 @@ function TripSchedule({
                         aria-label={`第 ${day.number} 天出发时间`}
                         defaultValue={savedDay.items[0]?.startTime}
                         {...dayStartBounds(trip, day.date)}
-                        min={
-                          context
-                            ? formatScheduleMinutes(
-                                context.start + (context.firstTransferMinutes ?? 0),
-                              )
-                            : dayStartBounds(trip, day.date).min
-                        }
                         required
                         disabled={Boolean(draft) || saving || editDisabled}
                       />
@@ -1344,6 +1388,30 @@ function TripSchedule({
                               )}
                             </span>
                           </button>
+                          {freeMode && !stop.activity && timing && !draft && (
+                            <label className="trip-stop-duration">
+                              游览
+                              <input
+                                key={`${stop.placeId}-${timing.durationMinutes}`}
+                                type="number"
+                                min={15}
+                                max={720}
+                                step={15}
+                                defaultValue={timing.durationMinutes}
+                                aria-label={`${place?.name ?? `地点 ${stop.number}`}游览时长（分钟）`}
+                                disabled={saving || editDisabled}
+                                onClick={(event) => event.stopPropagation()}
+                                onBlur={(event) =>
+                                  void saveStopDuration(
+                                    day.date,
+                                    stop.placeId,
+                                    event.currentTarget.value,
+                                  )
+                                }
+                              />
+                              分钟
+                            </label>
+                          )}
                           {!draft && (
                             <label className="trip-stop-complete">
                               <input

@@ -11,6 +11,7 @@ const {
   MAX_PHOTO_BYTES,
   assertUploadTotalSize,
   currentShanghaiDate,
+  parseTags,
   validateFootprintInput,
   validateFootprintUpdate,
   validateUpload,
@@ -55,6 +56,7 @@ test('footprint input requires location, date, and text or media', () => {
     coordinateSystem: 'WGS-84',
     recordedOn: today,
     text: 'A visit',
+    tags: [],
   });
   assert.throws(
     () => validateFootprintInput(validInput, false),
@@ -192,6 +194,9 @@ test('footprint save writes coordinates, date, and media metadata in one transac
                   province_adcode: values[13],
                   city_name: values[14],
                   city_adcode: values[15],
+                  title: values[16],
+                  tags: values[18],
+                  trip_ids: [],
                   created_at: new Date('2026-11-03T00:00:00.000Z'),
                   updated_at: new Date('2026-11-03T00:00:00.000Z'),
                 },
@@ -228,6 +233,7 @@ test('footprint save writes coordinates, date, and media metadata in one transac
       recordedOn: today,
       text: 'A visit',
       title: '外滩夜景',
+      tags: [],
     },
     [
       {
@@ -257,6 +263,7 @@ test('footprint save writes coordinates, date, and media metadata in one transac
     null,
     '外滩夜景',
     null,
+    [],
   ]);
   assert.equal(statements[1].values[4], 'photo');
   assert.equal(statements[1].values[8], 0);
@@ -493,6 +500,8 @@ test('footprint list applies owner/year filters, ordering, and pagination', asyn
         cityName: '上海市',
         cityAdcode: '310100',
         recordedOn: '2025-06-07',
+        tags: [],
+        tripIds: [],
         media: [],
         createdAt: '2026-11-03T00:00:00.000Z',
         updatedAt: '2026-11-03T00:00:00.000Z',
@@ -544,6 +553,8 @@ test('footprint updates preserve omitted fields and validate media and coordinat
     cityName: '上海市',
     cityAdcode: '310100',
     recordedOn: today,
+    tags: ['上海'],
+    tripIds: [],
     media: [],
     createdAt: '2026-11-03T00:00:00.000Z',
     updatedAt: '2026-11-03T00:00:00.000Z',
@@ -556,6 +567,7 @@ test('footprint updates preserve omitted fields and validate media and coordinat
       coordinateSystem: 'GCJ-02',
       recordedOn: today,
       text: 'Updated',
+      tags: ['上海'],
       poiId: 'poi-123',
     },
     removeMedia: false,
@@ -563,6 +575,12 @@ test('footprint updates preserve omitted fields and validate media and coordinat
     locationChanged: false,
   });
   assert.equal(validateFootprintUpdate({ title: ' 夜游 ' }, false, existing).input.title, '夜游');
+  assert.deepEqual(parseTags('[" 美食 ", "上海", "美食"]'), ['美食', '上海']);
+  assert.deepEqual(
+    validateFootprintUpdate({ tags: [' 美食 ', '上海', '美食'] }, false, existing).input.tags,
+    ['美食', '上海'],
+  );
+  assert.throws(() => parseTags(Array.from({ length: 11 }, (_, i) => `t${i}`)), /最多 10 个/);
   assert.equal(validateFootprintUpdate({ title: '' }, false, existing).input.title, null);
   assert.throws(() => validateFootprintUpdate({ title: '长'.repeat(121) }, false, existing), /120/);
   assert.throws(() => validateFootprintUpdate({ longitude: 120 }, false, existing), /必须同时更新/);
@@ -796,6 +814,8 @@ function mapEntry(overrides) {
     province_adcode: '310000',
     city_name: '上海市',
     city_adcode: '310100',
+    tags: [],
+    trip_ids: [],
     recorded_on: today,
     created_at: new Date('2026-11-03T00:00:00.000Z'),
     updated_at: new Date('2026-11-03T00:00:00.000Z'),
@@ -810,4 +830,23 @@ test('attachment count and total size are capped', () => {
     () => assertUploadTotalSize([{ size: MAX_FOOTPRINT_TOTAL_BYTES + 1 }]),
     /附件总大小不能超过/,
   );
+});
+test('footprint list supports tag search and trip classification filters', async () => {
+  const calls = [];
+  const database = {
+    async query(text, values) {
+      calls.push({ text, values });
+      if (text.includes('COUNT(*)')) return { rows: [{ total: '1' }] };
+      if (text.includes('FROM footprint_media')) return { rows: [] };
+      return { rows: [mapEntry({ id: 'tagged-entry', tags: ['美食'], trip_ids: ['trip-1'] })] };
+    },
+  };
+  const service = new FootprintsService(database, {}, amapStub);
+  const result = await service.list('owner-1', null, 1, 20, '美食', 'trip-1');
+
+  assert.equal(result.items[0].tags[0], '美食');
+  assert.deepEqual(result.items[0].tripIds, ['trip-1']);
+  assert.match(calls[0].text, /unnest\(e\.tags\)/);
+  assert.match(calls[0].text, /trip_footprint_links/);
+  assert.deepEqual(calls[0].values, ['owner-1', '%美食%', 'trip-1']);
 });
