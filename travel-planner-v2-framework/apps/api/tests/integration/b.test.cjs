@@ -334,7 +334,7 @@ test('national migration and reseeding preserve pre-existing Hangzhou IDs and tr
     const snapshot = async () =>
       (
         await client.query(
-          `SELECT to_jsonb(t) AS trip,to_jsonb(s) AS selection,to_jsonb(p) AS place,to_jsonb(d) AS city,to_jsonb(parent) AS province FROM trips t JOIN trip_selections s ON s.trip_id=t.id JOIN places p ON p.id=s.place_id AND p.city_id=s.city_id JOIN destinations d ON d.id=t.city_id JOIN destinations parent ON parent.id=d.parent_id WHERE t.id=$1`,
+          `SELECT to_jsonb(t) - 'schedule_mode' AS trip,to_jsonb(s) AS selection,to_jsonb(p) AS place,to_jsonb(d) AS city,to_jsonb(parent) AS province FROM trips t JOIN trip_selections s ON s.trip_id=t.id JOIN places p ON p.id=s.place_id AND p.city_id=s.city_id JOIN destinations d ON d.id=t.city_id JOIN destinations parent ON parent.id=d.parent_id WHERE t.id=$1`,
           [trip.id],
         )
       ).rows;
@@ -342,6 +342,11 @@ test('national migration and reseeding preserve pre-existing Hangzhou IDs and tr
     assert.equal(before.length, 1);
     await runner(options);
     assert.deepEqual(await snapshot(), before);
+    assert.equal(
+      (await client.query('SELECT schedule_mode FROM trips WHERE id=$1', [trip.id])).rows[0]
+        .schedule_mode,
+      'auto',
+    );
     await seedB(client);
     assert.deepEqual(await snapshot(), before);
     assert.equal(
