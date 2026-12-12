@@ -1273,10 +1273,7 @@ function TripSchedule({
                       aria-controls={dayContentId}
                       onClick={() => toggleDay(day.date)}
                     >
-                      <span
-                        className="trip-day-indicator"
-                        aria-hidden="true"
-                      >
+                      <span className="trip-day-indicator" aria-hidden="true">
                         {expanded ? (
                           <span className="trip-day-swatch" />
                         ) : (
