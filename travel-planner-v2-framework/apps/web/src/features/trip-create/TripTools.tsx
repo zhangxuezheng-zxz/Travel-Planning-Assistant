@@ -211,7 +211,6 @@ export default function TripTools({
               <h2 id={`${panelId}-title`} ref={heading} tabIndex={-1}>
                 {tools.find((tool) => tool.id === active)?.title}
               </h2>
-              {active === 'departure' && <span className="trip-tools-caption">出发提醒</span>}
             </div>
             <button type="button" aria-label="关闭工具面板" onClick={closePanel}>
               ×

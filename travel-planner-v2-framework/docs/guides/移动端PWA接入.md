@@ -33,7 +33,8 @@
 - **生成行程时调整游览时长**：预览页「调整」中增加时长输入（15–720 分钟），显示目录建议时长；修改后立即影响当天总时长、容量提示、排序后的开始时间和保存结果。`scheduleGroups` 支持按景点覆盖建议时长。
 - **全程规划设置**：改为圆角卡片，统一标题、状态、时间模式、快捷入口、确认区和提示文案的层级与间距。
 - **住宿说明折叠**：住宿面板顶部的三步说明默认收起，点击「住宿填写说明」才展开。
-- **交通、出发、行李面板**：交通提示改为信息卡片，空状态增加图标和层级；出发面板标题为「出发」，下方小字「出发提醒」，去掉多余留白和分隔线；行李面板重做提醒卡、天气卡、建议列表、已选清单与添加框。
+- **交通、出发、行李面板**：交通提示改为信息卡片，空状态增加图标和层级；出发面板标题为「出发」，把「启用本次出发提醒」选项直接放在标题下方，去掉多余留白和分隔线，不再额外显示「出发提醒」小字；行李面板重做提醒卡、天气卡、建议列表、已选清单与添加框。
+- **移除未实现的聊天入口**：首页导入行程后不再显示「帮我优化景点之间的路线」「推荐行程沿途的美食」「哪些天的安排可以放宽松？」三个快捷按钮。
 - **主题色排查**：补全主题变量在首页、行程、住宿、交通、出发、行李、足迹、登录页和全局提示中的使用；足迹地图 5 档色阶跟随主题；页面加载时即应用保存的主题，未登录页也生效。
 
 本地 `@travel/web` 测试增加到 130 个并通过；用 390×844 无头 Chrome 走通注册表单重载、城市两级选择、定位与地图拖动、生成行程修改时长并保存、住宿/交通/出发/行李/全程规划设置面板、蓝色主题刷新，以及未登录页主题。
@@ -99,13 +100,28 @@ npm run package:server
 
 发布脚本在迁移前复制上一版生产依赖；如果后续提交修改了 dependencies，需要先在新发布目录执行 `npm ci --omit=dev --ignore-scripts`。Nginx 的 `.webmanifest` MIME 映射若已存在会跳过补写。
 
+### 2026-12-17 反馈修正发布
+
+- 移除首页导入行程后未实现的三个聊天快捷入口。
+- 出发面板去掉额外的「出发提醒」小字，只保留标题「出发」，把「启用本次出发提醒」选项直接放在标题下方，并去掉多余的空白和分隔线。
+
+| 内容               | 路径 / 值                                                                |
+| ------------------ | ------------------------------------------------------------------------ |
+| 发布名             | `20261217-feedback`                                                      |
+| 发布包 SHA256      | `5737487d7e84a2ef897fa681ec820caa38044ca06ac556dea0f1c990e624d204`       |
+| API 发布目录       | `/home/ubuntu/travel-planner/releases/20261217-feedback`                 |
+| 网页发布目录       | `/var/www/travel-planner/releases/20261217-feedback`                     |
+| 旧发布（回滚目标） | `20261217-mobile`                                                        |
+| 发布前数据库备份   | `/home/ubuntu/travel-planner/shared/backup-20261217-feedback-pre.sql.gz` |
+| 新增迁移           | 无                                                                       |
+
 回滚方式（数据库迁移为向前兼容新增，回滚代码不会回滚表结构）：
 
 ```bash
 cd /home/ubuntu/travel-planner
-ln -sfn /home/ubuntu/travel-planner/releases/20261211-sjy current
+ln -sfn /home/ubuntu/travel-planner/releases/20261217-mobile current
 sudo systemctl restart travel-planner-api
-sudo ln -sfn /var/www/travel-planner/releases/20261211-sjy /var/www/travel-planner/current
+sudo ln -sfn /var/www/travel-planner/releases/20261217-mobile /var/www/travel-planner/current
 ```
 
 部署后检查：

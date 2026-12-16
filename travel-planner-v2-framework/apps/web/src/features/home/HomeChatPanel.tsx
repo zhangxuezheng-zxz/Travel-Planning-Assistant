@@ -59,9 +59,8 @@ function Conversation({
     ['附近有哪些特色小吃？', '推荐一家适合晚餐的本地餐厅', '帮我规划一条美食路线'],
     ['帮我按距离安排景点顺序', '下雨天适合去哪儿？', '出发前要准备哪些东西？'],
   ];
-  const quickPrompts = trip
-    ? ['帮我优化景点之间的路线', '推荐行程沿途的美食', '哪些天的安排可以放宽松？']
-    : ideas[topic];
+  // 导入行程后的路线优化、美食推荐、宽松日期调整目前没有真实功能，不展示这些入口。
+  const quickPrompts = trip ? [] : ideas[topic];
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
@@ -190,13 +189,20 @@ function Conversation({
             ))}
           </div>
         )}
-        <div className="chat-quick-prompts" aria-label="快捷提问">
-          {quickPrompts.map((prompt) => (
-            <button key={prompt} type="button" disabled={pending} onClick={() => setInput(prompt)}>
-              {prompt}
-            </button>
-          ))}
-        </div>
+        {quickPrompts.length > 0 && (
+          <div className="chat-quick-prompts" aria-label="快捷提问">
+            {quickPrompts.map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                disabled={pending}
+                onClick={() => setInput(prompt)}
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+        )}
         <ChatTripPicker client={client} selected={trip} onSelect={setTrip} cityNames={cityNames} />
         {trip && messages.some((m) => m.role === 'assistant' && !m.degraded) && (
           <a className="chat-trip-edit" href={tripEntryPath({ view: 'edit', tripId: trip.id })}>

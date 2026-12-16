@@ -402,15 +402,11 @@
   gap: 2px;
   min-width: 0;
 }
-.trip-tools-caption {
-  color: var(--color-text-muted);
-  font-size: 11px;
-  line-height: 1.35;
-}
-.trip-tools-form > .trip-preparation {
+.trip-detail .trip-tools-form > .trip-preparation {
   margin-top: 0;
   padding: 0;
   border: 0;
+  border-top: 0;
   border-radius: 0;
   background: transparent;
 }
