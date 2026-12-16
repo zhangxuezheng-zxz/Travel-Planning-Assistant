@@ -1,0 +1,76 @@
+.city-search {
+  position: relative;
+  min-width: 0;
+}
+.city-search input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border, #dee2dc);
+  border-radius: 8px;
+  background: var(--color-surface, #fff);
+  color: var(--color-text, inherit);
+  font: inherit;
+}
+.city-search input:disabled {
+  opacity: 0.65;
+}
+.city-search-list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  max-height: 280px;
+  overflow: auto;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--color-border, #dee2dc);
+  border-radius: 8px;
+  background: var(--color-surface, #fff);
+  box-shadow: 0 8px 20px #0002;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+.city-search-list button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.city-search-list button:hover,
+.city-search-list button[aria-selected='true'] {
+  background: var(--color-brand-soft);
+}
+.city-search-list small {
+  color: var(--color-text-muted, #7a847d);
+  font-size: 12px;
+}
+.city-search-province span {
+  font-weight: 500;
+}
+.city-search-back {
+  justify-content: flex-start !important;
+  color: var(--color-brand-strong) !important;
+  font-size: 12px !important;
+}
+.city-search-group-title {
+  padding: 6px 10px 3px;
+  color: var(--color-text-muted, #7a847d);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.city-search-empty {
+  padding: 8px 10px;
+  color: var(--color-text-muted, #7a847d);
+  font-size: 13px;
+}

@@ -39,7 +39,7 @@
   padding: 0;
   border: 1px solid #dce3d8;
   border-radius: 18px;
-  color: #263e32;
+  color: var(--color-text);
   background: #fcfcf8;
   overflow: auto;
 }
@@ -73,7 +73,7 @@
 .trip-adjust-dialog p {
   font-size: 12px;
   line-height: 1.8;
-  color: #637166;
+  color: var(--color-text-muted);
 }
 .trip-adjust-dialog header button {
   flex-shrink: 0;
@@ -82,7 +82,7 @@
   border: 0;
   background: transparent;
   font-size: 25px;
-  color: #526851;
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 .trip-adjust-body {
@@ -95,7 +95,7 @@
   margin: 12px 0;
 }
 .trip-adjust-body section[data-current='true'] {
-  border-color: #9db89f;
+  border-color: var(--color-brand);
   background: #f2f6ee;
 }
 .trip-adjust-choice {
@@ -111,7 +111,7 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-  accent-color: #286147;
+  accent-color: var(--color-brand-strong);
 }
 .trip-adjust-choice span {
   min-width: 0;
@@ -142,7 +142,7 @@
   border: 1px solid #d6ded0;
   border-radius: 8px;
   background: #fff;
-  color: #334e3c;
+  color: var(--color-text);
   font: inherit;
 }
 .trip-adjust-dialog footer {
@@ -164,13 +164,13 @@
 .trip-adjust-dialog footer button {
   padding: 11px 14px;
   border-radius: 9px;
-  border: 1px solid #c5d2c0;
+  border: 1px solid var(--color-border);
   background: #fff;
-  color: #34543f;
+  color: var(--color-brand-strong);
   cursor: pointer;
 }
 .trip-adjust-dialog footer button.workspace-primary {
-  background: #286147;
+  background: var(--color-brand-strong);
   color: white;
 }
 .trip-adjust-dialog button:disabled {

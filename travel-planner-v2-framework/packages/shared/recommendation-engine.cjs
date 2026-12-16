@@ -96,7 +96,11 @@ function warnings(places, input, unassigned) {
     });
   return result;
 }
-function pack(groups, places, input) {
+function durationOf(place, durations) {
+  const value = durations?.[place.id];
+  return Number.isInteger(value) && value > 0 ? value : place.suggestedDurationMinutes;
+}
+function pack(groups, places, input, durations) {
   const map = new Map(places.map((p) => [p.id, p])),
     cfg = settings[input.pace],
     free = input.scheduleMode === 'free',
@@ -115,8 +119,9 @@ function pack(groups, places, input) {
         throw new Error('Invalid or duplicate place');
       used.add(id);
       const travel = transfer(last, p, input.transportMode),
-        gap = items.length ? cfg.rest : 0;
-      const end = elapsed + travel + gap + p.suggestedDurationMinutes;
+        gap = items.length ? cfg.rest : 0,
+        duration = durationOf(p, durations);
+      const end = elapsed + travel + gap + duration;
       if (
         items.length >= (free ? 100 : cfg.count) ||
         startBase + end > endLimit ||
@@ -132,7 +137,7 @@ function pack(groups, places, input) {
         placeId: id,
         position: items.length,
         startTime: `${String(Math.floor(start / 60)).padStart(2, '0')}:${String(start % 60).padStart(2, '0')}`,
-        durationMinutes: p.suggestedDurationMinutes,
+        durationMinutes: duration,
         travelMinutesFromPrevious: travel,
         travelTimeSource: items.length ? 'estimate' : 'none',
         reason: `${matched.length ? '匹配' + matched.map((t) => label[t]).join('、') + '；' : ''}${p.district}；${p.excursion ? '远郊单日安排' : '按行政区与每日容量安排'}，交通与休息按规则预留`,
@@ -150,11 +155,11 @@ function pack(groups, places, input) {
     source: 'rule',
   };
 }
-function scheduleGroups(places, input, groups) {
+function scheduleGroups(places, input, groups, durations) {
   const expected = dates(input);
   if (groups.length !== expected.length || groups.some((g, i) => g.date !== expected[i]))
     throw new Error('Invalid schedule dates');
-  return pack(groups, places, input);
+  return pack(groups, places, input, durations);
 }
 function generatePlan(places, input) {
   const ds = dates(input),

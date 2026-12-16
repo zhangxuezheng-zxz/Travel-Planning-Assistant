@@ -21,7 +21,7 @@
 .auth-page .auth-eyebrow {
   font-size: 10px;
   letter-spacing: 0.14em;
-  color: #7b8a7f;
+  color: var(--color-text-muted);
 }
 .auth-page h2 {
   font-size: 21px;
@@ -60,7 +60,7 @@
   display: grid;
   gap: 8px;
   font-size: 13px;
-  color: #40554a;
+  color: var(--color-text-muted);
 }
 .auth-page input,
 .auth-page select {
@@ -70,7 +70,7 @@
   border-radius: 10px;
   padding: 12px;
   background: #fff;
-  color: #203b30;
+  color: var(--color-text);
   min-height: 44px;
 }
 .verification-row {
@@ -88,7 +88,7 @@
   padding: 8px 12px;
   border: 1px solid #d6dfd4;
   background: #f3f6ef;
-  color: #385342;
+  color: var(--color-brand);
   border-radius: 10px;
 }
 .auth-page .auth-links {
@@ -99,7 +99,7 @@
 .auth-links button {
   border: 0;
   background: none;
-  color: #446653;
+  color: var(--color-brand);
   padding: 8px 0;
   cursor: pointer;
 }
@@ -123,7 +123,7 @@
 }
 .auth-page :focus-visible,
 .account-security :focus-visible {
-  outline: 2px solid #688c71;
+  outline: 2px solid var(--color-brand);
   outline-offset: 3px;
 }
 @media (max-width: 480px) {

@@ -1,5 +1,5 @@
 .preference-onboarding {
-  --onboard-ink: #203d35;
+  --onboard-ink: var(--color-text);
   --onboard-muted: #6b7365;
   --onboard-gold: #ae8950;
   min-height: 100svh;
@@ -15,7 +15,7 @@
   height: 100svh;
   min-height: 700px;
   overflow: hidden;
-  background: #19392f;
+  background: var(--color-brand-strong);
   color: #fcf9ed;
   display: flex;
   flex-direction: column;
@@ -195,11 +195,11 @@
   font-size: 10px;
 }
 .onboarding-progress li.is-reached {
-  color: #355747;
+  color: var(--color-brand);
 }
 .onboarding-progress li.is-reached > span:first-child {
-  background: #244d3e;
-  border-color: #244d3e;
+  background: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
   color: #fcf8ed;
 }
 .onboarding-progress li[aria-current] {
@@ -331,7 +331,7 @@
 .onboarding-theme-name {
   font-size: 15px;
   font-weight: 500;
-  color: #3d4d39;
+  color: var(--color-text);
 }
 .onboarding-theme-caption {
   font-size: 10px;
@@ -352,7 +352,7 @@
   background: #eaf0eb;
 }
 .onboarding-theme--landmark .onboarding-theme-art {
-  color: #758d86;
+  color: var(--color-brand);
 }
 .onboarding-theme--art {
   background: #f0ebe6;
@@ -371,20 +371,20 @@
   background: #e9eee4;
 }
 .onboarding-theme--local .onboarding-theme-art {
-  color: #738867;
+  color: var(--color-brand);
 }
 .onboarding-theme.is-selected {
   background: #edf1e5;
-  border-color: #477052;
-  box-shadow: inset 0 0 0 1px #477052;
+  border-color: var(--color-brand);
+  box-shadow: inset 0 0 0 1px var(--color-brand);
 }
 .onboarding-theme.is-selected .onboarding-check {
   color: #fff9e8;
-  background: #386148;
-  border-color: #386148;
+  background: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
 }
 .onboarding-theme.is-selected .onboarding-theme-name {
-  color: #244d36;
+  color: var(--color-brand-strong);
 }
 .onboarding-option-list {
   display: grid;
@@ -441,7 +441,7 @@
   font-family: var(--app-font);
   font-size: 18px;
   font-weight: 500;
-  color: #3e4e3a;
+  color: var(--color-text);
 }
 .onboarding-option-text > span:last-child {
   font-size: 11px;
@@ -457,16 +457,16 @@
   background: #fffdf6;
 }
 .onboarding-option.is-selected {
-  border-color: #477052;
-  box-shadow: inset 0 0 0 1px #477052;
+  border-color: var(--color-brand);
+  box-shadow: inset 0 0 0 1px var(--color-brand);
   background: #eef2e7;
 }
 .onboarding-option.is-selected .onboarding-option-art {
   background: #e1e9d7;
-  color: #4f6a49;
+  color: var(--color-brand);
 }
 .onboarding-option.is-selected .onboarding-radio {
-  border: 5px solid #3d6249;
+  border: 5px solid var(--color-brand);
 }
 .onboarding-summary {
   display: flex;
@@ -487,7 +487,7 @@
   font-size: 11px;
   line-height: 1.8;
   margin: 0;
-  color: #62705b;
+  color: var(--color-text-muted);
 }
 .onboarding-summary p > span {
   display: block;
@@ -514,7 +514,7 @@
   line-height: 1.6;
 }
 .onboarding-footer-note {
-  color: #727e66;
+  color: var(--color-text-muted);
 }
 .onboarding-actions {
   display: flex;
@@ -529,9 +529,9 @@
   padding: 15px 22px;
   min-width: 150px;
   border-radius: 6px;
-  background: #234f3c;
+  background: var(--color-brand-strong);
   color: #fff9e9;
-  border: 1px solid #234f3c;
+  border: 1px solid var(--color-brand-strong);
   font: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -547,7 +547,7 @@
 }
 .onboarding-back {
   padding: 12px 0;
-  color: #77836c;
+  color: var(--color-text-muted);
   background: transparent;
   border: 0;
   font: inherit;
@@ -592,19 +592,19 @@
 @media (hover: hover) {
   .onboarding-theme:hover {
     transform: translateY(-2px);
-    border-color: #a0ad90;
+    border-color: var(--color-brand);
     box-shadow: 0 6px 16px #3345290a;
   }
   .onboarding-option:hover {
-    border-color: #98a48a;
+    border-color: var(--color-brand);
   }
   .onboarding-next:hover {
-    background: #173d2d;
+    background: var(--color-brand-strong);
   }
   .onboarding-back:hover,
   .onboarding-topbar button:hover,
   .onboarding-switch-account:hover {
-    color: #244f3b;
+    color: var(--color-brand-strong);
   }
 }
 @keyframes onboarding-arrive {

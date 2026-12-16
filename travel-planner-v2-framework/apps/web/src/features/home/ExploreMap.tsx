@@ -28,7 +28,7 @@ type SDK = Awaited<ReturnType<typeof loadAmap>>;
 export default function ExploreMap({
   center,
   searchPoint,
-  userPosition,
+  userLocation,
   items,
   selected,
   onSelect,
@@ -36,7 +36,7 @@ export default function ExploreMap({
 }: {
   center: Point;
   searchPoint: Point;
-  userPosition: boolean;
+  userLocation: Point | null;
   items: NearbyPlace[];
   selected: string | null;
   onSelect: (id: string) => void;
@@ -93,18 +93,19 @@ export default function ExploreMap({
     return () => live.map.off('moveend', handleMoveEnd);
   }, [live, onCenterChange, searchPoint]);
   useEffect(() => {
-    if (!live || !userPosition) return;
+    if (!live || !userLocation) return;
     const dot = document.createElement('span');
     dot.className = 'explore-position';
     const marker = new live.sdk.Marker({
-      position: [center.longitude, center.latitude],
+      position: [userLocation.longitude, userLocation.latitude],
       content: dot,
       anchor: 'center',
       title: '当前位置',
+      zIndex: 200,
       map: live.map,
     });
     return () => marker.setMap(null);
-  }, [live, center, userPosition]);
+  }, [live, userLocation]);
   useEffect(() => {
     if (!live) return;
     const markers = items.map((p) => {
@@ -132,6 +133,20 @@ export default function ExploreMap({
   return (
     <div className="explore-map">
       <div ref={el} className="explore-canvas" aria-label="附近地点地图" />
+      {live && userLocation && (
+        <button
+          type="button"
+          className="explore-recenter"
+          aria-label="回到我的位置"
+          title="回到我的位置"
+          onClick={() =>
+            live.map.setZoomAndCenter(16, [userLocation.longitude, userLocation.latitude], true)
+          }
+        >
+          <span className="explore-recenter-dot" aria-hidden="true" />
+          我的位置
+        </button>
+      )}
       {!live && (
         <div className="explore-map-status" role="status">
           {failed ? '地图暂时无法加载' : '正在加载地图…'}

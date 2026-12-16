@@ -63,7 +63,7 @@
 }
 .trip-workspace button:focus-visible,
 .trip-login button:focus-visible {
-  outline: 3px solid #b2c7ab;
+  outline: 3px solid var(--color-brand);
   outline-offset: 3px;
 }
 .suixin-trips .workspace-actions {
@@ -190,7 +190,7 @@
 .trip-workspace header .workspace-eyebrow {
   font-size: 10px;
   letter-spacing: 0.16em;
-  color: #8a9589;
+  color: var(--color-text-muted);
   margin-bottom: 12px;
 }
 .suixin-trips.is-embedded .trip-workspace {
@@ -432,8 +432,8 @@
 .journey-packing-explainer {
   margin: 12px 0;
   padding: 12px 14px;
-  color: #6b7867;
-  background: #eef1e7;
+  color: var(--color-text-muted);
+  background: var(--color-brand-soft);
   border: 1px solid #dfe5d7;
   border-radius: 9px;
   font-size: 12px;
@@ -441,7 +441,7 @@
 }
 .journey-packing-explainer strong {
   display: block;
-  color: #385a40;
+  color: var(--color-text);
   font-size: 13px;
 }
 
@@ -490,7 +490,7 @@
 .journeys .journey-row,
 .journeys .workspace-empty {
   position: relative;
-  background: #fff;
+  background: var(--color-surface, #fff);
   padding: 0;
   border: 0;
   border-radius: 21px;
@@ -498,6 +498,7 @@
     0 5px 22px #253a5610,
     0 1px 3px #253a5606;
   grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
 }
 .journeys .workspace-empty {
   padding: 28px 12px;
@@ -519,7 +520,7 @@
   display: block;
   position: relative;
   overflow: hidden;
-  border-radius: 21px 21px 0 0;
+  border-radius: 0;
   height: clamp(132px, 39vw, 173px);
   background: linear-gradient(125deg, #d8e9f6, #fdf3d4);
 }
@@ -625,5 +626,21 @@
   top: 12px;
   left: 12px;
   z-index: 1;
-  background: var(--color-surface);
+  background: transparent;
+  color: #fff;
+  opacity: 0.94;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 55%);
+}
+.journeys .trip-swipe button.trip-swipe-toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 44px;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.journeys .trip-swipe button.trip-swipe-toggle:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
 }

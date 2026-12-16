@@ -9,7 +9,7 @@
   --trip-action: var(--color-brand);
   --trip-selection: var(--color-brand-soft);
   --trip-surface: var(--color-surface);
-  --trip-rail: #223c33;
+  --trip-rail: var(--color-brand-strong);
 
   --trip-map-height: clamp(400px, calc(100dvh - 355px), 680px);
   max-width: 1360px;
@@ -29,7 +29,7 @@
 }
 
 .trip-workspace.trip-detail .workspace-primary:hover:not(:disabled) {
-  background: #204e39;
+  background: var(--color-brand-strong);
 }
 
 .trip-detail-layout {
@@ -105,7 +105,7 @@
 .trip-agenda-days {
   max-block-size: calc(var(--trip-map-height) + 8px);
   overflow-y: auto;
-  scrollbar-color: #bdcbbf transparent;
+  scrollbar-color: var(--color-border) transparent;
 }
 
 .trip-detail-day {
@@ -313,7 +313,7 @@
 }
 
 .trip-detail .trip-map-pin[aria-pressed='true'] {
-  outline: 2px solid #123c2a;
+  outline: 2px solid var(--color-brand-strong);
   outline-offset: 2px;
 }
 
@@ -699,7 +699,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  scrollbar-color: #afc2b3 transparent;
+  scrollbar-color: var(--color-border) transparent;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -1644,7 +1644,7 @@ body:has(.app-shell .trip-detail) {
   margin-block: 0.5rem;
 }
 .trip-mode-picker button {
-  border: 1px solid #b7cdc2;
+  border: 1px solid var(--color-border);
   background: white;
   border-radius: 1rem;
   padding: 0.35rem 0.75rem;
@@ -1652,7 +1652,7 @@ body:has(.app-shell .trip-detail) {
   cursor: pointer;
 }
 .trip-mode-picker button[aria-pressed='true'] {
-  background: #205d46;
+  background: var(--color-brand-strong);
   color: white;
 }
 
@@ -1680,14 +1680,14 @@ body:has(.app-shell .trip-detail) {
   align-items: center;
   gap: 0.25rem;
   margin-left: 0.4rem;
-  color: #4d6358;
+  color: var(--color-text-muted);
   font-size: 0.82rem;
   white-space: nowrap;
 }
 .trip-stop-quick-duration input {
   width: 4.2rem;
   padding: 0.2rem 0.3rem;
-  border: 1px solid #b7cdc2;
+  border: 1px solid var(--color-border);
   border-radius: 0.35rem;
 }
 
@@ -2024,7 +2024,7 @@ body:has(.app-shell .trip-detail) {
 .trip-detail .trip-agenda-days .trip-day-stay {
   border-left: 3px solid var(--color-brand);
   border-radius: 4px 13px 13px 4px;
-  background: #eef7f6;
+  background: var(--color-brand-soft);
   color: var(--color-text);
   padding: 10px 12px;
   font-size: 13px;
@@ -2260,5 +2260,187 @@ body:has(.app-shell .trip-detail) {
   }
   .trip-detail .trip-day-content .trip-leg-info {
     padding-inline: 1px;
+  }
+}
+
+/* 全程规划设置：卡片化面板，统一与其他行程页面的圆角与间距。 */
+.trip-detail .trip-logistics-bar,
+.trip-detail .trip-agenda-days .trip-logistics-bar {
+  margin: 14px 12px;
+  padding: 0;
+  border: 1px solid var(--trip-line);
+  border-radius: 16px;
+  background: var(--trip-surface);
+  box-shadow: 0 4px 16px rgb(20 35 30 / 6%);
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.trip-detail .trip-logistics-bar > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 14px;
+  margin: 0;
+  color: var(--trip-text);
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.trip-detail .trip-logistics-bar > summary::-webkit-details-marker {
+  display: none;
+}
+.trip-detail .trip-logistics-bar > summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 1.5px solid var(--trip-muted);
+  border-bottom: 1.5px solid var(--trip-muted);
+  transform: rotate(45deg);
+  transition: transform 160ms ease-out;
+}
+.trip-detail .trip-logistics-bar[open] > summary {
+  margin: 0;
+  border-bottom: 1px solid var(--trip-line);
+}
+.trip-detail .trip-logistics-bar[open] > summary::after {
+  transform: rotate(-135deg);
+}
+.trip-detail .trip-logistics-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-warning) 12%, var(--trip-surface));
+  color: var(--color-warning);
+  font-size: 11px;
+  font-weight: 500;
+}
+.trip-detail .trip-logistics-body {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+.trip-detail .trip-logistics-body > p {
+  margin: 0;
+  color: var(--trip-muted);
+}
+.trip-detail .trip-logistics-body > p[role='alert'] {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-danger) 8%, var(--trip-surface));
+  color: var(--color-danger);
+}
+.trip-detail .trip-logistics-body > p[role='status'] {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-warning) 10%, var(--trip-surface));
+  color: var(--trip-text);
+}
+.trip-detail .trip-logistics-body .trip-replan-status {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--trip-line);
+  background: var(--trip-selection);
+  color: var(--trip-text);
+}
+.trip-detail .trip-logistics-bar .trip-schedule-mode {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--trip-line);
+  border-radius: 12px;
+  background: var(--color-surface-muted);
+}
+.trip-detail .trip-logistics-bar .trip-schedule-mode input {
+  margin: 3px 0 0;
+  accent-color: var(--trip-action);
+}
+.trip-detail .trip-logistics-bar .trip-schedule-mode span {
+  color: var(--trip-text);
+  font-weight: 600;
+}
+.trip-detail .trip-logistics-bar .trip-schedule-mode small {
+  grid-column: 2;
+  color: var(--trip-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.trip-detail .trip-logistics-bar .trip-setup-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.trip-detail .trip-logistics-bar .trip-setup-shortcuts button,
+.trip-detail .trip-logistics-bar .trip-logistics-confirm-actions button,
+.trip-detail .trip-logistics-bar .trip-logistics-primary {
+  min-height: 40px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--trip-line);
+  border-radius: 10px;
+  background: var(--trip-surface);
+  color: var(--trip-action);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.trip-detail .trip-logistics-bar .trip-setup-shortcuts button {
+  flex: 1 1 auto;
+}
+.trip-detail .trip-logistics-bar .trip-logistics-primary {
+  width: 100%;
+  min-height: 44px;
+  border-color: var(--trip-action);
+  border-radius: 12px;
+  background: var(--trip-action);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.trip-detail .trip-logistics-bar .trip-logistics-primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.trip-detail .trip-logistics-confirm {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--trip-line);
+  border-radius: 12px;
+  background: var(--trip-selection);
+}
+.trip-detail .trip-logistics-confirm p {
+  margin: 0;
+  color: var(--trip-muted);
+  font-size: 12px;
+}
+.trip-detail .trip-logistics-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trip-detail .trip-logistics-confirm-actions > button {
+  flex: 1 1 auto;
+}
+.trip-detail .trip-logistics-confirm-actions > .trip-logistics-primary {
+  flex-basis: 100%;
+}
+.trip-detail .trip-logistics-hint {
+  margin: 0;
+  color: var(--trip-muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-detail .trip-logistics-bar > summary::after {
+    transition: none;
   }
 }

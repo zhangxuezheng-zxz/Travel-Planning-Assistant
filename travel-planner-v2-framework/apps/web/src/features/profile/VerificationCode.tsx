@@ -8,6 +8,7 @@ interface Props {
   issue: () => Promise<VerificationResponse>;
   disabled?: boolean;
 }
+const COOLDOWN_KEY = 'travel:verification-cooldown';
 
 export default function VerificationCode({ identity, value, onChange, issue, disabled }: Props) {
   const [sending, setSending] = useState(false);
@@ -17,12 +18,40 @@ export default function VerificationCode({ identity, value, onChange, issue, dis
   const [error, setError] = useState('');
   const currentIdentity = useRef(identity);
   currentIdentity.current = identity;
+  const previousIdentity = useRef(identity);
   useEffect(() => {
+    const changed = previousIdentity.current !== identity;
+    previousIdentity.current = identity;
     setDevelopmentCode('');
     setMessage('');
     setError('');
-    onChange('');
+    if (changed) {
+      onChange('');
+      setRemaining(0);
+      try {
+        sessionStorage.removeItem(COOLDOWN_KEY);
+      } catch {
+        /* 忽略存储失败。 */
+      }
+    }
   }, [identity, onChange]);
+  useEffect(() => {
+    // 从邮箱切回来时页面可能重载；恢复剩余冷却时间，避免用户反复点击却只得到服务端限频提示。
+    try {
+      const raw = sessionStorage.getItem(COOLDOWN_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as { identity?: string; deadline?: number };
+      if (saved.identity !== identity) {
+        sessionStorage.removeItem(COOLDOWN_KEY);
+        return;
+      }
+      if (typeof saved.deadline === 'number' && saved.deadline > Date.now()) {
+        setRemaining(Math.ceil((saved.deadline - Date.now()) / 1000));
+      }
+    } catch {
+      /* 忽略存储失败。 */
+    }
+  }, [identity]);
   useEffect(() => {
     if (!remaining) return;
     const timer = window.setTimeout(() => setRemaining((value) => Math.max(0, value - 1)), 1000);
@@ -41,6 +70,17 @@ export default function VerificationCode({ identity, value, onChange, issue, dis
       setMessage(result.message);
       setDevelopmentCode(result.developmentCode ?? '');
       setRemaining(result.retryAfter);
+      try {
+        sessionStorage.setItem(
+          COOLDOWN_KEY,
+          JSON.stringify({
+            identity: sentIdentity,
+            deadline: Date.now() + result.retryAfter * 1000,
+          }),
+        );
+      } catch {
+        /* 忽略存储失败。 */
+      }
     } catch (failure) {
       if (currentIdentity.current !== sentIdentity) return;
       setError(failure instanceof Error ? failure.message : '发送失败，请稍后重试');

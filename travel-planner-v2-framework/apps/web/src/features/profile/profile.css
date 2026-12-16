@@ -78,7 +78,7 @@
   justify-content: space-between;
 }
 .profile-form-editing .profile-label-row small {
-  color: #859183;
+  color: var(--color-text-muted);
   font-size: 11px;
 }
 .profile-form-editing .profile-bio-field textarea {
@@ -130,7 +130,7 @@
   line-height: 1.7;
 }
 .profile-form small {
-  color: #859183;
+  color: var(--color-text-muted);
   text-align: right;
 }
 .profile-theme-options {
@@ -172,7 +172,7 @@
   gap: 12px;
 }
 .profile-preference-summary p {
-  color: #637563;
+  color: var(--color-text-muted);
   font-size: 12px;
   line-height: 1.8;
   margin: 8px 0;
@@ -187,7 +187,7 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 10px 0;
-  color: #637563;
+  color: var(--color-text-muted);
   font-size: 12px;
   overflow-wrap: anywhere;
 }
@@ -198,7 +198,7 @@
   margin: 8px 0;
 }
 .account-security .security-buttons button {
-  border: 1px solid #dce4d3;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   width: auto;
   padding: 8px 12px;
@@ -207,7 +207,7 @@
 }
 .account-security h4 {
   font-size: 13px;
-  color: #324f3c;
+  color: var(--color-text);
 }
 .account-security .verification-row button {
   display: block;
@@ -239,7 +239,7 @@
 
 .profile-notice {
   background: #eaf3e6;
-  color: #3f6b39;
+  color: var(--color-success);
 }
 
 .profile-form label {
@@ -316,7 +316,7 @@
   min-height: 48px;
   padding: 0 4px;
   border-bottom: 1px solid #eef2ea;
-  color: #56685a;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -327,7 +327,7 @@
 .pref-icon {
   width: 20px;
   text-align: center;
-  color: #91a18d;
+  color: var(--color-text-muted);
 }
 
 .pref-label {
@@ -358,7 +358,7 @@
 }
 
 .theme-swatch.active {
-  border-color: #263b30;
+  border-color: var(--color-text);
 }
 
 .me-page {

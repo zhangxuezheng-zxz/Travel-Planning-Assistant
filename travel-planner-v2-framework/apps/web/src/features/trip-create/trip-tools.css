@@ -3,7 +3,7 @@
   z-index: 2;
   grid-area: tools;
   min-width: 0;
-  border-left: 1px solid #355449;
+  border-left: 1px solid var(--color-brand-strong);
   background: var(--trip-rail);
 }
 
@@ -39,8 +39,8 @@
 
 .trip-detail .trip-tools-rail button:hover,
 .trip-detail .trip-tools-rail button[aria-expanded='true'] {
-  border-color: #638075;
-  background: #38554a;
+  border-color: var(--color-brand-soft);
+  background: var(--color-brand-strong);
   color: #fff7e7;
 }
 
@@ -131,7 +131,7 @@
 }
 
 .trip-tools-panel :is(input, textarea, a):focus-visible {
-  outline: 2px solid #6c987d;
+  outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
 
@@ -364,4 +364,53 @@
   color: var(--trip-action);
   font-size: 12px;
   cursor: pointer;
+}
+
+/* 交通面板的日期与概览提示 */
+.trip-traffic-intro {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-brand-soft);
+}
+.trip-traffic-scope {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.trip-traffic-summary {
+  margin: 0;
+  color: var(--color-brand-strong);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+/* 工具面板标题：出发的大标题下用小字说明“出发提醒” */
+.trip-tools-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.trip-tools-heading-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.trip-tools-caption {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+.trip-tools-form > .trip-preparation {
+  margin-top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }

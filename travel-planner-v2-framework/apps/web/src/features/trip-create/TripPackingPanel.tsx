@@ -104,11 +104,13 @@ export default function TripPackingPanel({ trip, api }: { trip: Trip; api: TripD
       />
       <div className="packing-heading">
         <div>
+          <span className="packing-eyebrow">PACKING LIST</span>
           <h3>按这趟行程准备</h3>
           <p>先选需要的物品，再加入你的清单。</p>
         </div>
         <button
           type="button"
+          className="packing-refresh"
           disabled={loading || busy}
           onClick={() => {
             setFeedback('');
@@ -118,7 +120,11 @@ export default function TripPackingPanel({ trip, api }: { trip: Trip; api: TripD
           更新建议
         </button>
       </div>
-      {loading && <p role="status">正在结合景点、活动、住宿和日期整理建议…</p>}
+      {loading && (
+        <p className="packing-loading" role="status">
+          正在结合景点、活动、住宿和日期整理建议…
+        </p>
+      )}
       {error && (
         <div className="packing-error" role="alert">
           {error}
@@ -130,15 +136,30 @@ export default function TripPackingPanel({ trip, api }: { trip: Trip; api: TripD
       {suggestions && (
         <>
           <div className="packing-weather">
-            <strong>
-              {suggestions.weather.status === 'available' ? '出行日期天气' : '天气提示'}
-            </strong>
+            <div className="packing-weather-head">
+              <span className="packing-weather-icon" aria-hidden="true">
+                ☼
+              </span>
+              <strong>
+                {suggestions.weather.status === 'available' ? '出行日期天气' : '天气提示'}
+              </strong>
+            </div>
             <p>{suggestions.weather.message}</p>
-            {suggestions.weather.days.map((day) => (
-              <p key={day.date}>
-                {day.date} · {day.dayWeather} / {day.nightWeather} · {day.low}–{day.high}℃
-              </p>
-            ))}
+            {suggestions.weather.days.length > 0 && (
+              <ul className="packing-weather-days">
+                {suggestions.weather.days.map((day) => (
+                  <li key={day.date}>
+                    <time dateTime={day.date}>{day.date.slice(5)}</time>
+                    <span>
+                      {day.dayWeather} / {day.nightWeather}
+                    </span>
+                    <b>
+                      {day.low}–{day.high}℃
+                    </b>
+                  </li>
+                ))}
+              </ul>
+            )}
             {suggestions.weather.source && (
               <small>来源：高德天气 · 预报发布时间 {suggestions.weather.reportTime}</small>
             )}
@@ -164,7 +185,10 @@ export default function TripPackingPanel({ trip, api }: { trip: Trip; api: TripD
             if (!values.length) return null;
             return (
               <section className="packing-suggestion-group" key={group}>
-                <h4>{title}</h4>
+                <h4>
+                  {title}
+                  <span>{values.length}</span>
+                </h4>
                 {values.map((item) => (
                   <label
                     className={`packing-suggestion${added(item.label) ? ' is-added' : ''}`}

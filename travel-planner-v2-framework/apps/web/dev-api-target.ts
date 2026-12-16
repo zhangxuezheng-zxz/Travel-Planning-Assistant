@@ -1,4 +1,4 @@
-export const SHARED_TEST_API_ORIGIN = 'https://124.220.224.77';
+export const SHARED_TEST_API_ORIGIN = 'https://120.53.94.209';
 
 /** 共享模式只使用公共接口配置，避免个人 .env 把它指回本机。 */
 export function resolveDevApiTarget(mode: string, env: Record<string, string>): string {

@@ -101,8 +101,11 @@ export default function TripTransportPanel({
           ＋ 添加交通票
         </button>
       </header>
-      <p className="trip-tool-note">
-        保存实际票面时间，安排会预留进出站和接驳时间。所有时间均为北京时间。
+      <p className="trip-transport-note">
+        <span className="trip-transport-note-mark" aria-hidden="true">
+          i
+        </span>
+        <span>保存实际票面时间，安排会预留进出站和接驳时间。所有时间均为北京时间。</span>
       </p>
       {loadError && (
         <p role="alert">
@@ -114,9 +117,22 @@ export default function TripTransportPanel({
       )}
       {!tickets.length && !loadError && (
         <div className="trip-transport-empty">
-          还没有交通票
-          <br />
-          <small>记下去程、返程或中途接驳，出发前提醒你。</small>
+          <span className="trip-transport-empty-icon" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="26"
+              height="26"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 17V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v10H5zM5 12h14m-12 5v3m10-3v3M8 15h.01M16 15h.01" />
+            </svg>
+          </span>
+          <strong>还没有交通票</strong>
+          <span>记下去程、返程或中途接驳，出发前提醒你。</span>
         </div>
       )}
       <div className="trip-transport-list">

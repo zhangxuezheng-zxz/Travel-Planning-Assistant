@@ -25,7 +25,7 @@
 }
 
 .trip-day-timeline [data-kind='visit'] {
-  --timeline-color: #3a795a;
+  --timeline-color: var(--color-brand);
 }
 
 .trip-day-timeline [data-kind='travel'] {

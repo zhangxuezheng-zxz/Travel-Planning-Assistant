@@ -403,7 +403,7 @@ export default function TripAddDialog({
                                     picked.coordinates.longitude,
                                     picked.coordinates.latitude,
                                   ],
-                                  color: '#386653',
+                                  color: 'var(--color-brand)',
                                 },
                               ]}
                               lines={[]}

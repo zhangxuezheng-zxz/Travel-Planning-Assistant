@@ -51,8 +51,8 @@
   flex: 1;
 }
 .trip-swipe .trip-swipe-actions > .trip-swipe-complete {
-  background: #d9eae1;
-  color: #295d47;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
 }
 .trip-swipe .trip-swipe-actions > .trip-swipe-top {
   background: #e0e9ee;
@@ -72,7 +72,7 @@
 }
 .trip-swipe button.trip-swipe-toggle {
   flex: 0 0 44px;
-  color: #65796c;
+  color: var(--color-text-muted);
 }
 .trip-swipe-toggle svg {
   inline-size: 15px;

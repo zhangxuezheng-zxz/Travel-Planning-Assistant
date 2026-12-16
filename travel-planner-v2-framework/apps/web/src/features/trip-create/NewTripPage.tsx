@@ -3,7 +3,7 @@ import { generatePlan, scheduleGroups } from '@travel/shared/recommendation-engi
 import type { Destination, PlanningInput, Proposal, ScheduleDay } from '@travel/shared';
 import { TripApiError, toDraftPlanningInput } from './trip-draft-client';
 import { planningErrorMessage, tripErrorMessage } from './trip-errors';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { beijing, listPlaces, type Attraction } from '../../data/beijing';
 import {
   dateError,
@@ -15,6 +15,7 @@ import {
 } from '../../data/planner';
 import { loadPlanner, savePlanner, type PlannerState } from '../../data/planner-storage';
 import { wgs84ToGcj02 } from '../../lib/coords';
+import { groupCitiesByProvince, searchCities } from '../../lib/city-hierarchy';
 import './trip-create.css';
 import { plannerThemeLabels, themeLabels, transportLabels } from '../profile/travel-preferences';
 
@@ -65,6 +66,73 @@ function Icon({
     </svg>
   );
 }
+function scheduleDurations(schedule: ScheduleDay[] | undefined) {
+  const map = new Map<string, number>();
+  for (const day of schedule ?? []) {
+    for (const item of day.items) map.set(item.placeId, item.durationMinutes);
+  }
+  return map;
+}
+
+function DurationField({
+  value,
+  suggested,
+  onCommit,
+  disabled,
+}: {
+  value: number;
+  suggested: number;
+  onCommit: (minutes: number) => void;
+  disabled?: boolean;
+}) {
+  const [draft, setDraft] = useState(String(value));
+  useEffect(() => {
+    setDraft(String(value));
+  }, [value]);
+  function commit() {
+    const minutes = Number(draft);
+    if (Number.isInteger(minutes) && minutes >= 15 && minutes <= 720) {
+      if (minutes !== value) onCommit(minutes);
+      else setDraft(String(value));
+    } else {
+      setDraft(String(value));
+    }
+  }
+  return (
+    <label className="schedule-duration-field">
+      <span>游览时长</span>
+      <span className="schedule-duration-input">
+        <input
+          type="number"
+          min={15}
+          max={720}
+          step={5}
+          inputMode="numeric"
+          disabled={disabled}
+          value={draft}
+          onChange={(event) => {
+            const next = event.target.value;
+            setDraft(next);
+            const minutes = Number(next);
+            if (Number.isInteger(minutes) && minutes >= 15 && minutes <= 720 && minutes !== value)
+              onCommit(minutes);
+          }}
+          onBlur={commit}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') {
+              event.preventDefault();
+              commit();
+              event.currentTarget.blur();
+            }
+          }}
+        />
+        分钟
+      </span>
+      <small>建议 {suggested} 分钟</small>
+    </label>
+  );
+}
+
 export interface TripCreateResult {
   cityId: string;
   planningInput: {
@@ -140,6 +208,7 @@ export default function NewTripPage({
   resetControl,
   readOnly = false,
   cities = [],
+  provinces = [],
 
   onCityChange,
   reverseGeocode,
@@ -149,7 +218,16 @@ export default function NewTripPage({
   const [initial] = useState(() => initialState ?? storage.load());
   const [draft, setDraft] = useState(initial.draft);
   const [planningTitle, setPlanningTitle] = useState(initial.trip?.title ?? initialTitle);
-  const [trip, setTrip] = useState<LocalTrip | null>(initial.trip);
+  const [trip, setTrip] = useState<LocalTrip | null>(() => {
+    const initialTrip = initial.trip;
+    if (!initialTrip || initialTrip.durations || !initialSchedule?.length) return initialTrip;
+    const scheduled = Object.fromEntries(
+      initialSchedule.flatMap((day) =>
+        day.items.map((item) => [item.placeId, item.durationMinutes] as const),
+      ),
+    );
+    return Object.keys(scheduled).length ? { ...initialTrip, durations: scheduled } : initialTrip;
+  });
   const [view, setView] = useState<'wizard' | 'trip'>(
     initialView === 'trip' && initial.trip ? 'trip' : 'wizard',
   );
@@ -186,6 +264,13 @@ export default function NewTripPage({
 
   const cityTouched = useRef(false);
   const [cityFocused, setCityFocused] = useState(false);
+  const [cityProvinceId, setCityProvinceId] = useState<string | null>(null);
+  const cityGroups = useMemo(() => groupCitiesByProvince(provinces, cities), [provinces, cities]);
+  const cityMatches = useMemo(
+    () => searchCities(cities, provinces, cityQuery),
+    [cities, provinces, cityQuery],
+  );
+  const activeCityGroup = cityGroups.find((group) => group.province.id === cityProvinceId);
   useEffect(() => {
     if (!onCityChange || !reverseGeocode || locationAttempted?.current || !navigator.geolocation)
       return;
@@ -406,6 +491,30 @@ export default function NewTripPage({
       previous ? { ...previous, days, updatedAt: new Date().toISOString() } : null,
     );
   }
+  function changeDuration(placeId: string, minutes: number) {
+    setTrip((previous) =>
+      previous
+        ? {
+            ...previous,
+            durations: { ...(previous.durations ?? {}), [placeId]: minutes },
+            updatedAt: new Date().toISOString(),
+          }
+        : null,
+    );
+    setError('');
+  }
+  function removeDuration(placeId: string) {
+    setTrip((previous) => {
+      if (!previous?.durations || !(placeId in previous.durations)) return previous;
+      const next = { ...previous.durations };
+      delete next[placeId];
+      return {
+        ...previous,
+        durations: Object.keys(next).length ? next : undefined,
+        updatedAt: new Date().toISOString(),
+      };
+    });
+  }
   function leave() {
     onBack();
   }
@@ -453,7 +562,12 @@ export default function NewTripPage({
   }
   const tripPlan = trip
     ? scheduleGroups(
-        places,
+        places.map((place) => {
+          const custom = trip.durations?.[place.id];
+          return custom !== undefined && Number.isInteger(custom) && custom > 0
+            ? { ...place, suggestedDurationMinutes: custom }
+            : place;
+        }),
         {
           ...toDraftPlanningInput({
             ...draft,
@@ -477,10 +591,19 @@ export default function NewTripPage({
       ]),
     ).values(),
   ];
+  const initialDurationMap = scheduleDurations(initialSchedule);
+  const initialDurationsMatch =
+    !!initialSchedule &&
+    !!trip &&
+    [...initialDurationMap.entries()].every(
+      ([placeId, minutes]) =>
+        (trip.durations?.[placeId] ?? byId.get(placeId)?.suggestedDurationMinutes) === minutes,
+    );
   const timing = new Map(
     (initialSchedule &&
     initial.trip &&
     trip &&
+    initialDurationsMatch &&
     JSON.stringify(initial.trip.days) === JSON.stringify(trip.days) &&
     initial.trip.pace === trip.pace &&
     initial.trip.transport === trip.transport
@@ -490,6 +613,36 @@ export default function NewTripPage({
   );
   const allocated = new Set(trip?.days.flatMap((day) => day.placeIds) ?? []);
   const tripPace = paceOptions.find((option) => option.value === trip?.pace) ?? pace;
+  function chooseCityOption(option: Destination) {
+    if (
+      option.id !== city.id &&
+      selected.length &&
+      !window.confirm('更换目的地会清空已选景点，确认更换吗？')
+    ) {
+      setCityQuery(city.name);
+      setCityFocused(false);
+      setCityProvinceId(null);
+      return;
+    }
+    cityTouched.current = true;
+    setCityQuery(option.name);
+    setCityFocused(false);
+    setCityProvinceId(null);
+    if (option.id !== city.id) onCityChange?.(option);
+  }
+  function renderCityOption(option: Destination) {
+    return (
+      <button
+        key={option.id}
+        type="button"
+        className="city-results-option"
+        aria-current={option.id === city.id ? 'true' : undefined}
+        onClick={() => chooseCityOption(option)}
+      >
+        {option.name}
+      </button>
+    );
+  }
   const replanOption = resetControl && !readOnly && (
     <label className="replan-option">
       <input
@@ -556,36 +709,47 @@ export default function NewTripPage({
                   }}
                 />
                 {cityFocused && (
-                  <div className="city-results">
-                    {cities
-                      .filter((c) => cityQuery === city.name || c.name.includes(cityQuery.trim()))
-                      .map((c) => (
+                  <div className="city-results city-results-hierarchy">
+                    {cityQuery.trim() && cityQuery.trim() !== city.name ? (
+                      cityMatches.length ? (
+                        cityMatches.map(renderCityOption)
+                      ) : (
+                        <p className="city-results-empty">没有匹配的城市</p>
+                      )
+                    ) : activeCityGroup ? (
+                      <>
                         <button
-                          key={c.id}
                           type="button"
-                          onClick={() => {
-                            if (
-                              c.id !== city.id &&
-                              selected.length &&
-                              !window.confirm('更换目的地会清空已选景点，确认更换吗？')
-                            ) {
-                              setCityQuery(city.name);
-                              setCityFocused(false);
-                              return;
-                            }
-                            setCityQuery(c.name);
-                            setCityFocused(false);
-                            if (c.id !== city.id) onCityChange?.(c);
-                          }}
+                          className="city-results-back"
+                          onClick={() => setCityProvinceId(null)}
                         >
-                          {c.name}
+                          ← 返回省份
                         </button>
-                      ))}
+                        <p className="city-results-title">{activeCityGroup.province.name}</p>
+                        {activeCityGroup.cities.map(renderCityOption)}
+                      </>
+                    ) : cityGroups.length ? (
+                      cityGroups.map((group) => (
+                        <button
+                          key={group.province.id}
+                          type="button"
+                          className="city-province-button"
+                          onClick={() => setCityProvinceId(group.province.id)}
+                        >
+                          <span>{group.province.name}</span>
+                          <small>{group.cities.length} 个城市</small>
+                        </button>
+                      ))
+                    ) : (
+                      cities.slice(0, 30).map(renderCityOption)
+                    )}
                     <button
                       type="button"
+                      className="city-results-close"
                       onClick={() => {
                         setCityQuery(city.name);
                         setCityFocused(false);
+                        setCityProvinceId(null);
                       }}
                     >
                       收起
@@ -894,7 +1058,8 @@ export default function NewTripPage({
                   const minutes = day.placeIds.reduce(
                     (sum, id) =>
                       sum +
-                      (timing.get(id)?.durationMinutes ??
+                      (trip.durations?.[id] ??
+                        timing.get(id)?.durationMinutes ??
                         byId.get(id)?.suggestedDurationMinutes ??
                         0),
                     0,
@@ -930,6 +1095,10 @@ export default function NewTripPage({
                         {day.placeIds.map((id, index) => {
                           const place = byId.get(id)!;
                           const leg = timing.get(id);
+                          const minutes =
+                            trip.durations?.[id] ??
+                            leg?.durationMinutes ??
+                            place.suggestedDurationMinutes;
                           return (
                             <li key={id}>
                               <span className="schedule-time">
@@ -937,9 +1106,7 @@ export default function NewTripPage({
                               </span>
                               <div className="schedule-name">
                                 <strong>{place.name}</strong>
-                                <span>
-                                  游览 {leg?.durationMinutes ?? place.suggestedDurationMinutes} 分钟
-                                </span>
+                                <span>游览 {minutes} 分钟</span>
                                 {index > 0 &&
                                   leg?.travelTimeSource === 'provider' &&
                                   leg.travelMinutesFromPrevious > 0 && (
@@ -958,6 +1125,11 @@ export default function NewTripPage({
                                 <details className="schedule-edit">
                                   <summary aria-label={`调整${place.name}`}>调整</summary>
                                   <div className="schedule-actions">
+                                    <DurationField
+                                      value={minutes}
+                                      suggested={place.suggestedDurationMinutes}
+                                      onCommit={(value) => changeDuration(id, value)}
+                                    />
                                     <select
                                       aria-label={`移动${place.name}到日期`}
                                       value={day.date}
@@ -996,6 +1168,7 @@ export default function NewTripPage({
                                             ),
                                           })),
                                         );
+                                        removeDuration(id);
                                         patch({
                                           selectedPlaceIds: draft.selectedPlaceIds.filter(
                                             (value) => value !== id,

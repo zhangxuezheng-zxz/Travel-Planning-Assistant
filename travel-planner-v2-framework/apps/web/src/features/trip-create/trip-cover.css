@@ -11,9 +11,9 @@
   margin: 0 0 16px;
   padding: 18px clamp(20px, 3vw, 38px) 19px;
   overflow: hidden;
-  border: 1px solid #253c32;
+  border: 1px solid var(--color-brand-strong);
   border-radius: 15px;
-  background: #213831;
+  background: var(--color-brand-strong);
   color: #fff9ed;
   box-shadow: 0 6px 18px #29251624;
 }
@@ -85,12 +85,12 @@
 .trip-detail .trip-cover-edit {
   border-color: #fcf2dd;
   background: #fcf2dd;
-  color: #24362e;
+  color: var(--color-text);
   box-shadow: 0 2px 8px #17292040;
 }
 
 .trip-detail .trip-detail-back:hover {
-  background: #1c302a;
+  background: var(--color-brand-strong);
 }
 
 .trip-detail .trip-cover-edit:hover:not(:disabled) {

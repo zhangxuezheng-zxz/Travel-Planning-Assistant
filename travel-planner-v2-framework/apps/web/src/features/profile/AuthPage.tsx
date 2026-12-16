@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ContactChannel, LoginResponse } from '@travel/shared';
 import { createSessionClient } from '../trip-create/session-client';
 import { APP_NAME } from '../trip-create/branding';
@@ -7,6 +7,49 @@ import './auth.css';
 
 const auth = createSessionClient();
 type Mode = 'login' | 'register' | 'reset' | 'verify';
+const AUTH_FORM_KEY = 'travel:auth-form';
+interface StoredAuthForm {
+  mode: Mode;
+  target: string;
+  password: string;
+  confirmation: string;
+  displayName: string;
+  channel: ContactChannel;
+  code: string;
+}
+/** 切换邮箱应用再回来时页面可能被浏览器重载；sessionStorage 只在当前标签页保留，登录成功后清空。 */
+function readStoredAuthForm(): StoredAuthForm | null {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(AUTH_FORM_KEY) ?? 'null') as Record<
+      string,
+      unknown
+    > | null;
+    if (!raw || typeof raw !== 'object') return null;
+    const mode = raw.mode;
+    if (mode !== 'login' && mode !== 'register' && mode !== 'reset' && mode !== 'verify')
+      return null;
+    const value = (key: keyof StoredAuthForm) =>
+      typeof raw[key] === 'string' ? (raw[key] as string) : '';
+    return {
+      mode,
+      target: value('target'),
+      password: value('password'),
+      confirmation: value('confirmation'),
+      displayName: value('displayName'),
+      channel: raw.channel === 'phone' ? 'phone' : 'email',
+      code: value('code'),
+    };
+  } catch {
+    return null;
+  }
+}
+function clearStoredAuthForm() {
+  try {
+    sessionStorage.removeItem(AUTH_FORM_KEY);
+  } catch {
+    /* 存储不可用时无需清理。 */
+  }
+}
 export default function AuthPage({
   onAuthenticated,
   notice = '',
@@ -14,17 +57,29 @@ export default function AuthPage({
   onAuthenticated: (session: LoginResponse) => void;
   notice?: string;
 }) {
-  const [mode, setMode] = useState<Mode>('login');
-  const [target, setTarget] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmation, setConfirmation] = useState('');
-  const [displayName, setDisplayName] = useState('');
-  const [channel, setChannel] = useState<ContactChannel>('email');
-  const [code, setCode] = useState('');
+  const [stored] = useState(readStoredAuthForm);
+  const [mode, setMode] = useState<Mode>(stored?.mode ?? 'login');
+  const [target, setTarget] = useState(stored?.target ?? '');
+  const [password, setPassword] = useState(stored?.password ?? '');
+  const [confirmation, setConfirmation] = useState(stored?.confirmation ?? '');
+  const [displayName, setDisplayName] = useState(stored?.displayName ?? '');
+  const [channel, setChannel] = useState<ContactChannel>(stored?.channel ?? 'email');
+  const [code, setCode] = useState(stored?.code ?? '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState(notice);
   const newPassword = mode === 'register' || mode === 'reset';
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        AUTH_FORM_KEY,
+        JSON.stringify({ mode, target, password, confirmation, displayName, channel, code }),
+      );
+    } catch {
+      /* 隐私模式或存储不可用时仍可正常登录。 */
+    }
+  }, [mode, target, password, confirmation, displayName, channel, code]);
 
   function switchMode(next: Mode) {
     setMode(next);
@@ -42,10 +97,15 @@ export default function AuthPage({
     setMessage('');
     try {
       if (newPassword && password !== confirmation) throw new Error('两次输入的密码不一致');
-      if (mode === 'login') onAuthenticated(await auth.login(target.trim(), password));
-      else if (mode === 'register')
-        onAuthenticated(await auth.register(target.trim(), password, displayName.trim(), code));
-      else if (mode === 'reset') {
+      if (mode === 'login') {
+        const result = await auth.login(target.trim(), password);
+        clearStoredAuthForm();
+        onAuthenticated(result);
+      } else if (mode === 'register') {
+        const result = await auth.register(target.trim(), password, displayName.trim(), code);
+        clearStoredAuthForm();
+        onAuthenticated(result);
+      } else if (mode === 'reset') {
         const result = await auth.resetPassword(channel, target.trim(), code, password);
         setMode('login');
         setPassword('');

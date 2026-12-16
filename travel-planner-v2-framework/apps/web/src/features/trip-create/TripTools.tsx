@@ -36,7 +36,7 @@ const tools = [
   {
     id: 'departure',
     label: '出发',
-    title: '出发提醒',
+    title: '出发',
     icon: 'M4 12h11m-4-4 4 4-4 4M5 5h14v14H5z',
   },
   {
@@ -207,9 +207,12 @@ export default function TripTools({
           aria-labelledby={`${panelId}-title`}
         >
           <header className="trip-tools-heading">
-            <h2 id={`${panelId}-title`} ref={heading} tabIndex={-1}>
-              {tools.find((tool) => tool.id === active)?.title}
-            </h2>
+            <div className="trip-tools-heading-text">
+              <h2 id={`${panelId}-title`} ref={heading} tabIndex={-1}>
+                {tools.find((tool) => tool.id === active)?.title}
+              </h2>
+              {active === 'departure' && <span className="trip-tools-caption">出发提醒</span>}
+            </div>
             <button type="button" aria-label="关闭工具面板" onClick={closePanel}>
               ×
             </button>
@@ -218,9 +221,11 @@ export default function TripTools({
           {active === 'traffic' && (
             <div>
               {transportPanel}
-              <div className="trip-tools-form">
-                <p className="trip-tool-note">{trafficScope}</p>
-                <p className="trip-tool-total">{trafficSummary}</p>
+              <div className="trip-tools-form trip-traffic-panel">
+                <div className="trip-traffic-intro">
+                  <span className="trip-traffic-scope">{trafficScope}</span>
+                  <p className="trip-traffic-summary">{trafficSummary}</p>
+                </div>
                 {trafficLegs.length > 0 && (
                   <ul className="trip-tool-list">
                     {trafficLegs.map(

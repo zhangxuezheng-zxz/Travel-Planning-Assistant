@@ -9,7 +9,7 @@
   border: 1px solid #dce3d3;
   border-radius: 20px;
   background: radial-gradient(ellipse at center, #eef3df, #f7f6ee);
-  color: #526548;
+  color: var(--color-brand);
   cursor: pointer;
   font: inherit;
 }
@@ -31,7 +31,7 @@
   padding: 14px;
   margin-top: 16px;
   border-radius: 12px;
-  color: #526548;
+  color: var(--color-brand);
 }
 .atlas-selection > span {
   font-size: 13px;
@@ -55,7 +55,7 @@
 }
 .atlas-placement-hint,
 .atlas-empty {
-  color: #687c59;
+  color: var(--color-text-muted);
   background: #edf2e5;
   border-radius: 10px;
   padding: 14px;
@@ -65,7 +65,7 @@
   cursor: crosshair;
 }
 .atlas-pending {
-  fill: #8ba77a;
+  fill: var(--color-brand);
   stroke: #fff;
   stroke-width: 2;
   pointer-events: none;
@@ -85,11 +85,11 @@
   flex-direction: column;
   gap: 8px;
   flex: 1 1 200px;
-  color: #526548;
+  color: var(--color-brand);
 }
 .atlas-add-spot input {
   padding: 12px;
-  border: 1px solid #cbd6bf;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   font: inherit;
   min-width: 0;
@@ -104,7 +104,7 @@
   display: flex;
   gap: 16px;
   align-items: center;
-  color: #526548;
+  color: var(--color-brand);
   margin-bottom: 20px;
 }
 .atlas-country select {
@@ -121,7 +121,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 16px;
-  color: #7b8672;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 .atlas-legend {
@@ -130,7 +130,7 @@
   justify-content: center;
   gap: 16px;
   margin: 16px 0;
-  color: #6b765f;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 .atlas-legend span {
@@ -150,7 +150,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #6b765f;
+  color: var(--color-text-muted);
   text-align: center;
 }
 .atlas-credit {
@@ -169,7 +169,7 @@
 }
 .journal-editor details {
   margin: 16px 0;
-  color: #758269;
+  color: var(--color-text-muted);
 }
 .journal-editor summary {
   cursor: pointer;
@@ -187,7 +187,7 @@
   border: 1px solid #dce0d3;
   border-radius: 8px;
   background: var(--color-surface);
-  color: #526548;
+  color: var(--color-brand);
   font: inherit;
 }
 .atlas-collapse {
@@ -214,7 +214,7 @@
   border: 1px solid #d7decc;
   border-radius: 10px;
   background: #fff;
-  color: #526548;
+  color: var(--color-brand);
   font-size: 13px;
   cursor: pointer;
 }
@@ -230,19 +230,19 @@
 }
 .atlas-region.visited,
 .atlas-region-list .visited {
-  fill: #c5dcb4;
-  background: #deebd3;
+  fill: var(--color-brand-soft);
+  background: var(--color-brand-soft);
 }
 .atlas-region:hover,
 .atlas-region:focus {
-  fill: #b7ccaa;
+  fill: var(--color-brand-soft);
   outline: none;
-  stroke: #6b825b;
+  stroke: var(--color-brand);
   stroke-width: 2;
 }
 .atlas-label {
   font-size: 10px;
-  fill: #4d5946;
+  fill: var(--color-text);
   text-anchor: middle;
   pointer-events: none;
 }
@@ -259,7 +259,7 @@
   cursor: pointer;
 }
 .atlas-pin path {
-  fill: #78966a;
+  fill: var(--color-brand);
   stroke: white;
   stroke-width: 2;
 }
@@ -268,7 +268,7 @@
 }
 .atlas-pin text {
   text-anchor: middle;
-  fill: #43543c;
+  fill: var(--color-text);
   font-size: 12px;
 }
 .atlas-unvisited {
@@ -283,7 +283,7 @@
   font-size: 10px;
 }
 .atlas-pin:focus {
-  outline: 2px solid #526548;
+  outline: 2px solid var(--color-brand);
 }
 .atlas-timeline {
   margin-top: 24px;
@@ -298,7 +298,7 @@
 .atlas-visit-number {
   display: inline-block;
   background: #e8efdf;
-  color: #526548;
+  color: var(--color-brand);
   border-radius: 20px;
   padding: 6px 14px;
   margin-right: 14px;
@@ -324,7 +324,7 @@
 /* 以下为新增（非 V1 原有）：统计行与被点亮行政区芯片。 */
 .atlas-summary {
   margin: 12px 0 0;
-  color: #6b765f;
+  color: var(--color-text-muted);
   font-size: 12px;
   text-align: center;
 }
@@ -344,7 +344,7 @@
   border: 1px solid #e5ebdf;
   border-radius: 999px;
   background: #fff;
-  color: #4c5d48;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 

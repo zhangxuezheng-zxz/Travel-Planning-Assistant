@@ -69,13 +69,13 @@
 
 .brand-mark {
   font-size: 24px;
-  color: #8ba77f;
+  color: var(--color-brand);
 }
 
 .brand small {
   display: block;
   margin-top: 1px;
-  color: #9aa897;
+  color: var(--color-text-muted);
   font-size: 8px;
   font-weight: 500;
   letter-spacing: 0.19em;
@@ -85,7 +85,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #929d91;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
@@ -97,7 +97,7 @@
 }
 
 .connection.online .connection-dot {
-  background: #54a878;
+  background: var(--color-brand);
 }
 
 .connection.offline .connection-dot {
@@ -114,7 +114,7 @@
 
 .eyebrow {
   margin: 0 0 12px;
-  color: #8b9d87;
+  color: var(--color-text-muted);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -122,7 +122,7 @@
 
 .greeting h1 {
   margin: 0;
-  color: #294333;
+  color: var(--color-text);
   font-size: 34px;
   font-weight: 500;
   line-height: 1.35;
@@ -131,7 +131,7 @@
 
 .subheading {
   margin: 10px 0 0;
-  color: #8a978b;
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -149,12 +149,12 @@
 
 .location-row h2 {
   margin: 4px 0 0;
-  color: #304b39;
+  color: var(--color-text);
   font-size: 20px;
 }
 
 .location-arrow {
-  color: #8da18b;
+  color: var(--color-text-muted);
   font-size: 15px;
 }
 
@@ -396,13 +396,13 @@
 
 .section-heading h2 {
   margin: 0;
-  color: #304b39;
+  color: var(--color-text);
   font-size: 19px;
   font-weight: 500;
 }
 
 .assistant-flower {
-  color: #91a986;
+  color: var(--color-brand);
   font-size: 27px;
 }
 
@@ -417,13 +417,13 @@
   border: 1px solid #e4eadf;
   border-radius: 20px;
   background: #fff;
-  color: #70836f;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
 .suggestion-chip span {
   margin-left: 5px;
-  color: #a0b197;
+  color: var(--color-text-muted);
 }
 
 .chat-input {
@@ -472,7 +472,7 @@
 }
 
 .more-text {
-  color: #91a18d;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
@@ -493,8 +493,8 @@
   flex: 0 0 40px;
   place-items: center;
   border-radius: 13px;
-  background: #dce7d4;
-  color: #66845e;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
   font-size: 23px;
 }
 
@@ -572,14 +572,14 @@
 .sub-page-title h1,
 .profile-title {
   margin: 0;
-  color: #294333;
+  color: var(--color-text);
   font-size: 30px;
   font-weight: 500;
 }
 
 .sub-page-title p {
   margin: 8px 0 0;
-  color: #929d91;
+  color: var(--color-text-muted);
   font-size: 11px;
 }
 
@@ -600,7 +600,7 @@
   align-items: center;
   margin-top: 30px;
   padding: 37px 15px;
-  border: 1px solid #e9eee5;
+  border: 1px solid var(--color-border);
   border-radius: 19px;
   background: white;
   text-align: center;
@@ -613,7 +613,7 @@
   place-items: center;
   border-radius: 26px;
   background: #edf2e8;
-  color: #7d9a78;
+  color: var(--color-brand);
   font-size: 35px;
 }
 
@@ -623,7 +623,7 @@
 }
 
 .empty-card p {
-  color: #98a397;
+  color: var(--color-text-muted);
   font-size: 10px;
   line-height: 1.9;
 }
@@ -662,7 +662,7 @@
   justify-content: space-around;
   margin-top: 23px;
   padding: 18px 8px;
-  border: 1px solid #e9eee5;
+  border: 1px solid var(--color-border);
   border-radius: 16px;
   background: white;
 }
@@ -677,13 +677,13 @@
 
 .footprint-summary strong,
 .profile-stats strong {
-  color: #55785b;
+  color: var(--color-brand-strong);
   font-size: 23px;
 }
 
 .footprint-summary span,
 .profile-stats span {
-  color: #9aa497;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
@@ -691,7 +691,7 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  color: #59765c;
+  color: var(--color-brand);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.7;
@@ -712,7 +712,7 @@
 }
 
 .journal-heading span {
-  color: #a0ad9a;
+  color: var(--color-text-muted);
   font-size: 8px;
   letter-spacing: 0.14em;
 }
@@ -723,14 +723,14 @@
   gap: 12px;
   margin-top: 13px;
   padding: 17px;
-  border: 1px dashed #dce5d8;
+  border: 1px dashed var(--color-border);
   border-radius: 14px;
-  color: #90a28c;
+  color: var(--color-text-muted);
   font-size: 21px;
 }
 
 .empty-journal span {
-  color: #929e90;
+  color: var(--color-text-muted);
   font-size: 10px;
 }
 
@@ -743,7 +743,7 @@
   align-items: center;
   gap: 12px;
   padding: 18px 14px;
-  border: 1px solid #e8ede4;
+  border: 1px solid var(--color-border);
   border-radius: 17px;
   background: white;
 }
@@ -755,8 +755,8 @@
   flex: 0 0 53px;
   place-items: center;
   border-radius: 50%;
-  background: #e8efe2;
-  color: #718d69;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
   font-size: 27px;
 }
 
@@ -773,7 +773,7 @@
 
 .profile-edit {
   margin-left: auto;
-  color: #8d9b89;
+  color: var(--color-text-muted);
   font-size: 9px;
   white-space: nowrap;
 }
@@ -785,7 +785,7 @@
 .settings-card {
   margin-top: 24px;
   padding: 17px 15px 7px;
-  border: 1px solid #e8ede4;
+  border: 1px solid var(--color-border);
   border-radius: 17px;
   background: white;
 }
@@ -804,7 +804,7 @@
   border: 0;
   border-bottom: 1px solid #f0f2ed;
   background: transparent;
-  color: #56685a;
+  color: var(--color-text);
   font-size: 11px;
   text-align: left;
 }
@@ -815,14 +815,14 @@
 
 .settings-card button span {
   width: 24px;
-  color: #7e9a79;
+  color: var(--color-brand);
   font-size: 17px;
   text-align: center;
 }
 
 .settings-card button i {
   margin-left: auto;
-  color: #b3bdb0;
+  color: var(--color-text-muted);
   font-size: 17px;
   font-style: normal;
 }
@@ -843,7 +843,7 @@
   max-width: calc(100% - 40px);
   padding: 11px 17px;
   border-radius: 20px;
-  background: #344c3b;
+  background: var(--color-brand-strong);
   color: white;
   font-size: 11px;
   text-align: center;
@@ -885,7 +885,7 @@
 .planner-back {
   border: none;
   background: transparent;
-  color: #63806e;
+  color: var(--color-brand);
   font-size: 14px;
   cursor: pointer;
   padding: 8px 0;
@@ -909,7 +909,7 @@
 
 .planner-subtitle,
 .field-hint {
-  color: #87958b;
+  color: var(--color-text-muted);
   font-size: 14px;
   line-height: 1.8;
 }
@@ -928,7 +928,7 @@
 }
 
 .planner-progress .progress-active {
-  background: #64866c;
+  background: var(--color-brand);
 }
 
 .planner-card {
@@ -946,7 +946,7 @@
 }
 
 .planner-field label {
-  color: #304b3b;
+  color: var(--color-text);
   font-size: 15px;
   font-weight: 500;
   margin-top: 10px;
@@ -959,7 +959,7 @@
   border: 1px solid #dfe7dc;
   border-radius: 12px;
   background: #fafbf8;
-  color: #304b3b;
+  color: var(--color-text);
   font-family: inherit;
   font-size: 14px;
 }
@@ -989,13 +989,13 @@
 .choice-button {
   border: 1px solid #e1e8dd;
   background: white;
-  color: #718477;
+  color: var(--color-text-muted);
 }
 
 .choice-active {
-  border: 1px solid #64866c;
+  border: 1px solid var(--color-brand);
   background: #eaf0e6;
-  color: #456b50;
+  color: var(--color-brand-strong);
   font-weight: 500;
 }
 
@@ -1011,7 +1011,7 @@
   border: 1px solid #dce5db;
   border-radius: 12px;
   background: white;
-  color: #63806e;
+  color: var(--color-brand);
   cursor: pointer;
 }
 
@@ -1028,13 +1028,13 @@
 
 .preview-destination span,
 .preview-row span {
-  color: #8b9b8e;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
 .preview-destination h2 {
   margin: 8px 0;
-  color: #304b3b;
+  color: var(--color-text);
   font-size: 26px;
 }
 
@@ -1045,7 +1045,7 @@
 }
 
 .preview-row strong {
-  color: #405d49;
+  color: var(--color-text);
   font-size: 13px;
   text-align: right;
   max-width: 65%;
@@ -1076,11 +1076,11 @@
 
 .trip-list-heading h2 {
   font-size: 19px;
-  color: #304b3b;
+  color: var(--color-text);
 }
 
 .trip-list-heading span {
-  color: #91a092;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
@@ -1115,7 +1115,7 @@
   height: 48px;
   border-radius: 15px;
   background: #edf2e8;
-  color: #64866c;
+  color: var(--color-brand);
   font-size: 23px;
 }
 
@@ -1128,12 +1128,12 @@
 }
 
 .trip-list-info strong {
-  color: #304b3b;
+  color: var(--color-text);
   font-size: 16px;
 }
 
 .trip-list-info span {
-  color: #718477;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
@@ -1143,7 +1143,7 @@
 }
 
 .trip-list-arrow {
-  color: #91a092;
+  color: var(--color-text-muted);
   font-size: 25px;
 }
 
@@ -1154,7 +1154,7 @@
   border: 1px dashed #b8cbb8;
   border-radius: 16px;
   background: #f0f3eb;
-  color: #64866c;
+  color: var(--color-brand);
   font-family: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -1168,7 +1168,7 @@
 .trip-detail h1 {
   margin: 18px 0 8px;
   font-size: 30px;
-  color: #243c30;
+  color: var(--color-text);
 }
 
 .trip-detail-card {
@@ -1187,13 +1187,13 @@
 
 .detail-destination span,
 .detail-item span {
-  color: #8b9b8e;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
 .detail-destination h2 {
   margin: 10px 0 0;
-  color: #304b3b;
+  color: var(--color-text);
   font-size: 28px;
 }
 
@@ -1208,7 +1208,7 @@
 
 .detail-item strong {
   max-width: 65%;
-  color: #405d49;
+  color: var(--color-text);
   font-size: 13px;
   text-align: right;
   overflow-wrap: anywhere;
@@ -1399,6 +1399,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scroll-padding-bottom: 88px;
 }
 
 .app-shell > .bottom-nav {

@@ -463,6 +463,11 @@ export function fromServerTrip(trip: Trip) {
               date: day.date,
               placeIds: day.items.map((item) => item.placeId),
             })),
+            durations: Object.fromEntries(
+              trip.days.flatMap((day) =>
+                day.items.map((item) => [item.placeId, item.durationMinutes] as const),
+              ),
+            ),
           }
         : null,
   };

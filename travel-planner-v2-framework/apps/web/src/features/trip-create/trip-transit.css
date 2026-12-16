@@ -31,7 +31,7 @@
 }
 
 .trip-transit-steps li[data-mode='walking'] {
-  border-inline-start: 2px dotted #a1aea4;
+  border-inline-start: 2px dotted var(--color-border);
 }
 
 .trip-transit-steps span,

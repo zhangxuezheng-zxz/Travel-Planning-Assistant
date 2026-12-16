@@ -2035,89 +2035,95 @@ function TripSchedule({
             open={confirmReplan || undefined}
           >
             <summary>
-              全程规划设置
+              <span className="trip-logistics-title">全程规划设置</span>
               {logistics.days.some((day) => day.conflicts.length > 0) && (
-                <small> · 有时间冲突</small>
+                <small className="trip-logistics-badge">有时间冲突</small>
               )}
             </summary>
-            <TripVerificationStatus
-              message={verification.message}
-              preparing={verification.preparing}
-              ready={verification.ready}
-              applying={verification.applying}
-              onRetry={() => verification.retry(verification.ready)}
-            />
-
-            <label className="trip-schedule-mode">
-              <input
-                type="checkbox"
-                checked={freeMode}
-                disabled={saving || Boolean(draft) || editDisabled}
-                onChange={() => void toggleFreeMode()}
+            <div className="trip-logistics-body">
+              <TripVerificationStatus
+                message={verification.message}
+                preparing={verification.preparing}
+                ready={verification.ready}
+                applying={verification.applying}
+                onRetry={() => verification.retry(verification.ready)}
               />
-              <span>自由安排时间</span>
-              <small>
-                {freeMode
-                  ? '可修改单个景点游览时长，出发时间可早于 9 点。'
-                  : '按当前节奏自动预留游览、交通和休息时间。'}
-              </small>
-            </label>
-            <div className="trip-setup-shortcuts">
-              <button type="button" onClick={() => openTool('stay')}>
-                设置酒店
-              </button>
-              <button type="button" onClick={() => openTool('packing')}>
-                查看行李
-              </button>
-            </div>
-            {logisticsError && (
-              <p role="alert">
-                {logisticsError}{' '}
-                <button type="button" onClick={() => setLogisticsReload((v) => v + 1)}>
-                  重新读取
+
+              <label className="trip-schedule-mode">
+                <input
+                  type="checkbox"
+                  checked={freeMode}
+                  disabled={saving || Boolean(draft) || editDisabled}
+                  onChange={() => void toggleFreeMode()}
+                />
+                <span>自由安排时间</span>
+                <small>
+                  {freeMode
+                    ? '可修改单个景点游览时长，出发时间可早于 9 点。'
+                    : '按当前节奏自动预留游览、交通和休息时间。'}
+                </small>
+              </label>
+              <div className="trip-setup-shortcuts">
+                <button type="button" onClick={() => openTool('stay')}>
+                  设置酒店
                 </button>
-              </p>
-            )}
-            {logistics.days.some((day) => day.conflicts.length > 0) && (
-              <p role="status">
-                {logistics.days
-                  .filter((d) => d.conflicts.length)
-                  .map((d) => d.date.slice(5))
-                  .join('、')}{' '}
-                的时间需要调整，可进入当天查看建议。
-              </p>
-            )}
-            {confirmReplan ? (
-              <div>
-                <p>
-                  高德已核实的方案将替换当前景点顺序和时间，并包含酒店往返。固定活动保留原时间；条件变化或方案过期时，需要重新核实。
-                </p>
-                <button
-                  type="button"
-                  disabled={
-                    saving || !verification.ready || !!draft || editDisabled || !!logisticsError
-                  }
-                  onClick={() => void replanJourney()}
-                >
-                  {saving ? '正在保存…' : verification.ready ? '确认重新规划' : '等待高德核实'}
-                </button>
-                <button type="button" disabled={saving} onClick={() => setConfirmReplan(false)}>
-                  取消
+                <button type="button" onClick={() => openTool('packing')}>
+                  查看行李
                 </button>
               </div>
-            ) : (
-              <button
-                type="button"
-                disabled={saving || !!draft || editDisabled || !!logisticsError}
-                onClick={() => setConfirmReplan(true)}
-              >
-                按酒店与交通重新规划
-              </button>
-            )}
-            <p>
-              按已保存的{transportNames[trip.planningInput.transportMode]}
-              方式比较每天景点顺序，优先减少包含酒店往返的交通时间。分段切换交通方式仅影响路线预览。
-            </p>
+              {logisticsError && (
+                <p role="alert">
+                  {logisticsError}{' '}
+                  <button type="button" onClick={() => setLogisticsReload((v) => v + 1)}>
+                    重新读取
+                  </button>
+                </p>
+              )}
+              {logistics.days.some((day) => day.conflicts.length > 0) && (
+                <p role="status">
+                  {logistics.days
+                    .filter((d) => d.conflicts.length)
+                    .map((d) => d.date.slice(5))
+                    .join('、')}{' '}
+                  的时间需要调整，可进入当天查看建议。
+                </p>
+              )}
+              {confirmReplan ? (
+                <div className="trip-logistics-confirm">
+                  <p>
+                    高德已核实的方案将替换当前景点顺序和时间，并包含酒店往返。固定活动保留原时间；条件变化或方案过期时，需要重新核实。
+                  </p>
+                  <div className="trip-logistics-confirm-actions">
+                    <button
+                      type="button"
+                      className="trip-logistics-primary"
+                      disabled={
+                        saving || !verification.ready || !!draft || editDisabled || !!logisticsError
+                      }
+                      onClick={() => void replanJourney()}
+                    >
+                      {saving ? '正在保存…' : verification.ready ? '确认重新规划' : '等待高德核实'}
+                    </button>
+                    <button type="button" disabled={saving} onClick={() => setConfirmReplan(false)}>
+                      取消
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="trip-logistics-primary"
+                  disabled={saving || !!draft || editDisabled || !!logisticsError}
+                  onClick={() => setConfirmReplan(true)}
+                >
+                  按酒店与交通重新规划
+                </button>
+              )}
+              <p className="trip-logistics-hint">
+                按已保存的{transportNames[trip.planningInput.transportMode]}
+                方式比较每天景点顺序，优先减少包含酒店往返的交通时间。分段切换交通方式仅影响路线预览。
+              </p>
+            </div>
           </details>
         </div>
       </section>

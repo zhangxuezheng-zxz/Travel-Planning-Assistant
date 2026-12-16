@@ -78,6 +78,22 @@ function validCachedState(value: PlannerState, places: Place[], cityId: string):
     normalizeThemes(trip.themes).length !== trip.themes.length
   )
     return false;
+  if (trip.durations !== undefined) {
+    if (
+      !trip.durations ||
+      typeof trip.durations !== 'object' ||
+      Array.isArray(trip.durations) ||
+      Object.entries(trip.durations).some(
+        ([placeId, minutes]) =>
+          !ids.has(placeId) ||
+          typeof minutes !== 'number' ||
+          !Number.isInteger(minutes) ||
+          minutes < 15 ||
+          minutes > 720,
+      )
+    )
+      return false;
+  }
   const dates = dateRange(trip.days[0]?.date ?? '', trip.days.at(-1)?.date ?? '');
   return (
     trip.days.length === dates.length &&

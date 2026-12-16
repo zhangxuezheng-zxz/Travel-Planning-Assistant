@@ -26,6 +26,18 @@ function ids(value: unknown): string[] {
     ? [...new Set(value.filter((id): id is string => typeof id === 'string' && validIds.has(id)))]
     : [];
 }
+function durations(value: unknown) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  const entries = Object.entries(value as Record<string, unknown>).filter(
+    (entry): entry is [string, number] =>
+      validIds.has(entry[0]) &&
+      typeof entry[1] === 'number' &&
+      Number.isInteger(entry[1]) &&
+      entry[1] >= 15 &&
+      entry[1] <= 720,
+  );
+  return entries.length ? Object.fromEntries(entries) : undefined;
+}
 export function loadPlanner(): PlannerState {
   const fallback: PlannerState = {
     draft: {
@@ -99,6 +111,7 @@ export function loadPlanner(): PlannerState {
             title: t.title.slice(0, 80),
             themes: Array.isArray(t.themes) ? normalizeThemes(t.themes) : draft.themes,
             days,
+            durations: durations(t.durations),
             updatedAt: t.updatedAt,
             pace: t.pace === 'relaxed' || t.pace === 'intensive' ? t.pace : 'standard',
             transport:

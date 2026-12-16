@@ -239,3 +239,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 住宿填写说明：默认折叠，点击文字按钮再展开。 */
+.trip-stay-help {
+  margin: 0 0 14px;
+  font-size: 12px;
+}
+.trip-stay-help > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  color: var(--trip-action);
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.trip-stay-help > summary::-webkit-details-marker {
+  display: none;
+}
+.trip-stay-help > .trip-stay-steps {
+  margin: 8px 0 0;
+  padding: 12px;
+  border: 1px solid var(--trip-line);
+  border-radius: 10px;
+  background: var(--trip-selection);
+}

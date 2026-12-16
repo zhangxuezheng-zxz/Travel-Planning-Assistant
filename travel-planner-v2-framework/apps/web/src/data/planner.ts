@@ -20,6 +20,8 @@ export interface LocalTrip {
   pace: Pace;
   transport: Transport;
   days: LocalDay[];
+  /** 用户修改后的单景点游览时长（分钟）；未设置的景点沿用建议时长。 */
+  durations?: Record<string, number>;
   updatedAt: string;
 }
 export const paceOptions = [

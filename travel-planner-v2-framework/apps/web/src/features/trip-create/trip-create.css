@@ -3,7 +3,7 @@
   box-sizing: border-box;
   --trip-brand: var(--sx-accent, var(--color-brand, #62846c));
   --trip-ink: var(--color-text, #283b30);
-  --trip-muted: #8a9589;
+  --trip-muted: var(--color-text-muted);
   --trip-border: var(--sx-border, var(--color-border, #e6eadf));
   font-family: var(--app-font);
   color: var(--trip-ink);
@@ -37,7 +37,7 @@
 .trip-create-page select:focus-visible,
 .trip-create-page a:focus-visible,
 .trip-create-page [tabindex='0']:focus-visible {
-  outline: 3px solid #b2c7ab;
+  outline: 3px solid var(--color-brand);
   outline-offset: 3px;
 }
 .trip-create-page h2[tabindex] {
@@ -198,7 +198,7 @@
   display: inline-block;
   padding: 5px 9px;
   background: #f0f5f4;
-  color: #5e7f79;
+  color: var(--color-text-muted);
   border-radius: 6px;
   font-size: 11px;
   white-space: nowrap;
@@ -207,7 +207,7 @@
   display: inline-flex;
   gap: 6px;
   align-items: center;
-  border: 1px solid #83aaa2;
+  border: 1px solid var(--color-brand);
   border-radius: 24px;
   padding: 9px 15px;
   font-size: 12px;
@@ -250,7 +250,7 @@
   font-weight: 500;
 }
 .trip-create-page .primary:hover {
-  background: #175b54;
+  background: var(--color-brand-strong);
 }
 .trip-create-page .secondary {
   border: 1px solid var(--trip-border);
@@ -432,7 +432,7 @@
   background: var(--color-surface);
 }
 .trip-create-page .attraction.selected {
-  border-color: #68958b;
+  border-color: var(--color-brand);
 }
 .trip-create-page .attraction-top {
   display: flex;
@@ -470,7 +470,7 @@
 }
 .trip-create-page .match {
   font-size: 11px;
-  color: #63877f;
+  color: var(--color-text-muted);
   display: flex;
   align-items: center;
   gap: 5px;
@@ -484,7 +484,7 @@
 }
 .trip-create-page .attraction-meta a {
   text-decoration: none;
-  color: #6d8982;
+  color: var(--color-text-muted);
 }
 .trip-create-page .wish-panel {
   padding: 20px;
@@ -611,7 +611,7 @@
 }
 .trip-create-page .page-badge {
   margin-left: auto;
-  color: #6c8881;
+  color: var(--color-text-muted);
   font-size: 11px;
 }
 .trip-create-page .trip-view {
@@ -675,7 +675,7 @@
 }
 .trip-create-page .schedule-list li {
   padding: 12px 0;
-  border-bottom: 1px solid #edf1f3;
+  border-bottom: 1px solid var(--color-border);
   font-size: 12px;
 }
 .trip-create-page .schedule-name span {
@@ -916,7 +916,7 @@
   margin-bottom: 10px;
   font-size: 10px;
   letter-spacing: 0.12em;
-  color: #8a9589;
+  color: var(--color-text-muted);
   font-weight: 500;
 }
 .trip-create-page .wizard-steps {
@@ -934,7 +934,7 @@
   flex: initial;
   gap: 10px;
   font-size: 11px;
-  color: #8a9589;
+  color: var(--color-text-muted);
 }
 .trip-create-page .step-list li::before {
   content: '';
@@ -1037,7 +1037,7 @@
 .quick-places button {
   background: var(--color-surface);
   color: inherit;
-  border: 1px solid #dce4dc;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 8px 12px;
   cursor: pointer;
@@ -1078,7 +1078,7 @@
 .quick-create .date-separator {
   align-self: end;
   line-height: 54px;
-  color: #627068;
+  color: var(--color-text-muted);
 }
 .trip-create-page .day-place-search {
   display: grid;
@@ -1340,7 +1340,7 @@
   position: absolute;
   left: 54px;
   width: 1px;
-  background: #ced9cf;
+  background: var(--color-border);
   top: 0;
   bottom: 0;
 }
@@ -1362,7 +1362,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #527b64;
+  background: var(--color-brand);
 }
 .trip-view .schedule-name strong {
   font-size: 16px;
@@ -1424,4 +1424,106 @@
 .trip-create-page .wizard-footer .secondary {
   background-color: transparent;
   border-color: var(--control-border);
+}
+
+/* 目的地城市按省份分层 */
+.trip-create-page .quick-create .city-results-hierarchy {
+  display: grid;
+  gap: 2px;
+  max-height: 260px;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+.trip-create-page .quick-create .city-results-hierarchy button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--color-text);
+  text-align: left;
+}
+.trip-create-page .quick-create .city-results-hierarchy button:last-child {
+  border-bottom: 0;
+}
+.trip-create-page .quick-create .city-results-hierarchy button:hover {
+  background: var(--color-brand-soft);
+}
+.city-results-hierarchy .city-province-button span {
+  font-weight: 500;
+}
+.city-results-hierarchy .city-province-button small,
+.city-results-hierarchy .city-province-button::after {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+.city-results-hierarchy .city-province-button::after {
+  content: '›';
+  margin-left: 4px;
+  font-size: 18px;
+  line-height: 1;
+}
+.city-results-hierarchy .city-results-back {
+  justify-content: flex-start;
+  border-bottom: 0;
+  color: var(--color-brand-strong);
+  font-size: 12px;
+  font-weight: 500;
+}
+.city-results-hierarchy .city-results-title,
+.city-results-hierarchy .city-results-empty {
+  margin: 4px 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+.city-results-hierarchy .city-results-option[aria-current='true'] {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+}
+.city-results-hierarchy .city-results-close {
+  justify-content: center;
+  border-bottom: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+/* 生成行程时调整单个景点的游览时长 */
+.schedule-duration-field {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: var(--trip-muted);
+  font-size: 12px;
+}
+.schedule-duration-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--trip-text);
+}
+.schedule-duration-field input {
+  width: 4.6rem;
+  min-height: 38px;
+  padding: 4px 6px;
+  border: 1px solid var(--control-border, var(--trip-line));
+  border-radius: var(--radius-sm, 8px);
+  background: var(--color-surface, #fff);
+  color: var(--trip-text);
+  font: inherit;
+  text-align: center;
+}
+.schedule-duration-field small {
+  color: var(--trip-muted);
+  font-size: 11px;
+  white-space: nowrap;
 }

@@ -46,8 +46,14 @@ export function pinScaleForZoom(scale: number): number {
   return Math.min(2.2, Math.max(1, Math.pow(Math.max(1, scale), 0.22)));
 }
 
-/** 5 档色阶：0 / 1–2 / 3–5 / 6–9 / 10+。 */
-export const ATLAS_SHADES = ['#e8eae3', '#dde6d4', '#cbdcbd', '#b6cda6', '#9fba8f'];
+/** 5 档色阶：0 / 1–2 / 3–5 / 6–9 / 10+；色值跟随页面主题。 */
+export const ATLAS_SHADES = [
+  'var(--atlas-shade-0)',
+  'var(--atlas-shade-1)',
+  'var(--atlas-shade-2)',
+  'var(--atlas-shade-3)',
+  'var(--atlas-shade-4)',
+];
 
 export function atlasShade(count: number): string {
   const index = count <= 0 ? 0 : count < 3 ? 1 : count < 6 ? 2 : count < 10 ? 3 : 4;

@@ -22,6 +22,8 @@ export function scheduleGroups(
   places: RecommendationPlace[],
   input: PlanningInput,
   groups: { date: string; placeIds: string[] }[],
+  /** 按景点覆盖建议游览时长（分钟）；未提供的景点沿用建议时长。 */
+  durations?: Record<string, number>,
 ): RecommendationPlan;
 export function validateSchedule(
   places: RecommendationPlace[],

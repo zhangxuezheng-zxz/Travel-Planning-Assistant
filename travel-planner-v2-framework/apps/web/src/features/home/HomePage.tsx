@@ -22,11 +22,13 @@ export interface HomePageProps {
 export default function HomePage({ client }: HomePageProps) {
   const [point, setPoint] = useState<Point | null>(null);
   const [mapCenter, setMapCenter] = useState<Point | null>(null);
+  const [userLocation, setUserLocation] = useState<Point | null>(null);
   const [location, setLocation] = useState(''),
     [locationMsg, setLocationMsg] = useState('');
   const [cityId, setCityId] = useState(''),
     [locatedId, setLocatedId] = useState(''),
     [cities, setCities] = useState<Destination[]>([]),
+    [provinces, setProvinces] = useState<Destination[]>([]),
     [places, setPlaces] = useState<Place[]>([]),
     [catalogMsg, setCatalogMsg] = useState('');
   const [items, setItems] = useState<NearbyPlace[]>([]),
@@ -90,6 +92,7 @@ export default function HomePage({ client }: HomePageProps) {
         setMode('nearby');
         setMapCenter(gcj);
         setPoint(gcj);
+        setUserLocation(gcj);
         select(null);
         setLocation('当前位置');
         setLocatedId('');
@@ -136,22 +139,30 @@ export default function HomePage({ client }: HomePageProps) {
   }, [locate]);
   useEffect(() => {
     let active = true;
-    async function loadCities() {
-      // 目录里有近 400 个城市，必须分页取全；按行政区编码排序，省份自然聚在一起。
+    async function loadDestinations(level: 'province' | 'city') {
+      // 目录里有近 400 个城市，必须分页取全；页面优先展示省份，再展开地级市。
       const items: Destination[] = [];
       for (let page = 1; ; page += 1) {
         const result = await client.request<PageResult<Destination>>(
-          `/destinations?level=city&page=${page}&pageSize=100`,
+          `/destinations?level=${level}&page=${page}&pageSize=100`,
         );
         items.push(...result.items);
         if (!result.items.length || items.length >= result.total) break;
       }
       items.sort((a, b) => a.adcode.localeCompare(b.adcode) || a.name.localeCompare(b.name));
-      if (active) setCities(items);
+      return items;
     }
-    void loadCities().catch(() => {
-      if (active) setCatalogMsg('城市目录暂时无法读取。');
-    });
+    async function loadAll() {
+      const [cityResult, provinceResult] = await Promise.allSettled([
+        loadDestinations('city'),
+        loadDestinations('province'),
+      ]);
+      if (!active) return;
+      if (cityResult.status === 'fulfilled') setCities(cityResult.value);
+      if (provinceResult.status === 'fulfilled') setProvinces(provinceResult.value);
+      if (cityResult.status === 'rejected') setCatalogMsg('城市目录暂时无法读取。');
+    }
+    void loadAll();
     return () => {
       active = false;
     };
@@ -252,6 +263,7 @@ export default function HomePage({ client }: HomePageProps) {
         </svg>
         <CitySearch
           cities={cities}
+          provinces={provinces}
           value={cityId}
           onSelect={(id) => void chooseCity(id)}
           placeholder="搜索目的地城市"
@@ -270,7 +282,7 @@ export default function HomePage({ client }: HomePageProps) {
               strokeLinecap="round"
             />
             <path d="M49 22 39 40 23 50 32 32Z" fill="currentColor" />
-            <path d="M23 50 32 32 39 40Z" fill="#88c9c3" />
+            <path d="M23 50 32 32 39 40Z" fill="currentColor" opacity="0.6" />
             <circle cx="36" cy="36" r="2.5" fill="white" />
           </svg>
           <h2>{locating ? '正在定位…' : '想去哪里？'}</h2>
@@ -298,7 +310,7 @@ export default function HomePage({ client }: HomePageProps) {
             <ExploreMap
               center={mapCenter}
               searchPoint={point}
-              userPosition={!manual}
+              userLocation={userLocation}
               items={visible}
               selected={selected}
               onSelect={choose}
@@ -404,6 +416,7 @@ export default function HomePage({ client }: HomePageProps) {
               <span>探索城市</span>
               <CitySearch
                 cities={cities}
+                provinces={provinces}
                 value={cityId}
                 onSelect={(id) => {
                   const dest = cities.find((c) => c.id === id);

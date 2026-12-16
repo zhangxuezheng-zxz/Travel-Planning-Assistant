@@ -98,7 +98,12 @@ export function createRecommendationFlow(
       endDate: draft.endDate,
       selectedPlaceIds: draft.selectedPlaceIds,
     };
-    const plan = scheduleGroups(options.places ?? [], input, result.trip.days);
+    const plan = scheduleGroups(
+      options.places ?? [],
+      input,
+      result.trip.days,
+      result.trip.durations,
+    );
     if (plan.unassignedPlaceIds.length) throw new Error('当前安排超出容量，请调整后再保存');
     // 已 planned 只允许修改同一输入的每日安排；变更规划条件需先按契约明确重置。
     if (current?.status === 'planned') {
@@ -132,7 +137,17 @@ export function createRecommendationFlow(
       current = await api.applyProposal(current!.id, current!.revision, proposal.proposalId);
     }
     // 读取后仅改标题或直接保存时保留原有时间，不重新计算已保存的安排。
+    // 用户修改了游览时长时，即使分日结果不变也要保存新的日程时长。
+    const savedDurations = new Map(
+      current.days.flatMap((day) =>
+        day.items.map((item) => [item.placeId, item.durationMinutes] as const),
+      ),
+    );
+    const durationsChanged = Object.entries(result.trip.durations ?? {}).some(
+      ([placeId, minutes]) => savedDurations.get(placeId) !== minutes,
+    );
     if (
+      !durationsChanged &&
       JSON.stringify(
         current.days.map((day) => ({
           date: day.date,

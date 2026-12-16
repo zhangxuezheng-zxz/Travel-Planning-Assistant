@@ -305,3 +305,33 @@ h6 {
   background: var(--color-background);
   color: var(--color-text);
 }
+
+/* 足迹地图的 5 档色阶跟随页面主题 */
+:root {
+  --atlas-shade-0: #e8eae3;
+  --atlas-shade-1: #dde6d4;
+  --atlas-shade-2: #cbdcbd;
+  --atlas-shade-3: #b6cda6;
+  --atlas-shade-4: #9fba8f;
+}
+:root[data-theme='blue'] {
+  --atlas-shade-0: #e8eef4;
+  --atlas-shade-1: #d6e2ec;
+  --atlas-shade-2: #bcd1e1;
+  --atlas-shade-3: #9fc0d6;
+  --atlas-shade-4: #7eaac6;
+}
+:root[data-theme='orange'] {
+  --atlas-shade-0: #f1ebe3;
+  --atlas-shade-1: #ead9c4;
+  --atlas-shade-2: #ddc09e;
+  --atlas-shade-3: #cfa47a;
+  --atlas-shade-4: #c0885a;
+}
+:root[data-theme='pink'] {
+  --atlas-shade-0: #f2eaee;
+  --atlas-shade-1: #ecd7e1;
+  --atlas-shade-2: #dfbdcd;
+  --atlas-shade-3: #d0a0b8;
+  --atlas-shade-4: #c0839f;
+}

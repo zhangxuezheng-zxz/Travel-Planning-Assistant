@@ -154,20 +154,23 @@ export default function TripStayPanel({
   }
   return (
     <div className="trip-stays">
-      <ol className="trip-stay-steps" aria-label="设置酒店的步骤">
-        <li>
-          <strong>选日期</strong>
-          <span>填写入住与退房日期，中途换酒店可分段添加。</span>
-        </li>
-        <li>
-          <strong>定位酒店</strong>
-          <span>输入酒店名后，点选下方搜索结果；只填写文字无法计算路线。</span>
-        </li>
-        <li>
-          <strong>保存并更新安排</strong>
-          <span>保存后更新每日路线，景点会结合酒店和交通就近安排。</span>
-        </li>
-      </ol>
+      <details className="trip-stay-help">
+        <summary>住宿填写说明</summary>
+        <ol className="trip-stay-steps" aria-label="设置酒店的步骤">
+          <li>
+            <strong>选日期</strong>
+            <span>填写入住与退房日期，中途换酒店可分段添加。</span>
+          </li>
+          <li>
+            <strong>定位酒店</strong>
+            <span>输入酒店名后，点选下方搜索结果；只填写文字无法计算路线。</span>
+          </li>
+          <li>
+            <strong>保存并更新安排</strong>
+            <span>保存后更新每日路线，景点会结合酒店和交通就近安排。</span>
+          </li>
+        </ol>
+      </details>
       {loadError && (
         <div role="alert">
           {loadError}{' '}
