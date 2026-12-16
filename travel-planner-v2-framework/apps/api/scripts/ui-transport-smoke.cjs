@@ -40,7 +40,14 @@ async function transportUiSmoke({ base, session, trip, request }) {
       await context.route('**/*', async (route) => {
         const url = new URL(route.request().url());
         if (url.pathname.startsWith('/api/')) {
-          const response = await route.fetch({ url: base + url.pathname + url.search });
+          const response = await route
+            .fetch({
+              url: base + url.pathname + url.search,
+              maxRetries: route.request().method() === 'GET' ? 2 : 0,
+            })
+            .catch((error) => {
+              throw new Error(String(error.message).split('Call log:')[0]);
+            });
           if (url.pathname.endsWith('/logistics') && showStayGuide) {
             const data = await response.json();
             await route.fulfill({
@@ -87,8 +94,10 @@ async function transportUiSmoke({ base, session, trip, request }) {
       });
       const page = await context.newPage(),
         errors = [];
+      page.setDefaultTimeout(6500);
       page.on('pageerror', (error) => errors.push(error.message));
-      await page.goto('http://localhost:5173/trips/' + trip.id);
+      const origin = process.env.TRANSPORT_WEB_ORIGIN || 'http://localhost:5173';
+      await page.goto(origin + '/trips/' + trip.id);
       try {
         await page
           .getByRole('button', { name: '展开行程工具', exact: true })
@@ -102,15 +111,15 @@ async function transportUiSmoke({ base, session, trip, request }) {
         console.log('Browser errors: ' + JSON.stringify(errors));
         throw error;
       }
-      await page.getByRole('region', { name: '酒店设置引导' }).waitFor();
-      const guideBox = await page.getByRole('region', { name: '酒店设置引导' }).boundingBox();
+      await page.locator('.voyage-hotel').waitFor();
+      const guideBox = await page.locator('.voyage-hotel').boundingBox();
       const datesBox = await page.locator('.trip-map-dates').boundingBox();
       assert.ok(guideBox.y >= datesBox.y + datesBox.height, '酒店引导不能被日期栏遮挡');
       await page.screenshot({
         path: resolve(screenshots, 'hotel-guide-' + viewport.width + '.png'),
         fullPage: true,
       });
-      await page.getByRole('button', { name: '设置出发酒店 →', exact: true }).click();
+      await page.locator('.voyage-hotel button').first().click();
       await page.getByRole('heading', { name: '住宿信息', exact: true }).waitFor();
       await page.getByRole('list', { name: '设置酒店的步骤' }).waitFor();
       const checkIn = page.getByLabel('入住日期', { exact: true });
@@ -132,7 +141,7 @@ async function transportUiSmoke({ base, session, trip, request }) {
       await page.getByRole('button', { name: '按酒店更新行程 →', exact: true }).waitFor();
       showStayGuide = false;
       await page.reload();
-      await page.getByRole('button', { name: '展开行程', exact: true }).click();
+      await page.getByRole('button', { name: '查看列表', exact: true }).click();
       await page.locator('.trip-logistics-bar > summary').click();
       await page.getByRole('button', { name: '按酒店与交通重新规划', exact: true }).click();
       const scrollArea = page.locator('.trip-agenda-days');
@@ -160,19 +169,22 @@ async function transportUiSmoke({ base, session, trip, request }) {
         .locator('.trip-logistics-bar')
         .getByRole('button', { name: '取消', exact: true })
         .click();
+      await page.locator('.voyage-overview button').first().click();
       const adjustment = page.getByRole('region', { name: '第 1 天调整建议' });
       await adjustment.scrollIntoViewIfNeeded();
-      await adjustment.getByText(/当前只留 0 分钟，至少还需 120 分钟/).waitFor();
+      await adjustment.getByText(/到首站需120分钟，当前时间预留不足/).waitFor();
       await page.screenshot({
         path: resolve(screenshots, 'adjustment-help-' + viewport.width + '.png'),
         fullPage: true,
       });
-      await adjustment.getByRole('button', { name: '更换酒店', exact: true }).click();
+      await page.locator('.day-options > summary').first().click();
+      const options = page.locator('.day-options').first();
+      await options.getByRole('button', { name: '更换酒店', exact: true }).click();
       await page.getByRole('heading', { name: '编辑住宿', exact: true }).waitFor();
       assert.ok(await page.getByLabel('酒店或住宿名称', { exact: true }).inputValue());
       await page.getByText(/^当天参考点：/).waitFor();
       await page.getByRole('button', { name: '收起行程工具', exact: true }).click();
-      await adjustment.getByRole('button', { name: '调整景点选择', exact: true }).click();
+      await options.getByRole('button', { name: '调整景点选择', exact: true }).click();
       const picker = page.getByRole('dialog', { name: '调整景点与排程' });
       await picker.waitFor();
       const chosenCount = await picker.getByRole('checkbox', { checked: true }).count();
@@ -183,7 +195,7 @@ async function transportUiSmoke({ base, session, trip, request }) {
         (await request('/trips/' + trip.id, undefined, session.accessToken, 'GET')).body.revision,
         trip.revision,
       );
-      await adjustment.getByRole('button', { name: '调整景点选择', exact: true }).click();
+      await options.getByRole('button', { name: '调整景点选择', exact: true }).click();
       assert.equal(await picker.getByRole('checkbox', { checked: true }).count(), chosenCount);
       await picker.getByRole('checkbox', { checked: true }).first().uncheck();
       await page.screenshot({
@@ -220,16 +232,21 @@ async function transportUiSmoke({ base, session, trip, request }) {
       assert.ok(finalElapsed < 3000, '已核实方案确认后需在3秒内保存并更新界面');
       assert.equal(trip.planningInput.selectedPlaceIds.length, chosenCount - 1);
       console.log('最终已核实排程保存及页面更新：' + viewport.width + 'px，' + finalElapsed + 'ms');
-      const hotelReturn = page.locator('.trip-day-return').first();
+      if (await page.locator('.voyage-overview button').count())
+        await page.locator('.voyage-overview button').first().click();
+      const hotelReturn = page.locator('.day-home').first();
       await hotelReturn.scrollIntoViewIfNeeded();
-      await hotelReturn.getByText(/^结束游览 · 返回 /).waitFor();
-      const navigation = hotelReturn.getByRole('link', { name: '在高德查看返店路线 ↗' });
+      await hotelReturn
+        .locator('strong')
+        .filter({ hasText: /返店|返回酒店/ })
+        .waitFor();
+      const navigation = hotelReturn.getByRole('link', { name: /^高德导航至/ });
       assert.match(await navigation.getAttribute('href'), /uri\.amap\.com/);
       await page.screenshot({
         path: resolve(screenshots, 'hotel-return-' + viewport.width + '.png'),
         fullPage: true,
       });
-      await page.getByRole('button', { name: '收起行程', exact: true }).click();
+      await page.getByRole('button', { name: '查看地图', exact: true }).click();
       await page.getByRole('button', { name: '展开行程工具', exact: true }).click();
       await page.getByRole('button', { name: '交通', exact: true }).click();
       await page.getByRole('heading', { name: '车票与航班', exact: true }).waitFor();
@@ -266,6 +283,52 @@ async function transportUiSmoke({ base, session, trip, request }) {
       await edited.getByRole('button', { name: '删除', exact: true }).click();
       await edited.getByRole('button', { name: '确认删除', exact: true }).click();
       await edited.waitFor({ state: 'detached' });
+      if (viewport.width === 390) {
+        showAdjustment = true;
+        await page.reload();
+        await page.getByRole('button', { name: '查看列表', exact: true }).click();
+        await page.locator('.voyage-overview button').first().click();
+        const apply = page.getByRole('button', { name: '应用以上时间' });
+        await apply.waitFor();
+        showAdjustment = false;
+        const saved = page.waitForResponse(
+          (r) => r.url().endsWith('/schedule') && r.request().method() === 'PUT',
+        );
+        await apply.click();
+        assert.ok((await saved).ok(), '单日排程保存失败');
+        await apply.waitFor({ state: 'detached' });
+        const updated = (await request('/trips/' + trip.id, undefined, session.accessToken, 'GET'))
+          .body;
+        assert.equal(updated.days[0].items[0].startTime, '10:00');
+        assert.deepEqual(updated.days.slice(1), trip.days.slice(1));
+        trip = updated;
+        await page.reload();
+        await page.getByRole('button', { name: '查看列表', exact: true }).click();
+        await page.locator('.voyage-overview button').first().click();
+        await page.locator('.day-options > summary').first().click();
+        assert.equal(await page.getByLabel('第 1 天首站游览时间').inputValue(), '10:00');
+        console.log('单日调整及刷新回读通过');
+        await page.getByRole('button', { name: '返回我的行程' }).click();
+        await page.waitForFunction(
+          () => globalThis.document.querySelector('img.journey-thumb')?.naturalWidth > 0,
+        );
+        const nav = page.locator('.bottom-nav');
+        for (const name of ['足迹', '我的', '旅行助手']) {
+          const button = nav.getByRole('button', { name, exact: true });
+          await button.click();
+          await nav.locator('[aria-current="page"]').filter({ hasText: name }).waitFor();
+        }
+        const handle = page.locator('.assistant-handle');
+        await handle.waitFor();
+        const box = await handle.boundingBox();
+        await page.mouse.move(box.x + 30, box.y + 12);
+        await page.mouse.down();
+        await page.mouse.move(box.x + 30, box.y - 170, { steps: 8 });
+        await page.mouse.up();
+        await page.getByRole('button', { name: '收起旅行助手' }).click();
+        await page.getByRole('button', { name: '展开旅行助手' }).waitFor();
+        console.log('实景封面、主导航与助手拖拽通过');
+      }
       assert.deepEqual(errors, []);
       // 重新规划会主动取消旧路线请求；关闭时忽略这些已取消请求的路由回调。
       await context.unrouteAll({ behavior: 'ignoreErrors' });
@@ -276,6 +339,8 @@ async function transportUiSmoke({ base, session, trip, request }) {
     }
     return trip;
   } finally {
+    for (const context of browser.contexts())
+      await context.unrouteAll({ behavior: 'ignoreErrors' });
     await browser.close();
   }
 }

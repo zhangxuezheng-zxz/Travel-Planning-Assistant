@@ -1,4 +1,4 @@
-import { localRoutePreview } from './dev-route-preview';
+import { localRoutePreview } from './dev-route-preview.ts';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
