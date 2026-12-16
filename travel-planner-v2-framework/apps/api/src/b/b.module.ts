@@ -1,4 +1,4 @@
-import { DynamicModule, Module } from '@nestjs/common';
+import { DynamicModule, Global, Module } from '@nestjs/common';
 import type { ModuleMetadata, Provider } from '@nestjs/common';
 import { ConfigModule } from '../config/config.module';
 import { DatabaseModule } from '../database/database.module';
@@ -6,6 +6,7 @@ import { PlacesRepository } from '../places/places.repository';
 import { PlacesService } from '../places/places.service';
 import { AmapClient, B_FETCH } from '../integrations/amap/amap.client';
 import { GeoService } from '../integrations/amap/geo.service';
+import { AmapRouteCacheStore } from '../integrations/amap/route-cache.store';
 import { ProposalsRepository } from '../recommendations/proposals.repository';
 import {
   B_CLOCK,
@@ -20,6 +21,7 @@ import { B_AUTHENTICATOR, BIdentityGuard } from './identity';
 import { BConfig } from './config';
 import { LlmAdvisor } from '../integrations/llm/llm.advisor';
 
+@Global()
 @Module({
   imports: [ConfigModule, DatabaseModule],
   controllers: [BController],
@@ -29,6 +31,7 @@ import { LlmAdvisor } from '../integrations/llm/llm.advisor';
     PlacesService,
     AmapClient,
     GeoService,
+    AmapRouteCacheStore,
     ProposalsRepository,
     RecommendationsService,
     BConfig,
@@ -40,7 +43,7 @@ import { LlmAdvisor } from '../integrations/llm/llm.advisor';
     { provide: B_ID_GENERATOR, useValue: systemId },
     { provide: PROPOSAL_READER, useExisting: RecommendationsService },
   ],
-  exports: [PlacesService, GeoService, AmapClient, PROPOSAL_READER],
+  exports: [PlacesService, GeoService, AmapClient, BConfig, PROPOSAL_READER],
 })
 export class BModule {
   // C supplies the trusted token verifier via a provider; no production mock identity exists.

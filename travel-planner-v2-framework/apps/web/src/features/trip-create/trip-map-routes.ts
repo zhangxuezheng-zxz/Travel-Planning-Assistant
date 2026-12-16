@@ -10,7 +10,7 @@ import type {
 } from '@travel/shared';
 import type { LocalDay } from '../../data/planner';
 
-const dayColors = ['#217552', '#335cb3', '#a85221', '#8b499e', '#167883', '#a03e58'];
+const dayColors = ['#107b70', '#176eae', '#bd571e', '#9c47a4', '#6261ba', '#b03961'];
 export const transportNames = {
   walking: '步行',
   driving: '自驾',
@@ -157,9 +157,10 @@ export function buildDays(
           position: -1,
           number: 0,
           startTime:
+            context!.hotelDepartureTime ??
             String(Math.floor(context!.start / 60)).padStart(2, '0') +
-            ':' +
-            String(context!.start % 60).padStart(2, '0'),
+              ':' +
+              String(context!.start % 60).padStart(2, '0'),
           durationMinutes: 0,
           travelMinutesFromPrevious: 0,
           travelTimeSource: 'none' as const,
@@ -174,7 +175,30 @@ export function buildDays(
       const mode = legModes?.get(id) ?? defaultMode;
       return [{ id, key: routeLegKey(mode, from, to), mode, from, to }];
     });
-    return { date: day.date, number: index + 1, color, stops, legs, origin };
+    const endHotel = context?.returnHotel
+      ? hotelAsPlace(context.returnHotel, trip.planningInput.cityId)
+      : null;
+    const returnStop = endHotel
+      ? {
+          place: endHotel,
+          placeId: endHotel.id,
+          position: stops.length,
+          number: 0,
+          startTime: context?.returnArrivalTime ?? '',
+          durationMinutes: 0,
+          travelMinutesFromPrevious: context?.returnTransferMinutes ?? 0,
+          travelTimeSource: context?.returnTransferSource ?? ('none' as const),
+          reason: '返回当晚酒店',
+          activity: undefined as TripActivity | undefined,
+        }
+      : null;
+    const last = stops.at(-1);
+    if (last && returnStop) {
+      const id = JSON.stringify([day.date, last.placeId, returnStop.placeId]);
+      const mode = legModes?.get(id) ?? defaultMode;
+      legs.push({ id, mode, key: routeLegKey(mode, last, returnStop), from: last, to: returnStop });
+    }
+    return { date: day.date, number: index + 1, color, stops, legs, origin, returnStop };
   });
 }
 

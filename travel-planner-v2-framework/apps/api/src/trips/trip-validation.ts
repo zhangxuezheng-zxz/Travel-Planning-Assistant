@@ -105,6 +105,14 @@ export function selectionsInput(value: Record<string, unknown>): UpdateTripSelec
     acknowledgeScheduleReset: reset(value),
   };
 }
+export function replanInput(value: Record<string, unknown>) {
+  rejectUnknownFields(value, ['expectedRevision', 'placeIds']);
+  const expectedRevision = revision(value.expectedRevision);
+  if (!('placeIds' in value)) return { expectedRevision, placeIds: undefined };
+  const { placeIds } = selectionsInput({ expectedRevision, placeIds: value.placeIds });
+  if (!placeIds.length) bad('placeIds');
+  return { expectedRevision, placeIds };
+}
 export function validateDates(start: unknown, end: unknown): void {
   if (start === null && end === null) return;
   const valid = (value: unknown): value is string =>

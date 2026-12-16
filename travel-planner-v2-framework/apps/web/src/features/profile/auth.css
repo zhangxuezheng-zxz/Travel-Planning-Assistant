@@ -132,3 +132,78 @@
     padding: 24px;
   }
 }
+
+body:has(.auth-journey) {
+  background: linear-gradient(150deg, #f9f8eb, #edf5f6 52%, #e7edfa);
+  display: flow-root;
+}
+.trip-login.auth-page {
+  --side: 26px;
+  width: min(424px, 100%);
+  margin: clamp(16px, 6vh, 70px) auto;
+  padding: 0 var(--side) 24px;
+  background: white;
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 18px 62px #193c5515;
+  color: var(--color-text);
+}
+.auth-journey {
+  margin: 0 calc(-1 * var(--side));
+  padding: 17px var(--side);
+  height: 158px;
+  background: url('../../assets/voyage.svg') center / cover;
+  border-radius: 26px 26px 0 0;
+  color: #104b47;
+}
+.auth-journey h1 {
+  margin: 0 0 5px;
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+.auth-journey span {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+.auth-page h2 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 24px 0 6px;
+}
+.trip-login.auth-page > p {
+  margin: 0 0 22px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.trip-login.auth-page input {
+  border-color: #e2e9ef;
+  background: #f6f8fa;
+  border-radius: 13px;
+  min-height: 48px;
+  font-size: 16px;
+}
+.trip-login.auth-page input:focus {
+  background: white;
+  outline: 2px solid var(--color-brand);
+}
+.trip-login.auth-page .workspace-primary {
+  border-radius: 16px;
+  min-height: 48px;
+  font-weight: 650;
+  box-shadow: 0 6px 14px #116b641f;
+}
+@media (max-width: 480px) {
+  .trip-login.auth-page {
+    margin: 0 auto;
+    min-height: 100dvh;
+    border-radius: 0;
+    --side: 22px;
+  }
+  .auth-journey {
+    border-radius: 0;
+    height: clamp(142px, 22dvh, 194px);
+    background-position: 42% center;
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+}

@@ -649,3 +649,273 @@
   opacity: 0.6;
   cursor: default;
 }
+
+.app-shell .explore-home {
+  padding-inline: 16px;
+  background: var(--travel-sky);
+}
+.explore-home .explore-header h1 {
+  font-weight: 750;
+  font-size: 26px;
+  color: var(--color-text);
+}
+.explore-home .explore-header button {
+  background: #ffffffb8;
+  border-radius: 24px;
+  padding: 8px 13px;
+  min-height: 38px;
+  font-size: 13px;
+  color: var(--color-brand-strong);
+}
+.explore-home .explore-city-picker {
+  padding: 3px 12px;
+  margin: 16px 0;
+  background: white;
+  border-radius: 17px;
+  border: 2px solid var(--color-brand);
+  box-shadow: 0 6px 18px #00403809;
+}
+.app-shell .explore-home .explore-city-picker .city-search input {
+  border: 0;
+  background: white;
+  font-size: 16px;
+  padding: 6px 0;
+  min-height: 43px;
+}
+.explore-welcome {
+  text-align: center;
+  margin: clamp(30px, 10dvh, 92px) 0 0;
+  color: var(--color-brand);
+}
+.explore-welcome h2 {
+  margin: 14px 0 6px;
+  color: var(--color-text);
+}
+.explore-welcome p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.explore-home .explore-filters {
+  margin: 18px 0 12px;
+  gap: 8px;
+}
+.explore-home .explore-filters button {
+  flex: 1;
+  padding: 6px 0;
+  background: var(--color-surface);
+  border-radius: 30px;
+  color: var(--color-text);
+}
+.explore-home .explore-filters button[aria-pressed='true'] {
+  background: var(--color-brand);
+  color: white;
+}
+.app-shell .explore-home .explore-chat {
+  background: linear-gradient(165deg, #d4eee9 0, #edf6f8 145px, #f6f9fb);
+  backdrop-filter: blur(18px);
+  border: 1px solid #ffffffa8;
+  border-radius: 23px 23px 0 0;
+  padding: 0 14px 10px;
+  box-shadow: 0 -6px 22px #1435430d;
+}
+.explore-home .explore-chat h2 {
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+.explore-home .chat-quick-prompts button {
+  background: white;
+  border-radius: 14px;
+  border: 0;
+}
+.app-shell .explore-home .chat-input-row input {
+  border: 0;
+  border-radius: 15px;
+  background: white;
+  min-height: 44px;
+}
+.explore-home .chat-input-row button {
+  border-radius: 14px;
+}
+
+.app-shell .explore-home .chat-quick-prompts {
+  gap: 8px;
+  padding: 4px 0;
+}
+.app-shell .explore-home .chat-quick-prompts button {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 18px;
+}
+
+.app-shell .explore-chat {
+  height: 118px;
+  transition: height 0.26s cubic-bezier(0.2, 0.78, 0.28, 1);
+}
+.app-shell .explore-chat[data-open='true'] {
+  height: calc(100dvh - 2 * var(--app-frame-top) - 110px);
+}
+.app-shell .explore-chat[data-moving='true'] {
+  transition: none;
+}
+.explore-chat .assistant-handle {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 56px;
+  border: none;
+  background: none;
+  padding: 14px 3px 2px;
+  color: var(--color-text);
+  font: 650 16px var(--app-font);
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.assistant-handle:active {
+  cursor: grabbing;
+}
+.assistant-grip {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 4px;
+  border-radius: 6px;
+  background: #90b8b4;
+}
+.assistant-gem {
+  background: linear-gradient(145deg, #ffffff, #b2e6d7);
+  display: grid;
+  place-items: center;
+  color: var(--color-brand);
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+}
+.assistant-handle svg {
+  margin-left: auto;
+  color: var(--color-brand-strong);
+}
+.explore-chat[data-open='true'] .assistant-handle svg {
+  transform: rotate(180deg);
+}
+.assistant-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.explore-chat .assistant-content .chat-panel {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.chat-scroll-area {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.explore-chat[data-open='false']:not([data-moving='true']) .chat-scroll-area {
+  display: none;
+}
+.app-shell .assistant-content .chat-input-row {
+  padding: 3px 0 0;
+  margin-top: auto;
+  flex: none;
+}
+.assistant-content .chat-input-row button {
+  background: var(--color-brand);
+  font-size: 14px;
+  min-height: 44px;
+}
+.assistant-content .chat-trip-picker {
+  margin: 4px 0;
+  flex-shrink: 0;
+}
+.assistant-content .chat-trip-list {
+  max-height: min(24dvh, 180px);
+}
+.assistant-content .chat-messages {
+  padding: 10px 0;
+  overscroll-behavior: contain;
+}
+.assistant-content .chat-message.is-user {
+  background: var(--color-brand);
+  color: white;
+}
+.assistant-content .chat-message.is-assistant {
+  background: white;
+  color: var(--color-text);
+}
+.assistant-topics {
+  display: flex;
+  gap: 20px;
+  margin: 18px 3px 8px;
+}
+.assistant-topics button {
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  font: 600 15px var(--app-font);
+  color: var(--color-text-muted);
+}
+.assistant-topics button[aria-pressed='true'] {
+  border-bottom: 3px solid var(--color-brand);
+  color: var(--color-text);
+}
+.app-shell .assistant-content .chat-panel[data-empty='true'] .chat-quick-prompts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: visible;
+  margin: 8px 0 0;
+}
+.app-shell .assistant-content .chat-panel[data-empty='true'] .chat-quick-prompts button {
+  white-space: normal;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 17px;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.assistant-content .chat-panel[data-empty='true'] .chat-quick-prompts button::before {
+  content: '✦';
+  margin-right: 9px;
+  color: var(--color-brand);
+}
+.assistant-content .chat-panel:has(.chat-trip-list) :is(.assistant-topics, .chat-quick-prompts) {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .explore-chat {
+    transition: none;
+  }
+}
+
+.app-shell .assistant-content .chat-input-row :is(input, button):focus-visible {
+  outline: 2px solid var(--color-brand-strong);
+  outline-offset: -2px;
+}
+.assistant-content .chat-input-row input {
+  height: 44px;
+  max-width: 100%;
+}
+.assistant-content .chat-panel[data-empty='true'] .chat-trip-picker {
+  margin-top: auto;
+}
+.assistant-content .chat-trip-toolbar button {
+  border-radius: 20px;
+  padding: 9px 14px;
+  background: #fff;
+  font-weight: 550;
+}
+.assistant-content .chat-panel:has(.chat-trip-list) .chat-trip-picker {
+  margin-top: 0;
+}

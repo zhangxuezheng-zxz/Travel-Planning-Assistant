@@ -6,6 +6,7 @@ import { wgs84ToGcj02 } from '../../lib/coords';
 import ExploreMap, { HomeIcon } from './ExploreMap';
 import CitySearch from './CitySearch';
 import { distanceLabel, type NearbyPlace, type Point } from './nearby';
+import AssistantSheet from './AssistantSheet';
 import HomeChatPanel from './HomeChatPanel';
 import './home.css';
 const filters = ['全部', '景点', '美食', '住宿'] as const;
@@ -237,163 +238,194 @@ export default function HomePage({ client }: HomePageProps) {
         </p>
       )}
       <div className="explore-city-picker">
-        <span>城市</span>
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </svg>
         <CitySearch
           cities={cities}
           value={cityId}
           onSelect={(id) => void chooseCity(id)}
-          placeholder="搜索城市，如 北京"
+          placeholder="搜索目的地城市"
           ariaLabel="选择城市"
         />
-        <button type="button" className="explore-locate" disabled={locating} onClick={locate}>
-          {locating ? '定位中…' : '定位'}
-        </button>
       </div>
-      <div className="explore-filters" aria-label="地点分类">
-        {filters.map((f) => (
-          <button
-            aria-pressed={f === filter}
-            key={f}
-            onClick={() => {
-              setFilter(f);
-              setAllResults(false);
-              select(null);
-            }}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
-      {point && mapCenter && (
-        <ExploreMap
-          center={mapCenter}
-          searchPoint={point}
-          userPosition={!manual}
-          items={visible}
-          selected={selected}
-          onSelect={choose}
-          onCenterChange={handleCenterChange}
-        />
-      )}
-      {current && (
-        <section className="explore-selection" aria-label="选中地点" aria-live="polite">
-          <div>
-            <h3>{current.name}</h3>
-            <p>
-              {current.intro} · {mode === 'city' ? '距市中心' : '直线'}
-              {distanceLabel(current.distance)}
-            </p>
-          </div>
-          <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-            {expanded ? '收起详情' : '地点详情'}
-          </button>
-          {expanded && (
-            <p className="explore-address">
-              {current.address || '暂无详细地址'} ·{' '}
-              <a
-                target="_blank"
-                rel="noreferrer"
-                href={`https://uri.amap.com/marker?position=${current.longitude},${current.latitude}&name=${encodeURIComponent(current.name)}&coordinate=gaode`}
-              >
-                在高德查看
-              </a>
-            </p>
-          )}
+      {!point && !cityId ? (
+        <section className="explore-welcome">
+          <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true">
+            <circle cx="36" cy="36" r="34" fill="var(--color-brand-soft)" />
+            <circle cx="36" cy="36" r="27" fill="white" stroke="currentColor" strokeOpacity=".22" />
+            <path
+              d="M36 12v5m19 19h5M36 55v5M12 36h5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path d="M49 22 39 40 23 50 32 32Z" fill="currentColor" />
+            <path d="M23 50 32 32 39 40Z" fill="#88c9c3" />
+            <circle cx="36" cy="36" r="2.5" fill="white" />
+          </svg>
+          <h2>{locating ? '正在定位…' : '想去哪里？'}</h2>
+          <p>搜索城市，或使用当前位置探索附近。</p>
+          {catalogMsg && <p role="status">{catalogMsg}</p>}
         </section>
-      )}
-      <section className="explore-section">
-        <div className="explore-heading">
-          <h2>{mode === 'city' ? '城市推荐' : manual ? '地图中心附近' : '附近推荐'}</h2>
-          {point && <small>{mode === 'city' ? '整座城市' : '10 公里'}</small>}
-        </div>
-        {searchMsg && (
-          <p role="status">
-            {searchMsg}
-            {searchMsg.includes('暂时') || searchMsg.includes('成功') ? (
-              <button onClick={() => setRetry((v) => v + 1)}>重试</button>
-            ) : null}
-          </p>
-        )}
-        {visible.length ? (
-          <ul className="explore-list">
-            {(allResults ? visible : visible.slice(0, 4)).map((p) => (
-              <li key={p.id}>
-                <button
-                  aria-pressed={selected === p.id}
-                  onClick={() => {
-                    choose(p.id);
-                    document.querySelector('.explore-map')?.scrollIntoView({ block: 'center' });
-                  }}
-                >
-                  <HomeIcon kind={p.kind} />
-                  <span>
-                    <strong>{p.name}</strong>
-                    <small>{p.intro}</small>
-                  </span>
-                  <small>
-                    {mode === 'city'
-                      ? `距市中心 ${distanceLabel(p.distance)}`
-                      : distanceLabel(p.distance)}
-                  </small>
-                </button>
-              </li>
+      ) : (
+        <>
+          <div className="explore-filters" aria-label="地点分类">
+            {filters.map((f) => (
+              <button
+                aria-pressed={f === filter}
+                key={f}
+                onClick={() => {
+                  setFilter(f);
+                  setAllResults(false);
+                  select(null);
+                }}
+              >
+                {f}
+              </button>
             ))}
-          </ul>
-        ) : (
-          !searchMsg && (
-            <p>
-              {point
-                ? mode === 'city'
-                  ? '该城市暂无该分类地点。'
-                  : '附近暂无该分类地点。'
-                : '开启定位后可查看附近地点。'}
-            </p>
-          )
-        )}
-        {visible.length > 4 && (
-          <button className="explore-more" onClick={() => setAllResults(!allResults)}>
-            {allResults ? '收起地点' : `查看全部 ${visible.length} 个地点`}
-          </button>
-        )}
-      </section>
-      <details className="explore-module">
-        <summary>当地出行</summary>
-        {stations.length ? (
-          stations.map((p) => (
-            <p key={p.id}>
-              {p.name} · 直线{distanceLabel(p.distance)}
-            </p>
-          ))
-        ) : (
-          <p>{point ? '暂无附近站点信息。' : '开启定位后可查看附近公交和地铁站。'}</p>
-        )}
-      </details>
-      <details className="explore-module">
-        <summary>城市特色</summary>
-        <div className="explore-city-inline">
-          <span>探索城市</span>
-          <CitySearch
-            cities={cities}
-            value={cityId}
-            onSelect={(id) => {
-              const dest = cities.find((c) => c.id === id);
-              if (!dest) return;
-              setCityId(id);
-              setLocation(dest.name);
-            }}
-            placeholder="搜索城市"
-            ariaLabel="探索城市"
-          />
-        </div>
-        {catalogMsg && <p role="status">{catalogMsg}</p>}
-        {places.map((p) => (
-          <details className="explore-catalog" key={p.id}>
-            <summary>{p.name}</summary>
-            <p>{[p.description, p.address].filter(Boolean).join(' · ') || p.category}</p>
+          </div>
+          {point && mapCenter && (
+            <ExploreMap
+              center={mapCenter}
+              searchPoint={point}
+              userPosition={!manual}
+              items={visible}
+              selected={selected}
+              onSelect={choose}
+              onCenterChange={handleCenterChange}
+            />
+          )}
+          {current && (
+            <section className="explore-selection" aria-label="选中地点" aria-live="polite">
+              <div>
+                <h3>{current.name}</h3>
+                <p>
+                  {current.intro} · {mode === 'city' ? '距市中心' : '直线'}
+                  {distanceLabel(current.distance)}
+                </p>
+              </div>
+              <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+                {expanded ? '收起详情' : '地点详情'}
+              </button>
+              {expanded && (
+                <p className="explore-address">
+                  {current.address || '暂无详细地址'} ·{' '}
+                  <a
+                    target="_blank"
+                    rel="noreferrer"
+                    href={`https://uri.amap.com/marker?position=${current.longitude},${current.latitude}&name=${encodeURIComponent(current.name)}&coordinate=gaode`}
+                  >
+                    在高德查看
+                  </a>
+                </p>
+              )}
+            </section>
+          )}
+          <section className="explore-section">
+            <div className="explore-heading">
+              <h2>{mode === 'city' ? '城市推荐' : manual ? '地图中心附近' : '附近推荐'}</h2>
+              {point && <small>{mode === 'city' ? '整座城市' : '10 公里'}</small>}
+            </div>
+            {searchMsg && (
+              <p role="status">
+                {searchMsg}
+                {searchMsg.includes('暂时') || searchMsg.includes('成功') ? (
+                  <button onClick={() => setRetry((v) => v + 1)}>重试</button>
+                ) : null}
+              </p>
+            )}
+            {visible.length ? (
+              <ul className="explore-list">
+                {(allResults ? visible : visible.slice(0, 4)).map((p) => (
+                  <li key={p.id}>
+                    <button
+                      aria-pressed={selected === p.id}
+                      onClick={() => {
+                        choose(p.id);
+                        document.querySelector('.explore-map')?.scrollIntoView({ block: 'center' });
+                      }}
+                    >
+                      <HomeIcon kind={p.kind} />
+                      <span>
+                        <strong>{p.name}</strong>
+                        <small>{p.intro}</small>
+                      </span>
+                      <small>
+                        {mode === 'city'
+                          ? `距市中心 ${distanceLabel(p.distance)}`
+                          : distanceLabel(p.distance)}
+                      </small>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              !searchMsg && (
+                <p>
+                  {point
+                    ? mode === 'city'
+                      ? '该城市暂无该分类地点。'
+                      : '附近暂无该分类地点。'
+                    : '开启定位后可查看附近地点。'}
+                </p>
+              )
+            )}
+            {visible.length > 4 && (
+              <button className="explore-more" onClick={() => setAllResults(!allResults)}>
+                {allResults ? '收起地点' : `查看全部 ${visible.length} 个地点`}
+              </button>
+            )}
+          </section>
+          <details className="explore-module">
+            <summary>当地出行</summary>
+            {stations.length ? (
+              stations.map((p) => (
+                <p key={p.id}>
+                  {p.name} · 直线{distanceLabel(p.distance)}
+                </p>
+              ))
+            ) : (
+              <p>{point ? '暂无附近站点信息。' : '开启定位后可查看附近公交和地铁站。'}</p>
+            )}
           </details>
-        ))}
-      </details>
-      <section className="explore-chat">
+          <details className="explore-module">
+            <summary>城市特色</summary>
+            <div className="explore-city-inline">
+              <span>探索城市</span>
+              <CitySearch
+                cities={cities}
+                value={cityId}
+                onSelect={(id) => {
+                  const dest = cities.find((c) => c.id === id);
+                  if (!dest) return;
+                  setCityId(id);
+                  setLocation(dest.name);
+                }}
+                placeholder="搜索城市"
+                ariaLabel="探索城市"
+              />
+            </div>
+            {catalogMsg && <p role="status">{catalogMsg}</p>}
+            {places.map((p) => (
+              <details className="explore-catalog" key={p.id}>
+                <summary>{p.name}</summary>
+                <p>{[p.description, p.address].filter(Boolean).join(' · ') || p.category}</p>
+              </details>
+            ))}
+          </details>
+        </>
+      )}
+      <AssistantSheet>
         <HomeChatPanel
           cityNames={new Map(cities.map((city) => [city.id, city.name]))}
           client={client}
@@ -402,7 +434,7 @@ export default function HomePage({ client }: HomePageProps) {
           places={places}
           nearbyNames={cityId === locatedId ? visible.map((p) => p.name) : undefined}
         />
-      </section>
+      </AssistantSheet>
     </main>
   );
 }

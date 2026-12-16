@@ -5,6 +5,87 @@ const { GeoService, walkingEstimate } = require('../dist/integrations/amap/geo.s
 const { readBConfig } = require('../dist/b/config.js');
 const { coordinates } = require('../dist/b/validation.js');
 const { fixture, serviceFixture } = require('./helpers/b.cjs');
+const { ApiError } = require('../dist/common/api-error');
+const { BExceptionFilter } = require('../dist/b/errors');
+test('地图轨迹、酒店详情与排程共享同一份路线，重合请求只查询高德一次', async () => {
+  let calls = 0;
+  const geo = new GeoService(
+    {
+      routeDetails: async () => {
+        calls++;
+        return {
+          durationMinutes: 20,
+          paths: [
+            [
+              [116.4, 39.9],
+              [116.5, 39.9],
+            ],
+          ],
+        };
+      },
+    },
+    {},
+  );
+  const [duration, full] = await Promise.all([
+    geo.route(fixture.places[0].coordinates, fixture.places[1].coordinates, 'transit', '010'),
+    geo.route(
+      fixture.places[0].coordinates,
+      fixture.places[1].coordinates,
+      'transit',
+      '010',
+      undefined,
+      true,
+    ),
+  ]);
+  assert.equal(calls, 1);
+  assert.equal(duration.durationMinutes, 20);
+  assert.ok(full.paths.length);
+  await geo.route(
+    fixture.places[0].coordinates,
+    fixture.places[1].coordinates,
+    'transit',
+    '010',
+    undefined,
+    true,
+  );
+  assert.equal(calls, 1);
+  full.paths[0][0][0] = 0;
+  assert.equal(
+    geo.peekRoute(fixture.places[0].coordinates, fixture.places[1].coordinates, 'transit', '010')
+      .paths[0][0][0],
+    116.4,
+  );
+});
+test('一个订阅者取消查询时，不会取消其他地图或排程消费者的共享请求', async () => {
+  let finish,
+    signal,
+    calls = 0;
+  const geo = new GeoService(
+    {
+      routeDetails: async (_a, _b, _mode, _city, sharedSignal) => {
+        calls++;
+        signal = sharedSignal;
+        await new Promise((resolve) => {
+          finish = resolve;
+        });
+        return { durationMinutes: 10, paths: [] };
+      },
+    },
+    {},
+  );
+  const a = fixture.places[0].coordinates,
+    b = fixture.places[1].coordinates;
+  const controller = new globalThis.AbortController();
+  const first = geo.route(a, b, 'transit', '010', controller.signal);
+  const second = geo.route(a, b, 'transit', '010');
+  const rejected = assert.rejects(first, (error) => error.code === 'ROUTE_QUERY_TIMEOUT');
+  controller.abort();
+  await rejected;
+  assert.equal(signal.aborted, false);
+  finish();
+  assert.equal((await second).durationMinutes, 10);
+  assert.equal(calls, 1);
+});
 const from = fixture.places[0].coordinates,
   to = fixture.places[1].coordinates;
 function clientWith(payload, options = {}) {
@@ -16,6 +97,99 @@ function clientWith(payload, options = {}) {
   });
   return { client, calls };
 }
+test('高德10021限频有界重试，恢复后仍返回真实耗时；持续限频保留可识别错误', async () => {
+  for (const recover of [true, false]) {
+    let calls = 0;
+    const client = new AmapClient(
+      {
+        values: readBConfig({
+          AMAP_WEB_SERVICE_KEY: 'private-test-key',
+          B_AMAP_ROUTE_INTERVAL_MS: '1',
+        }),
+      },
+      async () => {
+        calls++;
+        return {
+          ok: true,
+          json: async () =>
+            recover && calls === 3
+              ? { status: '1', route: { transits: [{ cost: { duration: '1200' } }] } }
+              : { status: '0', infocode: '10021', info: 'CUQPS_HAS_EXCEEDED_THE_LIMIT' },
+        };
+      },
+    );
+    const geo = new GeoService(client, {});
+    if (recover) assert.equal((await geo.route(from, to, 'transit', '010')).durationMinutes, 20);
+    else
+      await assert.rejects(
+        geo.route(from, to, 'transit', '010'),
+        (error) => error.code === 'AMAP_RATE_LIMITED' && error.details.providerCode === '10021',
+      );
+    assert.equal(calls, 3);
+  }
+});
+test('当日额度用完不重试，也不泄露高德返回的原始信息', async () => {
+  const { client, calls } = clientWith({
+    status: '0',
+    infocode: '10003',
+    info: 'private-test-key',
+  });
+  await assert.rejects(
+    client.route(from, to, 'transit', '010'),
+    (error) =>
+      error.code === 'AMAP_DAILY_QUOTA_EXCEEDED' &&
+      !JSON.stringify(error.details).includes('private-test-key'),
+  );
+  assert.equal(calls.length, 1);
+});
+test('路线预览的异常过滤器保留安全的限频错误码', () => {
+  let status, body;
+  new BExceptionFilter().catch(
+    new ApiError('AMAP_RATE_LIMITED', '请求频率超限', 503, { providerCode: '10021' }),
+    {
+      switchToHttp: () => ({
+        getResponse: () => ({
+          status: (value) => {
+            status = value;
+            return {
+              json: (value) => {
+                body = value;
+              },
+            };
+          },
+        }),
+      }),
+    },
+  );
+  assert.equal(status, 503);
+  assert.deepEqual(body, {
+    code: 'AMAP_RATE_LIMITED',
+    message: '请求频率超限',
+    details: { providerCode: '10021' },
+  });
+});
+test('并发路线预览和排程统一限速，已取消的排队请求不会发送到高德', async () => {
+  const sent = [];
+  const client = new AmapClient(
+    { values: readBConfig({ AMAP_WEB_SERVICE_KEY: 'key', B_AMAP_ROUTE_INTERVAL_MS: '40' }) },
+    async () => {
+      sent.push(Date.now());
+      return {
+        ok: true,
+        json: async () => ({ status: '1', route: { paths: [{ cost: { duration: '60' } }] } }),
+      };
+    },
+  );
+  const controller = new globalThis.AbortController();
+  const first = client.route(from, to, 'walking');
+  const cancelled = client.route(from, to, 'walking', undefined, controller.signal);
+  const rejection = assert.rejects(cancelled, (error) => error.code === 'ROUTE_QUERY_TIMEOUT');
+  controller.abort();
+  const third = client.route(from, to, 'walking');
+  await Promise.all([first, rejection, third]);
+  assert.equal(sent.length, 2);
+  assert.ok(sent[1] - sent[0] >= 35);
+});
 test('walking/driving/transit select v5 endpoints and explicitly request duration cost', async () => {
   for (const mode of ['walking', 'driving', 'transit']) {
     const path = { cost: { duration: '61' } };
@@ -43,6 +217,42 @@ test('public transit preview derives both cities and avoids silently guessing ci
   assert.equal(calls[2].searchParams.get('city1'), '0571');
   assert.equal(calls[2].searchParams.get('city2'), '0571');
 });
+test('公交使用时间短策略，耗时、轨迹和换乘详情都取返回方案中较快的同一条', async () => {
+  const choice = (seconds, name, longitude) => ({
+    cost: { duration: seconds },
+    distance: 1000,
+    segments: [
+      {
+        bus: {
+          buslines: [
+            {
+              name,
+              departure_stop: { name: '起点' },
+              arrival_stop: { name: '终点' },
+              polyline: `${longitude},39.9;${longitude + 0.01},39.91`,
+            },
+          ],
+        },
+      },
+    ],
+  });
+  const { client, calls } = clientWith({
+    status: '1',
+    route: {
+      transits: [
+        { cost: { duration: 'bad' } },
+        choice('7200', '绕路公交', 116.4),
+        choice('1800', '快捷公交', 116.5),
+      ],
+    },
+  });
+  const result = await client.routeDetails(from, to, 'transit', '010', undefined, true);
+  assert.equal(calls[0].searchParams.get('strategy'), '8');
+  assert.equal(result.durationMinutes, 30);
+  assert.equal(result.paths[0][0][0], 116.5);
+  assert.ok(result.transitSteps.some((step) => step.name === '快捷公交'));
+  assert.ok(!result.transitSteps.some((step) => step.name === '绕路公交'));
+});
 test('route preview preserves provider paths as separate validated segments', async () => {
   const { client, calls } = clientWith({
     status: '1',
@@ -67,7 +277,10 @@ test('route preview preserves provider paths as separate validated segments', as
   });
   const route = await new GeoService(client, {}).route(from, to, 'transit', '010', undefined, true);
   assert.equal(calls[0].searchParams.get('show_fields'), 'cost,polyline');
+  assert.equal(Date.parse(route.validUntil) - Date.parse(route.verifiedAt), 300000);
   assert.deepEqual(route, {
+    verifiedAt: route.verifiedAt,
+    validUntil: route.validUntil,
     durationMinutes: 2,
     source: 'provider',
     warnings: [],

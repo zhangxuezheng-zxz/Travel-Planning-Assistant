@@ -4,6 +4,8 @@ export type {
   TransportTicketInput,
   TripLogistics,
   LogisticsDay,
+  TripReplanJob,
+  VerifiedTripPlan,
 } from './transport.js';
 export type * as BRecommendations from './b-recommendations.js';
 export type { TripChatPlace, TripChatContext, TripChatContextPage } from './trip-chat-context.js';

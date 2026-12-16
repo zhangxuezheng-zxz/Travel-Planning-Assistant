@@ -1436,7 +1436,7 @@
 
 /* 棣栭〉 AI 瀵硅瘽鍥哄畾鍦ㄦ渶涓嬬锛岄殢鍩庡競鎼滅储涓€璧峰父椹汇€?*/
 .app-shell .explore-home {
-  padding-bottom: min(54dvh, 430px);
+  padding-bottom: 148px;
 }
 
 .explore-chat {
@@ -1448,7 +1448,7 @@
   display: flex;
   flex-direction: column;
   width: min(100vw, var(--app-width));
-  max-height: 46dvh;
+  max-height: calc(100dvh - 2 * var(--app-frame-top) - 86px - env(safe-area-inset-top));
   margin: 0;
   padding: 10px var(--page-gutter) calc(8px + env(safe-area-inset-bottom));
   overflow: hidden;
@@ -1498,4 +1498,28 @@
     width: 100vw;
     border-radius: 16px 16px 0 0;
   }
+}
+
+.app-shell > .bottom-nav {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -3px 18px #25374705;
+}
+.app-shell .bottom-nav .nav-item {
+  font-size: 12px;
+  gap: 5px;
+}
+.app-shell .bottom-nav .nav-item.active {
+  font-weight: 700;
+  color: var(--color-brand-strong);
+}
+.app-shell .bottom-nav .nav-item.active .nav-icon {
+  background: var(--color-brand-soft);
+  border-radius: 18px;
+  width: 48px;
+  height: 29px;
+}
+.app-shell .app-main {
+  scrollbar-width: thin;
+  scrollbar-color: #cddadf transparent;
 }

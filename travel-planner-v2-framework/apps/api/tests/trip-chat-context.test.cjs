@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const { Module } = require('@nestjs/common');
 const { NestFactory } = require('@nestjs/core');
 const { TripsController } = require('../dist/trips/trips.controller');
+const { TripCoversService } = require('../dist/trips/trip-covers.service');
 const { TripsService } = require('../dist/trips/trips.service');
 const { TripStateService } = require('../dist/trips/trip-state.service');
 const { TripChatContextService } = require('../dist/trips/trip-chat-context.service');
@@ -97,6 +98,7 @@ test('对话行程接口：真实 HTTP 路由、鉴权、用户隔离、分页�
             ['alice', 'bob', 'empty'].includes(token) ? token : null,
         },
       },
+      { provide: TripCoversService, useValue: {} },
       { provide: TripsService, useValue: {} },
       { provide: TripStateService, useValue: {} },
       { provide: TripRepository, useValue: repository },
@@ -112,12 +114,12 @@ test('对话行程接口：真实 HTTP 路由、鉴权、用户隔离、分页�
       },
     ],
   })(Root);
-  const app = await NestFactory.create(Root, { logger: false });
+  const app = await NestFactory.create(Root, { logger: false, abortOnError: false });
   t.after(() => app.close());
   app.setGlobalPrefix('api');
   app.useGlobalFilters(new ApiExceptionFilter());
-  await app.listen(0, '0.0.0.0');
-  const base = `http://localhost:${app.getHttpServer().address().port}/api/trips/chat-context`;
+  await app.listen(0, '127.0.0.1');
+  const base = `http://127.0.0.1:${app.getHttpServer().address().port}/api/trips/chat-context`;
   const request = (token, query = '', extra = {}) =>
     fetch(base + query, {
       headers: { ...(token ? { Authorization: 'Bearer ' + token } : {}), ...extra },

@@ -41,6 +41,7 @@ const draft = {
 function fixture(failSchedule = false) {
   let trip;
   let creates = 0;
+  let proposals = 0;
   let plan;
   const update = (revision, change) => {
     assert.equal(revision, trip.revision);
@@ -83,6 +84,7 @@ function fixture(failSchedule = false) {
       });
     },
     async generateProposal(input) {
+      proposals++;
       plan = generatePlan(catalog.places, input);
       return { ...plan, proposalId: 'proposal', inputSnapshot: input };
     },
@@ -100,6 +102,7 @@ function fixture(failSchedule = false) {
   return {
     flow: createRecommendationFlow(api, null, { places: catalog.places }),
     creates: () => creates,
+    proposals: () => proposals,
   };
 }
 function result(proposal) {
@@ -209,4 +212,28 @@ test('并发点击保存或推荐时只允许一项请求运行', async () => {
   resolveCreate({ id: 'created', revision: 1 });
   await assert.rejects(saving);
   assert.equal(flow.getCurrentTrip().id, 'created');
+});
+
+test('选点提前准备、生成和最终保存复用同一输入的方案，不重复查询；新输入重新计算', async () => {
+  const { flow, proposals } = fixture();
+  const prepared = await flow.onPrepareProposal(draft);
+  assert.equal(flow.getCurrentTrip(), null, '准备方案不能自动创建或修改行程');
+  const generated = await flow.onGenerateProposal(draft);
+  assert.equal(generated.proposalId, prepared.proposalId);
+  await flow.onComplete(result(generated));
+  assert.equal(proposals(), 1);
+  await flow.onPrepareProposal({ ...draft, transport: 'walking' });
+  assert.equal(proposals(), 2);
+});
+
+test('正式生成保留服务端方案顺序和时刻，未手动调序时不以估算时刻覆盖', async () => {
+  const { flow } = fixture();
+  const proposal = await flow.onGenerateProposal(draft);
+  const submitted = result(proposal);
+  submitted.trip.days = proposal.days.map((day) => ({
+    date: day.date,
+    placeIds: day.items.map((item) => item.placeId),
+  }));
+  await flow.onComplete(submitted);
+  assert.deepEqual(flow.getCurrentTrip().days, proposal.days);
 });

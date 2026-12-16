@@ -1,4 +1,28 @@
-import type { StayLocation, TripStay } from './trips.js';
+import type { StayLocation, TripStay, Trip } from './trips.js';
+export interface VerifiedTripPlan {
+  id: string;
+  tripId: string;
+  revision: number;
+  preparedAt: string;
+  validUntil: string;
+  placeIds: string[];
+}
+
+export interface TripReplanJob {
+  id: string;
+  tripId: string;
+  status: 'queued' | 'running' | 'saving' | 'completed' | 'failed' | 'cancelled';
+  phase: 'routing' | 'validating' | 'saving';
+  checkedRoutes: number;
+  fetchedRoutes: number;
+  startedAt: string;
+  updatedAt: string;
+  requestedPlaceIds?: string[];
+  purpose?: 'apply' | 'prepare';
+  verifiedPlan?: VerifiedTripPlan;
+  result?: Trip;
+  error?: { code: string; message: string; details?: Record<string, unknown> };
+}
 
 export interface TransportTicket {
   id: string;
@@ -25,9 +49,29 @@ export interface LogisticsDay {
   date: string;
   start: number;
   end: number;
+  /** 交通票限定的硬边界与酒店建议出发时间，单位为当日分钟。 */
+  arrivalFloor?: number;
+  departureLimit?: number;
+  hotelDepartureTime?: string;
   blocked: { start: number; end: number; label: string; activityId?: string }[];
   origin: TripStay | null;
   firstTransferMinutes: number | null;
+  firstTransferSource?: 'provider' | 'estimate';
+  returnHotel?: TripStay | null;
+  returnTransferMinutes?: number | null;
+  returnTransferSource?: 'provider' | 'estimate';
+  returnArrivalTime?: string | null;
+  /** 高德查询到的交通总耗时；部分路线失败时不作为完整总数展示。 */
+  totalTravelMinutes?: number;
+  travelComplete?: boolean;
+  legs?: {
+    fromName: string;
+    toName: string;
+    durationMinutes: number;
+    availableMinutes: number;
+    shortfallMinutes: number;
+    kind: 'departure' | 'between' | 'return';
+  }[];
   conflicts: string[];
   warnings: string[];
 }

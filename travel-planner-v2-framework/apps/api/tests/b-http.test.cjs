@@ -75,6 +75,7 @@ test('HTTP B endpoints honor contracts with test-only verified identity and repo
       provide: AmapClient,
       useValue: {
         route: async () => 40,
+        routeDetails: async () => ({ durationMinutes: 40, paths: [] }),
         reverse: async () => ({ placeName: '测试地点', adcode: '330106' }),
       },
     },

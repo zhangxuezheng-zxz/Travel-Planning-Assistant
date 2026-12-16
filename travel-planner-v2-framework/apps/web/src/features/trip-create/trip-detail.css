@@ -1690,3 +1690,575 @@ body:has(.app-shell .trip-detail) {
   border: 1px solid #b7cdc2;
   border-radius: 0.35rem;
 }
+
+.trip-detail .trip-cover,
+.trip-detail .trip-map-tools-toggle,
+.trip-detail .trip-date-track button {
+  background: rgb(255 255 255 / 94%);
+  backdrop-filter: blur(12px);
+  border-color: transparent;
+  box-shadow: 0 3px 12px #14294014;
+}
+.trip-detail .trip-cover {
+  border-radius: 16px;
+}
+.trip-detail .trip-cover-context {
+  font-size: 12px;
+}
+.trip-detail .trip-map-dates .trip-date-track button[aria-pressed='true'] {
+  background: var(--color-brand);
+  color: white;
+  font-weight: 700;
+  border-color: transparent;
+}
+.trip-detail .trip-date-track {
+  scrollbar-width: none;
+}
+.trip-detail .trip-detail-agenda {
+  border-radius: 25px 25px 0 0;
+  box-shadow: 0 -7px 26px #1d35431c;
+}
+.trip-detail .trip-sheet-handle > span {
+  width: 38px;
+  height: 5px;
+  background: #d0d8e0;
+}
+.trip-detail .trip-sheet-summary {
+  font-size: 12px;
+}
+.trip-detail .trip-sheet-actions > button:last-child {
+  background: var(--color-brand-soft);
+  border: 0;
+  border-radius: 20px;
+  min-height: 36px;
+  font-weight: 600;
+}
+.trip-detail .trip-detail-day {
+  border-radius: 16px;
+  padding: 8px;
+  background: var(--color-surface);
+  margin-bottom: 13px;
+}
+.trip-detail .trip-day-button {
+  border-radius: 11px;
+  background: var(--color-surface-muted);
+  font-weight: 650;
+}
+.trip-detail .voyage-overview {
+  margin: 10px 12px;
+  color: var(--color-text);
+}
+.voyage-overview summary {
+  font-size: 16px;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 9px 5px;
+}
+.trip-detail .voyage-overview button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+  background: var(--color-surface-muted);
+  border: 0;
+  border-radius: 15px;
+  padding: 14px;
+  margin: 7px 0;
+  text-align: left;
+  color: var(--color-text);
+}
+.voyage-overview time,
+.voyage-overview span {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+.voyage-overview span {
+  grid-column: 1/-1;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.trip-detail .trip-map-dates[data-short='true'] .trip-date-scroll {
+  display: none;
+}
+.trip-detail .trip-map-dates[data-short='true'] .trip-date-track button {
+  flex: 1;
+  padding-inline: 7px;
+  white-space: nowrap;
+}
+.trip-detail .trip-cover .trip-cover-body h1 {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.trip-detail .trip-cover .trip-cover-context {
+  font-size: 11px;
+}
+.trip-detail .trip-sheet-grip .trip-detail-section-header {
+  margin: 0;
+  padding: 0 16px 10px;
+  min-height: 58px;
+}
+.trip-detail .trip-sheet-grip h2 {
+  font-size: 19px;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 700;
+}
+.trip-detail .trip-sheet-actions > button:last-child {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.trip-detail .trip-agenda-days .voyage-overview {
+  display: grid;
+  gap: 10px;
+  margin: 12px 15px;
+}
+.trip-detail .voyage-overview button {
+  margin: 0;
+  gap: 8px;
+  padding: 14px 15px;
+  line-height: 1.45;
+}
+.voyage-overview strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.voyage-overview strong i {
+  width: 4px;
+  height: 16px;
+  border-radius: 4px;
+}
+.voyage-overview small {
+  grid-column: 1/-1;
+  color: var(--color-danger);
+}
+.voyage-overview button:hover {
+  background: var(--color-brand-soft);
+}
+.trip-detail .voyage-hotel,
+.trip-detail .voyage-route-only {
+  position: absolute;
+  z-index: 8;
+  background: #fffffff5;
+  box-shadow: 0 3px 16px #13253e20;
+  border: 0;
+  color: var(--color-brand-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.trip-detail .voyage-hotel {
+  bottom: 98px;
+  left: 14px;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.trip-detail .voyage-hotel button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  min-height: 40px;
+  padding: 0 12px;
+}
+.trip-detail .voyage-hotel button + button {
+  font-size: 18px;
+  color: #607080;
+  padding: 0 12px 0 4px;
+}
+.trip-detail .voyage-route-only {
+  right: 12px;
+  top: 117px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 7px;
+  border-radius: 14px;
+  font-size: 11px;
+}
+.trip-detail .voyage-route-only[aria-pressed='true'] {
+  background: var(--color-brand);
+  color: white;
+}
+.trip-detail .trip-map-pin {
+  position: relative;
+  overflow: visible;
+}
+.voyage-pin-label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 116px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: #fffffff5;
+  color: #192d39;
+  box-shadow: 0 2px 7px #16264922;
+  border-radius: 8px;
+  padding: 4px 7px;
+  font: 600 12px/1.45 var(--app-font);
+  pointer-events: none;
+}
+.trip-detail .trip-detail-map-footer:not(:empty) {
+  bottom: 146px;
+  right: auto;
+  max-width: calc(100% - 24px);
+}
+.trip-detail .trip-agenda-days .trip-logistics-bar {
+  margin: 8px 15px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--color-surface-muted);
+  padding: 12px;
+}
+.trip-detail .trip-agenda-days .trip-logistics-bar > summary {
+  font-size: 14px;
+}
+.trip-detail .voyage-start {
+  margin: 8px 10px;
+  font-size: 13px;
+  color: var(--trip-action);
+}
+.voyage-start summary {
+  cursor: pointer;
+}
+.trip-detail .trip-agenda-days .trip-order-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 6px 15px;
+  padding: 0;
+  gap: 8px;
+}
+.trip-detail .trip-agenda-days .trip-order-controls > button {
+  min-height: 38px;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+.trip-detail .trip-agenda-days .trip-order-controls[data-editing='false'] > button:first-child {
+  background: var(--color-brand);
+  color: white;
+  border: 0;
+}
+.trip-detail .trip-agenda-days .trip-traffic-summary {
+  margin: 8px 15px;
+  border-radius: 12px;
+}
+
+.voyage-pin-label[data-side='below'] {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+.voyage-pin-label:is([data-side='left'], [data-side='right']) {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  left: calc(100% + 6px);
+}
+.voyage-pin-label[data-side='left'] {
+  left: auto;
+  right: calc(100% + 6px);
+}
+.trip-detail .trip-agenda-days[data-single='true'] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.trip-detail .trip-agenda-days[data-single='true'] > * {
+  flex-shrink: 0;
+}
+.trip-detail .trip-agenda-days[data-single='true'] > .trip-order-controls {
+  order: 1;
+}
+.trip-detail .trip-agenda-days .voyage-add-stay {
+  font-size: 13px;
+  color: var(--color-brand);
+  background: transparent;
+  border: 0;
+  padding: 5px 8px;
+}
+.trip-detail .trip-agenda-days .trip-detail-day {
+  border: none;
+  margin-bottom: 0;
+}
+.trip-detail .trip-agenda-days .trip-day-logistics:empty {
+  display: none;
+}
+
+.trip-detail .voyage-overview button:has(.day-photo) {
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 12px;
+  padding: 10px;
+}
+.voyage-overview .day-photo {
+  width: 64px;
+  height: 62px;
+  object-fit: cover;
+  border-radius: 11px;
+  grid-row: 1/3;
+  align-self: start;
+}
+.voyage-overview button:has(.day-photo) :is(span, small) {
+  grid-column: 2/-1;
+}
+.trip-detail .voyage-overview button strong {
+  font-weight: 650;
+}
+.trip-detail .voyage-overview button span {
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.trip-detail .trip-agenda-days .trip-day-logistics {
+  margin: 4px 0;
+}
+.trip-detail .trip-agenda-days .trip-day-origin,
+.trip-detail .trip-agenda-days .trip-day-stay {
+  border-left: 3px solid var(--color-brand);
+  border-radius: 4px 13px 13px 4px;
+  background: #eef7f6;
+  color: var(--color-text);
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.trip-detail .trip-day-origin :is(button, a),
+.trip-detail .trip-day-stay button {
+  color: var(--color-brand-strong);
+}
+
+.trip-detail .voyage-route-only,
+.trip-detail .voyage-hotel {
+  border: 0;
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+}
+.trip-detail .trip-agenda-days .trip-logistics-bar {
+  background: var(--color-brand-soft);
+}
+.trip-detail .trip-sheet-grip .trip-detail-section-header {
+  padding-block: 6px 10px;
+}
+.trip-detail .trip-sheet-summary {
+  font-variant-numeric: tabular-nums;
+}
+.trip-detail .trip-map-pin .voyage-pin-label {
+  border: 1px solid #176d6940;
+  color: var(--color-text);
+}
+.trip-detail .trip-stop-row .trip-stop {
+  border-radius: 12px;
+}
+.trip-detail .trip-stop-row .trip-stop strong {
+  font-weight: 650;
+}
+
+.trip-detail .leg-brief {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 2px 0 4px 34px;
+  column-gap: 6px;
+}
+.trip-detail .leg-brief .trip-leg-info {
+  margin: 0;
+  min-height: 34px;
+  max-width: 100%;
+  padding: 4px 6px;
+}
+.trip-detail .leg-brief .trip-route-details {
+  margin: 0 0 0 auto;
+}
+.trip-detail .leg-brief .trip-route-details[open] {
+  width: 100%;
+}
+.trip-detail .leg-brief .trip-route-details summary {
+  gap: 8px;
+  padding: 7px 4px;
+}
+
+.trip-day-adjustment .time-changes {
+  padding: 0;
+  margin: 10px 0;
+  list-style: none;
+}
+.trip-day-adjustment .time-changes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.time-changes span {
+  overflow-wrap: anywhere;
+}
+.time-changes time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.time-changes strong {
+  color: var(--color-brand-strong);
+}
+.trip-day-adjustment button.workspace-primary {
+  width: 100%;
+  min-height: 42px;
+  margin: 4px 0 10px;
+  border-radius: 12px;
+}
+.trip-day-adjustment summary {
+  cursor: pointer;
+  padding: 5px 0;
+}
+
+/* 日程抽屉只保留一处地图切换和一条连续的往返路线。 */
+.trip-detail .trip-sheet-grip .trip-detail-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 16px 10px;
+}
+.trip-detail .trip-sheet-grip .trip-detail-section-header h2 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0;
+}
+.trip-detail .trip-sheet-grip .trip-sheet-summary {
+  display: block;
+  margin: 3px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.trip-detail .trip-sheet-actions {
+  flex: none;
+}
+.trip-detail .trip-sheet-actions > button:last-child {
+  padding: 0 13px;
+  min-height: 36px;
+  font-size: 13px;
+}
+.trip-detail .trip-agenda-days .trip-order-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 14px;
+}
+.trip-detail .trip-agenda-days .trip-order-controls > button {
+  font-size: 13px;
+  padding: 5px 11px;
+  min-height: 34px;
+}
+.trip-detail .trip-agenda-days[data-single='true'] .trip-day-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  margin: 0;
+  padding: 0 0 6px;
+  background: transparent;
+}
+.trip-detail .day-route-title {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--color-text);
+}
+.trip-detail .day-endpoint {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13px;
+  line-height: 1.45;
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--color-brand-soft);
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+}
+.trip-detail .day-endpoint strong {
+  flex: none;
+  color: var(--color-brand-strong);
+  font-variant-numeric: tabular-nums;
+}
+.trip-detail .day-endpoint :is(button, a) {
+  min-height: 0;
+  padding: 0;
+  text-align: left;
+  line-height: inherit;
+  color: var(--color-text);
+  font: inherit;
+  border: 0;
+  background: none;
+  text-decoration: none;
+}
+.trip-detail .day-home {
+  display: flex;
+  flex-direction: column-reverse;
+  margin: 0 0 8px;
+}
+.trip-detail .day-options {
+  border-top: 1px solid var(--trip-line);
+  margin-top: 12px;
+  font-size: 13px;
+}
+.trip-detail .day-options > summary {
+  cursor: pointer;
+  color: var(--trip-action);
+  padding: 13px 2px;
+  font-weight: 600;
+}
+.trip-detail .day-options .trip-day-start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.trip-detail .day-options .trip-adjust-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.trip-detail .day-options .trip-adjust-actions button {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.trip-detail .trip-day-logistics .trip-day-adjustment {
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.trip-detail .trip-day-adjustment p {
+  margin: 4px 0;
+}
+
+.trip-detail .day-endpoint a span {
+  white-space: nowrap;
+  color: var(--trip-action);
+}
+.trip-detail .day-endpoint button {
+  min-height: 32px;
+  margin-block: -6px;
+}
+.trip-detail .trip-day-content .trip-leg-row {
+  margin-inline: 16px 0;
+}
+.trip-detail .trip-day-content .trip-leg-info {
+  text-wrap: balance;
+}
+@media (max-width: 360px) {
+  .trip-detail .trip-day-content .trip-leg-row {
+    margin-inline: 0;
+    gap: 0;
+  }
+  .trip-detail .trip-day-content .trip-leg-info {
+    padding-inline: 1px;
+  }
+}

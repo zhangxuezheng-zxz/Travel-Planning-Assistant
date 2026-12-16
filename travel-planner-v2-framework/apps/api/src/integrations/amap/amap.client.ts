@@ -3,9 +3,27 @@ import { BConfig } from '../../b/config';
 import { unavailable } from '../../b/errors';
 import type { Coordinates } from '../../b/types';
 import type { BPlaces } from '@travel/shared' with { 'resolution-mode': 'import' };
+import { ApiError } from '../../common/api-error';
 
 export const B_FETCH = Symbol('B_FETCH');
 export type Fetcher = typeof fetch;
+function wait(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(signal.reason);
+      return;
+    }
+    const aborted = () => {
+      clearTimeout(timer);
+      reject(signal?.reason);
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', aborted);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', aborted, { once: true });
+  });
+}
 function record(value: unknown): Record<string, unknown> {
   return value && typeof value === 'object' && !Array.isArray(value)
     ? (value as Record<string, unknown>)
@@ -120,10 +138,38 @@ export function routeSteps(choice: Record<string, unknown>): BPlaces.RouteStep[]
 
 @Injectable()
 export class AmapClient {
+  private directionQueue: Promise<void> = Promise.resolve();
+  private nextDirectionAt = 0;
+  private throttledUntil = 0;
+  private throttledIntervalMs = 0;
   constructor(
     private readonly config: BConfig,
     @Inject(B_FETCH) private readonly transport: Fetcher,
   ) {}
+  private routeInterval() {
+    const base = this.config.values.amapRouteIntervalMs ?? 500;
+    return Date.now() < this.throttledUntil ? Math.max(base, this.throttledIntervalMs) : base;
+  }
+  /** 共享排队覆盖地图预览、详情和重排；取消的请求不占用后续发出时隙。 */
+  private paceDirection(signal?: AbortSignal) {
+    const job = this.directionQueue.then(async () => {
+      signal?.throwIfAborted();
+      while (this.nextDirectionAt > Date.now())
+        await wait(this.nextDirectionAt - Date.now(), signal);
+      this.nextDirectionAt = Date.now() + this.routeInterval();
+    });
+    this.directionQueue = job.catch(() => {});
+    if (!signal) return job;
+    return new Promise<void>((resolve, reject) => {
+      if (signal.aborted) {
+        reject(signal.reason);
+        return;
+      }
+      const aborted = () => reject(signal.reason);
+      signal.addEventListener('abort', aborted, { once: true });
+      job.then(resolve, reject).finally(() => signal.removeEventListener('abort', aborted));
+    });
+  }
 
   private async request(path: string, parameters: Record<string, string>, signal?: AbortSignal) {
     if (!this.config.values.amapKey) unavailable('地图服务尚未配置');
@@ -133,18 +179,61 @@ export class AmapClient {
       key: this.config.values.amapKey,
       output: 'JSON',
     }).toString();
-    try {
-      const timeout = AbortSignal.timeout(this.config.values.externalTimeoutMs);
-      const response = await this.transport(url, {
-        signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
-      });
-      if (!response.ok) unavailable();
-      const data = record(await response.json());
-      if (data.status !== '1' || (data.infocode !== undefined && data.infocode !== '10000'))
+    const direction = path.includes('/direction/');
+    for (let attempt = 0; ; attempt++) {
+      try {
+        if (direction) await this.paceDirection(signal);
+        const timeout = AbortSignal.timeout(this.config.values.externalTimeoutMs);
+        const response = await this.transport(url, {
+          signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
+        });
+        const data = record(response.ok ? await response.json() : null);
+        const limited =
+          direction &&
+          (response.status === 429 ||
+            ['10014', '10019', '10020', '10021'].includes(String(data.infocode)));
+        if (limited) {
+          this.throttledIntervalMs = Math.min(5000, Math.ceil(this.routeInterval() * 2.2));
+          this.throttledUntil = Date.now() + 60000;
+          this.nextDirectionAt = Math.max(
+            this.nextDirectionAt,
+            Date.now() + this.throttledIntervalMs,
+          );
+          if (attempt < 2 && !signal?.aborted) {
+            await wait((attempt + 1) * this.routeInterval(), signal);
+            continue;
+          }
+          throw new ApiError(
+            'AMAP_RATE_LIMITED',
+            '高德路线请求频率超限，已自动重试，请稍后再试',
+            503,
+            { providerCode: response.status === 429 ? 'HTTP_429' : String(data.infocode) },
+          );
+        }
+        if (direction && data.infocode === '10003')
+          throw new ApiError(
+            'AMAP_DAILY_QUOTA_EXCEEDED',
+            '高德当日查询额度已用完，请检查高德控制台额度',
+            503,
+            { providerCode: '10003' },
+          );
+        if (
+          !response.ok ||
+          data.status !== '1' ||
+          (data.infocode !== undefined && data.infocode !== '10000')
+        )
+          unavailable();
+        return data;
+      } catch (error) {
+        if (error instanceof ApiError) throw error;
+        if (
+          direction &&
+          (signal?.aborted ||
+            (error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name)))
+        )
+          throw new ApiError('ROUTE_QUERY_TIMEOUT', '高德路线查询超时，请稍后重试', 503);
         unavailable();
-      return data;
-    } catch {
-      unavailable();
+      }
     }
   }
   async cityCenter(adcode: string) {
@@ -251,19 +340,35 @@ export class AmapClient {
             ? 'cost,polyline'
             : 'cost,navi,polyline'
           : 'cost',
-        ...(mode === 'transit' ? { city1: city1!, city2: city2! } : {}),
+        ...(mode === 'transit'
+          ? { city1: city1!, city2: city2!, strategy: '8' }
+          : mode === 'driving'
+            ? { strategy: '38' }
+            : {}),
       },
       signal,
     );
     const route = record(data.route);
     const choices = mode === 'transit' ? route.transits : route.paths;
-    const first = Array.isArray(choices) ? record(choices[0]) : {};
-    const raw = record(first.cost).duration ?? first.duration;
-    if ((typeof raw !== 'string' && typeof raw !== 'number') || String(raw).trim() === '')
-      unavailable('地图服务未返回有效路线耗时');
-    const seconds = Number(raw);
-    if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 7 * 86400)
-      unavailable('地图服务未返回有效路线耗时');
+    // 耗时、轨迹及换乘详情必须来自同一方案，不能只换一个更短的数字。
+    const candidates = records(choices)
+      .flatMap((choice) => {
+        const raw = record(choice.cost).duration ?? choice.duration;
+        if ((typeof raw !== 'string' && typeof raw !== 'number') || String(raw).trim() === '')
+          return [];
+        const seconds = Number(raw);
+        return Number.isFinite(seconds) && seconds > 0 && seconds <= 7 * 86400
+          ? [{ choice, seconds }]
+          : [];
+      })
+      .sort(
+        (a, b) =>
+          a.seconds - b.seconds ||
+          (nonnegativeNumber(a.choice.distance) ?? Infinity) -
+            (nonnegativeNumber(b.choice.distance) ?? Infinity),
+      );
+    if (!candidates.length) unavailable('地图服务未返回有效路线耗时');
+    const { choice: first, seconds } = candidates[0]!;
     const distanceMeters = nonnegativeNumber(first.distance);
     return {
       durationMinutes: Math.ceil(seconds / 60),

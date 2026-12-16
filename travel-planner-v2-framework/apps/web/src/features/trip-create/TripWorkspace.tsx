@@ -8,6 +8,7 @@ import type {
   Place,
   Destination,
 } from '@travel/shared';
+import { assignCovers, selectionKey, type RemotePhoto } from './trip-photos';
 import { tripPreferenceDefaults } from '../profile/travel-preferences';
 import { dateRange } from '../../data/planner';
 import { normalizeThemes } from '../../data/planner-storage';
@@ -307,6 +308,7 @@ function TripEditor({
           storage.save(lastState.current);
         }
       }}
+      onPrepareProposal={readOnly ? undefined : flow.onPrepareProposal}
       onGenerateProposal={async (draft) => {
         if (resource?.status === 'planned' && !readOnly) return flow.onPreviewRecommendation(draft);
         try {
@@ -580,6 +582,29 @@ export default function TripWorkspace({
     () => new Map([...otherPlaces, ...(places ?? [])].map((place) => [place.id, place.name])),
     [places, otherPlaces],
   );
+  const [remote, setRemote] = useState(new Map<string, RemotePhoto[]>());
+  const [failed, setFailed] = useState(new Set<string>());
+  const { covers, missing } = useMemo(
+    () => assignCovers(list?.items ?? [], cities, placeNames, remote, failed),
+    [list, cities, placeNames, remote, failed],
+  );
+  const pendingPhotos = useRef(new Set<string>());
+  useEffect(() => {
+    if (!api.coverOptions || detailId || editor) return;
+    for (const item of missing) {
+      if (pendingPhotos.current.size >= 2) break;
+      const key = selectionKey(item);
+      if (pendingPhotos.current.has(key)) continue;
+      pendingPhotos.current.add(key);
+      void api
+        .coverOptions(item.id, AbortSignal.timeout(9000))
+        .catch(() => [])
+        .then((options) => {
+          pendingPhotos.current.delete(key);
+          setRemote((previous) => new Map(previous).set(key, options));
+        });
+    }
+  }, [api, missing, detailId, editor]);
   const back = useCallback(() => {
     locationAttempted.current = false;
     requestId.current++;
@@ -693,6 +718,7 @@ export default function TripWorkspace({
     return (
       <section className={`suixin-trips${embedded ? ' is-embedded' : ''}`}>
         <TripDetail
+          cover={covers.get(detailId)}
           key={detailId}
           id={detailId}
           api={api}
@@ -735,7 +761,12 @@ export default function TripWorkspace({
     <section className={`suixin-trips${embedded ? ' is-embedded' : ''}`}>
       <main className="trip-workspace journeys">
         <header>
-          <h1>我的行程</h1>
+          <div>
+            <h1>我的行程</h1>
+            <p className="voyage-count">
+              {list?.total ? '共 ' + list.total + ' 份旅行计划' : '下一站，想去哪儿？'}
+            </p>
+          </div>
           <button
             className="workspace-primary"
             disabled={opening || loading || !places || !city || !!deletion}
@@ -798,6 +829,8 @@ export default function TripWorkspace({
                   <TripListRow
                     key={trip.id}
                     trip={trip}
+                    photo={covers.get(trip.id)}
+                    onPhotoError={(src) => setFailed((old) => new Set(old).add(src))}
                     number={(page - 1) * journeyPageSize + pageIndex + 1}
                     city={cities.find((item) => item.id === trip.planningInput.cityId)?.name}
                     names={placeNames}

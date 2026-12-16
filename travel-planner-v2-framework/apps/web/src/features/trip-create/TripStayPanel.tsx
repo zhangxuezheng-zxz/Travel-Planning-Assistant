@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { FootprintPlaceSearchResult, Trip, TripStay, TripStayList } from '@travel/shared';
 import type { TripDraftApi } from './trip-draft-client';
 import { TripApiError } from './trip-draft-client';
@@ -14,6 +14,7 @@ export default function TripStayPanel({
   loadError,
   onReload,
   onPlan,
+  editRequest,
 }: {
   trip: Trip;
   api: TripDraftApi;
@@ -23,6 +24,7 @@ export default function TripStayPanel({
   loadError: string;
   onReload: () => void;
   onPlan?: () => void;
+  editRequest?: { id: string; version: number; referenceName?: string };
 }) {
   const [editing, setEditing] = useState<string | null>(null);
   const [name, setName] = useState('');
@@ -40,6 +42,9 @@ export default function TripStayPanel({
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const editor = useRef<HTMLFormElement>(null);
+  const hotelName = useRef<HTMLInputElement>(null);
+  const handledEdit = useRef<number | null>(null);
   useEffect(() => {
     setResults([]);
     if (query.trim().length < 2) {
@@ -90,6 +95,18 @@ export default function TripStayPanel({
     setMessage('');
     setQuery('');
   }
+  useEffect(() => {
+    if (!editRequest || handledEdit.current === editRequest.version) return;
+    const stay = value.items.find((item) => item.id === editRequest.id);
+    if (!stay) return;
+    handledEdit.current = editRequest.version;
+    edit(stay);
+    const frame = window.requestAnimationFrame(() => {
+      editor.current?.scrollIntoView({ block: 'start' });
+      hotelName.current?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [editRequest, value.items]);
   async function failed(error: unknown) {
     if (error instanceof TripApiError && error.status === 409) {
       setMessage(error.message + '，请检查当前列表后重新保存。');
@@ -200,8 +217,18 @@ export default function TripStayPanel({
           </article>
         ))}
       </div>
-      <form className="trip-tools-form trip-stay-editor" onSubmit={(event) => void save(event)}>
+      <form
+        ref={editor}
+        className="trip-tools-form trip-stay-editor"
+        onSubmit={(event) => void save(event)}
+      >
         <h4>{editing ? '编辑住宿' : '添加一段住宿'}</h4>
+        {editing && editRequest?.referenceName && (
+          <p className="trip-tool-note">
+            当天参考点：{editRequest.referenceName}
+            。可据此搜索附近酒店，点选真实地点并保存，再重新规划比较实际交通。更换酒店不会自动修改原行程时间。
+          </p>
+        )}
         <div className="trip-stay-dates">
           <label>
             入住日期
@@ -233,6 +260,7 @@ export default function TripStayPanel({
         <label>
           酒店或住宿名称
           <input
+            ref={hotelName}
             value={name}
             maxLength={120}
             required

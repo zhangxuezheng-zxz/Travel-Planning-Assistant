@@ -75,8 +75,10 @@ export default function AuthPage({
 
   return (
     <main className="trip-login auth-page">
-      <p className="auth-eyebrow">WANDER · YOUR NEXT JOURNEY</p>
-      <h1>{APP_NAME}</h1>
+      <header className="auth-journey">
+        <h1>{APP_NAME}</h1>
+        <span>下一站，随心出发</span>
+      </header>
       <h2>
         {
           { login: '欢迎回来', register: '创建账号', reset: '找回密码', verify: '验证账号邮箱' }[

@@ -31,6 +31,7 @@ async function transportUiSmoke({ base, session, trip, request }) {
       const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
       const previewStatuses = [];
       let showStayGuide = true;
+      let showAdjustment = true;
       await context.addInitScript(
         (value) =>
           globalThis.sessionStorage.setItem('travel:integration-session', JSON.stringify(value)),
@@ -45,6 +46,37 @@ async function transportUiSmoke({ base, session, trip, request }) {
             await route.fulfill({
               response,
               json: { ...data, days: data.days.map((day) => ({ ...day, origin: null })) },
+            });
+            return;
+          }
+          // 仅在隔离的浏览器验收中模拟高耗时提示，后端排程仍走真实 HTTP 与测试库。
+          if (url.pathname.endsWith('/logistics') && showAdjustment) {
+            const data = await response.json();
+            await route.fulfill({
+              response,
+              json: {
+                ...data,
+                days: data.days.map((day, index) =>
+                  index
+                    ? day
+                    : {
+                        ...day,
+                        totalTravelMinutes: 180,
+                        travelComplete: true,
+                        conflicts: ['高德实际交通：到首站需120分钟，当前时间预留不足。'],
+                        legs: [
+                          {
+                            fromName: '测试酒店',
+                            toName: '首站',
+                            durationMinutes: 120,
+                            availableMinutes: 0,
+                            shortfallMinutes: 120,
+                            kind: 'departure',
+                          },
+                        ],
+                      },
+                ),
+              },
             });
             return;
           }
@@ -128,6 +160,75 @@ async function transportUiSmoke({ base, session, trip, request }) {
         .locator('.trip-logistics-bar')
         .getByRole('button', { name: '取消', exact: true })
         .click();
+      const adjustment = page.getByRole('region', { name: '第 1 天调整建议' });
+      await adjustment.scrollIntoViewIfNeeded();
+      await adjustment.getByText(/当前只留 0 分钟，至少还需 120 分钟/).waitFor();
+      await page.screenshot({
+        path: resolve(screenshots, 'adjustment-help-' + viewport.width + '.png'),
+        fullPage: true,
+      });
+      await adjustment.getByRole('button', { name: '更换酒店', exact: true }).click();
+      await page.getByRole('heading', { name: '编辑住宿', exact: true }).waitFor();
+      assert.ok(await page.getByLabel('酒店或住宿名称', { exact: true }).inputValue());
+      await page.getByText(/^当天参考点：/).waitFor();
+      await page.getByRole('button', { name: '收起行程工具', exact: true }).click();
+      await adjustment.getByRole('button', { name: '调整景点选择', exact: true }).click();
+      const picker = page.getByRole('dialog', { name: '调整景点与排程' });
+      await picker.waitFor();
+      const chosenCount = await picker.getByRole('checkbox', { checked: true }).count();
+      assert.equal(chosenCount, trip.planningInput.selectedPlaceIds.length);
+      await picker.getByRole('checkbox', { checked: true }).first().uncheck();
+      await picker.getByRole('button', { name: '取消', exact: true }).click();
+      assert.equal(
+        (await request('/trips/' + trip.id, undefined, session.accessToken, 'GET')).body.revision,
+        trip.revision,
+      );
+      await adjustment.getByRole('button', { name: '调整景点选择', exact: true }).click();
+      assert.equal(await picker.getByRole('checkbox', { checked: true }).count(), chosenCount);
+      await picker.getByRole('checkbox', { checked: true }).first().uncheck();
+      await page.screenshot({
+        path: resolve(screenshots, 'scenic-adjustment-' + viewport.width + '.png'),
+        fullPage: true,
+      });
+      showAdjustment = false;
+      // 选择变化后提前核实；准备期间不保存，确认只提交已核实快照。
+      const submit = picker.getByRole('button', { name: '确认选择并重新规划', exact: true });
+      try {
+        await submit.waitFor({ timeout: 15000 });
+      } catch (error) {
+        console.log('核实界面状态：' + (await picker.innerText()));
+        await page.screenshot({
+          path: resolve(screenshots, 'verification-failure-' + viewport.width + '.png'),
+          fullPage: true,
+        });
+        throw error;
+      }
+      await page.waitForFunction(
+        () =>
+          !globalThis.document.querySelector('.trip-adjust-dialog .workspace-primary')?.disabled,
+      );
+      assert.equal(
+        (await request('/trips/' + trip.id, undefined, session.accessToken, 'GET')).body.revision,
+        trip.revision,
+      );
+      assert.equal(await page.getByRole('dialog', { name: '预排已生成，交通待核实' }).count(), 0);
+      const finalStarted = Date.now();
+      await submit.click();
+      await picker.waitFor({ state: 'detached', timeout: 3000 });
+      trip = (await request('/trips/' + trip.id, undefined, session.accessToken, 'GET')).body;
+      const finalElapsed = Date.now() - finalStarted;
+      assert.ok(finalElapsed < 3000, '已核实方案确认后需在3秒内保存并更新界面');
+      assert.equal(trip.planningInput.selectedPlaceIds.length, chosenCount - 1);
+      console.log('最终已核实排程保存及页面更新：' + viewport.width + 'px，' + finalElapsed + 'ms');
+      const hotelReturn = page.locator('.trip-day-return').first();
+      await hotelReturn.scrollIntoViewIfNeeded();
+      await hotelReturn.getByText(/^结束游览 · 返回 /).waitFor();
+      const navigation = hotelReturn.getByRole('link', { name: '在高德查看返店路线 ↗' });
+      assert.match(await navigation.getAttribute('href'), /uri\.amap\.com/);
+      await page.screenshot({
+        path: resolve(screenshots, 'hotel-return-' + viewport.width + '.png'),
+        fullPage: true,
+      });
       await page.getByRole('button', { name: '收起行程', exact: true }).click();
       await page.getByRole('button', { name: '展开行程工具', exact: true }).click();
       await page.getByRole('button', { name: '交通', exact: true }).click();
@@ -166,12 +267,14 @@ async function transportUiSmoke({ base, session, trip, request }) {
       await edited.getByRole('button', { name: '确认删除', exact: true }).click();
       await edited.waitFor({ state: 'detached' });
       assert.deepEqual(errors, []);
-      await context.unrouteAll({ behavior: 'wait' });
+      // 重新规划会主动取消旧路线请求；关闭时忽略这些已取消请求的路由回调。
+      await context.unrouteAll({ behavior: 'ignoreErrors' });
       await context.close();
       console.log(
         '浏览器验收通过：' + viewport.width + 'px，新增、编辑、完成提醒、删除与横向布局。',
       );
     }
+    return trip;
   } finally {
     await browser.close();
   }

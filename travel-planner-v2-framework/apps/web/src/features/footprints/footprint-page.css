@@ -673,11 +673,11 @@
   background: transparent;
 }
 .memory-atlas .atlas-region {
-  fill: color-mix(in srgb, var(--color-border) 55%, var(--color-text-muted) 45%) !important;
+  fill: #c4dcde !important;
   stroke: var(--color-surface);
 }
 .memory-atlas .atlas-region.visited {
-  fill: color-mix(in srgb, var(--color-brand) 45%, var(--color-brand-soft)) !important;
+  fill: color-mix(in srgb, var(--color-brand) 65%, white) !important;
   stroke: var(--color-brand);
 }
 .memory-atlas .atlas-region:is(:hover, :focus-visible) {
@@ -1267,4 +1267,94 @@ button.media-cross {
   color: var(--color-brand);
   font-size: 12px;
   overflow-wrap: anywhere;
+}
+.app-shell .memory-atlas {
+  background: var(--travel-sky);
+  --page-gutter: 16px;
+}
+.memory-atlas .memory-header {
+  background: none;
+  gap: 10px;
+  padding: 16px;
+}
+.memory-atlas .memory-profile span {
+  background: white;
+  border: 2px solid var(--color-brand-soft);
+  box-shadow: var(--shadow-soft);
+}
+.memory-atlas .memory-profile strong {
+  font-weight: 650;
+  font-size: 16px;
+}
+.memory-header dl {
+  gap: 20px;
+}
+.memory-header dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.app-shell .memory-header dd {
+  font-weight: 700;
+  color: var(--color-text);
+  font-size: 20px;
+}
+.memory-header dt {
+  font-size: 12px;
+}
+.memory-atlas :is(.memory-scope, .memory-map-back) {
+  top: 76px;
+  box-shadow: 0 4px 18px #2336550c;
+  border: 0;
+  border-radius: 22px;
+  background: #ffffffed;
+}
+.memory-atlas .memory-scope button {
+  border-radius: 18px;
+  min-height: 32px;
+}
+.memory-atlas .memory-scope button[aria-pressed='true'] {
+  background: var(--color-brand);
+  color: white;
+  font-weight: 650;
+}
+.memory-atlas .atlas-label {
+  fill: #254047;
+  paint-order: stroke;
+  stroke: #edf9f999;
+  stroke-width: 2px;
+}
+.memory-atlas .memory-drawer {
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 30px #21365b0e;
+}
+.memory-grip span {
+  background: #cfd5e3;
+  width: 40px;
+}
+.memory-atlas .memory-compose {
+  background: var(--color-brand);
+  border-radius: 22px;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+}
+.memory-filter {
+  gap: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  border: none;
+}
+.memory-atlas .memory-filter :is(select, input, button) {
+  border: none;
+  border-radius: 12px;
+  min-height: 36px;
+  background: var(--color-surface-muted);
+  min-width: 0;
+  width: 100%;
+  padding: 6px 9px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-text);
 }

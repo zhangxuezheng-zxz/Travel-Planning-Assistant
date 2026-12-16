@@ -1,0 +1,39 @@
+.trip-replan-status {
+  margin: 8px 14px 12px;
+  padding: 12px 14px;
+  background: #eef3e9;
+  border: 1px solid #cfddc6;
+  border-radius: 10px;
+  color: #34553b;
+}
+.trip-replan-status strong {
+  font-size: 13px;
+}
+.trip-replan-status p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.trip-replan-status[data-status='failed'] {
+  background: #fff3e9;
+  border-color: #e9d2b5;
+}
+.trip-replan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+.trip-replan-actions button {
+  border: 1px solid #bacbb0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: #fffef9;
+  color: #36533b;
+  font-size: 12px;
+  cursor: pointer;
+}
+.trip-replan-actions button:disabled {
+  opacity: 0.55;
+}

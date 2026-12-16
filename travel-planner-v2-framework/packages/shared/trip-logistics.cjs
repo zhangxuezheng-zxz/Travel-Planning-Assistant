@@ -134,11 +134,13 @@ function dayWindows(trip, tickets = [], stays = []) {
   const free = trip.planningInput.scheduleMode === 'free';
   return dates(trip.planningInput.startDate, trip.planningInput.endDate).map((date) => {
     const midnight = Date.parse(date + 'T00:00:00+08:00');
-    const firstItem = trip.days.find((entry) => entry.date === date)?.items[0];
     const day = {
       date,
-      start: free ? (firstItem ? minutes(firstItem.startTime) : 480) : cfg.start,
+      // 首站游览时刻不是酒店出发下限；自由模式允许为酒店接驳提前出发。
+      start: free ? 0 : cfg.start,
       end: free ? 1440 : cfg.end,
+      arrivalFloor: 0,
+      departureLimit: 1440,
       blocked: [],
       origin: departureStay(stays, date, trip.planningInput.startDate),
       firstTransferMinutes: null,
@@ -149,11 +151,13 @@ function dayWindows(trip, tickets = [], stays = []) {
       const dep = (Date.parse(ticket.departureAt) - midnight) / 60000;
       const arr = (Date.parse(ticket.arrivalAt) - midnight) / 60000;
       const label = ticket.number + ' ' + ticket.departureStation + ' → ' + ticket.arrivalStation;
-      if (ticket.role === 'arrival')
-        day.start = Math.max(day.start, Math.min(1440, Math.max(0, arr + ticket.bufferMinutes)));
-      else if (ticket.role === 'departure')
-        day.end = Math.min(day.end, Math.max(0, Math.min(1440, dep - ticket.bufferMinutes)));
-      else if (dep - ticket.bufferMinutes < 1440 && arr + ticket.bufferMinutes > 0)
+      if (ticket.role === 'arrival') {
+        day.arrivalFloor = Math.max(day.arrivalFloor, Math.ceil(arr + ticket.bufferMinutes));
+        day.start = Math.max(day.start, day.arrivalFloor);
+      } else if (ticket.role === 'departure') {
+        day.departureLimit = Math.min(day.departureLimit, Math.floor(dep - ticket.bufferMinutes));
+        day.end = Math.min(day.end, day.departureLimit);
+      } else if (dep - ticket.bufferMinutes < 1440 && arr + ticket.bufferMinutes > 0)
         day.blocked.push({
           start: Math.max(0, dep - ticket.bufferMinutes),
           end: Math.min(1440, arr + ticket.bufferMinutes),
@@ -212,24 +216,10 @@ function logisticsDetails(trip, places, tickets = [], stays = []) {
       );
     for (const [index, visit] of visits.entries()) {
       // 用户可安排晚餐、夜游；节奏预算只限制自动景点，活动仍受真实交通票约束。
-      const midnight = Date.parse(day.date + 'T00:00:00+08:00');
-      const activityStart = Math.max(
-        0,
-        ...tickets
-          .filter((t) => t.role === 'arrival')
-          .map((t) => (Date.parse(t.arrivalAt) - midnight) / 60000 + t.bufferMinutes),
-      );
-      const activityEnd = Math.min(
-        1440,
-        ...tickets
-          .filter((t) => t.role === 'departure')
-          .map((t) => (Date.parse(t.departureAt) - midnight) / 60000 - t.bufferMinutes),
-      );
-      if (
-        visit.start < (visit.activity ? activityStart : day.start) ||
-        visit.end > (visit.activity ? activityEnd : day.end)
-      )
-        day.conflicts.push(visit.name + '超出交通票允许的游览时段。');
+      if (visit.start < day.arrivalFloor || visit.end > day.departureLimit)
+        day.conflicts.push(visit.name + '超出交通票允许的游览时段，请预留进出站时间。');
+      else if (!visit.activity && (visit.start < day.start || visit.end > day.end))
+        day.conflicts.push(visit.name + '超出当前节奏的游览时段，可调整时间或开启自由安排。');
       for (const block of day.blocked) {
         if (visit.activity && block.activityId === visit.id) continue;
         if (visit.start < block.end && block.start < visit.end)

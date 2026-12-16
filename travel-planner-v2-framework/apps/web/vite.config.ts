@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
       force: mode === 'development',
     },
     server: {
-      host: '0.0.0.0',
+      host: '127.0.0.1',
       port: 5173,
       strictPort: true,
       proxy: { '/api': { target: apiTarget, changeOrigin: true } },

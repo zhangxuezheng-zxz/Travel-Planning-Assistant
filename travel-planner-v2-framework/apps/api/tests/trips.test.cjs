@@ -125,8 +125,12 @@ test('确认高德方案使用推荐规则校验，允许短于手动排程估�
   const saved = await service.applyProposal('owner', ID, 1, 'proposal');
   assert.equal(saved.status, 'planned');
   assert.deepEqual(saved.days, days);
+  const unchanged = await service.updateSchedule('owner', ID, saved.revision, days);
+  assert.deepEqual(unchanged.days, days);
+  const forged = structuredClone(days);
+  forged[0].items[1].travelMinutesFromPrevious = 2;
   await assert.rejects(
-    service.updateSchedule('owner', ID, saved.revision, days),
+    service.updateSchedule('owner', ID, unchanged.revision, forged),
     (error) => error.code === 'INVALID_SCHEDULE',
   );
 });

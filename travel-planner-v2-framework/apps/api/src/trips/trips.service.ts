@@ -11,6 +11,7 @@ import type { PlanningInput, ScheduleDay } from '@travel/shared' with {
 };
 import { Injectable, Optional } from '@nestjs/common';
 import { TripLogisticsService } from './trip-logistics.service';
+import type { TripPlanOptions } from './trip-plan-options';
 import { ApiError } from '../common/api-error';
 import { validateSchedule as validateProposalSchedule } from '../recommendations/rule-planner';
 import { TripCatalog } from './trip-catalog';
@@ -46,16 +47,35 @@ export class TripsService {
       await this.catalog.getCityPlaces(trip.planningInput.cityId),
     );
   }
-  replan(ownerId: string, id: string, expectedRevision: number) {
+  replan(
+    ownerId: string,
+    id: string,
+    expectedRevision: number,
+    placeIds?: string[],
+    options: TripPlanOptions = {},
+  ) {
     return this.repository.mutate(ownerId, id, expectedRevision, async (current) => {
       if (current.status !== 'planned')
         throw new ApiError('INVALID_SCHEDULE', '请先确认行程方案', 422);
+      if (placeIds)
+        await this.catalog.assertPlacesBelongToCity(current.planningInput.cityId, placeIds);
+      const requested = placeIds
+        ? {
+            ...current,
+            planningInput: { ...current.planningInput, selectedPlaceIds: [...placeIds] },
+          }
+        : current;
       const next = await this.logistics!.replan(
-        current,
+        requested,
         await this.catalog.getCityPlaces(current.planningInput.cityId),
+        options,
       );
+      options.signal?.throwIfAborted();
+      options.onProgress?.({ checkedRoutes: 0, fetchedRoutes: 0, phase: 'validating' });
       await this.checkSchedule(next, next.days, 'proposal');
       assertActivitiesFit(next);
+      options.signal?.throwIfAborted();
+      options.onCommitting?.();
       return next;
     });
   }
@@ -127,8 +147,26 @@ export class TripsService {
             isDeepStrictEqual(day, current.days[index]) ? { date: day.date, items: [] } : day,
           )
         : days;
-      if (editedDays.some((day) => day.items.some((item) => item.travelTimeSource === 'provider')))
-        throw new ApiError('INVALID_SCHEDULE', '当前未接路线服务，不能标记为实时交通', 422);
+      if (
+        editedDays.some((day) =>
+          day.items.some((item, index) => {
+            if (item.travelTimeSource !== 'provider') return false;
+            const old = current.days.find((d) => d.date === day.date);
+            const previous = old?.items.findIndex((i) => i.placeId === item.placeId) ?? -1;
+            return (
+              previous < 0 ||
+              old!.items[previous]!.travelMinutesFromPrevious !== item.travelMinutesFromPrevious ||
+              old!.items[previous]!.travelTimeSource !== 'provider' ||
+              old!.items[previous - 1]?.placeId !== day.items[index - 1]?.placeId
+            );
+          }),
+        )
+      )
+        throw new ApiError(
+          'INVALID_SCHEDULE',
+          '交通耗时需由服务端查询，请重新规划，不能手动标记高德耗时',
+          422,
+        );
       const expected = new Set(current.planningInput.selectedPlaceIds);
       for (const day of days) {
         for (const item of day.items) {
@@ -150,6 +188,12 @@ export class TripsService {
           },
         },
         editedDays,
+        'manual',
+        scheduleChanged
+          ? new Set(
+              days.filter((d, i) => !isDeepStrictEqual(d, current.days[i])).map((d) => d.date),
+            )
+          : undefined,
       );
       return next;
     });
@@ -252,6 +296,7 @@ export class TripsService {
     current: Trip,
     days: ScheduleDay[],
     source: 'proposal' | 'manual' = 'manual',
+    editedDates?: ReadonlySet<string>,
   ) {
     if (!current.planningInput.startDate || !current.planningInput.endDate)
       throw new ApiError('INVALID_SCHEDULE', '缺少完整日期', 422);
@@ -259,6 +304,8 @@ export class TripsService {
     try {
       const input = current.planningInput as PlanningInput;
       if (source === 'proposal') validateProposalSchedule(input, places, days);
+      else if (days.some((day) => day.items.some((item) => item.travelTimeSource === 'provider')))
+        validateProposalSchedule(input, places, days);
       else validateSchedule(places, input, days);
     } catch {
       throw new ApiError(
@@ -267,7 +314,8 @@ export class TripsService {
         422,
       );
     }
-    if (this.logistics) await this.logistics.assertFits({ ...current, days }, places);
+    if (this.logistics)
+      await this.logistics.assertFits({ ...current, days }, places, { editedDates });
   }
   private resetIfChanged(current: Trip, next: Trip, acknowledged?: boolean): Trip {
     const normalize = (trip: Trip) => {

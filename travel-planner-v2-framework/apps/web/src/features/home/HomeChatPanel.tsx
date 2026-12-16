@@ -28,15 +28,12 @@ export interface HomeChatPanelProps {
 export default function HomeChatPanel(props: HomeChatPanelProps) {
   const [trip, setTrip] = useState<Trip | null>(null);
   return (
-    <>
-      <ChatTripPicker
-        client={props.client}
-        selected={trip}
-        onSelect={setTrip}
-        cityNames={props.cityNames}
-      />
-      <Conversation key={trip?.id ?? props.cityId ?? 'home'} {...props} trip={trip} />
-    </>
+    <Conversation
+      key={trip?.id ?? props.cityId ?? 'home'}
+      {...props}
+      trip={trip}
+      setTrip={setTrip}
+    />
   );
 }
 function Conversation({
@@ -45,13 +42,26 @@ function Conversation({
   cityName,
   places,
   nearbyNames,
+  cityNames,
   trip,
-}: HomeChatPanelProps & { trip: Trip | null }) {
+  setTrip,
+}: HomeChatPanelProps & { trip: Trip | null; setTrip: (trip: Trip | null) => void }) {
   const [messages, setMessages] = useState<Bubble[]>([]);
   const [input, setInput] = useState('');
+  const [topic, setTopic] = useState(0);
+  const destination = cityName || '当地';
+  const ideas = [
+    [
+      cityName ? '第一次去' + destination + '，有哪些值得去的景点？' : '附近有什么值得去的景点？',
+      '安排一条半日步行路线',
+      '推荐几个适合拍照的地方',
+    ],
+    ['附近有哪些特色小吃？', '推荐一家适合晚餐的本地餐厅', '帮我规划一条美食路线'],
+    ['帮我按距离安排景点顺序', '下雨天适合去哪儿？', '出发前要准备哪些东西？'],
+  ];
   const quickPrompts = trip
     ? ['帮我优化景点之间的路线', '推荐行程沿途的美食', '哪些天的安排可以放宽松？']
-    : ['请告诉我附近的好吃的', '推荐附近值得去的景点', '帮我看看当前行程怎么安排'];
+    : ideas[topic];
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
@@ -126,60 +136,80 @@ function Conversation({
   }
 
   return (
-    <div className="chat-panel" aria-label="旅行灵感对话">
-      <div className="chat-messages" ref={listRef} aria-live="polite">
-        {messages.length === 0 ? (
-          <p className="chat-hint">
-            {trip
-              ? '可以问我哪天安排较紧，或在哪一站附近吃饭。'
-              : '问我「景点推荐」「美食推荐」，聊聊想去的地方。'}
-          </p>
-        ) : (
-          messages.map((message, index) => (
-            <div
-              key={index}
-              className={message.role === 'user' ? 'chat-turn is-user' : 'chat-turn'}
-            >
-              <p className={`chat-message ${message.role === 'user' ? 'is-user' : 'is-assistant'}`}>
-                {message.text}
-              </p>
-              {message.degraded && <p className="chat-note">{FALLBACK_NOTE}</p>}
-              {message.notices?.map((notice) => (
-                <p key={notice.code} className="chat-note">
-                  {notice.message}
+    <div data-empty={!messages.length} className="chat-panel" aria-label="旅行灵感对话">
+      <div className="chat-scroll-area">
+        <div className="chat-messages" ref={listRef} aria-live="polite">
+          {messages.length === 0 ? (
+            <p className="chat-hint">
+              {trip
+                ? '可以问我哪天安排较紧，或在哪一站附近吃饭。'
+                : '问我「景点推荐」「美食推荐」，聊聊想去的地方。'}
+            </p>
+          ) : (
+            messages.map((message, index) => (
+              <div
+                key={index}
+                className={message.role === 'user' ? 'chat-turn is-user' : 'chat-turn'}
+              >
+                <p
+                  className={`chat-message ${message.role === 'user' ? 'is-user' : 'is-assistant'}`}
+                >
+                  {message.text}
                 </p>
-              ))}
-            </div>
-          ))
-        )}
-        {pending && (
-          <p className="chat-message is-assistant is-pending" role="status">
-            正在思考…
+                {message.degraded && <p className="chat-note">{FALLBACK_NOTE}</p>}
+                {message.notices?.map((notice) => (
+                  <p key={notice.code} className="chat-note">
+                    {notice.message}
+                  </p>
+                ))}
+              </div>
+            ))
+          )}
+          {pending && (
+            <p className="chat-message is-assistant is-pending" role="status">
+              正在思考…
+            </p>
+          )}
+        </div>
+        {error && (
+          <p className="chat-error" role="alert">
+            {error}
           </p>
         )}
+        {!trip && !messages.length && (
+          <div className="assistant-topics" aria-label="提问主题">
+            {['逛景点', '找美食', '做计划'].map((name, i) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={i === topic}
+                onClick={() => setTopic(i)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="chat-quick-prompts" aria-label="快捷提问">
+          {quickPrompts.map((prompt) => (
+            <button key={prompt} type="button" disabled={pending} onClick={() => setInput(prompt)}>
+              {prompt}
+            </button>
+          ))}
+        </div>
+        <ChatTripPicker client={client} selected={trip} onSelect={setTrip} cityNames={cityNames} />
+        {trip && messages.some((m) => m.role === 'assistant' && !m.degraded) && (
+          <a className="chat-trip-edit" href={tripEntryPath({ view: 'edit', tripId: trip.id })}>
+            查看行程并手动调整
+          </a>
+        )}
       </div>
-      {error && (
-        <p className="chat-error" role="alert">
-          {error}
-        </p>
-      )}
-      <div className="chat-quick-prompts" aria-label="快捷提问">
-        {quickPrompts.map((prompt) => (
-          <button key={prompt} type="button" disabled={pending} onClick={() => setInput(prompt)}>
-            {prompt}
-          </button>
-        ))}
-      </div>
-      {trip && messages.some((m) => m.role === 'assistant' && !m.degraded) && (
-        <a className="chat-trip-edit" href={tripEntryPath({ view: 'edit', tripId: trip.id })}>
-          查看行程并手动调整
-        </a>
-      )}
       <div className="chat-input-row">
         <input
           type="text"
           value={input}
-          placeholder="例如：有什么景点推荐？"
+          aria-label="向旅行助手提问"
+          placeholder="想去哪儿？说说你的计划"
           maxLength={2000}
           disabled={pending}
           onChange={(event) => setInput(event.target.value)}

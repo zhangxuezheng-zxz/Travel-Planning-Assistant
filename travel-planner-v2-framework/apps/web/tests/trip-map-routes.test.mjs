@@ -56,8 +56,9 @@ test('酒店作为每日路线起点，首段为酒店到首站，保持景点�
     address: '酒店地址',
     location: { longitude: 116.3, latitude: 39.9 },
   };
-  const context = [{ date: '2026-12-31', start: 540, origin: stay }];
+  const context = [{ date: '2026-12-31', start: 540, hotelDepartureTime: '08:40', origin: stay }];
   const day = buildDays(trip, [place], savedOrder(trip), undefined, 'driving', context)[0];
+  assert.equal(day.origin.startTime, '08:40');
   assert.equal(day.stops.length, 1);
   assert.equal(day.legs.length, 1);
   assert.equal(day.legs[0].from.place.id, 'trip-stay:hotel');
@@ -75,6 +76,45 @@ test('酒店作为每日路线起点，首段为酒店到首站，保持景点�
   ])[0];
   assert.equal(noLocation.legs.length, 0);
   assert.equal(noLocation.origin, null);
+  const returnHotel = {
+    ...stay,
+    id: 'new-hotel',
+    name: '当晚酒店',
+    location: { longitude: 116.6, latitude: 39.9 },
+  };
+  const returned = buildDays(trip, [place], savedOrder(trip), undefined, 'driving', [
+    {
+      ...context[0],
+      returnHotel,
+      returnTransferMinutes: 25,
+      returnTransferSource: 'provider',
+      returnArrivalTime: '11:25',
+    },
+  ])[0];
+  assert.equal(returned.stops.length, 1);
+  assert.equal(returned.legs.length, 2);
+  assert.equal(returned.legs[1].from.placeId, 'place');
+  assert.equal(returned.legs[1].to.placeId, 'trip-stay:new-hotel');
+  const inbound = returned.legs.at(-1);
+  assert.equal(inbound.mode, 'driving');
+  assert.ok(inbound.id);
+  assert.notEqual(inbound.id, returned.legs[0].id);
+  const mixed = buildDays(
+    trip,
+    [place],
+    savedOrder(trip),
+    undefined,
+    'driving',
+    [{ ...context[0], returnHotel }],
+    new Map([[inbound.id, 'transit']]),
+  )[0];
+  assert.equal(mixed.legs[0].mode, 'driving');
+  assert.equal(mixed.legs[0].key, returned.legs[0].key);
+  assert.equal(mixed.legs[1].mode, 'transit');
+  assert.notEqual(mixed.legs[1].key, inbound.key);
+  const back = new URL(navigationUrl(returned.returnStop.place, 'driving', place));
+  assert.ok(back.searchParams.get('to').includes('当晚酒店'));
+  assert.notEqual(returned.legs[0].key, returned.legs[1].key);
 });
 
 test('出游模式包含只有活动的日期，完成后正常推进而不是提示空行程', () => {

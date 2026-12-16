@@ -1,3 +1,4 @@
+import type { Cover } from './trip-photos';
 import type { Trip } from '@travel/shared';
 import { dateRange } from '../../data/planner';
 import { packingAttention } from './packing-reminder';
@@ -20,6 +21,8 @@ function dateLabel(start: string | null, end: string | null) {
 
 interface Props {
   trip: Trip;
+  photo?: Cover;
+  onPhotoError(src: string): void;
   number: number;
   city?: string;
   names: ReadonlyMap<string, string>;
@@ -43,6 +46,8 @@ interface Props {
 export default function TripListRow({
   trip,
   number,
+  photo,
+  onPhotoError,
   city,
   names,
   disabled,
@@ -130,7 +135,40 @@ export default function TripListRow({
           aria-label={`${draft ? '继续填写' : '查看行程'}${title}${completed ? '，已完成' : ''}${pending > 0 ? `，还有${pending}件行李未装好` : ''}`}
           onClick={draft ? onEdit : onView}
         >
-          <TripOrderNumber number={number} completed={completed} />
+          <span className="trip-scene">
+            <TripOrderNumber number={number} completed={completed} />
+            {photo ? (
+              <img
+                className="journey-thumb"
+                src={photo.src}
+                referrerPolicy="no-referrer"
+                onError={() => onPhotoError(photo.src)}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            ) : (
+              <span className="journey-thumb" aria-hidden="true" />
+            )}
+            {photo?.landmark && (
+              <span className="scene-place">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                  <circle cx="12" cy="10" r="2.8" />
+                </svg>
+                {photo.landmark}
+              </span>
+            )}
+          </span>
+
           <span className="journey-text">
             <span className="journey-title">
               <span className="journey-name">{title}</span>

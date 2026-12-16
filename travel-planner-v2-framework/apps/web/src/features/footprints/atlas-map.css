@@ -451,12 +451,10 @@
   width: 100%;
   height: auto;
 }
-.atlas-inset-bg {
-  fill: var(--color-surface);
-  stroke: var(--color-border);
-}
 .atlas-inset path {
   vector-effect: non-scaling-stroke;
+  fill: currentColor;
+  stroke: currentColor;
 }
 .atlas-inset-dash {
   fill: var(--color-brand);
@@ -484,4 +482,28 @@
   .atlas-inset {
     right: 20px;
   }
+}
+
+.atlas-panel .atlas-inset {
+  width: clamp(66px, 16%, 84px);
+  right: 10px;
+  bottom: max(124px, 21%);
+  filter: none;
+}
+.atlas-panel .atlas-inset-preview {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.atlas-inset-caption {
+  font-size: 10px;
+  padding: 0;
+  gap: 1px;
+}
+.atlas-panel .atlas-inset > .atlas-inset-close {
+  opacity: 0;
+}
+.atlas-inset:hover > .atlas-inset-close,
+.atlas-inset:focus-within > .atlas-inset-close {
+  opacity: 1;
 }

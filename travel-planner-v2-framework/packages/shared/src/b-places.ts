@@ -50,6 +50,9 @@ export interface RouteStep {
   durationMinutes?: number;
 }
 export interface RoutePreview {
+  /** 高德实际查询完成时间及缓存截止时间，复用缓存不刷新这两个时间。 */
+  verifiedAt?: string;
+  validUntil?: string;
   durationMinutes: number;
   source: 'provider' | 'estimate';
   warnings: TravelWarning[];

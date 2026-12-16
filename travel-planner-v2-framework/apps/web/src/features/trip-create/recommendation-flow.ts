@@ -1,5 +1,5 @@
 import { scheduleGroups } from '@travel/shared/recommendation-engine';
-import type { PlanningInput, Proposal, Trip, RecommendationPlace } from '@travel/shared';
+import type { PlanningInput, Trip, RecommendationPlace, Proposal } from '@travel/shared';
 import type { PlanningDraft } from '../../data/planner';
 import type { TripCreateResult } from './NewTripPage';
 import {
@@ -17,8 +17,46 @@ export function createRecommendationFlow(
   options: { acknowledgeScheduleReset?: () => boolean; places?: RecommendationPlace[] } = {},
 ) {
   let current = initialTrip;
-  let pendingSchedule = false;
   let busy = false;
+  const proposals = new Map<string, { until: number; pending: Promise<Proposal> }>();
+  const inputKey = (input: PlanningInput) =>
+    JSON.stringify([
+      input.cityId,
+      input.startDate,
+      input.endDate,
+      [...input.themes].sort(),
+      input.pace,
+      input.transportMode,
+      [...input.selectedPlaceIds].sort(),
+    ]);
+  function prepareInput(input: PlanningInput) {
+    input = { ...input, selectedPlaceIds: [...input.selectedPlaceIds].sort() };
+    const key = inputKey(input);
+    const cached = proposals.get(key);
+    if (cached && cached.until > Date.now() + 1500) return cached.pending;
+    const entry = { until: Date.now() + 300000, pending: null as unknown as Promise<Proposal> };
+    entry.pending = api
+      .generateProposal(input)
+      .then((proposal) => {
+        entry.until = Math.min(entry.until, Date.parse(proposal.expiresAt) || entry.until);
+        return { ...proposal, expiresAt: new Date(entry.until).toISOString() };
+      })
+      .catch((error) => {
+        if (proposals.get(key) === entry) proposals.delete(key);
+        throw error;
+      });
+    proposals.set(key, entry);
+    if (proposals.size > 4) proposals.delete(proposals.keys().next().value!);
+    return entry.pending;
+  }
+  function prepare(draft: PlanningDraft) {
+    return prepareInput({
+      ...toDraftPlanningInput(draft),
+      startDate: draft.startDate,
+      endDate: draft.endDate,
+      selectedPlaceIds: draft.selectedPlaceIds,
+    });
+  }
   async function exclusive<T>(action: () => Promise<T>): Promise<T> {
     if (busy) throw new Error('上一项保存或生成尚未完成，请稍候');
     busy = true;
@@ -32,7 +70,7 @@ export function createRecommendationFlow(
     try {
       current = await savePlanningDraft(
         api,
-        draft,
+        { ...draft, selectedPlaceIds: [...draft.selectedPlaceIds].sort() },
         title,
         current ?? undefined,
         options.acknowledgeScheduleReset?.() ?? false,
@@ -42,14 +80,7 @@ export function createRecommendationFlow(
       throw error;
     }
   }
-  function preview(draft: PlanningDraft) {
-    return api.generateProposal({
-      ...toDraftPlanningInput(draft),
-      startDate: draft.startDate,
-      endDate: draft.endDate,
-      selectedPlaceIds: draft.selectedPlaceIds,
-    });
-  }
+  const preview = prepare;
   async function generate(draft: PlanningDraft) {
     await save({ title: current?.title ?? '我的旅行', draft });
     return preview(draft);
@@ -96,24 +127,22 @@ export function createRecommendationFlow(
         });
     } else {
       if (!draftSaved) await save({ title: result.trip.title, draft });
-      const proposal = await api.generateProposal(input);
+      const proposal = await prepareInput(input);
       if (proposal.unassignedPlaceIds.length) throw new Error('服务端仍有未安排景点，请重新调整');
       current = await api.applyProposal(current!.id, current!.revision, proposal.proposalId);
-      pendingSchedule = true;
     }
     // 读取后仅改标题或直接保存时保留原有时间，不重新计算已保存的安排。
     if (
-      !pendingSchedule &&
       JSON.stringify(
         current.days.map((day) => ({
           date: day.date,
           placeIds: day.items.map((item) => item.placeId),
         })),
       ) === JSON.stringify(result.trip.days)
-    )
+    ) {
       return;
+    }
     current = await api.updateSchedule(current.id, current.revision, plan.days);
-    pendingSchedule = false;
   }
   async function acceptRecommendation({
     proposal,
@@ -128,11 +157,11 @@ export function createRecommendationFlow(
     await save({ title, draft });
     if (current?.status === 'draft') {
       current = await api.applyProposal(current.id, current.revision, proposal.proposalId);
-      pendingSchedule = false;
     }
   }
 
   return {
+    onPrepareProposal: prepare,
     onPreviewRecommendation: (draft: PlanningDraft) => exclusive(() => preview(draft)),
     onAcceptRecommendation: (input: Parameters<typeof acceptRecommendation>[0]) =>
       exclusive(() => acceptRecommendation(input)),

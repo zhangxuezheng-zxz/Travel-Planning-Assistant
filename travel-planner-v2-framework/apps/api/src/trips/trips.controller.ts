@@ -16,6 +16,7 @@ import { AuthGuard } from '../auth/auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
 import type { AuthenticatedUser } from '../auth/auth.types';
 import { JsonBodyPipe, rejectUnknownFields } from '../common/json-body.pipe';
+import { TripCoversService } from './trip-covers.service';
 import { TripsService } from './trips.service';
 import { TripStateService } from './trip-state.service';
 import { TripChatContextService } from './trip-chat-context.service';
@@ -27,15 +28,21 @@ import {
   pagination,
   revision,
   scheduleInput,
+  replanInput,
 } from './trip-validation';
 @Controller('trips')
 @UseGuards(AuthGuard)
 export class TripsController {
   constructor(
+    private readonly covers: TripCoversService,
     private readonly trips: TripsService,
     private readonly state: TripStateService,
     private readonly chatContext: TripChatContextService,
   ) {}
+  @Get(':id/cover-options')
+  coverOptions(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
+    return this.covers.options(user.userId, uuid(id, 'id'));
+  }
   @Get(':id/state')
   getState(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
     return this.state.get(user.userId, uuid(id, 'id'));
@@ -51,8 +58,8 @@ export class TripsController {
     @Param('id') id: string,
     @Body(new JsonBodyPipe()) body: Record<string, unknown>,
   ) {
-    rejectUnknownFields(body, ['expectedRevision']);
-    return this.trips.replan(user.userId, uuid(id, 'id'), revision(body.expectedRevision));
+    const input = replanInput(body);
+    return this.trips.replan(user.userId, uuid(id, 'id'), input.expectedRevision, input.placeIds);
   }
   @Put(':id/state')
   @HttpCode(200)

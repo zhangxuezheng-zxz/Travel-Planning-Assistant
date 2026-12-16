@@ -2,6 +2,7 @@ require('reflect-metadata');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
+const { performance } = require('node:perf_hooks');
 const { Pool } = require('pg');
 const { createApp } = require('../../dist/app');
 const { FootprintsModule } = require('../../dist/footprints/footprints.module');
@@ -83,15 +84,17 @@ test(
       await pool.query(`SELECT city_id,longitude,latitude FROM places
       WHERE source='curated' AND longitude IS NOT NULL ORDER BY suggested_duration_minutes,id LIMIT 1`)
     ).rows[0];
-    const places = (
+    const availablePlaces = (
       await pool.query(
         `SELECT id,longitude,latitude FROM places WHERE city_id=$1
       AND source='curated' AND longitude IS NOT NULL AND suggested_duration_minutes<=120
-      ORDER BY (longitude-$2)^2+(latitude-$3)^2 LIMIT 2`,
+      ORDER BY (longitude-$2)^2+(latitude-$3)^2 LIMIT 4`,
         [base.city_id, base.longitude, base.latitude],
       )
     ).rows;
-    assert.equal(places.length, 2);
+    assert.equal(availablePlaces.length, 4);
+    const places = availablePlaces.slice(0, 3);
+    assert.equal(places.length, 3);
     let result = await request(
       '/trips',
       { title: '交通酒店集成测试', cityId: base.city_id },
@@ -200,14 +203,57 @@ test(
     result = await request(path + '/replan', { expectedRevision: trip.revision }, token);
     assert.equal(result.status, 200, JSON.stringify(result.body));
     trip = result.body;
-    assert.equal(trip.days.flatMap((d) => d.items).length, 2);
+    assert.equal(trip.days.flatMap((d) => d.items).length, 3);
+    const connectingLegs = trip.days.flatMap((d) => d.items.slice(1));
+    assert.ok(connectingLegs.length > 0);
+    assert.ok(
+      connectingLegs.every(
+        (i) => i.travelTimeSource === 'provider' && i.travelMinutesFromPrevious === 10,
+      ),
+    );
+    const persisted = await request(path, undefined, token, 'GET');
+    assert.deepEqual(persisted.body.days, trip.days);
     assert.ok(trip.days[0].items[0].startTime > '11:00');
     result = await request(path + '/logistics', undefined, token, 'GET');
     assert.equal(result.body.days[1].origin.id, stayId);
+    for (const day of result.body.days) {
+      assert.equal(day.firstTransferSource, 'provider');
+      assert.equal(day.returnHotel.id, stayId);
+      assert.equal(day.returnTransferSource, 'provider');
+      assert.equal(day.returnTransferMinutes, 10);
+      assert.match(day.returnArrivalTime, /^\d{2}:\d{2}$/);
+    }
     assert.deepEqual(
       result.body.days.flatMap((d) => d.conflicts),
       [],
     );
+    // 修改景点与排程一次保存；拒绝重复、空列表、未知景点和跨用户写入。
+    const replanPath = path + '/replan';
+    for (const placeIds of [[], [places[0].id, places[0].id], [randomUUID()]])
+      assert.equal(
+        (await request(replanPath, { expectedRevision: trip.revision, placeIds }, token)).status,
+        400,
+      );
+    assert.equal(
+      (
+        await request(
+          replanPath,
+          { expectedRevision: trip.revision, placeIds: [places[0].id] },
+          other.accessToken,
+        )
+      ).status,
+      404,
+    );
+    const revisedIds = [places[0].id, places[1].id, availablePlaces[3].id];
+    result = await request(
+      replanPath,
+      { expectedRevision: trip.revision, placeIds: revisedIds },
+      token,
+    );
+    assert.equal(result.status, 200, JSON.stringify(result.body));
+    trip = result.body;
+    assert.deepEqual(trip.planningInput.selectedPlaceIds, revisedIds);
+    assert.deepEqual((await request(path, undefined, token, 'GET')).body.days, trip.days);
     const invalid = structuredClone(trip.days);
     invalid[0].items[0].startTime = '09:00';
     assert.equal(
@@ -229,12 +275,22 @@ test(
     assert.equal(block.status, 200);
     const blocked = block.body.items.find((i) => i.number === 'D999');
     assert.equal(
-      (await request(path + '/replan', { expectedRevision: trip.revision }, token)).status,
+      (
+        await request(
+          path + '/replan',
+          { expectedRevision: trip.revision, placeIds: [places[0].id] },
+          token,
+        )
+      ).status,
       422,
     );
     const unchanged = await request(path, undefined, token, 'GET');
     assert.deepEqual(unchanged.body.days, trip.days);
     assert.equal(unchanged.body.revision, trip.revision);
+    assert.deepEqual(
+      unchanged.body.planningInput.selectedPlaceIds,
+      trip.planningInput.selectedPlaceIds,
+    );
     assert.equal(
       (
         await request(
@@ -258,6 +314,56 @@ test(
     await app.close();
     app = undefined;
     await start();
+    const realRoute = app.get(GeoService).route;
+    app.get(GeoService).route = async () => {
+      throw new Error('Provider unavailable');
+    };
+    assert.equal(
+      (await request(path + '/replan', { expectedRevision: trip.revision }, token)).status,
+      503,
+    );
+    const retained = await request(path, undefined, token, 'GET');
+    assert.deepEqual(retained.body.days, trip.days);
+    assert.equal(retained.body.revision, trip.revision);
+    const jobsPath = path + '/replan-jobs';
+    assert.equal((await request(jobsPath, { expectedRevision: trip.revision })).status, 401);
+    assert.equal(
+      (await request(jobsPath, { expectedRevision: trip.revision, refine: 'yes' }, token)).status,
+      400,
+    );
+    app.get(GeoService).route = async (...args) => {
+      const signal = args[4];
+      await new Promise((resolve, reject) => {
+        const timer = globalThis.setTimeout(resolve, 1000);
+        const abort = () => {
+          globalThis.clearTimeout(timer);
+          reject(signal.reason);
+        };
+        if (signal.aborted) abort();
+        else signal.addEventListener('abort', abort, { once: true });
+      });
+      return realRoute(...args);
+    };
+    const started = await request(jobsPath, { expectedRevision: trip.revision }, token);
+    assert.equal(started.status, 202);
+    assert.notEqual(started.body.status, 'completed');
+    const jobPath = jobsPath + '/' + started.body.id;
+    assert.equal((await request(jobPath, undefined, other.accessToken, 'GET')).status, 404);
+    assert.equal((await request(jobPath + '/cancel', {}, other.accessToken)).status, 404);
+    assert.equal((await request(jobPath + '/cancel', {}, token)).body.status, 'cancelled');
+    assert.equal((await request(path, undefined, token, 'GET')).body.revision, trip.revision);
+    app.get(GeoService).route = realRoute;
+    const accepted = await request(jobsPath, { expectedRevision: trip.revision }, token);
+    assert.equal(accepted.status, 202);
+    let finished;
+    for (let i = 0; i < 100; i++) {
+      finished = (await request(jobsPath + '/' + accepted.body.id, undefined, token, 'GET')).body;
+      if (['completed', 'failed'].includes(finished.status)) break;
+      await new Promise((resolve) => globalThis.setTimeout(resolve, 25));
+    }
+    assert.equal(finished.status, 'completed', JSON.stringify(finished));
+    trip = finished.result;
+    assert.deepEqual((await request(path, undefined, token, 'GET')).body.days, trip.days);
     result = await request(tickets, undefined, token, 'GET');
     assert.equal(result.status, 200);
     assert.equal(result.body.items[0].reminderCompleted, true);
@@ -285,13 +391,169 @@ test(
       200,
     );
     assert.deepEqual((await request(tickets, undefined, token, 'GET')).body.items, []);
+    // 预核实不改正式日程；最终提交不再查询外部路线，且跨重启仍可用。
+    async function prepareVerified(ids) {
+      const accepted = await request(
+        jobsPath + '/prepare',
+        { expectedRevision: trip.revision, ...(ids ? { placeIds: ids } : {}) },
+        token,
+      );
+      assert.equal(accepted.status, 202, JSON.stringify(accepted.body));
+      let job = accepted.body;
+      for (let i = 0; i < 120 && ['queued', 'running'].includes(job.status); i++) {
+        await new Promise((resolve) => globalThis.setTimeout(resolve, 25));
+        job = (await request(jobsPath + '/' + job.id, undefined, token, 'GET')).body;
+      }
+      assert.equal(job.status, 'completed', JSON.stringify(job));
+      assert.equal(job.purpose, 'prepare');
+      assert.ok(job.verifiedPlan?.id);
+      assert.equal(job.result, undefined);
+      return job.verifiedPlan;
+    }
+    assert.equal(
+      (await request(jobsPath + '/prepare', { expectedRevision: trip.revision })).status,
+      401,
+    );
+    assert.equal(
+      (await request(jobsPath + '/prepare', { expectedRevision: trip.revision }, other.accessToken))
+        .status,
+      404,
+    );
+    const selected = [...trip.planningInput.selectedPlaceIds];
+    const verified = await prepareVerified(selected);
+    assert.deepEqual(
+      (await request(path, undefined, token, 'GET')).body,
+      trip,
+      '提前核实不能修改正式行程',
+    );
+    const applyPath = path + '/verified-plans/' + verified.id + '/apply';
+    assert.equal(
+      (await request(applyPath, { expectedRevision: trip.revision }, other.accessToken)).status,
+      404,
+    );
+    const verifiedCount = (
+      await pool.query('SELECT count(*) FROM trip_verified_plans WHERE trip_id=$1', [trip.id])
+    ).rows[0].count;
+    await app.close();
+    app = undefined;
+    await start();
+    let routeCalls = 0;
+    const provider = app.get(GeoService).route;
+    app.get(GeoService).route = async () => {
+      routeCalls++;
+      throw new Error('Apply must never query Amap');
+    };
+    const reused = await prepareVerified(selected);
+    assert.equal(reused.id, verified.id, '重启后应复用数据库里的已核实方案');
+    assert.equal(
+      (await pool.query('SELECT count(*) FROM trip_verified_plans WHERE trip_id=$1', [trip.id]))
+        .rows[0].count,
+      verifiedCount,
+    );
+    const began = performance.now();
+    const appliedPlan = await request(applyPath, { expectedRevision: trip.revision }, token);
+    const elapsed = Math.round(performance.now() - began);
+    assert.equal(appliedPlan.status, 200, JSON.stringify(appliedPlan.body));
+    assert.ok(elapsed < 3000, '已准备方案的 HTTP 校验及真实数据库提交需在3秒内');
+    assert.equal(routeCalls, 0);
+    trip = appliedPlan.body;
+    assert.deepEqual(trip.planningInput.selectedPlaceIds, selected);
+    assert.deepEqual((await request(path, undefined, token, 'GET')).body.days, trip.days);
+    console.log('已核实方案 HTTP + PostgreSQL 最终保存：' + elapsed + 'ms；高德新增请求：0');
+    assert.equal(
+      (await request(applyPath, { expectedRevision: trip.revision }, token)).status,
+      409,
+      '不能重复提交旧版本方案',
+    );
+    app.get(GeoService).route = provider;
+    const stale = await prepareVerified();
+    const previous = (await pool.query('SELECT state FROM trip_state WHERE trip_id=$1', [trip.id]))
+      .rows[0].state;
+    await pool.query(
+      "UPDATE trip_state SET state=jsonb_set(state, '{stays,0,name}', to_jsonb('酒店已变更'::text)) WHERE trip_id=$1",
+      [trip.id],
+    );
+    assert.equal(
+      (
+        await request(
+          path + '/verified-plans/' + stale.id + '/apply',
+          { expectedRevision: trip.revision },
+          token,
+        )
+      ).status,
+      409,
+      '酒店变化必须拒绝旧方案',
+    );
+    await pool.query('UPDATE trip_state SET state=$2::jsonb WHERE trip_id=$1', [
+      trip.id,
+      JSON.stringify(previous),
+    ]);
+    await pool.query(
+      "UPDATE trip_verified_plans SET expires_at=now()-interval '1 second' WHERE id=$1",
+      [stale.id],
+    );
+    assert.equal(
+      (
+        await request(
+          path + '/verified-plans/' + stale.id + '/apply',
+          { expectedRevision: trip.revision },
+          token,
+        )
+      ).status,
+      410,
+    );
+    assert.deepEqual((await request(path, undefined, token, 'GET')).body.days, trip.days);
     if (process.env.TRANSPORT_PLAYWRIGHT_MODULE)
-      await require('../../scripts/ui-transport-smoke.cjs').transportUiSmoke({
+      trip = await require('../../scripts/ui-transport-smoke.cjs').transportUiSmoke({
         base: await app.getUrl(),
         session: owner,
         trip,
         request,
       });
+    // 合并main后，自由安排仍可编辑早出发和自定义时长；预核实不静默保存。
+    const switched = await request(
+      path,
+      { expectedRevision: trip.revision, planningInput: { scheduleMode: 'free' } },
+      token,
+      'PATCH',
+    );
+    assert.equal(switched.status, 200, JSON.stringify(switched.body));
+    assert.deepEqual(switched.body.days, trip.days);
+    trip = switched.body;
+    const freeDays = structuredClone(trip.days);
+    const freeDay = freeDays.find((day) => day.items.length);
+    assert.ok(freeDay, '自由模式测试需要一天已有景点');
+    freeDay.items[0].startTime = '06:00';
+    freeDay.items[0].durationMinutes = 20;
+    const editedFree = await request(
+      path + '/schedule',
+      { expectedRevision: trip.revision, days: freeDays },
+      token,
+      'PUT',
+    );
+    assert.equal(editedFree.status, 200, JSON.stringify(editedFree.body));
+    trip = editedFree.body;
+    const freeSnapshot = structuredClone(trip);
+    const freePlan = await prepareVerified();
+    assert.deepEqual((await request(path, undefined, token, 'GET')).body, freeSnapshot);
+    const freeApplied = await request(
+      path + '/verified-plans/' + freePlan.id + '/apply',
+      { expectedRevision: trip.revision },
+      token,
+    );
+    assert.equal(freeApplied.status, 200, JSON.stringify(freeApplied.body));
+    trip = freeApplied.body;
+    assert.equal(trip.planningInput.scheduleMode, 'free');
+    const freePlaceId = freeDay.items[0].placeId;
+    assert.equal(
+      trip.days.flatMap((day) => day.items).find((item) => item.placeId === freePlaceId)
+        .durationMinutes,
+      20,
+    );
+    assert.equal(
+      (await request(path, undefined, token, 'GET')).body.planningInput.scheduleMode,
+      'free',
+    );
     // 再建票后删除行程，验证级联清理。
     assert.equal((await request(tickets, input, token)).status, 200);
     assert.equal(

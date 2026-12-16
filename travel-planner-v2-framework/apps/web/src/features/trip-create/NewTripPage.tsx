@@ -87,6 +87,7 @@ export interface NewTripPageProps {
   onBack: () => void;
   onSaveDraft?: (input: { title: string; draft: PlanningDraft }) => void | Promise<void>;
   onGenerateProposal?: (draft: PlanningDraft) => Promise<Proposal>;
+  onPrepareProposal?: (draft: PlanningDraft) => Promise<Proposal>;
   onComplete?: (result: TripCreateResult) => void | Promise<void>;
   initialState?: PlannerState;
   initialView?: 'wizard' | 'trip';
@@ -124,6 +125,7 @@ export default function NewTripPage({
   onBack,
   onSaveDraft,
   onGenerateProposal,
+  onPrepareProposal,
   onComplete,
   initialState,
   initialView = 'wizard',
@@ -226,6 +228,51 @@ export default function NewTripPage({
   const [editingTitle, setEditingTitle] = useState(false);
   const [titleError, setTitleError] = useState('');
   const [generating, setGenerating] = useState(false);
+  const [preparedKey, setPreparedKey] = useState('');
+  const [prepareIssue, setPrepareIssue] = useState('');
+  const [prepareRetry, setPrepareRetry] = useState(0);
+  const draftKey = JSON.stringify([
+    draft.cityId,
+    draft.startDate,
+    draft.endDate,
+    [...draft.themes].sort(),
+    draft.pace,
+    draft.transport,
+    [...draft.selectedPlaceIds].sort(),
+  ]);
+  const latestDraft = useRef(draft);
+  latestDraft.current = draft;
+  useEffect(() => {
+    if (!onPrepareProposal || readOnly || view !== 'wizard') return;
+    const value = latestDraft.current;
+    if (!value.selectedPlaceIds.length || dateError(value.startDate, value.endDate)) return;
+    let active = true;
+    let expiry: ReturnType<typeof setTimeout>;
+    setPreparedKey('');
+    setPrepareIssue('');
+    const timer = setTimeout(() => {
+      void onPrepareProposal(structuredClone(value))
+        .then((proposal) => {
+          if (!active) return;
+          setPreparedKey(draftKey);
+          expiry = setTimeout(
+            () => {
+              setPreparedKey('');
+              setPrepareRetry((n) => n + 1);
+            },
+            Math.max(100, Math.min(300000, Date.parse(proposal.expiresAt) - Date.now()) - 1500),
+          );
+        })
+        .catch((error) => {
+          if (active) setPrepareIssue(planningErrorMessage(error, value.transport));
+        });
+    }, 600);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      clearTimeout(expiry);
+    };
+  }, [onPrepareProposal, readOnly, view, draftKey, prepareRetry]);
   const [previewInfo, setPreviewInfo] = useState<Pick<Proposal, 'warnings' | 'source'> | null>(
     null,
   );
@@ -703,7 +750,23 @@ export default function NewTripPage({
                     {savingDraft ? '保存中…' : '保存草稿'}
                   </button>
                 )}
-                <button className="primary" disabled={generating} onClick={() => void next()}>
+                {onPrepareProposal && draft.selectedPlaceIds.length > 0 && (
+                  <span role="status">
+                    {preparedKey === draftKey
+                      ? '方案已准备好'
+                      : prepareIssue || '正在提前准备路线与分日安排…'}
+                  </span>
+                )}
+                {prepareIssue && (
+                  <button type="button" onClick={() => setPrepareRetry((n) => n + 1)}>
+                    重新准备
+                  </button>
+                )}
+                <button
+                  className="primary"
+                  disabled={generating || (!!onPrepareProposal && preparedKey !== draftKey)}
+                  onClick={() => void next()}
+                >
                   {generating
                     ? '正在生成…'
                     : onAcceptRecommendation

@@ -20,6 +20,7 @@ import type {
   TransportTicket,
   TransportTicketInput,
   TripLogistics,
+  TripReplanJob,
 } from '@travel/shared';
 import type {
   CreateTripRequest,
@@ -60,7 +61,23 @@ export interface TripDraftApi {
   getState(id: string): Promise<TripStateDocument>;
   listStays(id: string): Promise<TripStayList>;
   getLogistics(id: string): Promise<TripLogistics>;
-  replan(id: string, expectedRevision: number): Promise<Trip>;
+  replan(id: string, expectedRevision: number, placeIds?: string[]): Promise<Trip>;
+  startReplanJob(
+    id: string,
+    expectedRevision: number,
+    placeIds?: string[],
+    refine?: boolean,
+  ): Promise<TripReplanJob>;
+  getReplanJob(id: string, jobId: string, signal?: AbortSignal): Promise<TripReplanJob>;
+  cancelReplanJob(id: string, jobId: string): Promise<TripReplanJob>;
+  prepareTrip(
+    id: string,
+    expectedRevision: number,
+    placeIds?: string[],
+    refine?: boolean,
+    signal?: AbortSignal,
+  ): Promise<TripReplanJob>;
+  applyVerifiedTrip(id: string, planId: string, expectedRevision: number): Promise<Trip>;
   saveTransportTicket(
     id: string,
     input: TransportTicketInput,
@@ -101,6 +118,7 @@ export interface TripDraftApi {
 
   create(input: CreateTripRequest): Promise<Trip>;
   get(id: string): Promise<Trip>;
+  coverOptions?(id: string, signal: AbortSignal): Promise<{ url: string; placeId: string }[]>;
   list(page?: number, pageSize?: number): Promise<TripList>;
   update(id: string, input: UpdateTripRequest): Promise<Trip>;
   setSelections(id: string, input: UpdateTripSelectionsRequest): Promise<Trip>;
@@ -235,8 +253,32 @@ export function createTripDraftApi(options: {
     getState: (id) => request(resource(id) + '/state'),
     listStays: (id) => request(resource(id) + '/stays'),
     getLogistics: (id) => request(resource(id) + '/logistics'),
-    replan: (id, expectedRevision) =>
-      request(resource(id) + '/replan', 'POST', { expectedRevision }),
+    replan: (id, expectedRevision, placeIds) =>
+      request(resource(id) + '/replan', 'POST', {
+        expectedRevision,
+        ...(placeIds ? { placeIds } : {}),
+      }),
+    startReplanJob: (id, expectedRevision, placeIds, refine = false) =>
+      request(resource(id) + '/replan-jobs', 'POST', {
+        expectedRevision,
+        ...(placeIds ? { placeIds } : {}),
+        refine,
+      }),
+    getReplanJob: (id, jobId, signal) =>
+      request(resource(id) + '/replan-jobs/' + encodeURIComponent(jobId), 'GET', undefined, signal),
+    cancelReplanJob: (id, jobId) =>
+      request(resource(id) + '/replan-jobs/' + encodeURIComponent(jobId) + '/cancel', 'POST', {}),
+    prepareTrip: (id, expectedRevision, placeIds, refine = false, signal) =>
+      request(
+        resource(id) + '/replan-jobs/prepare',
+        'POST',
+        { expectedRevision, ...(placeIds ? { placeIds } : {}), refine },
+        signal,
+      ),
+    applyVerifiedTrip: (id, planId, expectedRevision) =>
+      request(resource(id) + '/verified-plans/' + encodeURIComponent(planId) + '/apply', 'POST', {
+        expectedRevision,
+      }),
     saveTransportTicket: (id, input, ticketId) =>
       request(
         resource(id) + '/transport-tickets' + (ticketId ? '/' + encodeURIComponent(ticketId) : ''),
@@ -314,6 +356,8 @@ export function createTripDraftApi(options: {
     syncFootprints: (id) => request(resource(id) + '/footprints', 'POST'),
     create: (input) => request('/trips', 'POST', input),
     get: (id) => request(resource(id)),
+    coverOptions: (id, signal) =>
+      request(resource(id) + '/cover-options', 'GET', undefined, signal),
     list: (page = 1, pageSize = 20) => request(`/trips?page=${page}&pageSize=${pageSize}`),
     update: (id, input) => request(resource(id), 'PATCH', input),
     setSelections: (id, input) => request(`${resource(id)}/selections`, 'PUT', input),

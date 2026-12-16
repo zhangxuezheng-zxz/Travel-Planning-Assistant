@@ -26,6 +26,8 @@ export function readBConfig(env: NodeJS.ProcessEnv) {
     maxRouteCalls: number('B_MAX_ROUTE_CALLS', 40, 120),
     proposalTtlMinutes: number('B_PROPOSAL_TTL_MINUTES', 30, 120),
     generationTimeoutMs: number('B_GENERATION_TIMEOUT_MS', 20000, 60000),
+    amapRouteIntervalMs: number('B_AMAP_ROUTE_INTERVAL_MS', 500, 5000),
+    tripReplanTimeoutMs: number('B_TRIP_REPLAN_TIMEOUT_MS', 60000, 120000),
     llmEnabled,
     llmBaseUrl,
     llmKey,

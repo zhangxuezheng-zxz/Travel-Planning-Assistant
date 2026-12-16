@@ -7,16 +7,19 @@
   --text-page: calc(var(--text-body) + 7px);
   --text-section: calc(var(--text-body) + 2px);
   --text-caption: calc(var(--text-body) - 2px);
-  --color-brand: #356b52;
-  --color-brand-strong: #24503d;
-  --color-brand-soft: #e7f0e7;
-  --color-surface: #fffdf8;
-  --color-surface-muted: #f4f1e8;
-  --color-background: #f7f6f0;
-  --color-text: #24342b;
-  --color-text-muted: #616e65;
+  --color-brand: #126c65;
+  --travel-sky:
+    radial-gradient(ellipse 95% 190px at 0 0, #fff7e9, transparent),
+    linear-gradient(#dceff3, #f4f6fa 245px);
+  --color-brand-strong: #104e4b;
+  --color-brand-soft: #def4ed;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f5fa;
+  --color-background: #f5f7fa;
+  --color-text: #192336;
+  --color-text-muted: #647086;
   --color-text-faint: #9ba59d;
-  --color-border: #e3e8df;
+  --color-border: #e4eaf0;
   --color-danger: #b34f43;
   --color-warning: #b78643;
   --color-success: #4f8964;
