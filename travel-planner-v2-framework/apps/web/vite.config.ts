@@ -29,5 +29,12 @@ export default defineConfig(({ mode }) => {
       strictPort: true,
       proxy: { '/api': { target: apiTarget, changeOrigin: true } },
     },
+    // 生产构建预览：用于本地验证 Service Worker、离线打开与真实接口。
+    preview: {
+      host: '127.0.0.1',
+      port: 4173,
+      strictPort: true,
+      proxy: { '/api': { target: apiTarget, changeOrigin: true } },
+    },
   };
 });

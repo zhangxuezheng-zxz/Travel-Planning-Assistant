@@ -1523,3 +1523,10 @@
   scrollbar-width: thin;
   scrollbar-color: #cddadf transparent;
 }
+
+/* PWA 独立显示时让页面避开状态栏；底部导航已有 safe-area 内边距。 */
+@media (max-width: 600px) {
+  .app-shell {
+    padding-top: env(safe-area-inset-top);
+  }
+}

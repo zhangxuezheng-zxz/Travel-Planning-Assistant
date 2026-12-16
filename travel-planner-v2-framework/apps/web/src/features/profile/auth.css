@@ -207,3 +207,9 @@ body:has(.auth-journey) {
     padding-top: max(16px, env(safe-area-inset-top));
   }
 }
+
+/* 独立窗口 / 刘海屏下避开系统区域。 */
+.auth-page {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}

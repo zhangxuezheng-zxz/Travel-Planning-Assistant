@@ -1,0 +1,84 @@
+.pwa-notices {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: flex;
+  width: min(460px, calc(100vw - 24px));
+  flex-direction: column;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.pwa-notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgb(25 35 54 / 18%);
+  font-size: 13px;
+  line-height: 1.6;
+  pointer-events: auto;
+}
+
+.pwa-notice p {
+  margin: 0;
+}
+
+.pwa-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border: 1px solid #b9d8d3;
+  background: #eef8f5;
+  color: #104e4b;
+}
+
+.pwa-guide strong {
+  font-weight: 600;
+}
+
+.pwa-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.pwa-install {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #126c65;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pwa-dismiss {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: #56756f;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.pwa-actions .pwa-dismiss {
+  margin-left: 0;
+}
+
+.pwa-offline {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #3d3a2e;
+  color: #fff6dd;
+  box-shadow: 0 6px 20px rgb(25 35 54 / 22%);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: auto;
+}
