@@ -19,8 +19,14 @@ interface AmapClickEvent {
   originEvent?: { stopPropagation?: () => void };
 }
 
+interface AmapPixel {
+  getX(): number;
+  getY(): number;
+}
+
 interface AmapMarker {
   setMap(map: AmapMap | null): void;
+  setzIndex(zIndex: number): void;
   on(event: 'click', handler: (event: AmapClickEvent) => void): void;
 }
 
@@ -75,10 +81,13 @@ interface AmapRouteService {
 
 interface AmapMap {
   on(event: 'click', handler: (event: AmapClickEvent) => void): void;
-  on(event: 'moveend', handler: () => void): void;
+  on(event: 'moveend' | 'zoomstart' | 'zoomend', handler: () => void): void;
   off(event: 'click', handler: (event: AmapClickEvent) => void): void;
-  off(event: 'moveend', handler: () => void): void;
+  off(event: 'moveend' | 'zoomstart' | 'zoomend', handler: () => void): void;
   getCenter(): { getLng(): number; getLat(): number };
+  getZoom(): number;
+  lngLatToContainer(lnglat: [number, number]): AmapPixel;
+  addControl(control: unknown): void;
   setCenter(center: [number, number]): void;
   setZoom(zoom: number): void;
   setZoomAndCenter(zoom: number, center: [number, number], immediately?: boolean): void;
@@ -99,6 +108,7 @@ interface AmapNamespace {
   Riding: new (options?: Record<string, unknown>) => AmapRouteService;
   Walking: new (options?: Record<string, unknown>) => AmapRouteService;
   Driving: new (options?: Record<string, unknown>) => AmapRouteService;
+  Scale: new (options?: Record<string, unknown>) => unknown;
   plugin(plugins: string[], callback: () => void): void;
 }
 

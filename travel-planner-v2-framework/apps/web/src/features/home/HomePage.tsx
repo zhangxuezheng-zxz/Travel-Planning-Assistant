@@ -191,8 +191,6 @@ export default function HomePage({ client }: HomePageProps) {
     if (!point) return;
     let active = true;
     const radiusKm = mode === 'city' ? CITY_RADIUS_KM : NEARBY_RADIUS_KM;
-    setItems([]);
-    select(null);
     setSearchMsg(mode === 'city' ? '正在查找城市地点…' : '正在查找附近地点…');
     client
       .request<{ items: NearbyPlace[]; failed: boolean }>('/home/explore', {
@@ -201,6 +199,9 @@ export default function HomePage({ client }: HomePageProps) {
       .then((r) => {
         if (active) {
           setItems(r.items);
+          select((previous) =>
+            previous && r.items.some((place) => place.id === previous) ? previous : null,
+          );
           setSearchMsg(r.failed ? '部分周边搜索未成功。' : '');
         }
       })

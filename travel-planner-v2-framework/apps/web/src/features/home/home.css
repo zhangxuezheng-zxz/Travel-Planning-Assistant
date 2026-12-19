@@ -402,24 +402,104 @@
   background: #285a9b;
   box-shadow: 0 0 0 2px #aec8e4;
 }
+.explore-home {
+  --explore-kind-sight: #1f8a4c;
+  --explore-kind-food: #a66a16;
+  --explore-kind-stay: #2f6db5;
+  --explore-kind-station: #6b7280;
+}
 .explore-pin {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 2px solid white;
+  box-sizing: border-box;
+  width: var(--pin-size, 32px);
+  height: var(--pin-size, 32px);
+  padding: 0;
+  border: 2px solid #fff;
   border-radius: 50%;
-  background: var(--color-brand);
-  color: white;
+  background: var(--explore-kind-sight);
+  color: #fff;
+  cursor: pointer;
 }
-.explore-pin[data-kind='缇庨'] {
-  background: #8a583b;
+.explore-pin::before,
+.explore-cluster::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--pin-size, 32px) - 44px) / 2);
+  border-radius: 50%;
 }
-.explore-pin[data-kind='浣忓'] {
-  background: #67594e;
+.explore-pin svg {
+  width: 58%;
+  height: 58%;
+}
+.explore-pin[data-kind='景点'] {
+  background: var(--explore-kind-sight);
+}
+.explore-pin[data-kind='美食'] {
+  background: var(--explore-kind-food);
+}
+.explore-pin[data-kind='住宿'] {
+  background: var(--explore-kind-stay);
+}
+.explore-pin[data-kind='车站'] {
+  background: var(--explore-kind-station);
 }
 .explore-pin[aria-pressed='true'] {
-  outline: 3px solid var(--color-text, #25302b);
+  outline: 3px solid #25302b;
+  outline-offset: 2px;
+}
+.explore-cluster {
+  --cluster-size: 34px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--cluster-size);
+  height: var(--cluster-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #25302b;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.explore-cluster::before {
+  inset: calc((var(--cluster-size) - 44px) / 2);
+}
+.explore-cluster svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.explore-cluster-back {
+  fill: #fff;
+}
+.explore-cluster-seg {
+  stroke-width: 6;
+}
+.explore-cluster-seg[data-kind='景点'] {
+  stroke: var(--explore-kind-sight);
+}
+.explore-cluster-seg[data-kind='美食'] {
+  stroke: var(--explore-kind-food);
+}
+.explore-cluster-seg[data-kind='住宿'] {
+  stroke: var(--explore-kind-stay);
+}
+.explore-cluster-seg[data-kind='车站'] {
+  stroke: var(--explore-kind-station);
+}
+.explore-cluster-count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
 }
 .explore-selection {
   flex-wrap: wrap;
