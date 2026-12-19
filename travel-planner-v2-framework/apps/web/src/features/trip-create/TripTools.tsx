@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { BPlaces, Trip, TripStay } from '@travel/shared';
 import './trip-tools.css';
 
@@ -66,6 +66,56 @@ function guideUrl(keyword: string) {
   return `https://www.xiaohongshu.com/search_result?${new URLSearchParams({ keyword })}`;
 }
 
+/**
+ * 小红书的网页搜索页只对电脑 UA 开放，手机浏览器打开会得到“你访问的页面不见了”。
+ * 手机端改为唤起 App 搜索；微信内置浏览器不允许唤起外部 App，只能复制关键词去搜。
+ */
+function guideAppUrl(keyword: string) {
+  return `xhsdiscover://search/result?keyword=${encodeURIComponent(keyword)}`;
+}
+
+type GuideChannel = 'desktop' | 'mobile' | 'wechat';
+
+function guideChannel(): GuideChannel {
+  const userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent;
+  if (/MicroMessenger/i.test(userAgent)) return 'wechat';
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(userAgent)) return 'mobile';
+  return 'desktop';
+}
+
+function guideNote(channel: GuideChannel) {
+  if (channel === 'wechat') {
+    return '微信内不能直接打开小红书：点按钮会复制关键词，再到小红书 App 里搜索。';
+  }
+  if (channel === 'mobile') {
+    return '会唤起小红书 App 搜索；打不开就点“复制关键词”去 App 里搜。';
+  }
+  return '将打开小红书搜索结果页。';
+}
+
+async function copyKeyword(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+    field.remove();
+    return copied;
+  }
+}
+
 export default function TripTools({
   trip,
   cityName,
@@ -114,6 +164,34 @@ export default function TripTools({
   }, [openRequest]);
   const [feedback, setFeedback] = useState('');
   const [guideQuery, setGuideQuery] = useState('');
+  const channel = guideChannel();
+  const guideKeyword = guideQuery.trim();
+
+  async function copyGuideKeyword() {
+    if (!guideKeyword) return;
+    const copied = await copyKeyword(guideKeyword);
+    setFeedback(
+      copied
+        ? `已复制“${guideKeyword}”，打开小红书 App 粘贴搜索即可。`
+        : `复制失败，请长按选中“${guideKeyword}”后复制。`,
+    );
+  }
+
+  function submitGuide(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!guideKeyword) return;
+    if (channel === 'wechat') {
+      void copyGuideKeyword();
+      return;
+    }
+    if (channel === 'mobile') {
+      setFeedback('正在打开小红书…没反应就点“复制关键词”去 App 里搜。');
+      window.location.href = guideAppUrl(guideKeyword);
+      return;
+    }
+    window.open(guideUrl(guideKeyword), '_blank', 'noopener,noreferrer');
+  }
+
   function closePanel() {
     if (active) buttons.current.get(active)?.focus();
     setActive(null);
@@ -263,15 +341,7 @@ export default function TripTools({
           )}
           {active === 'guide' && (
             <div className="trip-tools-form">
-              <form
-                className="trip-guide-form"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  const keyword = guideQuery.trim();
-                  if (!keyword) return;
-                  window.open(guideUrl(keyword), '_blank', 'noopener,noreferrer');
-                }}
-              >
+              <form className="trip-guide-form" onSubmit={submitGuide}>
                 <label>
                   想搜什么攻略？
                   <input
@@ -279,26 +349,52 @@ export default function TripTools({
                     value={guideQuery}
                     maxLength={60}
                     placeholder="例如：故宫游玩攻略"
-                    onChange={(event) => setGuideQuery(event.target.value)}
+                    onChange={(event) => {
+                      setGuideQuery(event.target.value);
+                      setFeedback('');
+                    }}
                   />
                 </label>
-                <button type="submit" className="workspace-primary" disabled={!guideQuery.trim()}>
-                  去小红书搜索
-                </button>
+                <div className="trip-guide-actions">
+                  <button type="submit" className="workspace-primary" disabled={!guideKeyword}>
+                    {channel === 'wechat' ? '复制关键词去小红书' : '去小红书搜索'}
+                  </button>
+                  {channel === 'mobile' && (
+                    <button
+                      type="button"
+                      className="trip-guide-copy"
+                      onClick={() => void copyGuideKeyword()}
+                    >
+                      复制关键词
+                    </button>
+                  )}
+                </div>
               </form>
               <div className="trip-guide-shortcuts">
                 {cityName && (
-                  <button type="button" onClick={() => setGuideQuery(`${cityName}旅行攻略`)}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGuideQuery(`${cityName}旅行攻略`);
+                      setFeedback('');
+                    }}
+                  >
                     {cityName}旅行攻略
                   </button>
                 )}
                 {guidePlace && (
-                  <button type="button" onClick={() => setGuideQuery(`${guidePlace}游玩攻略`)}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGuideQuery(`${guidePlace}游玩攻略`);
+                      setFeedback('');
+                    }}
+                  >
                     {guidePlace}游玩攻略
                   </button>
                 )}
               </div>
-              <p className="trip-tool-note">将打开小红书搜索结果页。</p>
+              <p className="trip-tool-note">{guideNote(channel)}</p>
             </div>
           )}
           {active === 'share' && (

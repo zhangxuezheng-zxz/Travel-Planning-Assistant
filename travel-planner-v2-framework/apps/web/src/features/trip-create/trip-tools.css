@@ -356,6 +356,20 @@
   margin-top: 8px;
 }
 
+.trip-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.trip-detail .trip-tools-panel .trip-guide-copy {
+  border: 1px solid var(--trip-line);
+  background: transparent;
+  color: var(--trip-action);
+  cursor: pointer;
+}
+
 .trip-guide-shortcuts button {
   padding: 5px 10px;
   border: 1px solid var(--trip-line);
