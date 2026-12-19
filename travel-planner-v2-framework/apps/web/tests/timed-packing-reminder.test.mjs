@@ -13,12 +13,7 @@ const modules = {};
 modules['@travel/shared/trip-logistics'] = createRequire(import.meta.url)(
   '@travel/shared/trip-logistics',
 );
-for (const file of ['trip-reminders.ts', 'packing-reminder.ts']) {
-  const mod = { exports: {} };
-  new Function('module', 'exports', compile(file))(mod, mod.exports);
-  modules['./' + file.slice(0, -3)] = mod.exports;
-}
-test('已开启的行李提醒独立于交通提醒开关，到时只提示一次，物品装好后刷新取消', async () => {
+test('打包只提示红点，交通提醒到时只通知一次', async () => {
   let effect, tick, refresh;
   const notifications = [];
   const badges = [];
@@ -64,68 +59,52 @@ test('已开启的行李提醒独立于交通提醒开关，到时只提示一�
       mod,
       mod.exports,
     );
-    const today = modules['./trip-reminders'].shanghaiDate();
+    let timed = true;
     const state = {
       packing: [{ id: '1', label: '充电器', packed: false }],
-      packingReminder: { enabled: true, remindAt: new Date(Date.now() - 1000).toISOString() },
       reminders: null,
     };
     let transportTickets = [];
     const client = {
-      request: async (url) =>
-        url.includes('/transport-tickets')
-          ? { items: transportTickets }
-          : url.includes('/state')
-            ? state
-            : {
-                items: [
-                  {
-                    id: 'trip',
-                    title: '北京',
-                    status: 'planned',
-                    packingPendingCount: state.packing.filter((item) => !item.packed).length,
-                    planningInput: {
-                      startDate: today,
-                      endDate: today,
-                      transportMode: 'walking',
-                      themes: [],
-                    },
-                  },
-                ],
-                pageSize: 100,
-                total: 1,
-              },
+      request: async (url) => {
+        assert.equal(url, '/users/me/reminders');
+        return {
+          settings: { configured: true, timed },
+          packing: state.packing[0].packed ? {} : { trip: 1 },
+          due: [
+            ...modules['@travel/shared/trip-logistics'].ticketReminders('trip', transportTickets),
+          ].filter(Boolean),
+        };
+      },
     };
     mod.exports.useTimedReminders(
       client,
       'owner',
       (message) => notifications.push(message),
-      (pending) => badges.push(pending),
+      (feed) => badges.push(!!feed.packing.trip),
     );
     cleanup = effect();
     await new Promise((resolve) => setImmediate(resolve));
-    assert.equal(notifications.length, 1);
-    assert.match(notifications[0], /充电器/);
+    assert.equal(notifications.length, 0);
     assert.equal(badges.at(-1), true);
     await tick();
-    assert.equal(notifications.length, 1);
+    assert.equal(notifications.length, 0);
     assert.equal(badges.at(-1), true);
     state.packing[0].packed = true;
     refresh();
     await new Promise((resolve) => setImmediate(resolve));
-    assert.equal(notifications.length, 1);
+    assert.equal(notifications.length, 0);
     assert.equal(badges.at(-1), false);
-    state.packingReminder.enabled = false;
     state.packing[0].packed = false;
     refresh();
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(badges.at(-1), true);
-    assert.equal(notifications.length, 1);
+    assert.equal(notifications.length, 0);
     cleanup();
     cleanup = effect();
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(badges.at(-1), true);
-    assert.equal(notifications.length, 1);
+    assert.equal(notifications.length, 0);
     // 新增交通票后立即刷新提醒；完成提醒后再次刷新，不留下旧队列。
     transportTickets = [
       {
@@ -141,15 +120,19 @@ test('已开启的行李提醒独立于交通提醒开关，到时只提示一�
         completed: false,
       },
     ];
+    timed = false;
+    await tick();
+    assert.equal(notifications.length, 0);
+    timed = true;
     refresh();
     await new Promise((resolve) => setImmediate(resolve));
-    assert.equal(notifications.length, 2);
-    assert.match(notifications[1], /G100/);
+    assert.equal(notifications.length, 1);
+    assert.match(notifications[0], /G100/);
     transportTickets[0].reminderCompleted = true;
     refresh();
     await new Promise((resolve) => setImmediate(resolve));
     await tick();
-    assert.equal(notifications.length, 2);
+    assert.equal(notifications.length, 1);
   } finally {
     if (cleanup) cleanup();
     for (const [key, value] of Object.entries(real)) {

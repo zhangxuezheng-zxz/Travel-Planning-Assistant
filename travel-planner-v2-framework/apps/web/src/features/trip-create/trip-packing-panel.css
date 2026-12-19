@@ -1,551 +1,222 @@
 .trip-packing-panel {
-  padding: 18px 16px 24px;
   color: var(--trip-text);
-  line-height: 1.6;
-}
-
-/* 顶部标题 */
-.packing-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-.packing-eyebrow {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--trip-action);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-}
-.packing-heading h3,
-.packing-saved h3 {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.packing-heading p {
-  margin: 4px 0 0;
-  color: var(--trip-muted);
-  font-size: 12px;
-}
-.packing-refresh {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 36px;
-  padding: 6px 11px;
-  border: 1px solid var(--trip-line);
-  border-radius: 999px;
-  background: var(--trip-surface);
-  color: var(--trip-action);
-  font: inherit;
-  font-size: 12px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.packing-refresh::before {
-  content: '↻';
-  font-size: 14px;
-  line-height: 1;
-}
-.packing-loading {
-  margin: 12px 0;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--color-surface-muted);
-  color: var(--trip-muted);
-  font-size: 12px;
-}
-
-/* 天气卡片 */
-.packing-weather {
-  margin: 12px 0 18px;
-  padding: 14px;
-  border: 1px solid var(--trip-line);
-  border-radius: 14px;
-  background: var(--color-brand-soft);
-  font-size: 12px;
-}
-.packing-weather-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.packing-weather-head strong {
   font-size: 13px;
-}
-.packing-weather-icon {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--trip-surface);
-  color: #d39a3c;
-  font-size: 18px;
-}
-.packing-weather p {
-  margin: 8px 0 0;
-  color: var(--color-text-muted);
-}
-.packing-weather-days {
-  display: grid;
-  gap: 6px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.packing-weather-days li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 9px;
-  border-radius: 9px;
-  background: color-mix(in srgb, var(--trip-surface) 74%, transparent);
-}
-.packing-weather-days time {
-  color: var(--trip-text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.packing-weather-days span {
-  flex: 1;
-  color: var(--trip-muted);
-}
-.packing-weather-days b {
-  color: var(--trip-text);
-  font-weight: 600;
-}
-.packing-weather small {
-  display: block;
-  margin-top: 9px;
-  color: var(--trip-muted);
-  font-size: 11px;
-}
-
-/* 选择按钮 */
-.packing-select-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 12px 0;
-}
-.packing-heading button,
-.packing-select-actions button,
-.packing-saved button,
-.packing-error button {
-  border: 1px solid var(--trip-line);
-  border-radius: 999px;
-  background: var(--trip-surface);
-  color: var(--trip-action);
-  padding: 6px 11px;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.packing-select-actions button {
-  min-height: 34px;
-}
-
-/* 建议分组 */
-.packing-suggestion-group {
-  margin: 20px 0;
-}
-.packing-suggestion-group h4 {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0 0 8px;
-  color: var(--trip-muted);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-.packing-suggestion-group h4 span {
-  display: inline-grid;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--color-brand-soft);
-  color: var(--trip-action);
-  font-size: 11px;
-  font-weight: 600;
-}
-.packing-suggestion {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 7px;
-  padding: 11px 12px;
-  border: 1px solid var(--trip-line);
-  border-radius: 12px;
-  background: var(--trip-surface);
-  cursor: pointer;
-  transition:
-    border-color 150ms ease-out,
-    background-color 150ms ease-out;
-}
-.packing-suggestion:hover {
-  border-color: var(--trip-action);
-}
-.packing-suggestion:has(input:checked) {
-  border-color: var(--trip-action);
-  background: color-mix(in srgb, var(--trip-action) 6%, var(--trip-surface));
-}
-.packing-suggestion.is-added {
-  background: var(--color-surface-muted);
-  cursor: default;
-}
-.packing-suggestion input {
-  display: grid;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
-  margin: 1px 0 0;
-  place-items: center;
-  border: 1.5px solid var(--trip-line);
-  border-radius: 6px;
-  appearance: none;
-  background: var(--trip-surface);
-  cursor: pointer;
-}
-.packing-suggestion input:checked,
-.packing-saved input[type='checkbox']:checked {
-  border-color: var(--trip-action);
-  background: var(--trip-action);
-}
-.packing-suggestion input:checked::after,
-.packing-saved input[type='checkbox']:checked::after {
-  content: '✓';
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  line-height: 1;
-}
-.packing-suggestion input:disabled {
-  cursor: default;
-}
-.packing-suggestion span {
-  flex: 1;
-  min-width: 0;
-}
-.packing-suggestion strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-}
-.packing-suggestion small {
-  display: block;
-  margin-top: 3px;
-  color: var(--trip-muted);
-  font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.5;
   overflow-wrap: anywhere;
+  --packing-accent: var(--trip-action);
 }
-.packing-suggestion em {
-  flex: 0 0 auto;
-  margin-top: 2px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--color-brand-soft);
-  color: var(--trip-action);
-  font-size: 11px;
-  font-style: normal;
-  white-space: nowrap;
+.trip-packing-panel :is(ul, h3, h4, p) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.packing-add-selected {
-  width: 100%;
-  min-height: 46px;
-  margin-top: 6px;
-  padding: 10px 14px;
-  border: 0 !important;
-  border-radius: 12px !important;
-  background: var(--trip-action) !important;
-  color: #fff !important;
-  font-size: 14px !important;
+.trip-packing-panel :is(h3, summary) {
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
+  color: var(--trip-text);
 }
-.packing-add-selected:disabled {
-  opacity: 0.45;
-}
-
-/* 已加入的行李清单 */
-.packing-saved {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--trip-line);
-}
-.packing-saved h3 {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 17px;
-}
-.packing-saved h3 span {
-  color: var(--trip-muted);
+.trip-packing-panel :is(p, small, .packing-heading > span, h4) {
   font-size: 12px;
   font-weight: 400;
+  color: var(--trip-muted);
 }
-.packing-saved progress {
-  width: 100%;
-  height: 7px;
-  margin: 12px 0 14px;
-  border: 0;
-  border-radius: 999px;
-  overflow: hidden;
-  appearance: none;
-  background: var(--color-surface-muted);
-  accent-color: var(--trip-action);
+.trip-packing-panel p {
+  margin-block: 4px;
 }
-.packing-saved progress::-webkit-progress-bar {
-  border-radius: 999px;
-  background: var(--color-surface-muted);
-}
-.packing-saved progress::-webkit-progress-value {
-  border-radius: 999px;
-  background: var(--trip-action);
-}
-.packing-saved ul {
-  display: grid;
-  gap: 7px;
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-}
-.packing-saved li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 11px 12px;
-  border: 1px solid var(--trip-line);
-  border-radius: 11px;
-  background: var(--trip-surface);
-  font-size: 14px;
-}
-.packing-saved li label {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 10px;
+.trip-packing-panel :is(input, button) {
+  box-sizing: border-box;
+  font: inherit;
   min-width: 0;
-  cursor: pointer;
-  overflow-wrap: anywhere;
 }
-.packing-saved input[type='checkbox'] {
-  display: grid;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
+.trip-packing-panel input[type='checkbox'] {
+  flex: none;
+  accent-color: var(--packing-accent);
   margin: 0;
-  place-items: center;
-  border: 1.5px solid var(--trip-line);
-  border-radius: 6px;
+  width: 16px;
+  height: 16px;
+}
+.trip-detail .trip-tools-panel .trip-packing-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--packing-accent);
+  background: transparent;
+  border: 1px solid var(--trip-line);
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-height: 34px;
+  cursor: pointer;
+  white-space: nowrap;
+  font: inherit;
+}
+.trip-detail .trip-tools-panel .trip-packing-panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.trip-packing-panel .packing-heading,
+.trip-packing-panel .packing-saved li,
+.trip-packing-panel .trip-packing-add,
+.trip-packing-panel .packing-select-actions,
+.trip-packing-panel label,
+.trip-packing-panel summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.trip-packing-panel .packing-heading,
+.trip-packing-panel .packing-saved li,
+.trip-packing-panel .packing-select-actions {
+  justify-content: space-between;
+}
+.trip-detail .trip-tools-panel .trip-packing-panel :is(.packing-heading, .packing-saved li) button {
+  padding: 4px 0 4px 6px;
+  min-height: 32px;
+  border: none;
+  font-size: 12px;
+}
+.trip-detail .trip-tools-panel .trip-packing-panel .packing-saved li button {
+  color: var(--trip-muted);
+}
+.packing-weather {
+  padding-bottom: 9px;
+}
+.packing-weather-days li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+.packing-weather-days time,
+.packing-weather-days strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.packing-weather-days li span {
+  text-align: center;
+}
+.trip-packing-panel .packing-weather small {
+  display: block;
+  margin-top: 3px;
+}
+.trip-packing-panel .packing-saved,
+.trip-packing-panel .packing-fold {
+  border-top: 1px solid var(--trip-line);
+}
+.trip-packing-panel .packing-saved {
+  padding: 12px 0;
+}
+.trip-packing-panel .packing-saved progress {
+  display: block;
   appearance: none;
+  width: 100%;
+  height: 4px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 4px;
+  overflow: hidden;
+  accent-color: var(--packing-accent);
+  background: var(--trip-line);
+}
+.trip-packing-panel progress::-webkit-progress-bar {
+  background: var(--trip-line);
+}
+.trip-packing-panel progress::-webkit-progress-value {
+  background: var(--packing-accent);
+}
+.trip-packing-panel .trip-packing-add {
+  margin-top: 10px;
+}
+.trip-packing-panel .trip-packing-add input {
   background: var(--trip-surface);
+  color: var(--trip-text);
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--trip-line);
+  border-radius: 8px;
 }
-.packing-saved li.is-packed {
-  background: var(--color-surface-muted);
+.trip-detail
+  .trip-tools-panel
+  .trip-packing-panel
+  :is(button[type='submit'], .packing-add-selected):enabled {
+  background: var(--packing-accent);
+  color: white;
+  border-color: var(--packing-accent);
 }
-.packing-saved li.is-packed span {
+.trip-packing-panel .packing-saved ul {
+  margin-top: 6px;
+}
+.trip-packing-panel .packing-saved li label {
+  min-height: 36px;
+  cursor: pointer;
+  flex: 1;
+}
+.trip-packing-panel .packing-saved li.is-packed span {
   color: var(--trip-muted);
   text-decoration: line-through;
 }
-.packing-saved li button {
-  padding: 4px 2px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--trip-muted);
-  font-size: 12px;
-}
-.packing-saved li button:hover {
-  color: var(--color-danger, #b34f43);
-}
-.packing-saved > p {
-  margin: 0 0 12px;
-  padding: 18px 12px;
-  border: 1px dashed var(--trip-line);
-  border-radius: 12px;
-  color: var(--trip-muted);
-  font-size: 12px;
-  text-align: center;
-}
-.trip-packing-add {
-  display: flex;
-  gap: 8px;
-}
-.trip-packing-add input {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--trip-line);
-  border-radius: 11px;
-  background: var(--trip-surface);
-  color: var(--trip-text);
-  font: inherit;
-}
-.trip-packing-add button {
-  flex: 0 0 auto;
-  min-height: 44px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 11px;
-  background: var(--trip-action);
-  color: #fff;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-/* 打包提醒 */
-.packing-reminder {
-  margin: 0 0 22px;
-  border: 1px solid var(--trip-line);
-  border-radius: 14px;
-  background: var(--trip-selection);
-  font-size: 13px;
-  overflow: hidden;
-}
-.packing-reminder-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  cursor: pointer;
+.trip-packing-panel .packing-fold > summary {
   list-style: none;
+  min-height: 44px;
+  cursor: pointer;
 }
-.packing-reminder-summary::-webkit-details-marker {
+.trip-packing-panel summary::-webkit-details-marker {
   display: none;
 }
-.packing-reminder-summary-text {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
+.trip-packing-panel summary small {
+  margin-left: auto;
+  text-align: right;
 }
-.packing-reminder-summary-text strong {
-  font-size: 15px;
-  font-weight: 600;
+.trip-packing-panel summary::before {
+  content: '';
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin: 0 5px 0 2px;
+  border: solid var(--packing-accent);
+  border-width: 1.6px 1.6px 0 0;
+  transform: rotate(45deg);
 }
-.packing-reminder-summary-text small {
-  color: var(--trip-muted);
-  font-size: 11px;
-  line-height: 1.4;
+.trip-packing-panel details[open] > summary::before {
+  width: 3px;
+  height: 15px;
+  margin: 0 7px 0 4px;
+  border: 0;
+  border-radius: 3px;
+  transform: none;
+  background: var(--packing-accent);
 }
-.packing-reminder-chip {
-  flex: 0 0 auto;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--trip-surface) 70%, transparent);
-  color: var(--trip-muted);
-  font-size: 11px;
-  font-weight: 500;
+.trip-packing-panel .packing-select-actions {
+  flex-wrap: wrap;
+  padding: 5px 0;
 }
-.packing-reminder-chip[data-enabled='true'] {
-  background: var(--color-brand);
-  color: #fff;
+.trip-packing-panel .packing-suggestion-group {
+  margin: 6px 0 12px;
 }
-.packing-reminder-body {
-  display: grid;
-  gap: 10px;
-  padding: 0 14px 14px;
+.trip-packing-panel .packing-suggestion-group h4 {
+  margin: 4px 0;
 }
-.packing-reminder-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--trip-text);
+.trip-packing-panel .packing-suggestion-group label {
+  min-height: 34px;
+  cursor: pointer;
+}
+.trip-packing-panel .packing-error {
   font-size: 13px;
-  font-weight: 500;
+  color: var(--color-danger, #a13930);
+  margin: 6px 0;
 }
-.packing-reminder input[type='checkbox'] {
-  accent-color: var(--trip-action);
-}
-.packing-reminder form {
-  display: grid;
-  gap: 10px;
-}
-.packing-reminder-time {
-  display: grid;
-  gap: 6px;
-  color: var(--trip-muted);
-  font-size: 12px;
-}
-.packing-reminder-time input {
-  width: 100%;
-  min-width: 0;
-  min-height: 42px;
-  padding: 7px 9px;
-  border: 1px solid var(--trip-line);
-  border-radius: 9px;
-  background: var(--trip-surface);
-  color: var(--trip-text);
-  font: inherit;
-}
-.packing-reminder-note {
-  color: var(--trip-muted);
-  font-size: 11px;
-  line-height: 1.65;
-}
-.packing-reminder-feedback {
-  margin: 0;
-  color: var(--trip-action);
-  font-size: 12px;
-}
-.packing-reminder-complete {
-  margin: 0;
-  color: var(--color-success, #4f8964);
-  font-size: 12px;
-}
-.packing-reminder .packing-select-actions {
-  margin: 0;
-}
-.packing-reminder .packing-select-actions button {
-  min-height: 36px;
+.trip-packing-panel .packing-feedback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-/* 错误与反馈 */
-.packing-error {
-  margin: 10px 0;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #fff3ec;
-  color: #914b34;
-  font-size: 13px;
-}
-.packing-error button {
-  display: block;
-  margin-top: 6px;
-}
-.packing-feedback {
-  margin: 14px 0 0;
-  color: var(--trip-action);
-  font-size: 13px;
-}
-.trip-packing-panel button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.packing-suggestion input:focus-visible,
-.packing-saved input:focus-visible,
-.trip-packing-add input:focus-visible,
-.packing-reminder-summary:focus-visible {
-  outline: 2px solid var(--trip-action);
-  outline-offset: 2px;
-}
-@media (prefers-reduced-motion: reduce) {
-  .packing-suggestion {
-    transition: none;
-  }
+.app-shell .trip-packing-panel details > summary::after {
+  content: none;
 }

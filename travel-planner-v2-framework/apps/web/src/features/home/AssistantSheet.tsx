@@ -69,17 +69,6 @@ export default function AssistantSheet({ children }: { children: ReactNode }) {
           ✦
         </span>
         问问旅行助手
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          aria-hidden="true"
-        >
-          <path d="m6 15 6-6 6 6" />
-        </svg>
       </button>
       <div className="assistant-content" onClickCapture={() => setExpanded(true)}>
         {children}

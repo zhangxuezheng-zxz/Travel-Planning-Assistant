@@ -3,26 +3,6 @@ const assert = require('node:assert/strict');
 const { buildPackingSuggestions } = require('../dist/trips/packing-rules');
 const { PackingWeatherService } = require('../dist/trips/packing-weather.service');
 const { packingAddInput } = require('../dist/trips/trip-packing.controller');
-const { packingReminderInput } = require('../dist/trips/packing-reminder');
-test('打包提醒拒绝过去时间、无时区和伪造字段，允许关闭', () => {
-  for (const value of [
-    { enabled: true, remindAt: null },
-    { enabled: true, remindAt: '2000-01-01T00:00:00Z' },
-    { enabled: true, remindAt: '2026-12-31T12:00' },
-    { enabled: true, remindAt: 'invalid' },
-    { enabled: false, remindAt: null, ownerId: 'other' },
-  ])
-    assert.throws(() => packingReminderInput(value));
-  assert.deepEqual(packingReminderInput({ enabled: false, remindAt: null }), {
-    enabled: false,
-    remindAt: null,
-  });
-  assert.equal(
-    packingReminderInput({ enabled: true, remindAt: new Date(Date.now() + 60000).toISOString() })
-      .enabled,
-    true,
-  );
-});
 const empty = {
   status: 'out_of_range',
   source: null,

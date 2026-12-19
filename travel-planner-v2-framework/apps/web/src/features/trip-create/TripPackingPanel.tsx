@@ -1,69 +1,98 @@
+import { useTripAlerts } from '../shell/account-settings';
 import { useEffect, useState, type FormEvent } from 'react';
-import type { PackingSuggestions, Trip, TripPackingItem } from '@travel/shared';
+import type { PackingList, PackingSuggestions, Trip } from '@travel/shared';
 import type { TripDraftApi } from './trip-draft-client';
 import './trip-packing-panel.css';
-import PackingReminderCard from './PackingReminderCard';
-import type { PackingReminder } from '@travel/shared';
 
 const groups = {
   basics: '出行常备',
-  itinerary: '景点与活动',
-  stay: '住宿准备',
-  season: '月份与季节',
-  weather: '短期天气',
+  weather: '天气与季节',
+  itinerary: '行程与住宿',
 } as const;
 const labelKey = (label: string) => label.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
 
 export default function TripPackingPanel({ trip, api }: { trip: Trip; api: TripDraftApi }) {
+  const alerts = useTripAlerts(trip.id);
   const [suggestions, setSuggestions] = useState<PackingSuggestions | null>(null);
-  const [items, setItems] = useState<TripPackingItem[]>([]);
-  const [reminder, setReminder] = useState<PackingReminder>({ enabled: false, remindAt: null });
+  const [list, setList] = useState<PackingList | null>(null);
   const [selected, setSelected] = useState(new Set<string>());
   const [reload, setReload] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [refresh, setRefresh] = useState(0);
+  const [forecastError, setForecastError] = useState(false);
+  const [refreshing, setRefreshing] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [feedback, setFeedback] = useState('');
   const [custom, setCustom] = useState('');
+
+  // 天气请求可能较慢；清单可先显示，刷新建议也不覆盖已勾选的物品。
   useEffect(() => {
     let active = true;
-    const controller = new AbortController();
-    setLoading(true);
     setError('');
-    Promise.all([api.getPackingSuggestions(trip.id, controller.signal), api.getPacking(trip.id)])
-      .then(([next, list]) => {
-        if (active) {
-          setSuggestions(next);
-          setItems(list.items);
-          setReminder(list.reminder);
-          setSelected(
-            (current) =>
-              new Set([...current].filter((id) => next.items.some((item) => item.id === id))),
-          );
-        }
+    setList(null);
+    api
+      .getPacking(trip.id)
+      .then((value) => {
+        if (active) setList(value);
       })
       .catch(() => {
-        if (active) setError('行李建议或清单读取失败，请重新读取；已保存的物品不会被清空。');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+        if (active) setError('行李清单读取失败。');
       });
     return () => {
       active = false;
-      controller.abort();
     };
-  }, [api, trip.id, trip.revision, reload]);
-  const added = (label: string) => items.some((item) => labelKey(item.label) === labelKey(label));
-  const available = suggestions?.items.filter((item) => !added(item.label)) ?? [];
+  }, [api, trip.id, reload]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setRefreshing(true);
+    setForecastError(false);
+    api
+      .getPackingSuggestions(trip.id, controller.signal)
+      .then((next) => {
+        if (controller.signal.aborted) return;
+        setSuggestions(next);
+        setSelected(
+          (current) =>
+            new Set([...current].filter((id) => next.items.some((item) => item.id === id))),
+        );
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setForecastError(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setRefreshing(false);
+      });
+    return () => controller.abort();
+  }, [api, trip.id, trip.revision, refresh]);
+
+  const items = list?.items ?? [];
+  const completed = items.filter((item) => item.packed).length;
+  const added = new Set(items.map((item) => labelKey(item.label)));
+  const available = suggestions?.items.filter((item) => !added.has(labelKey(item.label))) ?? [];
   const selectedIds = available.filter((item) => selected.has(item.id)).map((item) => item.id);
-  async function change(action: () => ReturnType<TripDraftApi['getPacking']>, message: string) {
+  const weather = suggestions?.weather;
+  const locked = busy || !list;
+  async function change(action: () => Promise<PackingList>, message: string) {
+    if (locked) return false;
     setBusy(true);
     setError('');
     setFeedback('');
     try {
       const value = await action();
-      setItems(value.items);
-      setReminder(value.reminder);
+      setList(value);
+      setSelected(
+        (current) =>
+          new Set(
+            [...current].filter((id) => {
+              const candidate = suggestions?.items.find((item) => item.id === id);
+              return (
+                candidate &&
+                !value.items.some((item) => labelKey(item.label) === labelKey(candidate.label))
+              );
+            }),
+          ),
+      );
       window.dispatchEvent(new Event('travel-reminders-changed'));
       setFeedback(message);
       return true;
@@ -74,223 +103,228 @@ export default function TripPackingPanel({ trip, api }: { trip: Trip; api: TripD
       setBusy(false);
     }
   }
-  async function addSelected() {
-    if (
-      await change(
-        () => api.addPacking(trip.id, { suggestionIds: selectedIds }),
-        '已加入行李清单，装好后再勾选。',
-      )
-    )
-      setSelected(new Set());
+  async function togglePacked(id: string, packed: boolean) {
+    if (!list || busy) return;
+    const previous = list;
+    setList({ ...list, items: items.map((item) => (item.id === id ? { ...item, packed } : item)) });
+    if (!(await change(() => api.updatePacking(trip.id, id, packed), '已更新打包进度')))
+      setList(previous);
   }
   async function addCustom(event: FormEvent) {
     event.preventDefault();
-    if (await change(() => api.addPacking(trip.id, { label: custom.trim() }), '物品已加入清单。'))
+    const label = custom.trim();
+    if (label && (await change(() => api.addPacking(trip.id, { label }), '已添加物品')))
       setCustom('');
   }
-  const completed = items.filter((item) => item.packed).length;
   return (
     <div className="trip-packing-panel">
-      <PackingReminderCard
-        trip={trip}
-        api={api}
-        items={items}
-        settings={reminder}
-        disabled={loading || busy}
-        onSaved={(value) => {
-          setItems(value.items);
-          setReminder(value.reminder);
-        }}
-      />
-      <div className="packing-heading">
-        <div>
-          <span className="packing-eyebrow">PACKING LIST</span>
-          <h3>按这趟行程准备</h3>
-          <p>先选需要的物品，再加入你的清单。</p>
-        </div>
-        <button
-          type="button"
-          className="packing-refresh"
-          disabled={loading || busy}
-          onClick={() => {
-            setFeedback('');
-            setReload((value) => value + 1);
-          }}
-        >
-          更新建议
-        </button>
-      </div>
-      {loading && (
-        <p className="packing-loading" role="status">
-          正在结合景点、活动、住宿和日期整理建议…
-        </p>
-      )}
-      {error && (
-        <div className="packing-error" role="alert">
-          {error}
-          <button type="button" onClick={() => setReload((value) => value + 1)} disabled={busy}>
-            重新读取
+      <section className="packing-weather" aria-label="出行天气">
+        <div className="packing-heading">
+          <h3>出行天气</h3>
+          <button
+            type="button"
+            disabled={refreshing || busy}
+            aria-label="刷新天气和行李推荐"
+            onClick={() => setRefresh((n) => n + 1)}
+          >
+            {refreshing ? '更新中…' : '刷新'}
           </button>
         </div>
-      )}
-      {suggestions && (
-        <>
-          <div className="packing-weather">
-            <div className="packing-weather-head">
-              <span className="packing-weather-icon" aria-hidden="true">
-                ☼
-              </span>
-              <strong>
-                {suggestions.weather.status === 'available' ? '出行日期天气' : '天气提示'}
-              </strong>
-            </div>
-            <p>{suggestions.weather.message}</p>
-            {suggestions.weather.days.length > 0 && (
+        {forecastError && (
+          <p role="alert" className="packing-error">
+            天气和推荐暂时无法更新，请稍后重试。
+          </p>
+        )}
+        {!weather && refreshing && <p role="status">正在获取天气…</p>}
+        {weather &&
+          (weather.days.length ? (
+            <>
               <ul className="packing-weather-days">
-                {suggestions.weather.days.map((day) => (
+                {weather.days.map((day) => (
                   <li key={day.date}>
-                    <time dateTime={day.date}>{day.date.slice(5)}</time>
+                    <time dateTime={day.date}>
+                      {Number(day.date.slice(5, 7))}月{Number(day.date.slice(8))}日
+                    </time>
                     <span>
-                      {day.dayWeather} / {day.nightWeather}
+                      {day.dayWeather === day.nightWeather
+                        ? day.dayWeather
+                        : day.dayWeather + '转' + day.nightWeather}
                     </span>
-                    <b>
-                      {day.low}–{day.high}℃
-                    </b>
+                    <strong>
+                      {day.low}～{day.high}℃
+                    </strong>
                   </li>
                 ))}
               </ul>
-            )}
-            {suggestions.weather.source && (
-              <small>来源：高德天气 · 预报发布时间 {suggestions.weather.reportTime}</small>
-            )}
-          </div>
-          <div className="packing-select-actions">
-            <button
-              type="button"
-              disabled={!available.length || busy || loading}
-              onClick={() => setSelected(new Set(available.map((item) => item.id)))}
-            >
-              全选未加入项
-            </button>
-            <button
-              type="button"
-              disabled={!selectedIds.length || busy}
-              onClick={() => setSelected(new Set())}
-            >
-              清除选择
-            </button>
-          </div>
-          {Object.entries(groups).map(([group, title]) => {
-            const values = suggestions.items.filter((item) => item.group === group);
-            if (!values.length) return null;
-            return (
-              <section className="packing-suggestion-group" key={group}>
-                <h4>
-                  {title}
-                  <span>{values.length}</span>
-                </h4>
-                {values.map((item) => (
-                  <label
-                    className={`packing-suggestion${added(item.label) ? ' is-added' : ''}`}
-                    key={item.id}
-                  >
-                    <input
-                      type="checkbox"
-                      aria-label={`选择建议：${item.label}`}
-                      checked={added(item.label) || selected.has(item.id)}
-                      disabled={added(item.label) || busy || loading}
-                      onChange={(event) =>
-                        setSelected((current) => {
-                          const next = new Set(current);
-                          if (event.target.checked) next.add(item.id);
-                          else next.delete(item.id);
-                          return next;
-                        })
-                      }
-                    />
-                    <span>
-                      <strong>{item.label}</strong>
-                      {item.reasons.map((reason) => (
-                        <small key={reason}>{reason}</small>
-                      ))}
-                    </span>
-                    {added(item.label) && <em>已加入</em>}
-                  </label>
-                ))}
-              </section>
-            );
-          })}
-          <button
-            type="button"
-            className="workspace-primary packing-add-selected"
-            disabled={!selectedIds.length || busy || loading}
-            onClick={() => void addSelected()}
-          >
-            {busy ? '保存中…' : `加入清单${selectedIds.length ? `（${selectedIds.length}）` : ''}`}
-          </button>
-        </>
-      )}
-      <section className="packing-saved" aria-label="已加入的行李清单">
-        <h3>
-          我的行李{' '}
-          <span>
-            {completed} / {items.length} 已装好
-          </span>
-        </h3>
-        {!!items.length && (
+              {weather.source && (
+                <small>
+                  高德天气
+                  {weather.reportTime &&
+                    ' · ' + weather.reportTime.slice(5, 16).replace('T', ' ') + ' 发布'}
+                </small>
+              )}
+            </>
+          ) : (
+            <p>
+              {weather.status === 'out_of_range'
+                ? '出行日期暂无预报，请临近出发时查看。'
+                : '暂时无法获取出行天气。'}
+            </p>
+          ))}
+      </section>
+
+      <section className="packing-saved" aria-label="我的行李">
+        <div className="packing-heading">
+          <h3>
+            我的行李{alerts.packing > 0 && <i className="trip-alert-dot" aria-hidden="true" />}
+          </h3>
+          {list && (
+            <span>{items.length ? '已装好 ' + completed + ' / ' + items.length : '暂无物品'}</span>
+          )}
+        </div>
+        {!list && !error && <p role="status">正在读取清单…</p>}
+        {items.length > 0 && (
           <progress aria-label="行李打包进度" value={completed} max={items.length} />
         )}
-        {!items.length && !loading && <p>清单还是空的。选取上方建议，或添加自己的物品。</p>}
-        <ul>
-          {items.map((item) => (
-            <li key={item.id} className={item.packed ? 'is-packed' : ''}>
-              <label>
-                <input
-                  type="checkbox"
-                  aria-label={`已装好：${item.label}`}
-                  checked={item.packed}
-                  disabled={busy || loading}
-                  onChange={(event) =>
-                    void change(
-                      () => api.updatePacking(trip.id, item.id, event.target.checked),
-                      '打包状态已保存。',
-                    )
-                  }
-                />
-                <span>{item.label}</span>
-              </label>
-              <button
-                type="button"
-                aria-label={`移除${item.label}`}
-                disabled={busy || loading}
-                onClick={() =>
-                  void change(() => api.removePacking(trip.id, item.id), '已从清单移除。')
-                }
-              >
-                移除
-              </button>
-            </li>
-          ))}
-        </ul>
-        <form className="trip-packing-add" onSubmit={(event) => void addCustom(event)}>
+        <form className="trip-packing-add" onSubmit={(e) => void addCustom(e)}>
           <input
             aria-label="自定义行李物品"
-            placeholder="还有什么要带的？"
+            placeholder="输入物品名称"
             maxLength={60}
             value={custom}
-            onChange={(event) => setCustom(event.target.value)}
-            disabled={busy || loading}
+            onChange={(e) => setCustom(e.target.value)}
+            disabled={locked}
           />
-          <button type="submit" disabled={!custom.trim() || busy || loading}>
-            添加物品
+          <button type="submit" disabled={!custom.trim() || locked}>
+            添加
           </button>
         </form>
-      </section>
-      {feedback && (
-        <p className="packing-feedback" role="status">
+        {items.length > 0 && (
+          <ul>
+            {items.map((item) => (
+              <li key={item.id} className={item.packed ? 'is-packed' : ''}>
+                <label>
+                  <input
+                    type="checkbox"
+                    aria-label={`已装好：${item.label}`}
+                    checked={item.packed}
+                    disabled={locked}
+                    onChange={(event) => void togglePacked(item.id, event.target.checked)}
+                  />
+                  <span>
+                    {item.label}
+                    {alerts.packing > 0 && !item.packed && (
+                      <i className="trip-alert-dot" aria-hidden="true" />
+                    )}
+                  </span>
+                </label>
+                <button
+                  type="button"
+                  aria-label={`移除${item.label}`}
+                  disabled={locked}
+                  onClick={() =>
+                    void change(() => api.removePacking(trip.id, item.id), '已移除物品')
+                  }
+                >
+                  移除
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {error && (
+          <div role="alert" className="packing-error">
+            {error}
+            {!list && (
+              <button type="button" onClick={() => setReload((n) => n + 1)}>
+                重新读取
+              </button>
+            )}
+          </div>
+        )}
+        <span className="packing-feedback" role="status">
           {feedback}
-        </p>
-      )}
+        </span>
+      </section>
+
+      <details className="packing-fold">
+        <summary>
+          推荐物品
+          <small>
+            {!suggestions
+              ? refreshing
+                ? '加载中'
+                : '暂无推荐'
+              : available.length
+                ? available.length + ' 件可选'
+                : '已全部加入'}
+          </small>
+        </summary>
+        {available.length > 0 && (
+          <>
+            <div className="packing-select-actions">
+              <button
+                type="button"
+                disabled={locked || refreshing}
+                onClick={() =>
+                  setSelected(
+                    selectedIds.length === available.length
+                      ? new Set()
+                      : new Set(available.map((item) => item.id)),
+                  )
+                }
+              >
+                {selectedIds.length === available.length ? '取消全选' : '全选'}
+              </button>
+              <button
+                type="button"
+                disabled={locked || refreshing || !selectedIds.length}
+                className="packing-add-selected"
+                onClick={() =>
+                  void change(
+                    () => api.addPacking(trip.id, { suggestionIds: selectedIds }),
+                    '已添加推荐物品',
+                  )
+                }
+              >
+                加入清单{selectedIds.length > 0 ? `（${selectedIds.length}）` : ''}
+              </button>
+            </div>
+            {Object.entries(groups).map(([key, title]) => {
+              const values = available.filter(
+                ({ group }) =>
+                  (group === 'season' ? 'weather' : group === 'stay' ? 'itinerary' : group) === key,
+              );
+              if (!values.length) return null;
+              return (
+                <section className="packing-suggestion-group" key={key}>
+                  <h4>{title}</h4>
+                  {values.map((item) => (
+                    <label key={item.id}>
+                      <input
+                        type="checkbox"
+                        aria-label={`选择建议：${item.label}`}
+                        checked={selected.has(item.id)}
+                        disabled={locked || refreshing}
+                        onChange={(event) => {
+                          const checked = event.target.checked;
+                          setSelected((current) => {
+                            const next = new Set(current);
+                            if (checked) next.add(item.id);
+                            else next.delete(item.id);
+                            return next;
+                          });
+                        }}
+                      />
+                      {item.label}
+                    </label>
+                  ))}
+                </section>
+              );
+            })}
+          </>
+        )}
+      </details>
     </div>
   );
 }

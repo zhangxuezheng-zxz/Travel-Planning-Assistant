@@ -1,3 +1,4 @@
+import { ReminderService } from './reminder.service';
 import { Body, Controller, Get, Header, Patch, UseGuards } from '@nestjs/common';
 import { JsonBodyPipe } from '../common/json-body.pipe';
 import { AuthGuard } from '../auth/auth.guard';
@@ -9,7 +10,31 @@ import { validateProfile } from './profile-validation';
 @Controller('users/me')
 @UseGuards(AuthGuard)
 export class UsersController {
-  constructor(private readonly users: UsersService) {}
+  constructor(
+    private readonly users: UsersService,
+    private readonly reminders: ReminderService,
+  ) {}
+
+  @Get('settings')
+  @Header('Cache-Control', 'no-store')
+  settings(@CurrentUser() user: AuthenticatedUser) {
+    return this.reminders.settings(user.userId);
+  }
+
+  @Patch('settings')
+  @Header('Cache-Control', 'no-store')
+  updateSettings(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(new JsonBodyPipe()) body: Record<string, unknown>,
+  ) {
+    return this.reminders.update(user.userId, body);
+  }
+
+  @Get('reminders')
+  @Header('Cache-Control', 'no-store')
+  feed(@CurrentUser() user: AuthenticatedUser) {
+    return this.reminders.feed(user.userId);
+  }
 
   @Get()
   @Header('Cache-Control', 'no-store')

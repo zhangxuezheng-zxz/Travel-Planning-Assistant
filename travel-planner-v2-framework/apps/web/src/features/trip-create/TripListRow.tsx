@@ -1,3 +1,5 @@
+import { useTripAlerts } from '../shell/account-settings';
+import { useEffect, useRef, useState } from 'react';
 import type { Cover } from './trip-photos';
 import type { Trip } from '@travel/shared';
 import { dateRange } from '../../data/planner';
@@ -21,11 +23,10 @@ function dateLabel(start: string | null, end: string | null) {
 
 interface Props {
   trip: Trip;
-  photo?: Cover;
+  photos: Cover[];
   onPhotoError(src: string): void;
   number: number;
   city?: string;
-  names: ReadonlyMap<string, string>;
   disabled: boolean;
   confirming: boolean;
   deleting: boolean;
@@ -43,13 +44,88 @@ interface Props {
   onConfirm(): void;
 }
 
+function JourneyPhotos({ photos, onPhotoError }: Pick<Props, 'photos' | 'onPhotoError'>) {
+  const container = useRef<HTMLSpanElement>(null);
+  const [index, setIndex] = useState(0);
+  const [loaded, setLoaded] = useState<Set<string>>(() => new Set());
+  const count = photos.length;
+  const ready = count > 1 && loaded.size === count;
+  useEffect(() => {
+    if (!ready || !container.current) return;
+    let visible = true;
+    let timer: number | undefined;
+    const update = () => {
+      window.clearInterval(timer);
+      if (visible && !document.hidden)
+        timer = window.setInterval(() => setIndex((i) => (i + 1) % count), 3000);
+    };
+    const observer =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            update();
+          });
+    observer?.observe(container.current);
+    document.addEventListener('visibilitychange', update);
+    update();
+    return () => {
+      window.clearInterval(timer);
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, [ready, count]);
+  return (
+    <span ref={container} className="journey-photos">
+      {photos.map((item, i) => (
+        <span key={item.src} className="journey-slide" aria-hidden={i !== index}>
+          <img
+            className="journey-thumb"
+            src={item.src}
+            referrerPolicy="no-referrer"
+            onError={() => onPhotoError(item.src)}
+            onLoad={() => setLoaded((prev) => new Set(prev).add(item.src))}
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
+          {item.landmark && (
+            <span className="scene-place">
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.8" />
+              </svg>
+              {item.landmark}
+            </span>
+          )}
+        </span>
+      ))}
+
+      {count > 1 && (
+        <span className="scene-dots" aria-hidden="true">
+          {photos.map((item, i) => (
+            <span key={item.src} data-active={i === index} />
+          ))}
+        </span>
+      )}
+    </span>
+  );
+}
+
 export default function TripListRow({
   trip,
   number,
-  photo,
+  photos,
   onPhotoError,
   city,
-  names,
   disabled,
   confirming,
   deleting,
@@ -79,11 +155,6 @@ export default function TripListRow({
     ...selectedPlaceIds,
   ]);
   const activities = new Map(trip.activities?.map((item) => [item.poiId, item.placeName]));
-  const preview = [
-    ...new Set([...Array.from(ids, (id) => names.get(id)), ...activities.values()].filter(Boolean)),
-  ]
-    .slice(0, 3)
-    .join('、');
   const metadata = [
     dateLabel(startDate, endDate),
     destination && !title.includes(destination) && destination,
@@ -93,7 +164,14 @@ export default function TripListRow({
     .filter(Boolean)
     .join(' · ');
   const draft = trip.status === 'draft';
-  const pending = packingAttention(trip);
+  const alerts = useTripAlerts(trip.id);
+  const pending = alerts.loaded ? alerts.packing : packingAttention(trip);
+  const note = [
+    pending > 0 ? `还有 ${pending} 件行李未装好` : '',
+    alerts.departure ? '有待处理的出发提醒' : '',
+  ]
+    .filter(Boolean)
+    .join('，');
   return (
     <article
       className="journey-row"
@@ -132,61 +210,28 @@ export default function TripListRow({
         <button
           className="journey-body"
           disabled={disabled}
-          aria-label={`${draft ? '继续填写' : '查看行程'}${title}${completed ? '，已完成' : ''}${pending > 0 ? `，还有${pending}件行李未装好` : ''}`}
+          aria-label={`${draft ? '继续填写' : '查看行程'}${title}${completed ? '，已完成' : ''}${note ? `，${note}` : ''}`}
           onClick={draft ? onEdit : onView}
         >
           <span className="trip-scene">
             <TripOrderNumber number={number} completed={completed} />
-            {photo ? (
-              <img
-                className="journey-thumb"
-                src={photo.src}
-                referrerPolicy="no-referrer"
-                onError={() => onPhotoError(photo.src)}
-                alt=""
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <span className="journey-thumb" aria-hidden="true" />
-            )}
-            {photo?.landmark && (
-              <span className="scene-place">
-                <svg
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
-                  <circle cx="12" cy="10" r="2.8" />
-                </svg>
-                {photo.landmark}
-              </span>
-            )}
+            <JourneyPhotos
+              key={photos.map((photo) => photo.src).join('|')}
+              photos={photos}
+              onPhotoError={onPhotoError}
+            />
           </span>
 
           <span className="journey-text">
             <span className="journey-title">
               <span className="journey-name">{title}</span>
-              {pending > 0 && (
-                <span
-                  className="journey-packing-dot"
-                  role="img"
-                  aria-label={`${pending}件行李未装好`}
-                  title={`还有${pending}件行李未装好`}
-                />
+              {note && (
+                <span className="journey-packing-dot" role="img" aria-label={note} title={note} />
               )}
               {draft && <small>草稿</small>}
             </span>
             <span className="journey-meta">{metadata}</span>
-            {pending > 0 && (
-              <span className="journey-packing-note">还有 {pending} 件行李未装好</span>
-            )}
-            {preview && <span className="journey-preview">{preview}</span>}
+            {note && <span className="journey-packing-note">{note}</span>}
           </span>
         </button>
       </TripSwipeActions>

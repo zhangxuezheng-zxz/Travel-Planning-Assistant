@@ -1,4 +1,4 @@
-import { allowMedia } from '../../lib/device-preferences';
+import { useAccount } from '../shell/account-settings';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import type { Journal, MediaAsset } from '@travel/shared';
@@ -33,6 +33,7 @@ export default function JournalPage({
     mediaIds: [],
   });
   const [busy, setBusy] = useState(false);
+  const account = useAccount();
   const [files, setFiles] = useState<File[]>([]);
   const [confirmId, setConfirmId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
@@ -206,7 +207,7 @@ export default function JournalPage({
               <input
                 type="file"
                 onClick={(event) => {
-                  if (!allowMedia()) event.preventDefault();
+                  if (!account?.allowMedia()) event.preventDefault();
                 }}
                 multiple
                 accept="image/jpeg,image/png,image/webp"
@@ -220,7 +221,7 @@ export default function JournalPage({
                 }}
               />
             </label>
-            <p className="field-hint">一篇手账最多 9 张图片，可一次多选，上传前会自动压缩。</p>
+            <p className="field-hint">每篇最多 9 张图片。</p>
           </div>
 
           <div className="footprint-actions">

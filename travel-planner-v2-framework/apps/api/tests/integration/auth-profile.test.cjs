@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const { Buffer } = require('node:buffer');
 const { randomUUID } = require('node:crypto');
 const { Pool } = require('pg');
+const { MediaStorageService } = require('../../dist/footprints/media-storage.service');
 const { createApp } = require('../../dist/app');
 const { VerificationDeliveryService } = require('../../dist/auth/verification-delivery.service');
 const { ConfigService } = require('../../dist/config/config.service');
@@ -31,16 +32,21 @@ test(
     app = await createApp({ logger: false, abortOnError: false });
     await app.listen(0, '127.0.0.1');
     const url = await app.getUrl();
-    async function request(route, body, token, method = 'POST') {
+    async function request(route, body, token, method = 'POST', headers = {}) {
       const response = await fetch(url + '/api' + route, {
         method,
         headers: {
           'Content-Type': 'application/json',
+          ...headers,
           ...(token ? { Authorization: 'Bearer ' + token } : {}),
         },
         body: body === undefined ? undefined : JSON.stringify(body),
       });
-      return { status: response.status, body: await response.json() };
+      return {
+        status: response.status,
+        body: await response.json(),
+        cookie: response.headers.get('set-cookie'),
+      };
     }
     function email() {
       const value = randomUUID() + '@auth-test.invalid';
@@ -74,6 +80,187 @@ test(
     async function me(token) {
       return request('/users/me', undefined, token, 'GET');
     }
+    await t.test('授权与提醒按账号生效，定时开关控制通知，邮件按事件去重', async (t) => {
+      await clearLimits();
+      const owner = await register(),
+        other = await register();
+      const token = owner.accessToken;
+      const patch = (body) => request('/users/me/settings', body, token, 'PATCH');
+      const get = (path = 'settings', auth = token) =>
+        request('/users/me/' + path, undefined, auth, 'GET');
+      assert.equal((await request('/users/me/settings', undefined, undefined, 'GET')).status, 401);
+      assert.equal((await get()).body.location, false);
+      assert.equal((await patch({ location: 'true' })).status, 400);
+      assert.equal((await patch({ userId: other.user.id })).status, 400);
+      assert.equal((await patch({ email: true })).status, 400);
+      assert.equal((await request('/media', {}, token)).status, 403);
+      assert.equal((await patch({ location: true, media: true, timed: false })).status, 200);
+      assert.equal((await request('/media', {}, token)).status, 400);
+      await patch({ media: false });
+      assert.equal((await request('/media', {}, token)).status, 403);
+      assert.equal((await get()).body.location, true);
+      assert.equal((await get('settings', other.accessToken)).body.location, false);
+      const trip = randomUUID();
+      await pool.query(
+        `INSERT INTO trips(id,owner_id,title,city_id,status,start_date,end_date)
+       VALUES($1,$2,'行李提醒测试',$3,'planned',CURRENT_DATE+1,CURRENT_DATE+2)`,
+        [trip, owner.user.id, randomUUID()],
+      );
+      await pool.query(`INSERT INTO trip_state(trip_id,owner_id,state) VALUES($1,$2,$3)`, [
+        trip,
+        owner.user.id,
+        {
+          packing: [{ id: 'a', label: '雨伞', packed: false }],
+          packingReminder: { enabled: true, remindAt: new Date(Date.now() - 3000).toISOString() },
+        },
+      ]);
+      const feed = async () => (await get('reminders')).body;
+      assert.deepEqual((await feed()).packing, { [trip]: 1 });
+      assert.deepEqual((await feed()).due, []);
+      await patch({ timed: true });
+      assert.deepEqual((await feed()).due, []);
+      await pool.query(
+        `UPDATE trips SET start_date=(now() AT TIME ZONE 'Asia/Shanghai')::date+14,
+       end_date=(now() AT TIME ZONE 'Asia/Shanghai')::date+15 WHERE id=$1`,
+        [trip],
+      );
+      await pool.query(
+        `UPDATE trip_state SET state=jsonb_set(state,'{reminders}',jsonb_build_object(
+       'enabled',true,'train',true,'saleTime',to_char(now() AT TIME ZONE 'Asia/Shanghai','HH24:MI'))) WHERE trip_id=$1`,
+        [trip],
+      );
+      assert.equal((await feed()).due[0].kind, 'ticket-out');
+      assert.deepEqual((await get('reminders', other.accessToken)).body.packing, {});
+      const { ReminderService } = require('../../dist/users/reminder.service');
+      const delivery = require('../../dist/auth/verification-delivery.service');
+      const mock = t.mock.method(delivery, 'sendPlainEmail', async () => {});
+      const worker = new ReminderService(pool, {
+        values: {
+          verification: {
+            mode: 'provider',
+            smtpHost: 'test.invalid',
+            smtpFrom: 'test@test.invalid',
+          },
+        },
+      });
+      await worker.update(owner.user.id, { email: true });
+      await worker.deliver();
+      await worker.deliver();
+      assert.equal(mock.mock.callCount(), 1);
+      assert.equal(mock.mock.calls[0].arguments[1], owner.email);
+      assert.doesNotMatch(mock.mock.calls[0].arguments[3], /雨伞/);
+      await pool.query(
+        `UPDATE trip_state SET state=jsonb_set(jsonb_set(state,'{packing,0,packed}','true'),'{reminders,enabled}','false') WHERE trip_id=$1`,
+        [trip],
+      );
+      assert.deepEqual((await feed()).packing, {});
+      assert.deepEqual((await feed()).due, []);
+      await clearLimits();
+    });
+    await t.test(
+      'remembered login respects expiry and logout, account deletion revokes every session',
+      async () => {
+        await clearLimits();
+        const owner = await register();
+        const other = await register();
+        const password = 'Strong-Password-123';
+        const login = () =>
+          request('/auth/login', { email: owner.email, password }, undefined, 'POST', {
+            'x-remember-device': 'yes',
+          });
+        const first = await login();
+        assert.match(first.cookie, /HttpOnly/i);
+        assert.match(first.cookie, /SameSite=Lax/i);
+        assert.match(first.cookie, /Max-Age=604[0-9]{3}/);
+        const restore = (response) =>
+          request('/auth/restore', {}, undefined, 'POST', {
+            'x-restore-session': '1',
+            Cookie: response.cookie.split(';')[0],
+          });
+        assert.equal((await restore(first)).body.session.user.id, owner.user.id);
+        const loggedOut = await request('/auth/logout', {}, first.body.accessToken, 'POST', {
+          Cookie: first.cookie.split(';')[0],
+        });
+        assert.match(loggedOut.cookie, /Max-Age=0/);
+        assert.equal((await restore(first)).body.session, null);
+        const expired = await login();
+        await pool.query('UPDATE auth_sessions SET expires_at=now() WHERE user_id=$1', [
+          owner.user.id,
+        ]);
+        assert.equal((await restore(expired)).body.session, null);
+        const second = await login();
+        const third = await login();
+        const remove = (data) => request('/auth/delete-account', data, second.body.accessToken);
+        const data = { currentPassword: password, confirmation: '注销账号' };
+        assert.equal((await remove({ ...data, currentPassword: 'wrong' })).status, 400);
+        assert.equal((await remove({ ...data, confirmation: '' })).status, 400);
+        assert.equal((await remove({ ...data, userId: other.user.id })).status, 400);
+        assert.equal((await me(second.body.accessToken)).status, 200);
+        const media = app.get(MediaStorageService);
+        const photo = await media.write(Buffer.from('photo'), 'image/jpeg');
+        const video = await media.write(Buffer.from('video'), 'video/mp4');
+        t.after(async () => {
+          await media.delete(photo);
+          await media.delete(video);
+        });
+        const uid = owner.user.id;
+        const footprint = randomUUID(),
+          journal = randomUUID(),
+          asset = randomUUID();
+        await pool.query("INSERT INTO trips(owner_id,title) VALUES ($1,'测试行程')", [uid]);
+        await pool.query(
+          "INSERT INTO footprint_entries(id,owner_id,longitude,latitude,coordinate_system,recorded_on) VALUES ($1,$2,116,39,'GCJ-02',current_date)",
+          [footprint, uid],
+        );
+        await pool.query(
+          "INSERT INTO footprint_media(id,entry_id,owner_id,storage_key,kind,original_name,mime_type,size_bytes) VALUES ($1,$2,$3,$4,'photo','p.jpg','image/jpeg',5)",
+          [randomUUID(), footprint, uid, photo],
+        );
+        await pool.query(
+          "INSERT INTO journal_entries(id,footprint_id,owner_id,body) VALUES ($1,$2,$3,'测试记录')",
+          [journal, footprint, uid],
+        );
+        await pool.query(
+          "INSERT INTO media_assets(id,owner_id,storage_key,mime_type,size_bytes,original_name) VALUES ($1,$2,$3,'video/mp4',5,'v.mp4')",
+          [asset, uid, video],
+        );
+        await pool.query(
+          'INSERT INTO journal_media(journal_id,media_id,position) VALUES ($1,$2,0)',
+          [journal, asset],
+        );
+        assert.equal((await remove(data)).status, 200);
+        for (const table of [
+          'trips',
+          'footprint_entries',
+          'footprint_media',
+          'journal_entries',
+          'media_assets',
+        ]) {
+          assert.equal(
+            (await pool.query(`SELECT 1 FROM ${table} WHERE owner_id=$1`, [uid])).rowCount,
+            0,
+          );
+        }
+        assert.equal(
+          (await pool.query('SELECT 1 FROM journal_media WHERE journal_id=$1', [journal])).rowCount,
+          0,
+        );
+        assert.equal(
+          (await pool.query('SELECT 1 FROM auth_sessions WHERE user_id=$1', [uid])).rowCount,
+          0,
+        );
+        await assert.rejects(media.read(photo), { code: 'ENOENT' });
+        await assert.rejects(media.read(video), { code: 'ENOENT' });
+        assert.equal((await me(third.body.accessToken)).status, 401);
+        assert.equal((await restore(second)).body.session, null);
+        assert.equal(
+          (await pool.query('SELECT id FROM users WHERE id=$1', [owner.user.id])).rowCount,
+          0,
+        );
+        assert.equal((await me(other.accessToken)).status, 200);
+        await clearLimits();
+      },
+    );
     let user;
     await t.test(
       'registration requires code and returns verified identity without password disclosure',

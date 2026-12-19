@@ -486,12 +486,11 @@ export default function TripAddDialog({
                       </label>
                     </>
                   ) : (
-                    <p className="trip-add-form-hint">
-                      景点会追加到所选日期的现有景点之后，保留已有安排，并避开活动时段。当天容量不足时请改选日期。
-                      {picked?.place && (
+                    picked?.place && (
+                      <p className="trip-add-form-hint">
                         <strong>建议游览 {picked.place.suggestedDurationMinutes} 分钟</strong>
-                      )}
-                    </p>
+                      </p>
+                    )
                   )}
                 </div>
               </fieldset>

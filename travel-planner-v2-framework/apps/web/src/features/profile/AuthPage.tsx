@@ -11,11 +11,8 @@ const AUTH_FORM_KEY = 'travel:auth-form';
 interface StoredAuthForm {
   mode: Mode;
   target: string;
-  password: string;
-  confirmation: string;
   displayName: string;
   channel: ContactChannel;
-  code: string;
 }
 /** 切换邮箱应用再回来时页面可能被浏览器重载；sessionStorage 只在当前标签页保留，登录成功后清空。 */
 function readStoredAuthForm(): StoredAuthForm | null {
@@ -33,11 +30,8 @@ function readStoredAuthForm(): StoredAuthForm | null {
     return {
       mode,
       target: value('target'),
-      password: value('password'),
-      confirmation: value('confirmation'),
       displayName: value('displayName'),
       channel: raw.channel === 'phone' ? 'phone' : 'email',
-      code: value('code'),
     };
   } catch {
     return null;
@@ -60,11 +54,12 @@ export default function AuthPage({
   const [stored] = useState(readStoredAuthForm);
   const [mode, setMode] = useState<Mode>(stored?.mode ?? 'login');
   const [target, setTarget] = useState(stored?.target ?? '');
-  const [password, setPassword] = useState(stored?.password ?? '');
-  const [confirmation, setConfirmation] = useState(stored?.confirmation ?? '');
+  const [password, setPassword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
   const [displayName, setDisplayName] = useState(stored?.displayName ?? '');
   const [channel, setChannel] = useState<ContactChannel>(stored?.channel ?? 'email');
-  const [code, setCode] = useState(stored?.code ?? '');
+  const [code, setCode] = useState('');
+  const [remember, setRemember] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState(notice);
@@ -72,14 +67,11 @@ export default function AuthPage({
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(
-        AUTH_FORM_KEY,
-        JSON.stringify({ mode, target, password, confirmation, displayName, channel, code }),
-      );
+      sessionStorage.setItem(AUTH_FORM_KEY, JSON.stringify({ mode, target, displayName, channel }));
     } catch {
       /* 隐私模式或存储不可用时仍可正常登录。 */
     }
-  }, [mode, target, password, confirmation, displayName, channel, code]);
+  }, [mode, target, displayName, channel]);
 
   function switchMode(next: Mode) {
     setMode(next);
@@ -98,11 +90,17 @@ export default function AuthPage({
     try {
       if (newPassword && password !== confirmation) throw new Error('两次输入的密码不一致');
       if (mode === 'login') {
-        const result = await auth.login(target.trim(), password);
+        const result = await auth.login(target.trim(), password, remember);
         clearStoredAuthForm();
         onAuthenticated(result);
       } else if (mode === 'register') {
-        const result = await auth.register(target.trim(), password, displayName.trim(), code);
+        const result = await auth.register(
+          target.trim(),
+          password,
+          displayName.trim(),
+          code,
+          remember,
+        );
         clearStoredAuthForm();
         onAuthenticated(result);
       } else if (mode === 'reset') {
@@ -253,6 +251,18 @@ export default function AuthPage({
                 />
               </label>
             </>
+          )}
+          {(mode === 'login' || mode === 'register') && (
+            <label className="remember-device">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) => setRemember(e.target.checked)}
+              />
+              <span>
+                此设备 7 天内免登录<small>公共设备请取消勾选</small>
+              </span>
+            </label>
           )}
         </fieldset>
         {message && (

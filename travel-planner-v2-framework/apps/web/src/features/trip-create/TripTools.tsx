@@ -1,3 +1,4 @@
+import { useTripAlerts } from '../shell/account-settings';
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import type { BPlaces, Trip, TripStay } from '@travel/shared';
 import './trip-tools.css';
@@ -12,7 +13,7 @@ const tools = [
   {
     id: 'traffic',
     label: '交通',
-    title: '交通信息',
+    title: '当地交通',
     icon: 'M5 17V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v10H5zM5 12h14m-12 5v3m10-3v3M8 15h.01M16 15h.01',
   },
   {
@@ -83,16 +84,6 @@ function guideChannel(): GuideChannel {
   return 'desktop';
 }
 
-function guideNote(channel: GuideChannel) {
-  if (channel === 'wechat') {
-    return '微信内不能直接打开小红书：点按钮会复制关键词，再到小红书 App 里搜索。';
-  }
-  if (channel === 'mobile') {
-    return '会唤起小红书 App 搜索；打不开就点“复制关键词”去 App 里搜。';
-  }
-  return '将打开小红书搜索结果页。';
-}
-
 async function copyKeyword(text: string) {
   try {
     await navigator.clipboard.writeText(text);
@@ -149,6 +140,12 @@ export default function TripTools({
   trafficLegs: TrafficLeg[];
   onSelectLeg: (id: string) => void;
 }) {
+  const alerts = useTripAlerts(trip.id);
+  function toolReminder(id: ToolId) {
+    if (id === 'packing' && alerts.packing > 0) return `还有 ${alerts.packing} 件行李未装好`;
+    if (id === 'departure' && alerts.departure) return '有待处理的出发提醒';
+    return undefined;
+  }
   const panelId = useId();
   const buttons = useRef(new Map<ToolId, HTMLButtonElement>());
   const shareField = useRef<HTMLTextAreaElement>(null);
@@ -252,6 +249,7 @@ export default function TripTools({
               if (element) buttons.current.set(tool.id, element);
               else buttons.current.delete(tool.id);
             }}
+            aria-description={toolReminder(tool.id)}
             aria-expanded={active === tool.id}
             aria-controls={active === tool.id ? panelId : undefined}
             onClick={() => {
@@ -274,6 +272,7 @@ export default function TripTools({
               <path d={tool.icon} />
             </svg>
             {tool.label}
+            {toolReminder(tool.id) && <i className="trip-alert-dot" aria-hidden="true" />}
           </button>
         ))}
       </nav>
@@ -296,47 +295,43 @@ export default function TripTools({
           </header>
           {active === 'stay' && stayPanel}
           {active === 'traffic' && (
-            <div>
-              {transportPanel}
-              <div className="trip-tools-form trip-traffic-panel">
-                <div className="trip-traffic-intro">
-                  <span className="trip-traffic-scope">{trafficScope}</span>
-                  <p className="trip-traffic-summary">{trafficSummary}</p>
-                </div>
-                {trafficLegs.length > 0 && (
-                  <ul className="trip-tool-list">
-                    {trafficLegs.map(
-                      ({ id, mode, label, duration, lines, details, navigation }) => (
-                        <li key={id}>
-                          <button
-                            type="button"
-                            className="trip-tool-leg"
-                            onClick={() => {
-                              onSelectLeg(id);
-                              closePanel();
-                            }}
-                          >
-                            <span>{label}</span>
-                            <small>{duration}</small>
-                          </button>
-                          {lines && <p className="trip-tool-line-names">{lines}</p>}
-                          {details}
-                          {navigation && (
-                            <a
-                              className="trip-tool-route-link"
-                              href={navigation}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              在高德查看{mode === 'transit' ? '公交' : ''}路线 ↗
-                            </a>
-                          )}
-                        </li>
-                      ),
-                    )}
-                  </ul>
-                )}
+            <div className="trip-tools-form trip-traffic-panel">
+              <div className="trip-traffic-intro">
+                <span className="trip-traffic-scope">{trafficScope}</span>
+                <p className="trip-traffic-summary">{trafficSummary}</p>
               </div>
+              {!trafficLegs.length && <p className="trip-tool-note">当天暂无可显示的当地路线。</p>}
+              {trafficLegs.length > 0 && (
+                <ul className="trip-tool-list">
+                  {trafficLegs.map(({ id, mode, label, duration, lines, details, navigation }) => (
+                    <li key={id}>
+                      <button
+                        type="button"
+                        className="trip-tool-leg"
+                        onClick={() => {
+                          onSelectLeg(id);
+                          closePanel();
+                        }}
+                      >
+                        <span>{label}</span>
+                        <small>{duration}</small>
+                      </button>
+                      {lines && <p className="trip-tool-line-names">{lines}</p>}
+                      {details}
+                      {navigation && (
+                        <a
+                          className="trip-tool-route-link"
+                          href={navigation}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          在高德查看{mode === 'transit' ? '公交' : ''}路线 ↗
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
           {active === 'guide' && (
@@ -394,7 +389,6 @@ export default function TripTools({
                   </button>
                 )}
               </div>
-              <p className="trip-tool-note">{guideNote(channel)}</p>
             </div>
           )}
           {active === 'share' && (
@@ -410,7 +404,12 @@ export default function TripTools({
           )}
           {active === 'packing' && packingPanel}
           {active === 'footprint' && footprintPanel}
-          {active === 'departure' && <div className="trip-tools-form">{preparation}</div>}
+          {active === 'departure' && (
+            <>
+              {transportPanel}
+              {preparation}
+            </>
+          )}
           {feedback && (
             <p className="trip-tools-feedback" role="status">
               {feedback}

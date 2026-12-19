@@ -46,3 +46,30 @@ export function ticketReminders(
   title: string;
   detail: string;
 }[];
+import type { ReminderSettings } from './src/index.js' with {
+  'resolution-mode': 'import',
+};
+export type ReminderTrip = {
+  id: string;
+  destination: string;
+  startDate: string;
+  endDate: string;
+};
+
+export type TripReminder = {
+  id: string;
+  title: string;
+  due: string;
+  detail: string;
+  kind:
+    | 'ticket-out'
+    | 'ticket-back'
+    | 'flight-ticket-out'
+    | 'flight-ticket-back'
+    | 'flight-checkin'
+    | 'transport-departure';
+  tripId: string;
+};
+
+export function shiftDate(date: string, days: number): string;
+export function buildReminders(trip: ReminderTrip, settings: ReminderSettings): TripReminder[];

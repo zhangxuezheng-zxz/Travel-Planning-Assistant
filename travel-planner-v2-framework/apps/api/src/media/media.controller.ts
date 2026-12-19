@@ -1,3 +1,5 @@
+import { DatabaseService } from '../database/database.service';
+import { assertMediaAllowed } from '../users/media-consent';
 import {
   Controller,
   Delete,
@@ -27,7 +29,10 @@ const INTERCEPTOR_LIMIT_BYTES = 12 * 1024 * 1024;
 @Controller('media')
 @UseGuards(AuthGuard)
 export class MediaController {
-  constructor(private readonly media: MediaService) {}
+  constructor(
+    private readonly media: MediaService,
+    private readonly database: DatabaseService,
+  ) {}
 
   @Post()
   @UseInterceptors(
@@ -39,6 +44,7 @@ export class MediaController {
     @CurrentUser() user: AuthenticatedUser,
     @UploadedFile() file: UploadedMedia | undefined,
   ): Promise<MediaAsset> {
+    await assertMediaAllowed(this.database, user.userId);
     const upload = validateMediaUpload(file);
     return this.media.upload(user.userId, upload.file, upload);
   }

@@ -1,12 +1,5 @@
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type FormEvent,
-  type RefObject,
-} from 'react';
+import { useTripAlerts } from '../shell/account-settings';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type {
   BPlaces,
   Destination,
@@ -32,14 +25,13 @@ import TripSwipeActions, { TripOrderNumber, TripSwipeButton } from './TripSwipeA
 import TripStayPanel from './TripStayPanel';
 import TripScenicAdjustment from './TripScenicAdjustment';
 import { useTripVerification } from './useTripVerification';
-import TripVerificationStatus from './TripVerificationStatus';
 import TripTransportPanel, { transportTime } from './TripTransportPanel';
 import { stayForNight } from './trip-stays';
 import RouteDisclosure from './RouteDisclosure';
 import TripLegControls from './TripLegControls';
 import TripPreparation from './TripPreparation';
 import { bookingLabels, type BookingStatus } from './trip-booking';
-import { scheduleMinutes, formatScheduleMinutes } from './trip-day';
+import { scheduleMinutes } from './trip-day';
 import TripPackingPanel from './TripPackingPanel';
 import { sheetHeightsFor, snapSheet, type SheetState } from './trip-sheet';
 import type { TripDraftApi } from './trip-draft-client';
@@ -51,13 +43,7 @@ import {
   footprintProgress,
   syncSummary,
 } from './trip-footprints';
-import {
-  dayStartBounds,
-  changeDayStart,
-  changeStopDuration,
-  previewScheduleChanges,
-  scheduleWindow,
-} from './trip-schedule-preview';
+import { previewScheduleChanges, scheduleWindow } from './trip-schedule-preview';
 import { repairDay } from './repair-day';
 import { paceSettings } from '@travel/shared/recommendation-engine';
 import { visitConflicts } from './visit-hours';
@@ -114,7 +100,7 @@ function routeText(route: RouteResult | undefined, compact = false) {
 }
 
 function TripSchedule({
-  trip,
+  trip: savedTrip,
   places,
   previewRoute,
   routeCache,
@@ -144,10 +130,22 @@ function TripSchedule({
   onMutated: (trip: Trip) => void;
   isUniqueLegacyOwner?: (destination: string, startDate: string) => Promise<boolean>;
 }) {
+  // 旧行程也使用自由时间预览，只有保存修改时才写入。
+  const trip = useMemo<Trip>(
+    () =>
+      savedTrip.planningInput.scheduleMode === 'free'
+        ? savedTrip
+        : {
+            ...savedTrip,
+            planningInput: { ...savedTrip.planningInput, scheduleMode: 'free' },
+          },
+    [savedTrip],
+  );
   const [date, setDate] = useState<string | null>(null);
   const [expandedDays, setExpandedDays] = useState<ReadonlySet<string>>(
     () => new Set(trip.days.length === 1 ? trip.days.map((d) => d.date) : []),
   );
+  const alerts = useTripAlerts(trip.id);
   const [toolsOpen, setToolsOpen] = useState(false);
   const [toolRequest, setToolRequest] = useState<{ id: 'stay' | 'packing'; version: number }>();
   const [stayGuideDismissed, setStayGuideDismissed] = useState(false);
@@ -173,13 +171,18 @@ function TripSchedule({
     setToolRequest((value) => ({ id, version: (value?.version ?? 0) + 1 }));
   }
   const layout = useRef<HTMLDivElement>(null);
-  const [layoutHeight, setLayoutHeight] = useState(window.innerHeight);
+  const [layoutSize, setLayoutSize] = useState({ height: window.innerHeight, compact: false });
   useEffect(() => {
     const element = layout.current;
     if (!element) return;
-    const observer = new ResizeObserver(() => setLayoutHeight(element.clientHeight));
+    const measure = () =>
+      setLayoutSize({
+        height: element.clientHeight,
+        compact: window.innerHeight <= 500 && element.clientWidth >= 520,
+      });
+    const observer = new ResizeObserver(measure);
     observer.observe(element);
-    setLayoutHeight(element.clientHeight);
+    measure();
     return () => observer.disconnect();
   }, []);
   const [sheetState, setSheetState] = useState<SheetState>('collapsed');
@@ -203,10 +206,13 @@ function TripSchedule({
   const [logistics, setLogistics] = useState<TripLogistics>({ tickets: [], days: [] });
   const [logisticsError, setLogisticsError] = useState('');
   const [logisticsReload, setLogisticsReload] = useState(0);
-  const [confirmReplan, setConfirmReplan] = useState(false);
+  // 同一行程更新路线时保留刚保存的票卡，切换行程时才清空。
+  useEffect(() => {
+    setLogistics({ tickets: [], days: [] });
+    setLogisticsError('');
+  }, [trip.id]);
   useEffect(() => {
     const controller = { active: true };
-    setLogistics({ tickets: [], days: [] });
     api
       .getLogistics(trip.id)
       .then((value) => {
@@ -247,6 +253,7 @@ function TripSchedule({
   const [selected, setSelected] = useState<string | null>(null);
   const [selectedLeg, setSelectedLeg] = useState<string | null>(null);
   const [draft, setDraft] = useState<LocalDay[] | null>(null);
+  const [starts, setStarts] = useState<Record<string, string>>({});
   const [durations, setDurations] = useState<Record<string, number>>({});
   const [actionSaving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState('');
@@ -257,7 +264,7 @@ function TripSchedule({
     trip,
     api,
     `${stayList.revision}:${logisticsReload}`,
-    pendingPlaceIds,
+    adjustDate ? pendingPlaceIds : [],
   );
   const saving = actionSaving || verification.applying;
   const [bookings, setBookings] = useState<Record<string, BookingStatus>>({});
@@ -315,21 +322,12 @@ function TripSchedule({
   }, [date]);
   const changePreview = useRef<HTMLElement>(null);
   const agendaDays = useRef<HTMLDivElement>(null);
-  const logisticsSettings = useRef<HTMLDetailsElement>(null);
-  function requestReplan() {
-    setToolsOpen(false);
-    setConfirmReplan(true);
-    setSheetState('expanded');
-    window.requestAnimationFrame(() =>
-      logisticsSettings.current?.scrollIntoView({ block: 'start' }),
-    );
-  }
   const stopTrigger = useRef<HTMLButtonElement | null>(null);
   const [routes, setRoutes] = useState<Map<string, RouteResult>>(
     () => new Map(routeCache.current.tripId === trip.id ? routeCache.current.results : []),
   );
   const resolved = useRef(new Map<string, RouteResult>());
-  const [editingStop, setEditingStop] = useState<string | null>(null);
+
   const transportMode = trip.planningInput.transportMode;
   const legModesKey = `travel:trip-leg-modes:${trip.id}`;
   const [legModes, setLegModes] = useState(() => readLegModes(legModesKey));
@@ -376,21 +374,22 @@ function TripSchedule({
               day.placeIds.some(
                 (placeId, position) =>
                   placeId !== originalOrder[index]?.placeIds[position] ||
+                  starts[placeId] !== undefined ||
                   durations[placeId] !== undefined,
               ),
           )
           .map((day) => day.date),
       ),
-    [draft, originalOrder, durations],
+    [draft, originalOrder, durations, starts],
   );
   const draftPreview = useMemo(() => {
     if (!draft || !changedDays.size) return null;
     try {
-      return previewScheduleChanges(trip, places, draft, changedDays, durations);
+      return previewScheduleChanges(trip, places, draft, changedDays, durations, starts);
     } catch {
       return null;
     }
-  }, [changedDays, draft, durations, places, trip]);
+  }, [changedDays, draft, durations, starts, places, trip]);
   const days = useMemo(
     () =>
       draft
@@ -633,7 +632,10 @@ function TripSchedule({
   function showDay(nextDate: string | null) {
     agendaDays.current?.scrollTo({ top: 0 });
     setDate(nextDate);
-    if (nextDate) expandDay(nextDate);
+    if (nextDate) {
+      expandDay(nextDate);
+      setSheetState((current) => (current === 'collapsed' ? 'half' : current));
+    }
     setSelected(null);
     setSelectedLeg(null);
   }
@@ -800,7 +802,14 @@ function TripSchedule({
   }
   const summary = summarizeRoutes(visibleLegs, routes);
 
-  const comparing = visibleDays.some((day) => changedDays.has(day.date));
+  const routeChanged = Boolean(
+    draft?.some(
+      (day, index) =>
+        day.placeIds.length !== originalOrder[index]?.placeIds.length ||
+        day.placeIds.some((id, i) => id !== originalOrder[index]?.placeIds[i]),
+    ),
+  );
+  const comparing = routeChanged && visibleDays.some((day) => changedDays.has(day.date));
   const originalVisibleLegs = originalDays
     .filter((day) => !date || day.date === date)
     .flatMap((day) => day.legs);
@@ -846,25 +855,9 @@ function TripSchedule({
 
   function moveToDay(id: string, nextDate: string) {
     setDraft((current) => movePlace(current ?? originalOrder, id, nextDate));
-    setDate(null);
+    setDate(nextDate);
     expandDay(nextDate);
     setSelectedLeg(null);
-    setSaved(false);
-    setSaveError('');
-  }
-
-  function changeDuration(event: FormEvent<HTMLFormElement>, id: string) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const hours = form.elements.namedItem('hours') as HTMLInputElement;
-    const minutes = form.elements.namedItem('minutes') as HTMLInputElement;
-    const duration = hours.valueAsNumber * 60 + minutes.valueAsNumber;
-    if (!Number.isInteger(duration) || duration < 1 || duration > 600) {
-      minutes.setCustomValidity('请输入 1 分钟至 10 小时的游览时间。');
-      minutes.reportValidity();
-      return;
-    }
-    setDurations((current) => ({ ...current, [id]: duration }));
     setSaved(false);
     setSaveError('');
   }
@@ -880,26 +873,29 @@ function TripSchedule({
   }
 
   const previewError =
-    changedDays.size && (!draftPreview || draftPreview.unassigned.length > 0)
+    draftPreview?.timeError ||
+    (changedDays.size && (!draftPreview || draftPreview.unassigned.length > 0)
       ? draftPreview
         ? `当前日期或路线无法安排：${draftPreview.unassigned.map((id) => placeNames.get(id) ?? id).join('、')}。请调整日期或顺序。`
         : '暂时无法生成时间预览，请检查景点目录或取消调整。'
       : draftPreview?.activityConflicts.length
         ? `调整后的景点时间与活动冲突：${draftPreview.activityConflicts.map((id) => placeNames.get(id) ?? id).join('、')}。请取消调整或先修改活动时间。`
-        : '';
+        : '');
   const canSave =
     !saving &&
     !editDisabled &&
     draftPreview &&
+    !draftPreview.timeError &&
     !draftPreview.unassigned.length &&
     !draftPreview.activityConflicts.length;
 
   function cancelOrder() {
     setDraft(null);
     setDurations({});
+    setStarts({});
     setSelectedLeg(null);
     setSaveError('');
-    if (date && selected) showDay(null);
+    setSelected(null);
   }
 
   async function saveOrder() {
@@ -910,6 +906,7 @@ function TripSchedule({
       await onSaveSchedule(draftPreview.days);
       setDraft(null);
       setDurations({});
+      setStarts({});
       setSaved(true);
     } catch (error) {
       setSaveError(tripErrorMessage(error));
@@ -938,77 +935,6 @@ function TripSchedule({
     }
   }
 
-  async function saveDayStart(event: FormEvent<HTMLFormElement>, dayDate: string) {
-    event.preventDefault();
-    if (saving || draft || editDisabled) return;
-    const startTime = String(new FormData(event.currentTarget).get('startTime') ?? '');
-    setSaving(true);
-    setSaveError('');
-    setSaved(false);
-    try {
-      await onSaveSchedule(changeDayStart(trip, dayDate, startTime));
-      setSaved(true);
-    } catch (error) {
-      setSaveError(tripErrorMessage(error));
-    } finally {
-      setSaving(false);
-    }
-  }
-  const freeMode = trip.planningInput.scheduleMode === 'free';
-  async function toggleFreeMode() {
-    if (saving || draft || editDisabled) return;
-    setSaving(true);
-    setSaveError('');
-    setSaved(false);
-    try {
-      onMutated(
-        await api.update(trip.id, {
-          expectedRevision: trip.revision,
-          planningInput: { scheduleMode: freeMode ? 'auto' : 'free' },
-        }),
-      );
-      setSaved(true);
-    } catch (error) {
-      setSaveError(tripErrorMessage(error));
-    } finally {
-      setSaving(false);
-    }
-  }
-  async function saveStopDuration(dayDate: string, placeId: string, value: string) {
-    if (saving || draft || editDisabled) return;
-    const duration = Number(value);
-    if (duration === itemsByPlace.get(placeId)?.durationMinutes) return;
-    setSaving(true);
-    setSaveError('');
-    setSaved(false);
-    try {
-      await onSaveSchedule(changeStopDuration(trip, dayDate, placeId, duration));
-      setSaved(true);
-    } catch (error) {
-      setSaveError(tripErrorMessage(error));
-    } finally {
-      setSaving(false);
-    }
-  }
-  async function replanJourney() {
-    if (saving || draft || editDisabled) return;
-    setSaving(true);
-    setSaveError('');
-    setSaved(false);
-    try {
-      const updated = await verification.apply();
-      refreshPlannedTrip(updated);
-      setPendingPlaceIds(undefined);
-      setSaved(true);
-      setConfirmReplan(false);
-      setSelectedLeg(null);
-      setSelected(null);
-    } catch (error) {
-      setSaveError(tripErrorMessage(error));
-    } finally {
-      setSaving(false);
-    }
-  }
   function refreshPlannedTrip(updated: Trip) {
     routeCache.current.results.clear();
     resolved.current.clear();
@@ -1020,9 +946,9 @@ function TripSchedule({
     onMutated(updated);
   }
 
-  const overview = !date && !draft && days.length > 1;
+  const overview = !date && !draft;
   const missingHotels = logistics.days.filter((day) => !day.origin?.location).length;
-  const sheetHeights = sheetHeightsFor(layoutHeight);
+  const sheetHeights = sheetHeightsFor(layoutSize.height, layoutSize.compact);
   function sheetHandleDown(event: React.PointerEvent<HTMLDivElement>) {
     if (event.button !== 0 || !event.isPrimary) return;
     if ((event.target as HTMLElement).closest('button, input, a, select')) return;
@@ -1212,15 +1138,13 @@ function TripSchedule({
                 )}
               </p>
             </div>
-            <div className="trip-sheet-actions">
-              <button
-                type="button"
-                aria-expanded={sheetState !== 'collapsed'}
-                onClick={() => setSheetState(sheetState === 'collapsed' ? 'expanded' : 'collapsed')}
-              >
-                {sheetState === 'collapsed' ? '查看列表' : '查看地图'}
-              </button>
-            </div>
+            {overview && (
+              <div className="trip-sheet-actions">
+                <button type="button" disabled={editDisabled || saving} onClick={onEditPlanning}>
+                  调整规划条件
+                </button>
+              </div>
+            )}
           </header>
         </div>
         <div
@@ -1264,63 +1188,61 @@ function TripSchedule({
               })}
             </section>
           )}
-          <div
-            className="trip-order-controls"
-            data-editing={Boolean(draft)}
-            inert={sheetState === 'collapsed'}
-          >
-            {draft ? (
-              <>
-                <button type="button" onClick={cancelOrder} disabled={saving}>
-                  取消
-                </button>
-                <button
-                  type="button"
-                  className="workspace-primary"
-                  onClick={() => void saveOrder()}
-                  disabled={!canSave}
-                >
-                  {saving ? '正在保存…' : '保存安排'}
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setAddition({ date: date ?? visibleDays[0]!.date })}
-                  disabled={editDisabled || saving || !visibleDays.length}
-                >
-                  <span aria-hidden="true">＋ </span>添加
-                </button>
-                <button disabled={editDisabled || saving} type="button" onClick={onEditPlanning}>
-                  规划条件
-                </button>
-                <button
-                  className="trip-order-toggle"
-                  type="button"
-                  disabled={
-                    editDisabled ||
-                    saving ||
-                    originalOrder.every((day) => day.placeIds.length === 0)
-                  }
-                  onClick={() => {
-                    setDraft(originalOrder);
-                    setExpandedDays(new Set(visibleDays.map((day) => day.date)));
-                    setEditingStop(null);
-                    setSheetState('expanded');
-                    setSaved(false);
-                  }}
-                >
-                  调整行程
-                </button>
-              </>
-            )}
-            {saved && <span role="status">已保存新安排</span>}
-          </div>
-          {previewError && (
-            <p className="workspace-error trip-order-error" role="status">
-              {previewError}
-            </p>
+          {!overview && (
+            <div
+              className="trip-order-controls"
+              data-editing={Boolean(draft)}
+              inert={sheetState === 'collapsed'}
+            >
+              {draft ? (
+                <>
+                  <button type="button" onClick={cancelOrder} disabled={saving}>
+                    取消
+                  </button>
+                  <button
+                    type="button"
+                    className="workspace-primary"
+                    onClick={() => void saveOrder()}
+                    disabled={!canSave}
+                  >
+                    {saving ? '正在保存…' : '保存安排'}
+                  </button>
+                  {previewError && (
+                    <p className="workspace-error trip-order-error" role="status">
+                      {previewError}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => date && setAddition({ date })}
+                    disabled={editDisabled || saving || !date}
+                  >
+                    <span aria-hidden="true">＋</span>景点/活动
+                  </button>
+                  <button
+                    className="trip-order-toggle"
+                    type="button"
+                    disabled={
+                      editDisabled ||
+                      saving ||
+                      originalOrder.every((day) => day.placeIds.length === 0)
+                    }
+                    onClick={() => {
+                      setDraft(originalOrder);
+                      setExpandedDays(new Set(visibleDays.map((day) => day.date)));
+                      setSheetState('expanded');
+                      setSaved(false);
+                    }}
+                  >
+                    调整行程
+                  </button>
+                </>
+              )}
+              {saved && <span role="status">已保存新安排</span>}
+            </div>
           )}
           {saveError && (
             <p className="workspace-error trip-order-error" role="alert">
@@ -1332,7 +1254,7 @@ function TripSchedule({
               {progressError}
             </p>
           )}
-          {previewRoute && !overview && (draft || previous) && (
+          {previewRoute && !overview && draft && (summary.count > 0 || previous?.count) ? (
             <div className="trip-traffic-summary" aria-label="站间交通汇总" aria-live="polite">
               <div className="trip-traffic-total">
                 <strong>{date ? '当天交通' : '行程交通'}</strong>
@@ -1364,7 +1286,7 @@ function TripSchedule({
                 </div>
               )}
             </div>
-          )}
+          ) : null}
           {changedDays.size > 0 && (
             <section
               className="trip-change-preview"
@@ -1388,29 +1310,29 @@ function TripSchedule({
                         第 {day.number} 天 · {day.date}
                       </button>
                       <span>
-                        {original.stops.length} 站 → {day.stops.length} 站
+                        {original.stops.length === day.stops.length
+                          ? `${day.stops.length} 站`
+                          : `${original.stops.length} 站 → ${day.stops.length} 站`}
                       </span>
                       <span>
                         {scheduleWindow(trip.days[day.number - 1])} →{' '}
-                        {nextSchedule?.items.length === day.stops.length
+                        {nextSchedule?.items.length ===
+                        day.stops.filter((stop) => !stop.activity).length
                           ? scheduleWindow(nextSchedule)
                           : '时间待调整'}
                       </span>
-                      {previewRoute && (
-                        <span>
-                          {formatRouteSummary(summarizeRoutes(original.legs, routes))}
-                          {' → '}
-                          {formatRouteSummary(summarizeRoutes(day.legs, routes))}
-                        </span>
-                      )}
+                      {previewRoute &&
+                        routeChanged &&
+                        (original.legs.length > 0 || day.legs.length > 0) && (
+                          <span>
+                            {formatRouteSummary(summarizeRoutes(original.legs, routes))}
+                            {' → '}
+                            {formatRouteSummary(summarizeRoutes(day.legs, routes))}
+                          </span>
+                        )}
                     </div>
                   );
                 })}
-              {(previewError || saveError) && (
-                <p className="trip-preview-error" role={saveError ? 'alert' : 'status'}>
-                  {saveError || previewError}
-                </p>
-              )}
             </section>
           )}
           {!overview &&
@@ -1579,6 +1501,40 @@ function TripSchedule({
                                   : '仅调整时刻无法兼顾现有安排，可尝试重新分天或更换景点。'}
                             </p>
                           ) : null}
+                          <div className="trip-adjust-actions">
+                            {!context.travelComplete && (
+                              <button
+                                type="button"
+                                disabled={saving}
+                                onClick={() => setLogisticsReload((n) => n + 1)}
+                              >
+                                重新核实交通
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              disabled={saving || editDisabled}
+                              onClick={() =>
+                                changeHotel(
+                                  context.legs?.some(
+                                    (leg) => leg.kind === 'return' && leg.shortfallMinutes > 0,
+                                  )
+                                    ? context.returnHotel?.id
+                                    : (context.origin?.id ?? context.returnHotel?.id),
+                                  day.date,
+                                )
+                              }
+                            >
+                              {context.origin || context.returnHotel ? '更换酒店' : '设置酒店'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={saving || !!draft || editDisabled}
+                              onClick={() => setAdjustDate(day.date)}
+                            >
+                              调整景点选择
+                            </button>
+                          </div>
                         </section>
                       )}
                     </div>
@@ -1732,47 +1688,10 @@ function TripSchedule({
                                 </span>
                               </button>
                             </TripSwipeActions>
-                            {freeMode && !stop.activity && timing && !draft && (
-                              <label className="trip-stop-quick-duration">
-                                游览
-                                <input
-                                  key={`${stop.placeId}-${timing.durationMinutes}`}
-                                  type="number"
-                                  min={15}
-                                  max={720}
-                                  step={15}
-                                  defaultValue={timing.durationMinutes}
-                                  aria-label={`${place?.name ?? `地点 ${stop.number}`}游览时长（分钟）`}
-                                  disabled={saving || editDisabled}
-                                  onClick={(event) => event.stopPropagation()}
-                                  onBlur={(event) =>
-                                    void saveStopDuration(
-                                      day.date,
-                                      stop.placeId,
-                                      event.currentTarget.value,
-                                    )
-                                  }
-                                />
-                                分钟
-                              </label>
-                            )}
                             {draft && !stop.activity && (
                               <div className="trip-stop-editor">
                                 <div className="trip-stop-edit-bar">
-                                  <button
-                                    type="button"
-                                    className="trip-stop-edit-toggle"
-                                    disabled={saving}
-                                    aria-expanded={editingStop === stop.placeId}
-                                    aria-controls={`trip-stop-fields-${stop.placeId}`}
-                                    onClick={() =>
-                                      setEditingStop(
-                                        editingStop === stop.placeId ? null : stop.placeId,
-                                      )
-                                    }
-                                  >
-                                    编辑安排 <span aria-hidden="true">⌄</span>
-                                  </button>
+                                  <span>{scenicIndex === 0 ? '首站出发时间' : '开始游览时间'}</span>
                                   <div
                                     className="trip-order-arrows"
                                     role="group"
@@ -1800,55 +1719,49 @@ function TripSchedule({
                                     </button>
                                   </div>
                                 </div>
-                                <div
-                                  className="trip-stop-edit-fields"
-                                  id={`trip-stop-fields-${stop.placeId}`}
-                                  hidden={editingStop !== stop.placeId}
-                                >
-                                  <form
-                                    className="trip-stop-duration"
-                                    key={duration}
-                                    onSubmit={(event) => changeDuration(event, stop.placeId)}
-                                    onInput={(event) => {
-                                      const minutes = event.currentTarget.elements.namedItem(
-                                        'minutes',
-                                      ) as HTMLInputElement;
-                                      minutes.setCustomValidity('');
-                                    }}
-                                  >
-                                    <span>游览时间</span>
-                                    <label>
-                                      <input
-                                        type="number"
-                                        name="hours"
-                                        min="0"
-                                        max="10"
-                                        inputMode="numeric"
-                                        defaultValue={Math.floor(duration / 60)}
-                                        required
-                                        disabled={saving}
-                                        aria-label={`${stopName}的游览小时`}
-                                      />
-                                      小时
-                                    </label>
-                                    <label>
-                                      <input
-                                        type="number"
-                                        name="minutes"
-                                        min="0"
-                                        max="59"
-                                        inputMode="numeric"
-                                        defaultValue={duration % 60}
-                                        required
-                                        disabled={saving}
-                                        aria-label={`${stopName}的游览分钟`}
-                                      />
-                                      分钟
-                                    </label>
-                                    <button type="submit" disabled={saving}>
-                                      应用
-                                    </button>
-                                  </form>
+                                <div className="trip-stop-edit-fields">
+                                  <div className="trip-stop-time-line">
+                                    <span>从</span>
+                                    <input
+                                      type="time"
+                                      required
+                                      disabled={saving}
+                                      aria-label={
+                                        scenicIndex === 0
+                                          ? `第 ${day.number} 天首站出发时间（${stopName}开始游览时间）`
+                                          : `${stopName}的开始游览时间`
+                                      }
+                                      value={starts[stop.placeId] ?? stop.startTime}
+                                      onChange={(event) => {
+                                        const value = event.target.value;
+                                        setStarts((current) => ({
+                                          ...current,
+                                          [stop.placeId]: value,
+                                        }));
+                                        setSaveError('');
+                                      }}
+                                    />
+                                    <span>开始游览</span>
+                                    <input
+                                      type="number"
+                                      inputMode="numeric"
+                                      min={1}
+                                      max={720}
+                                      required
+                                      disabled={saving}
+                                      aria-label={`${stopName}的游览时长（分钟）`}
+                                      value={duration || ''}
+                                      onChange={(event) => {
+                                        const value = Number(event.target.value);
+                                        setDurations((current) => ({
+                                          ...current,
+                                          [stop.placeId]: value,
+                                        }));
+                                        setSaveError('');
+                                      }}
+                                    />
+                                    <span>分钟</span>
+                                  </div>
                                   <label className="trip-stop-day-field">
                                     <span>安排日期</span>
                                     <select
@@ -1861,7 +1774,8 @@ function TripSchedule({
                                     >
                                       {originalOrder.map((entry, dayIndex) => (
                                         <option key={entry.date} value={entry.date}>
-                                          第 {dayIndex + 1} 天 · {entry.date}
+                                          第 {dayIndex + 1} 天 · {Number(entry.date.slice(5, 7))}月
+                                          {Number(entry.date.slice(8))}日
                                         </option>
                                       ))}
                                     </select>
@@ -1920,211 +1834,10 @@ function TripSchedule({
                         </TripLegControls>
                       </div>
                     )}
-                    {!draft && (
-                      <details className="day-options">
-                        <summary>
-                          编辑当天安排
-                          {context && (context.totalTravelMinutes ?? 0) > 120 && !issues.length
-                            ? ' · 优化路线'
-                            : ''}
-                        </summary>
-                        {context && (
-                          <p>
-                            游览窗口 {formatScheduleMinutes(context.start)}–
-                            {formatScheduleMinutes(context.end)}
-                          </p>
-                        )}
-                        {savedDay?.items.length ? (
-                          <form
-                            className="trip-day-start"
-                            onSubmit={(event) => void saveDayStart(event, day.date)}
-                          >
-                            <label>
-                              首站游览时间
-                              <input
-                                key={savedDay.items[0]?.startTime}
-                                type="time"
-                                name="startTime"
-                                aria-label={`第 ${day.number} 天首站游览时间`}
-                                defaultValue={savedDay.items[0]?.startTime}
-                                {...dayStartBounds(trip, day.date)}
-                                required
-                                disabled={Boolean(draft) || saving || editDisabled}
-                              />
-                            </label>
-                            <button
-                              type="submit"
-                              disabled={Boolean(draft) || saving || editDisabled}
-                            >
-                              保存时间
-                            </button>
-                          </form>
-                        ) : null}
-                        {stayList.items
-                          .filter((stay) => stayForNight(stay, day.date))
-                          .map((stay) => (
-                            <div className="trip-day-stay" key={stay.id}>
-                              {stay.location ? (
-                                <button type="button" onClick={() => locateStay(stay.id)}>
-                                  当晚 · {stay.name} ↗
-                                </button>
-                              ) : (
-                                <span>当晚 · {stay.name}</span>
-                              )}
-                              <small>
-                                {stay.address || '未填写地址'}
-                                {!stay.location && ' · 尚未定位'}
-                              </small>
-                            </div>
-                          ))}
-                        {context && (
-                          <>
-                            {' '}
-                            <div className="trip-adjust-actions">
-                              {!context.travelComplete && (
-                                <button
-                                  type="button"
-                                  disabled={saving}
-                                  onClick={() => setLogisticsReload((n) => n + 1)}
-                                >
-                                  重新核实交通
-                                </button>
-                              )}
-                              <button
-                                type="button"
-                                disabled={saving || !!draft || editDisabled || !!logisticsError}
-                                onClick={requestReplan}
-                              >
-                                重新规划全程
-                              </button>
-                              <button
-                                type="button"
-                                disabled={saving || editDisabled}
-                                onClick={() =>
-                                  changeHotel(
-                                    context.legs?.some(
-                                      (leg) => leg.kind === 'return' && leg.shortfallMinutes > 0,
-                                    )
-                                      ? context.returnHotel?.id
-                                      : (context.origin?.id ?? context.returnHotel?.id),
-                                    day.date,
-                                  )
-                                }
-                              >
-                                {context.origin || context.returnHotel ? '更换酒店' : '设置酒店'}
-                              </button>
-                              <button
-                                type="button"
-                                disabled={saving || !!draft || editDisabled}
-                                onClick={() => setAdjustDate(day.date)}
-                              >
-                                调整景点选择
-                              </button>
-                            </div>
-                          </>
-                        )}
-                      </details>
-                    )}
                   </TripDayTimeline>
                 </section>
               );
             })}
-          <details
-            ref={logisticsSettings}
-            className="trip-logistics-bar"
-            open={confirmReplan || undefined}
-          >
-            <summary>
-              <span className="trip-logistics-title">全程规划设置</span>
-              {logistics.days.some((day) => day.conflicts.length > 0) && (
-                <small className="trip-logistics-badge">有时间冲突</small>
-              )}
-            </summary>
-            <div className="trip-logistics-body">
-              <TripVerificationStatus
-                message={verification.message}
-                preparing={verification.preparing}
-                ready={verification.ready}
-                applying={verification.applying}
-                onRetry={() => verification.retry(verification.ready)}
-              />
-
-              <label className="trip-schedule-mode">
-                <input
-                  type="checkbox"
-                  checked={freeMode}
-                  disabled={saving || Boolean(draft) || editDisabled}
-                  onChange={() => void toggleFreeMode()}
-                />
-                <span>自由安排时间</span>
-                <small>
-                  {freeMode
-                    ? '可修改单个景点游览时长，出发时间可早于 9 点。'
-                    : '按当前节奏自动预留游览、交通和休息时间。'}
-                </small>
-              </label>
-              <div className="trip-setup-shortcuts">
-                <button type="button" onClick={() => openTool('stay')}>
-                  设置酒店
-                </button>
-                <button type="button" onClick={() => openTool('packing')}>
-                  查看行李
-                </button>
-              </div>
-              {logisticsError && (
-                <p role="alert">
-                  {logisticsError}{' '}
-                  <button type="button" onClick={() => setLogisticsReload((v) => v + 1)}>
-                    重新读取
-                  </button>
-                </p>
-              )}
-              {logistics.days.some((day) => day.conflicts.length > 0) && (
-                <p role="status">
-                  {logistics.days
-                    .filter((d) => d.conflicts.length)
-                    .map((d) => d.date.slice(5))
-                    .join('、')}{' '}
-                  的时间需要调整，可进入当天查看建议。
-                </p>
-              )}
-              {confirmReplan ? (
-                <div className="trip-logistics-confirm">
-                  <p>
-                    高德已核实的方案将替换当前景点顺序和时间，并包含酒店往返。固定活动保留原时间；条件变化或方案过期时，需要重新核实。
-                  </p>
-                  <div className="trip-logistics-confirm-actions">
-                    <button
-                      type="button"
-                      className="trip-logistics-primary"
-                      disabled={
-                        saving || !verification.ready || !!draft || editDisabled || !!logisticsError
-                      }
-                      onClick={() => void replanJourney()}
-                    >
-                      {saving ? '正在保存…' : verification.ready ? '确认重新规划' : '等待高德核实'}
-                    </button>
-                    <button type="button" disabled={saving} onClick={() => setConfirmReplan(false)}>
-                      取消
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <button
-                  type="button"
-                  className="trip-logistics-primary"
-                  disabled={saving || !!draft || editDisabled || !!logisticsError}
-                  onClick={() => setConfirmReplan(true)}
-                >
-                  按酒店与交通重新规划
-                </button>
-              )}
-              <p className="trip-logistics-hint">
-                按已保存的{transportNames[trip.planningInput.transportMode]}
-                方式比较每天景点顺序，优先减少包含酒店往返的交通时间。分段切换交通方式仅影响路线预览。
-              </p>
-            </div>
-          </details>
         </div>
       </section>
       <section className="trip-detail-map" aria-label="地图与路线" ref={mapPane} tabIndex={-1}>
@@ -2175,7 +1888,7 @@ function TripSchedule({
           </button>
         </div>
         <div className="trip-map-stage">
-          {!toolsOpen && !selected && !selectedLeg && sheetState === 'collapsed' && (
+          {!overview && !toolsOpen && !selected && !selectedLeg && sheetState === 'collapsed' && (
             <>
               {!stayGuideDismissed && !logisticsError && missingHotels > 0 && (
                 <div className="voyage-hotel">
@@ -2217,7 +1930,7 @@ function TripSchedule({
           )}
           <TripMap
             pins={mapPins}
-            showNames={!routeOnly && !selected && !selectedLeg}
+            showNames={(overview || !routeOnly) && !selected && !selectedLeg}
             lines={lines}
             selected={selected}
             selectedLine={selectedLeg}
@@ -2436,11 +2149,13 @@ function TripSchedule({
       <button
         type="button"
         className="trip-map-tools-toggle"
+        aria-description={alerts.pending ? '有待处理的行李或出发提醒' : undefined}
         aria-expanded={toolsOpen}
         aria-controls={toolsOpen ? 'trip-map-tools' : undefined}
         aria-label={toolsOpen ? '收起行程工具' : '展开行程工具'}
         onClick={() => setToolsOpen((value) => !value)}
       >
+        {alerts.pending && <i className="trip-alert-dot" aria-hidden="true" />}
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -2510,7 +2225,6 @@ function TripSchedule({
               value={stayList}
               editRequest={hotelEditRequest}
               onChange={setStayList}
-              onPlan={requestReplan}
               onLocate={locateStay}
               loadError={stayLoadError}
               onReload={() => setStayReload((value) => value + 1)}
@@ -2524,7 +2238,6 @@ function TripSchedule({
               destination={cityName ?? ''}
               startDate={trip.planningInput.startDate ?? ''}
               endDate={trip.planningInput.endDate ?? ''}
-              themes={trip.planningInput.themes}
               transport={trip.planningInput.transportMode}
               getState={loadToolState}
               saveState={saveToolState}
@@ -2700,7 +2413,6 @@ export default function TripDetail({
           destination={city?.name ?? ''}
           startDate={data.trip.planningInput.startDate ?? ''}
           endDate={data.trip.planningInput.endDate ?? ''}
-          themes={data.trip.planningInput.themes}
           transport={data.trip.planningInput.transportMode}
           getState={getTripState}
           saveState={saveTripState}

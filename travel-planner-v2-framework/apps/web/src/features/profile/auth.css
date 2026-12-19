@@ -213,3 +213,77 @@ body:has(.auth-journey) {
   padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
 }
+
+.trip-login.auth-page .remember-device {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--color-text);
+  font-size: 14px;
+  cursor: pointer;
+}
+.trip-login.auth-page .remember-device input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-brand);
+}
+.remember-device small {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+@media (max-width: 600px), (max-height: 480px) {
+  .trip-login.auth-page {
+    --side: clamp(16px, 5vw, 24px);
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+  .trip-login.auth-page form,
+  .trip-login.auth-page fieldset,
+  .trip-login.auth-page label {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .trip-login.auth-page :is(input, select) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .trip-login.auth-page fieldset {
+    gap: 12px;
+  }
+  .trip-login.auth-page .profile-hint {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .trip-login.auth-page h2 {
+    margin-top: 14px;
+    font-size: 21px;
+  }
+  .trip-login.auth-page > p {
+    margin-bottom: 14px;
+  }
+  .trip-login.auth-page .auth-journey {
+    height: clamp(112px, 17dvh, 150px);
+    padding-top: 10px;
+    background-image:
+      linear-gradient(105deg, #fff8dceb, #fff8dc9c 32%, transparent 53%),
+      url('../../assets/voyage.svg');
+  }
+  .auth-links button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 350px) {
+  .trip-login.auth-page input[autocomplete='username'] {
+    padding-inline: 6px;
+    letter-spacing: -0.015em;
+  }
+}

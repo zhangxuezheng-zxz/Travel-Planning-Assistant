@@ -13,114 +13,18 @@
       "url": "https://store.is.autonavi.com/showpic/7fec7e0ede5d0f480000009452492137?type=pic"
     }
   ],
-  "110100:景山公园": [
-    {
-      "file": "1-1.webp",
-      "url": "https://store.is.autonavi.com/showpic/f26ea189993c113b5535715fa145b746"
-    },
-    {
-      "file": "1-2.webp",
-      "url": "https://store.is.autonavi.com/showpic/7f5ec8b99eab51bcde3749b389da6b55"
-    }
-  ],
   "110100:天坛公园": [
-    {
-      "file": "2-2.webp",
-      "url": "https://store.is.autonavi.com/showpic/3249fd791ffa120ecb3b9590688623f9"
-    },
     {
       "file": "2-0.webp",
       "url": "https://store.is.autonavi.com/showpic/d7027a05ce598752d0bf69423d80ac94"
     },
     {
+      "file": "2-2.webp",
+      "url": "https://store.is.autonavi.com/showpic/3249fd791ffa120ecb3b9590688623f9"
+    },
+    {
       "file": "2-1.webp",
       "url": "https://store.is.autonavi.com/showpic/614e8e93e0040431933a1dcabd1cbaca"
-    }
-  ],
-  "110100:北海公园": [
-    {
-      "file": "3-0.webp",
-      "url": "https://store.is.autonavi.com/showpic/68a92863a790f69d2221f7c53906c8c2"
-    },
-    {
-      "file": "3-1.webp",
-      "url": "https://store.is.autonavi.com/showpic/cde94b02af66721b49f43e75628a0430"
-    }
-  ],
-  "110100:大兴区月季博物馆": [
-    {
-      "file": "4-1.webp",
-      "url": "https://store.is.autonavi.com/showpic/6e3fe076ce6a79bb1deab0e99766416e"
-    }
-  ],
-  "110100:北京莱恩堡葡萄酒文化博物馆": [
-    {
-      "file": "5-1.webp",
-      "url": "https://aos-comment.amap.com/B0HKOHJ44L/comment/41ac04e258292d8d1b26765be0f98173_2048_2048_80.jpg"
-    },
-    {
-      "file": "5-0.webp",
-      "url": "https://store.is.autonavi.com/showpic/3c015878fb9354bb0000003376082897"
-    }
-  ],
-  "110100:北京李大钊故居": [
-    {
-      "file": "6-0.webp",
-      "url": "https://store.is.autonavi.com/showpic/a391afaa5d991eef9fa3b2600d2d8545"
-    },
-    {
-      "file": "6-2.webp",
-      "url": "https://store.is.autonavi.com/showpic/8f69e81c0e06870c0000009392094171?type=pic"
-    }
-  ],
-  "110100:京城梨园": [
-    {
-      "file": "7-2.webp",
-      "url": "https://store.is.autonavi.com/showpic/23e07fa6c5019b380000003029962617?type=pic"
-    },
-    {
-      "file": "7-1.webp",
-      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/37ffe6ae-a8e9-45c0-a58b-b8d6d43419b5.jpg"
-    }
-  ],
-  "110100:密云云龙涧风景区": [
-    {
-      "file": "8-2.webp",
-      "url": "https://aos-comment.amap.com/B000A95CSL/comment/b7d1ecaafad5b1faec79c37c129fec58_2048_2048_80.jpg"
-    }
-  ],
-  "120100:盘山": [
-    {
-      "file": "9-0.webp",
-      "url": "https://store.is.autonavi.com/showpic/37d4ec19f803a55a280192f726de937d"
-    },
-    {
-      "file": "9-2.webp",
-      "url": "https://store.is.autonavi.com/showpic/dc41aba5476f2a16e8d1624bdd6924aa"
-    },
-    {
-      "file": "9-1.webp",
-      "url": "https://store.is.autonavi.com/showpic/75c53d6f6f7a4e5c4cb4f9205f02069b"
-    }
-  ],
-  "120100:周恩来邓颖超纪念馆": [
-    {
-      "file": "10-0.webp",
-      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/0bdf7d2e-fccc-4365-b2fb-2c62dcaa8681.jpg"
-    }
-  ],
-  "120100:天津之眼": [
-    {
-      "file": "11-2.webp",
-      "url": "https://store.is.autonavi.com/showpic/5d4c7b2b4a30fdb2f33c8d4925ecfafb"
-    },
-    {
-      "file": "11-1.webp",
-      "url": "https://store.is.autonavi.com/showpic/65ff6862032aafca4b325c033c497732"
-    },
-    {
-      "file": "11-0.webp",
-      "url": "https://store.is.autonavi.com/showpic/5aff6d3ff23183316cbf3705b47d2398"
     }
   ],
   "110100:颐和园": [
@@ -135,12 +39,12 @@
   ],
   "110100:圆明园遗址公园": [
     {
-      "file": "13-1.webp",
-      "url": "https://store.is.autonavi.com/showpic/29a41825ec7b9b7f51da3c837c074bdb"
-    },
-    {
       "file": "13-0.webp",
       "url": "https://store.is.autonavi.com/showpic/0c8257320e8c8a771ef6aef1cb358483"
+    },
+    {
+      "file": "13-1.webp",
+      "url": "https://store.is.autonavi.com/showpic/29a41825ec7b9b7f51da3c837c074bdb"
     },
     {
       "file": "13-2.webp",
@@ -161,6 +65,954 @@
       "url": "https://store.is.autonavi.com/showpic/4013d0065932508e527e111999f9cf8b"
     }
   ],
+  "110100:慕田峪长城": [
+    {
+      "file": "bj_vb_101414.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0928/20210928180255647.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:景山公园": [
+    {
+      "file": "1-1.webp",
+      "url": "https://store.is.autonavi.com/showpic/f26ea189993c113b5535715fa145b746"
+    },
+    {
+      "file": "1-2.webp",
+      "url": "https://store.is.autonavi.com/showpic/7f5ec8b99eab51bcde3749b389da6b55"
+    }
+  ],
+  "110100:北海公园": [
+    {
+      "file": "3-0.webp",
+      "url": "https://store.is.autonavi.com/showpic/68a92863a790f69d2221f7c53906c8c2"
+    },
+    {
+      "file": "3-1.webp",
+      "url": "https://store.is.autonavi.com/showpic/cde94b02af66721b49f43e75628a0430"
+    }
+  ],
+  "110100:中山公园": [
+    {
+      "file": "bj_vb_101454.webp",
+      "url": "https://store.is.autonavi.com/showpic/4d1216ff3ef92137912db31aaacd3c5f"
+    }
+  ],
+  "110100:地坛公园": [
+    {
+      "file": "bj_vb_117830.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1211/20121211033053507.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京动物园": [
+    {
+      "file": "bj_zoo.webp",
+      "url": "https://store.is.autonavi.com/showpic/4a1a43c22a0425072b33fd086a9e38e1"
+    }
+  ],
+  "110100:北京天文馆": [
+    {
+      "file": "bj_vb_101758.webp",
+      "url": "https://store.is.autonavi.com/showpic/9c9f5e2f8f503f5ea844daff2d1ca6c8"
+    }
+  ],
+  "110100:首都博物馆": [
+    {
+      "file": "bj_vb_117799.webp",
+      "url": "https://store.is.autonavi.com/showpic/3f8bdd0d34ca343a32ad78e680fcc395"
+    }
+  ],
+  "110100:北京奥林匹克公园": [
+    {
+      "file": "bj_vb_118019.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0729/20150729032335487.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:香山公园": [
+    {
+      "file": "bj_vb_101313.webp",
+      "url": "https://store.is.autonavi.com/showpic/8c0562707d8b7fbe6e541ac0c682133f"
+    }
+  ],
+  "110100:玉渊潭公园": [
+    {
+      "file": "bj_vb_101933.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2019/0807/20190807042902950.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:陶然亭公园": [
+    {
+      "file": "bj_vb_117812.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/pickoo/pic/f/11/57/Img1505711_f.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:居庸关长城": [
+    {
+      "file": "bj_vb_101490.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0928/20210928175228462.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:茅盾故居": [
+    {
+      "file": "bj_vb_101202.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/pickoo/pic/f/27/06/Img1500627_f.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:幽谷神潭自然风景区": [
+    {
+      "file": "bj_vb_101227.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513025935345.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:红领巾公园": [
+    {
+      "file": "bj_vb_101245.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0727/20150727103354635.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:帽儿胡同": [
+    {
+      "file": "bj_vb_101259.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0811/20150811023708422.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:烟袋斜街": [
+    {
+      "file": "bj_vb_101270.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0811/20150811034905803.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京喇叭沟原始森林公园": [
+    {
+      "file": "bj_vb_101287.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0322/20170322025139309.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:琉璃厂文化街": [
+    {
+      "file": "bj_vb_101294.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1207/20121207100741593.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京大学校园": [
+    {
+      "file": "bj_vb_101305.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/1123/20161123034231335.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:莲花池公园": [
+    {
+      "file": "bj_vb_101326.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2024/0823/bce9b756f264df12dc3c3e0369de8e2d.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:南锣鼓巷": [
+    {
+      "file": "bj_vb_101328.webp",
+      "url": "https://store.is.autonavi.com/showpic/6aa94c24640267a56c22af0b9629030a"
+    }
+  ],
+  "110100:国家大剧院": [
+    {
+      "file": "bj_vb_101362.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/1123/20161123041016351.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京黄花城水长城旅游区": [
+    {
+      "file": "bj_vb_101401.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0929/20210929153714646.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:天安门广场": [
+    {
+      "file": "bj_vb_101404.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/0331/fefbd719e6fb76b91c9be1363febd63d.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京十渡风景名胜区": [
+    {
+      "file": "bj_vb_101411.webp",
+      "url": "https://store.is.autonavi.com/showpic/78ef7eadea944f5dcc2f9c74c29b4892"
+    }
+  ],
+  "110100:龙庆峡旅游区": [
+    {
+      "file": "bj_vb_101413.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0624/20160624105650165.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:明十三陵": [
+    {
+      "file": "bj_vb_101416.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0506/20150506055302228.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:红螺寺": [
+    {
+      "file": "bj_vb_101418.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512045751274.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:云居寺": [
+    {
+      "file": "bj_vb_101425.webp",
+      "url": "https://store.is.autonavi.com/showpic/244d524511a9bf176eb9e47b5a4ceef7"
+    }
+  ],
+  "110100:石花洞": [
+    {
+      "file": "bj_vb_101426.webp",
+      "url": "https://store.is.autonavi.com/showpic/890a30f4ae2e26c9da937b78bf978039"
+    }
+  ],
+  "110100:八大处公园": [
+    {
+      "file": "bj_vb_101427.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513041018142.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:司马台长城风景区": [
+    {
+      "file": "bj_vb_101429.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0928/20210928175633978.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:雁栖湖旅游区": [
+    {
+      "file": "bj_vb_101430.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2019/0619/20190619021930705.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:青龙峡旅游度假区": [
+    {
+      "file": "bj_vb_101431.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512052843419.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:石景山游乐园": [
+    {
+      "file": "bj_vb_101433.webp",
+      "url": "https://store.is.autonavi.com/showpic/61ec0c6c89fdb57222bda4f12d221777"
+    }
+  ],
+  "110100:凤凰岭自然风景区": [
+    {
+      "file": "bj_vb_101441.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/1018/20131018024832133.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:阳台山自然风景区": [
+    {
+      "file": "bj_vb_101442.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/1018/20131018032446947.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国航空博物馆": [
+    {
+      "file": "bj_vb_101447.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0508/20150508050047924.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:百望山森林公园": [
+    {
+      "file": "bj_vb_101450.webp",
+      "url": "https://store.is.autonavi.com/showpic/744c958c0d8ac5151f84286b494d2416"
+    }
+  ],
+  "110100:白塔寺": [
+    {
+      "file": "bj_vb_101452.webp",
+      "url": "https://aos-comment.amap.com/B000A7H0F3/headerImg/336f408bf0dbaad3bfb98ac755187128_2048_2048_80.jpg"
+    }
+  ],
+  "110100:紫竹院公园": [
+    {
+      "file": "bj_vb_101455.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512051814400.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京大觉寺与团城管理处（大觉寺）": [
+    {
+      "file": "bj_vb_101458.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513114542355.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京月坛公园": [
+    {
+      "file": "bj_vb_101468.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/d82abea0-df69-4a8e-a901-2278bd6db29a.jpg"
+    }
+  ],
+  "110100:银狐洞": [
+    {
+      "file": "bj_vb_101484.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/1123/20161123052839802.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:神堂峪自然风景区": [
+    {
+      "file": "bj_vb_101485.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513034125144.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:桃源仙谷自然风景区": [
+    {
+      "file": "bj_vb_101489.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0817/20150817025049427.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:百泉山风景区": [
+    {
+      "file": "bj_vb_101494.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1208/20121208123945565.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:京东大峡谷旅游区": [
+    {
+      "file": "bj_vb_101499.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0624/20160624112738462.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:京都第一瀑景区": [
+    {
+      "file": "bj_vb_101501.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0606/20160606012534148.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:清凉谷旅游风景区": [
+    {
+      "file": "bj_vb_101502.webp",
+      "url": "https://aos-comment.amap.com/B000A85UEZ/comment/27C04C4D_6C1C_4494_ADAB_2A3BA513FE36_L0_001_2000_150_1759799174858_47059448.jpg"
+    }
+  ],
+  "110100:金海湖风景区": [
+    {
+      "file": "bj_vb_101505.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/f66378f0-a578-46a4-ad9d-538f391ff254.jpg"
+    }
+  ],
+  "110100:戒台寺": [
+    {
+      "file": "bj_vb_101507.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513045329381.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:黑龙潭旅游区": [
+    {
+      "file": "bj_vb_101508.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511114712520.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:云岫谷游猎自然风景区": [
+    {
+      "file": "bj_vb_101510.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511013723384.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:周口店遗址": [
+    {
+      "file": "bj_vb_101537.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/1222/20151222051227309.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京西山国家森林公园": [
+    {
+      "file": "bj_vb_101591.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0106/20130106025148702.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国第四纪冰川遗迹陈列馆": [
+    {
+      "file": "bj_vb_101598.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0322/20130322102841338.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京世界公园": [
+    {
+      "file": "bj_vb_101609.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513034241890.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:詹天佑纪念馆": [
+    {
+      "file": "bj_vb_101638.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/1106/20131106050838547.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国长城博物馆": [
+    {
+      "file": "bj_vb_101639.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0928/20210928174513702.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:玉渡山风景区": [
+    {
+      "file": "bj_vb_101648.webp",
+      "url": "https://store.is.autonavi.com/showpic/c67889f129e60f4a986c0dacd8475b90"
+    }
+  ],
+  "110100:云峰山自然风景区": [
+    {
+      "file": "bj_vb_101687.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0802/20130802091422641.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:王府井天主教堂": [
+    {
+      "file": "bj_vb_101705.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0814/20150814034910561.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:老舍纪念馆": [
+    {
+      "file": "bj_vb_101721.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0826/20150826035244150.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:毛主席纪念堂": [
+    {
+      "file": "bj_vb_101728.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0814/20150814045614273.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市东城区青年湖公园": [
+    {
+      "file": "bj_vb_101733.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0613/20160613110442401.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:王府井大街": [
+    {
+      "file": "bj_vb_101739.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/pickoo/pic/f/35/94/Img1499435_f.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国美术馆": [
+    {
+      "file": "bj_vb_101747.webp",
+      "url": "https://store.is.autonavi.com/showpic/7bd6fc174fed670cf2ea3a6ffcfa303a"
+    }
+  ],
+  "110100:北京文博交流馆（北京市智化寺管理处）": [
+    {
+      "file": "bj_vb_101751.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1227/20121227110006910.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京李大钊故居": [
+    {
+      "file": "6-0.webp",
+      "url": "https://store.is.autonavi.com/showpic/a391afaa5d991eef9fa3b2600d2d8545"
+    },
+    {
+      "file": "6-2.webp",
+      "url": "https://store.is.autonavi.com/showpic/8f69e81c0e06870c0000009392094171?type=pic"
+    }
+  ],
+  "110100:历代帝王庙": [
+    {
+      "file": "bj_vb_101785.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1205/20121205051016816.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:梅兰芳纪念馆": [
+    {
+      "file": "bj_vb_101789.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1208/20121208021554393.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:西什库教堂": [
+    {
+      "file": "bj_vb_101810.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1208/20121208120212995.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国地质博物馆": [
+    {
+      "file": "bj_vb_101820.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1205/20121205030708725.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国工艺美术馆（中国非物质文化遗产馆）": [
+    {
+      "file": "bj_vb_101821.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/7dd1705664b729af406c9cce403f48a1.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国钱币博物馆": [
+    {
+      "file": "bj_vb_101823.webp",
+      "url": "https://aos-comment.amap.com/B000A8UMB4/comment/344758D3_33B1_4323_BF10_5EB6C7CE411F_L0_001_1179_64_1769267796664_34773736.jpg"
+    }
+  ],
+  "110100:法源寺": [
+    {
+      "file": "bj_vb_101842.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1208/20121208103818542.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:古陶文明博物馆": [
+    {
+      "file": "bj_vb_101843.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0422/20160422054109582.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:太平洋海底世界博览馆": [
+    {
+      "file": "bj_vb_101868.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513103505692.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京鹫峰国家森林公园": [
+    {
+      "file": "bj_vb_101872.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513110700624.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:李大钊烈士陵园": [
+    {
+      "file": "bj_vb_101874.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1208/20121208091550604.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:朝阳公园": [
+    {
+      "file": "bj_vb_101910.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513024847876.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京大观园": [
+    {
+      "file": "bj_vb_101918.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0508/20150508042404236.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市朝阳区日坛公园": [
+    {
+      "file": "bj_vb_101929.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513031011492.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:京东石林峡风景区": [
+    {
+      "file": "bj_vb_101930.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0321/20160321094738780.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:世界花卉大观园": [
+    {
+      "file": "bj_vb_101936.webp",
+      "url": "https://store.is.autonavi.com/showpic/e65c6cccd6c23b4e2aee238214df0af4"
+    }
+  ],
+  "110100:清华大学校园": [
+    {
+      "file": "bj_vb_101938.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/1123/20161123050427543.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:龙潭公园": [
+    {
+      "file": "bj_vb_101944.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511035139901.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:团结湖公园": [
+    {
+      "file": "bj_vb_101947.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0727/20150727100652168.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:宋庆龄故居": [
+    {
+      "file": "bj_vb_117034.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512020452549.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:圣莲山旅游度假区": [
+    {
+      "file": "bj_vb_117267.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/1223/20151223043512592.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:十八潭景区": [
+    {
+      "file": "bj_vb_117707.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513051112709.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京顺义国际鲜花港": [
+    {
+      "file": "bj_vb_117714.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513045532630.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京九谷口自然风景区": [
+    {
+      "file": "bj_vb_117720.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1207/20121207103955907.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市丰台区北宫国家森林公园": [
+    {
+      "file": "bj_vb_117723.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2024/0823/2dccf85e183f6406233a9a36eeaae0d2.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:奥林匹克森林公园": [
+    {
+      "file": "bj_vb_117725.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/pic/144517zmemf7sgeef8spfc.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京云蒙山长城遗址公园": [
+    {
+      "file": "bj_vb_117733.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0928/20210928171803698.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:小汤山现代农业示范园区": [
+    {
+      "file": "bj_vb_117739.webp",
+      "url": "https://store.is.autonavi.com/showpic/72ac2433559c2e18be54e2bab076ff70"
+    }
+  ],
+  "110100:延庆百里山水画廊景区": [
+    {
+      "file": "bj_vb_117740.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0320/20160320040935382.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:龙脉温泉度假村": [
+    {
+      "file": "bj_vb_117744.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0508/20150508050426608.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京野生动物园": [
+    {
+      "file": "bj_vb_117749.webp",
+      "url": "https://store.is.autonavi.com/showpic/588ef7f6c5ce050742e2c2a3f8d0e4b3"
+    }
+  ],
+  "110100:上方山国家森林公园": [
+    {
+      "file": "bj_vb_117798.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511044021483.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:什刹海": [
+    {
+      "file": "bj_vb_117800.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512054944869.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:孔庙和国子监博物馆": [
+    {
+      "file": "bj_vb_117801.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511033559967.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:韩村河景区": [
+    {
+      "file": "bj_vb_117803.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0508/20150508055032755.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:抗日战争雕塑园": [
+    {
+      "file": "bj_vb_117804.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513044753682.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京海洋馆": [
+    {
+      "file": "bj_vb_117809.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513023727153.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:恭王府博物馆": [
+    {
+      "file": "bj_vb_117810.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512052250987.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京欢乐谷": [
+    {
+      "file": "bj_vb_117813.webp",
+      "url": "https://store.is.autonavi.com/showpic/d873e82f8878656a03a824c327be9b91"
+    }
+  ],
+  "110100:中国科学技术馆": [
+    {
+      "file": "bj_vb_117814.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0724/20150724012502689.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京双龙峡自然风景区": [
+    {
+      "file": "bj_vb_117816.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0624/20160624105153420.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国人民抗日战争纪念馆": [
+    {
+      "file": "bj_vb_117817.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/a78ed8d8-cc2b-41a3-9498-0fe3ad2771db.jpg"
+    }
+  ],
+  "110100:仙栖洞景区": [
+    {
+      "file": "bj_vb_117818.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511043138558.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京中华民族博物院": [
+    {
+      "file": "bj_vb_117819.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513014742611.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:青龙湖公园": [
+    {
+      "file": "bj_vb_117821.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0624/20160624110830590.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:妙峰山风景名胜区": [
+    {
+      "file": "bj_vb_117823.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513050500219.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京爨柏景区管理中心": [
+    {
+      "file": "bj_vb_117824.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0506/20150506055933286.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:黄芩仙谷景区": [
+    {
+      "file": "bj_vb_117826.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0506/20150506054729561.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中央电视塔": [
+    {
+      "file": "bj_vb_117827.webp",
+      "url": "https://store.is.autonavi.com/showpic/510fc8a68b06aec545258654cd6a6fdb"
+    }
+  ],
+  "110100:三里屯太古里": [
+    {
+      "file": "bj_vb_117828.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0507/20150507060321423.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京湖广会馆大戏楼": [
+    {
+      "file": "bj_vb_117831.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0508/20150508045633394.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京宣南文化博物馆": [
+    {
+      "file": "bj_vb_117833.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512115236550.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京老舍茶馆": [
+    {
+      "file": "bj_vb_117834.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0508/20150508051307679.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:白草畔自然风景区": [
+    {
+      "file": "bj_vb_117838.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511045036634.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:潭柘寺": [
+    {
+      "file": "bj_vb_117841.webp",
+      "url": "https://store.is.autonavi.com/showpic/f5e9ca4d7a24eabcf305c2dbcbe362cd"
+    }
+  ],
+  "110100:前门大街景区": [
+    {
+      "file": "bj_vb_117843.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0810/20150810014837442.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京韩美林艺术馆": [
+    {
+      "file": "bj_vb_117844.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511020824766.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京顺义汉石桥湿地景区": [
+    {
+      "file": "bj_vb_117847.webp",
+      "url": "https://store.is.autonavi.com/showpic/76c0c6f6c68b11a79caefada6335842e"
+    }
+  ],
+  "110100:生存岛新概念旅游基地": [
+    {
+      "file": "bj_vb_117852.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512054039160.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京焦庄户地道战遗址纪念馆": [
+    {
+      "file": "bj_vb_117853.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513050100626.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:蟒山国家森林公园": [
+    {
+      "file": "bj_vb_117854.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511023423428.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京南海子麋鹿苑博物馆": [
+    {
+      "file": "bj_vb_117861.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511104850160.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:留民营生态农场": [
+    {
+      "file": "bj_vb_117862.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511105620911.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:银山塔林风景区": [
+    {
+      "file": "bj_vb_117866.webp",
+      "url": "https://store.is.autonavi.com/showpic/e8829abfa03a49110e02a60b64ce0a8b"
+    }
+  ],
+  "110100:八达岭水关长城景区": [
+    {
+      "file": "bj_vb_117872.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0928/20210928171223479.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:古崖居原始部落旅游度假区": [
+    {
+      "file": "bj_vb_117878.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511015155746.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
   "110100:雍和宫": [
     {
       "file": "15-0.webp",
@@ -169,6 +1021,4338 @@
     {
       "file": "15-2.webp",
       "url": "https://store.is.autonavi.com/showpic/8e4cf6648c9841a7436195794798e884"
+    }
+  ],
+  "110100:慈善寺": [
+    {
+      "file": "bj_vb_117895.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1205/20121205094704869.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:徐悲鸿纪念馆": [
+    {
+      "file": "bj_vb_117897.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1205/20121205100158246.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京法海寺博物馆": [
+    {
+      "file": "bj_vb_117905.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1206/20121206010443534.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:牛街礼拜寺": [
+    {
+      "file": "bj_vb_117912.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1206/20121206023158509.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:没有共产党就没有新中国纪念馆": [
+    {
+      "file": "bj_vb_117929.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511050709204.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中华石雕艺术园": [
+    {
+      "file": "bj_vb_117932.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1208/20121208022655542.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:大岭沟猕猴桃谷风景区": [
+    {
+      "file": "bj_vb_117937.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511032854168.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国印刷博物馆": [
+    {
+      "file": "bj_vb_117938.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511110016213.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:湖洞水旅游区": [
+    {
+      "file": "bj_vb_117941.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511112824816.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京后花园风景区": [
+    {
+      "file": "bj_vb_117972.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1207/20121207015513141.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:明城墙遗址公园": [
+    {
+      "file": "bj_vb_117983.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511043557256.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:密云云龙涧景区": [
+    {
+      "file": "8-2.webp",
+      "url": "https://aos-comment.amap.com/B000A95CSL/comment/b7d1ecaafad5b1faec79c37c129fec58_2048_2048_80.jpg"
+    }
+  ],
+  "110100:八达岭古长城": [
+    {
+      "file": "bj_vb_117988.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0928/20210928170110699.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京奥林匹克水上公园": [
+    {
+      "file": "bj_vb_117989.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511053145889.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:张裕爱斐堡国际酒庄": [
+    {
+      "file": "bj_vb_117990.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0728/20150728105413167.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市劳动人民文化宫": [
+    {
+      "file": "bj_vb_118001.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512044925660.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:云梦仙境景区": [
+    {
+      "file": "bj_vb_118005.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0513/20150513030900987.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:响水湖旅游区": [
+    {
+      "file": "bj_vb_118007.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512053047724.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市宣武艺园": [
+    {
+      "file": "bj_vb_118008.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512010651126.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:大栅栏商业街区": [
+    {
+      "file": "bj_vb_118009.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512013600951.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:兴隆公园": [
+    {
+      "file": "bj_vb_118012.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0730/20150730051836346.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:国家体育场（鸟巢）": [
+    {
+      "file": "bj_vb_118017.webp",
+      "url": "https://store.is.autonavi.com/showpic/55957b6116c6ee3c8e843ad9051ec39f"
+    }
+  ],
+  "110100:国家游泳中心（水立方）": [
+    {
+      "file": "bj_vb_118018.webp",
+      "url": "https://store.is.autonavi.com/showpic/ab9d42cce25dddd00000004867410713?type=pic"
+    }
+  ],
+  "110100:南宫旅游景区": [
+    {
+      "file": "bj_vb_118021.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2024/0822/8fb8a02cdacf6fabf371f2342e9e379e.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京蓝调庄园": [
+    {
+      "file": "bj_vb_118024.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2012/1224/20121224045713930.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:丰台花园": [
+    {
+      "file": "bj_vb_118028.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2024/0823/65eb1a6481e7d9bada6cf2e6d2aee8b0.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国国家博物馆": [
+    {
+      "file": "bj_vb_118030.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/1213/306951f1a9590f79e531fcde8387de62.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:正乙祠": [
+    {
+      "file": "bj_vb_118031.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0104/20130104103410809.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京人民艺术剧院戏剧博物馆": [
+    {
+      "file": "bj_vb_118039.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0104/20130104014933929.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:大钟寺古钟博物馆": [
+    {
+      "file": "bj_vb_118041.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0104/20130104033254833.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:曹雪芹纪念馆": [
+    {
+      "file": "bj_vb_118056.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0106/20130106112915459.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国妇女儿童博物馆": [
+    {
+      "file": "bj_vb_118061.webp",
+      "url": "https://aos-comment.amap.com/comment/content_service_4481c2c0e9faf9ff22a097e3c95b7368_1767508499642_59295126.jpg"
+    }
+  ],
+  "110100:国家动物博物馆": [
+    {
+      "file": "bj_vb_118062.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0731/20150731020735876.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国古动物馆": [
+    {
+      "file": "bj_vb_118089.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0219/20130219044055839.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国航天博物馆": [
+    {
+      "file": "bj_vb_118090.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0220/20130220030258636.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:民航博物馆": [
+    {
+      "file": "bj_vb_118091.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0731/20150731024501639.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:西藏文化博物馆": [
+    {
+      "file": "bj_vb_118092.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0731/20150731030900858.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京汽车博物馆": [
+    {
+      "file": "bj_vb_118093.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0222/20130222044820258.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国化工博物馆": [
+    {
+      "file": "bj_vb_118095.webp",
+      "url": "https://store.is.autonavi.com/showpic/8cc330498fcc79df4acf11db3de34b60"
+    }
+  ],
+  "110100:北京艺术博物馆": [
+    {
+      "file": "bj_vb_118096.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0228/20130228055037653.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京自来水博物馆": [
+    {
+      "file": "bj_vb_118098.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0301/20130301042854693.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:国家自然博物馆": [
+    {
+      "file": "bj_vb_118099.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/9809911d58b2ecb6825a2829e87dde83.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京古观象台": [
+    {
+      "file": "bj_vb_118101.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0305/20130305053312385.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国电影博物馆": [
+    {
+      "file": "bj_vb_118102.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0306/20130306042837942.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:郭沫若纪念馆": [
+    {
+      "file": "bj_vb_118107.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0308/20130308035855921.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京航空航天博物馆": [
+    {
+      "file": "bj_vb_118108.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0714/20160714034431172.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京空竹博物馆": [
+    {
+      "file": "bj_vb_118110.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0313/20130313042851713.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京民俗博物馆": [
+    {
+      "file": "bj_vb_118111.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0803/20150803014716370.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国电信博物馆": [
+    {
+      "file": "bj_vb_118112.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0314/20130314043431221.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:野鸭湖国家湿地公园": [
+    {
+      "file": "bj_vb_118115.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0512/20150512044558745.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京老爷车博物馆": [
+    {
+      "file": "bj_vb_118118.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0320/20130320042045897.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京圣泉山旅游风景区": [
+    {
+      "file": "bj_vb_118125.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0321/20130321055010698.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京大学赛克勒考古与艺术博物馆": [
+    {
+      "file": "bj_vb_118127.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0708/20160708045950782.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京警察博物馆": [
+    {
+      "file": "bj_vb_118129.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0322/20130322014719762.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:冶仙塔景区": [
+    {
+      "file": "bj_vb_118132.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0329/20160329123756699.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京二锅头酒博物馆": [
+    {
+      "file": "bj_vb_118136.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0325/20130325023000936.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国农业博物馆": [
+    {
+      "file": "bj_vb_118142.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0803/20150803100218400.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:炎黄艺术馆": [
+    {
+      "file": "bj_vb_118144.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0731/20150731010942137.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:通州区博物馆": [
+    {
+      "file": "bj_vb_118145.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0326/20130326030555666.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:山戎文化陈列馆": [
+    {
+      "file": "bj_vb_118146.webp",
+      "url": "https://aos-comment.amap.com/B000A0A7B3/comment/7b5d1eab34b81368cae7d721036b503c_2048_2048_80.jpg"
+    }
+  ],
+  "110100:北京长辛店二·七纪念馆": [
+    {
+      "file": "bj_vb_118147.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0327/20130327105655133.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:上宅文化陈列馆": [
+    {
+      "file": "bj_vb_118148.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0327/20130327094303768.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京郭守敬纪念馆": [
+    {
+      "file": "bj_vb_118149.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0327/20130327105938842.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京红楼文化艺术博物馆": [
+    {
+      "file": "bj_vb_118150.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0327/20130327013950960.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京正阳门": [
+    {
+      "file": "bj_vb_118152.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0327/20130327033809429.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国佛教图书文物馆": [
+    {
+      "file": "bj_vb_118154.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0328/20130328093452956.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:文天祥祠": [
+    {
+      "file": "bj_vb_118155.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0328/20130328102531870.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市钟鼓楼文物保管所": [
+    {
+      "file": "bj_vb_118156.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0328/20130328111304451.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国国家画院美术馆": [
+    {
+      "file": "bj_vb_118157.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0328/20130328024433833.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国现代文学馆": [
+    {
+      "file": "bj_vb_118159.webp",
+      "url": "https://aos-comment.amap.com/B000A88C5E/comment/content_media_external_images_media_1000153208_ss__1732952550999_65384405.jpg"
+    }
+  ],
+  "110100:中国蜜蜂博物馆": [
+    {
+      "file": "bj_vb_118160.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0329/20130329095705663.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:慈悲庵": [
+    {
+      "file": "bj_vb_118161.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0329/20130329104720992.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:冀热察挺进军司令部旧址陈列馆": [
+    {
+      "file": "bj_vb_118162.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0329/20130329113043800.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:老甲艺术馆": [
+    {
+      "file": "bj_vb_118164.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0329/20130329032850406.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京戏曲博物馆": [
+    {
+      "file": "bj_vb_118165.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0329/20130329042553350.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:保利艺术博物馆": [
+    {
+      "file": "bj_vb_118166.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0807/20150807015228173.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京王府井古人类文化遗址博物馆": [
+    {
+      "file": "bj_vb_118168.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0401/20130401113822607.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京御生堂中医药博物馆": [
+    {
+      "file": "bj_vb_118171.webp",
+      "url": "https://aos-comment.amap.com/B000A9VBNV/comment/176649973948_1766499751885_65611785.jpg"
+    }
+  ],
+  "110100:北京市海淀区三山五园文化艺术中心（北京市海淀区博物馆）": [
+    {
+      "file": "bj_vb_118173.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0402/20130402100137937.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:居庸关长城博物馆": [
+    {
+      "file": "bj_vb_118174.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/0924/20210924175324642.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京百年世界老电话博物馆": [
+    {
+      "file": "bj_vb_118176.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0402/20130402054902925.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国铁道博物馆正阳门展馆": [
+    {
+      "file": "bj_vb_118177.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0803/20150803041232878.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:延庆博物馆": [
+    {
+      "file": "bj_vb_118179.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0407/20130407115116866.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:八奇洞风景区": [
+    {
+      "file": "bj_vb_118181.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0407/20130407030842447.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京皇城艺术馆": [
+    {
+      "file": "bj_vb_118184.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0407/20130407054158942.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京天门山旅游风景区（密云）": [
+    {
+      "file": "bj_vb_118187.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0408/20130408031515723.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:香山双清别墅": [
+    {
+      "file": "bj_vb_118188.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0410/20130410052808693.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:四得公园": [
+    {
+      "file": "bj_vb_118229.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0731/20150731110300847.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:永定门公园": [
+    {
+      "file": "bj_vb_118245.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0503/20130503100400947.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国园林博物馆": [
+    {
+      "file": "bj_vb_118284.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0730/20130730040711643.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:天安门城楼": [
+    {
+      "file": "bj_vb_118289.webp",
+      "url": "https://store.is.autonavi.com/showpic/22cf4be9a25916ba0000003479468089?type=pic"
+    }
+  ],
+  "110100:皇家菜博物馆": [
+    {
+      "file": "bj_vb_118290.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/1119/20131119014452664.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:延庆区八达岭野生动物世界": [
+    {
+      "file": "bj_vb_118292.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511013000964.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市朝阳区大望京公园": [
+    {
+      "file": "bj_vb_118306.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0714/20150714103236915.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:庆丰公园": [
+    {
+      "file": "bj_vb_118308.webp",
+      "url": "https://store.is.autonavi.com/showpic/ca08dc4e83790d401178cb17337a884a"
+    }
+  ],
+  "110100:京城梨园": [
+    {
+      "file": "7-2.webp",
+      "url": "https://store.is.autonavi.com/showpic/23e07fa6c5019b380000003029962617?type=pic"
+    },
+    {
+      "file": "7-1.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/37ffe6ae-a8e9-45c0-a58b-b8d6d43419b5.jpg"
+    }
+  ],
+  "110100:国家典籍博物馆": [
+    {
+      "file": "bj_vb_118314.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0715/20150715114538419.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:大戚收音机电影机博物馆": [
+    {
+      "file": "bj_vb_118331.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0720/20150720052657201.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京励志堂科举匾额博物馆": [
+    {
+      "file": "bj_vb_118338.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0722/20150722044508901.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:将府公园": [
+    {
+      "file": "bj_vb_118341.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0806/20150806024834880.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:聚灵峡景区": [
+    {
+      "file": "bj_vb_118345.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0817/20150817032322244.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京密云玫瑰情园景区": [
+    {
+      "file": "bj_vb_118346.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0817/20150817034430482.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:静之湖度假区": [
+    {
+      "file": "bj_vb_118385.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0825/20150825045901393.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:古塔公园": [
+    {
+      "file": "bj_vb_118406.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0907/20150907042934225.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北小河公园": [
+    {
+      "file": "bj_vb_118413.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0908/20150908044524855.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京园博园": [
+    {
+      "file": "bj_vb_118459.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/1222/20151222041639970.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:坡峰岭风景区": [
+    {
+      "file": "bj_vb_118548.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/d0f71b97-064c-4b07-b42a-cabd234e02f0.jpg"
+    }
+  ],
+  "110100:石门山景区": [
+    {
+      "file": "bj_vb_118550.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0316/20160316040956229.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市房山世界地质公园博物馆": [
+    {
+      "file": "bj_vb_118564.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0331/20160331123637411.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:首钢工业文化旅游区": [
+    {
+      "file": "bj_vb_118780.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0517/20160517022308313.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:雾灵西峰景区": [
+    {
+      "file": "bj_vb_118801.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0624/20160624112658883.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京展览馆": [
+    {
+      "file": "bj_vb_119018.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0704/20160704014056539.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京草莓博览园": [
+    {
+      "file": "bj_vb_119022.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0705/20160705112255955.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:神泉峡景区": [
+    {
+      "file": "bj_vb_119026.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0705/20160705031454125.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:五道营胡同": [
+    {
+      "file": "bj_vb_119045.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0707/20160707055800568.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京石刻艺术博物馆": [
+    {
+      "file": "bj_vb_119047.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0708/20160708042047542.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中央民族大学民族博物馆": [
+    {
+      "file": "bj_vb_119051.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0711/20160711025900524.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国人民革命军事博物馆": [
+    {
+      "file": "bj_vb_119065.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2021/1124/20211124143134721.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:灵水举人村": [
+    {
+      "file": "bj_vb_119070.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0714/20160714035403681.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京大觉寺与团城管理处（团城演武厅）": [
+    {
+      "file": "bj_vb_119075.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0714/20160714050136190.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:国家图书馆": [
+    {
+      "file": "bj_vb_119129.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0720/20160720013922464.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京西瓜博物馆": [
+    {
+      "file": "bj_vb_119170.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0722/20160722103016949.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:南海子公园": [
+    {
+      "file": "bj_vb_119172.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0722/20160722105227445.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:捧河湾自然风景区": [
+    {
+      "file": "bj_vb_119199.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0725/20160725021312612.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京丛海逸园景区": [
+    {
+      "file": "bj_vb_119202.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0725/20160725033515303.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:丫髻山景区": [
+    {
+      "file": "bj_vb_119210.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0726/20160726101748795.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:乐多港假日广场": [
+    {
+      "file": "bj_vb_119454.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0817/20160817032940173.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京京西古道景区管理中心": [
+    {
+      "file": "bj_vb_119476.webp",
+      "url": "https://store.is.autonavi.com/showpic/b694537404e2bcd64eb90e12c2a1ffe1"
+    }
+  ],
+  "110100:中国海关博物馆": [
+    {
+      "file": "bj_vb_119552.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0831/20160831114251866.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中央电视台总部大楼（外观）": [
+    {
+      "file": "bj_vb_119556.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0831/20160831031847795.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:杨梅竹斜街": [
+    {
+      "file": "bj_vb_119565.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0901/20160901032150528.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:稻香湖公园": [
+    {
+      "file": "bj_vb_119613.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0912/20160912020603826.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:鹿世界主题园景区": [
+    {
+      "file": "bj_vb_119652.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/0922/20160922021911194.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京考古遗址博物馆": [
+    {
+      "file": "bj_vb_119685.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1113/2815c5e7ed8c41ca5defcea161142f91.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:定都阁景区": [
+    {
+      "file": "bj_vb_119811.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/1123/20161123035930962.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:国贸城市街区": [
+    {
+      "file": "bj_vb_119896.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/1123/20161123041124307.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:南石洋大峡谷森林公园": [
+    {
+      "file": "bj_vb_119912.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/1118/20161118012540270.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:虎峪自然风景区": [
+    {
+      "file": "bj_vb_119954.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2015/0511/20150511040030979.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京古代建筑博物馆": [
+    {
+      "file": "bj_vb_119967.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2016/1202/20161202105104900.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国木偶艺术剧院": [
+    {
+      "file": "bj_vb_120218.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0413/20170413083900263.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:民族文化宫博物馆": [
+    {
+      "file": "bj_vb_120314.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0417/20170417043807125.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:798艺术区": [
+    {
+      "file": "bj_vb_120339.webp",
+      "url": "https://store.is.autonavi.com/showpic/42a5f4dfacfbf2d38d20905cdc15f5ff"
+    }
+  ],
+  "110100:中国铁道博物馆（东郊展馆）": [
+    {
+      "file": "bj_vb_120341.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0420/20170420032447511.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:清华大学艺术博物馆": [
+    {
+      "file": "bj_vb_120342.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0420/20170420033609799.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:观复博物馆": [
+    {
+      "file": "bj_vb_120347.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0420/20170420042810207.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中央美术学院美术馆": [
+    {
+      "file": "bj_vb_120366.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0421/20170421044902720.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京鲁迅博物馆": [
+    {
+      "file": "bj_vb_120369.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0421/20170421051904262.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京中医药大学中医药博物馆": [
+    {
+      "file": "bj_vb_120402.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0523/20170523013401525.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京税务博物馆": [
+    {
+      "file": "bj_vb_120436.webp",
+      "url": "https://store.is.autonavi.com/showpic/7fb1630f733ef879ba9b7caf60da0fa2"
+    }
+  ],
+  "110100:北京工艺美术博物馆": [
+    {
+      "file": "bj_vb_120438.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0523/20170523094950642.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京服装学院民族服饰博物馆": [
+    {
+      "file": "bj_vb_120442.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0523/20170523094142181.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:何扬·吴茜现代绘画馆": [
+    {
+      "file": "bj_vb_120501.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0522/20170522033306490.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京金台艺术馆": [
+    {
+      "file": "bj_vb_120539.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0516/20170516061751345.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:白鹿公园": [
+    {
+      "file": "bj_vb_120558.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0519/20170519022213123.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京陶瓷艺术馆": [
+    {
+      "file": "bj_vb_120559.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0519/20170519024456853.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:金中都公园": [
+    {
+      "file": "bj_vb_120562.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2019/0619/20190619012307324.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:龙门生态园景区": [
+    {
+      "file": "bj_vb_120565.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0519/20170519053302583.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京河北村民俗园": [
+    {
+      "file": "bj_vb_120566.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0519/20170519061445970.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:百花山（门头沟入口）": [
+    {
+      "file": "bj_vb_120602.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0524/20170524060758717.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:仙居谷风景区": [
+    {
+      "file": "bj_vb_120603.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0801/20170801065120971.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京瓜草地": [
+    {
+      "file": "bj_vb_120620.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0609/20170609093445696.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:万芳亭公园": [
+    {
+      "file": "bj_vb_120626.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0609/20170609093320449.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:卢沟桥历史博物馆": [
+    {
+      "file": "bj_vb_120799.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2024/0614/c98a909c678da2af53be9f6f797de2ea.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:火德真君庙": [
+    {
+      "file": "bj_vb_120835.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/0823/20170823044156807.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:五棵松奥林匹克文化公园": [
+    {
+      "file": "bj_vb_120936.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2017/1011/20171011053331640.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:金水湖": [
+    {
+      "file": "bj_vb_120961.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2018/0228/20180228125638665.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:艺麓园": [
+    {
+      "file": "bj_vb_120963.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2018/0228/20180228024558245.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:古北水镇": [
+    {
+      "file": "bj_vb_120979.webp",
+      "url": "https://store.is.autonavi.com/showpic/b25033e0a6361231b549e120ae1c54d3"
+    }
+  ],
+  "110100:国家植物园": [
+    {
+      "file": "bj_vb_120981.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2019/0222/20190222034209742.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京世园公园": [
+    {
+      "file": "bj_vb_120984.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2020/0617/20200617022958628.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京环球影城": [
+    {
+      "file": "bj_vb_120985.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/1214/3360bad8f05d14b393ffe512f4eb994f.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:昌平区十三陵林下经济体验园": [
+    {
+      "file": "bj_vb_120987.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2022/1229/a3172144fa16ead4762dfb299b1ea9a9.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:延庆区碓臼石景区": [
+    {
+      "file": "bj_vb_120988.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/0214/b65442b40fb563660fbcf021b2204529.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:延庆区双秀湖星谷景区": [
+    {
+      "file": "bj_vb_120989.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/0214/778606de142a7373abf81440666b4cb4.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:密云区蜜蜂大世界景区": [
+    {
+      "file": "bj_vb_120990.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/0331/4be080cad0cfeed9471d5e2dd4535b53.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:房山区乐谷银滩风景区": [
+    {
+      "file": "bj_vb_120991.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/0511/f4fa32257f8981297d6a705fbdeedd36.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:亮马河国际风情水岸": [
+    {
+      "file": "bj_vb_120992.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/1212/9967be3b17a2112fe03d7030bb041b29.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:密云区博物馆": [
+    {
+      "file": "bj_vb_121008.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/cdae5e59e4f5f245faf3afdc0a124fef.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:昌平区博物馆": [
+    {
+      "file": "bj_vb_121009.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/5310434cf16f8808c8546e4961b1aaf8.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国人民大学博物馆": [
+    {
+      "file": "bj_vb_121010.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/4fab6a2b2ce9f0f4fcd42cbff92c5476.JPG",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:怀柔区博物馆": [
+    {
+      "file": "bj_vb_121011.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/c678290f13d76f0c1379bc1eed7d201e.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:喇叭沟门满族民俗博物馆": [
+    {
+      "file": "bj_vb_121012.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/1b123b29bf79e2d0e68909fd7f4664e2.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国传媒大学传媒博物馆": [
+    {
+      "file": "bj_vb_121013.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/ed2fdd03a18ceed71bc464e8bda151af.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京奥运博物馆": [
+    {
+      "file": "bj_vb_121014.webp",
+      "url": "https://store.is.autonavi.com/showpic/123b82e47837a7c00000001493926200?type=pic"
+    }
+  ],
+  "110100:北京和苑博物馆": [
+    {
+      "file": "bj_vb_121015.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/003c14320393b9836982f7e32741048e.JPG",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:平谷区博物馆": [
+    {
+      "file": "bj_vb_121016.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1107/ca07dbe77c8eef78f2beca2edad81ed8.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京英杰硬石艺术博物馆": [
+    {
+      "file": "bj_vb_121017.webp",
+      "url": "https://aos-comment.amap.com/B0FFJ12TKI/headerImg/fff8840284c19ae91448cafb20df6f28_2048_2048_80.jpg"
+    }
+  ],
+  "110100:中国华侨历史博物馆": [
+    {
+      "file": "bj_vb_121018.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/36f5b279a9100a201ee4bb2e55150673.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国人民大学家书博物馆": [
+    {
+      "file": "bj_vb_121019.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/229d51d84a3e28d468d722a8734fe8bc.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京文旺阁木作博物馆": [
+    {
+      "file": "bj_vb_121020.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/845da13868dc163a10d92a8a3cd7c4ce.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:延庆区地质博物馆": [
+    {
+      "file": "bj_vb_121021.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/689ad5befcae08b4e5df9f438d16adcd.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市姜杰钢琴手风琴博物馆": [
+    {
+      "file": "bj_vb_121022.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/61ba3f0bc849d0ec47975847c99f04b7.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:首都粮食博物馆": [
+    {
+      "file": "bj_vb_121023.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/4d5941f9d36bad7a470c200be39adfca.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:香山革命纪念馆": [
+    {
+      "file": "bj_vb_121024.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/0750cfb10f3d8e7b51c24a145d94db22.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京荣唐连环画博物馆": [
+    {
+      "file": "bj_vb_121025.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/e89d773304ec39b3aec0bb513be2872b.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:大兴区月季博物馆": [
+    {
+      "file": "4-1.webp",
+      "url": "https://store.is.autonavi.com/showpic/6e3fe076ce6a79bb1deab0e99766416e"
+    }
+  ],
+  "110100:北京皇城御窑金砖博物馆": [
+    {
+      "file": "bj_vb_121027.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/762b19dd654149d5eefa4da480915d0b.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京燕京八绝博物馆": [
+    {
+      "file": "bj_vb_121028.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/e44355fb959d72ee4d81edd6cf59c6df.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京东璧堂中医药博物馆": [
+    {
+      "file": "bj_vb_121029.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/49dd7f457429751d83480cb15fa20c34.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市和光书院博物馆": [
+    {
+      "file": "bj_vb_121030.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/3ef0d820fc541a9ed465ae9b54b248c6.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京菜百黄金珠宝博物馆": [
+    {
+      "file": "bj_vb_121031.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/2ddf404a738a100a4460ee6dab01a914.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:石景山区博物馆": [
+    {
+      "file": "bj_vb_121032.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/7e14b53325f5aeef0a05f9215646e246.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:颐和园博物馆": [
+    {
+      "file": "bj_vb_121033.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/bfe4d615f8be5840ad2814432613d7f6.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国共产党早期北京革命活动纪念馆": [
+    {
+      "file": "bj_vb_121034.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/555ea2bf78b8f666e5639dcff846b093.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京京华茶叶博物馆": [
+    {
+      "file": "bj_vb_121035.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/4e43147ee315f44a2080136116d7af8d.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京文景珍本期刊博物馆": [
+    {
+      "file": "bj_vb_121036.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/ac4e5dd7f2ebe01d0c1da7f7c7ce8f1f.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京航空航天模型博物馆": [
+    {
+      "file": "bj_vb_121037.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/48df337076461278df5d65dbb3f81816.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京法和律师博物馆": [
+    {
+      "file": "bj_vb_121038.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1110/2756e6e87c8f0269ca5a7813186ae42a.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京龙顺成京作非遗博物馆": [
+    {
+      "file": "bj_vb_121039.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1111/6232ed9b7413cf2ce5fb6f5a38be3bd6.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国共产党历史展览馆": [
+    {
+      "file": "bj_vb_121040.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1111/6090a2d4365bba6c5807a827228a6671.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:顺义区博物馆": [
+    {
+      "file": "bj_vb_121041.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1111/ec9d457c53f1e23a9f978a02ac3bf629.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京金漆镶嵌艺术博物馆": [
+    {
+      "file": "bj_vb_121042.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1111/62eace1c124ed44102a44d473ad92058.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京云汇网球木拍博物馆": [
+    {
+      "file": "bj_vb_121043.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1111/44de2ee7c8d4d5a4d27c5d810717cc4f.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京劲飞京作红木文化博物馆": [
+    {
+      "file": "bj_vb_121044.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1111/01be36c7fe45c214f63ac6040027dad9.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国考古博物馆": [
+    {
+      "file": "bj_vb_121045.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1111/06e52331181b624bc0ac7b0ec3bcd660.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:西黄寺博物馆": [
+    {
+      "file": "bj_vb_121046.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1111/3ba104cba2095dbf801c8e5902b19307.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京中药炮制技术博物馆": [
+    {
+      "file": "bj_vb_121048.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2024/1127/3d861a1524a4299a89116d790a84cb1a.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京中梦足球博物馆": [
+    {
+      "file": "bj_vb_121049.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/c547b76c5e2320c0314f0f888f639937.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京九鼎灶文化博物馆": [
+    {
+      "file": "bj_vb_121050.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/eb0f624ed21bf4196ee94a48d6a45f69.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京大运河博物馆": [
+    {
+      "file": "bj_vb_121051.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2024/0102/44c0fc1c809bacff42e54ae80702d395.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:十三陵水库展览馆": [
+    {
+      "file": "bj_vb_121052.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2023/1101/fa86a43979f9cf73723271727dddf405.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:国家大剧院台湖舞美艺术博物馆": [
+    {
+      "file": "bj_vb_121053.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/093b6f8264eb0de9c8cbb6dbd70264b7.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京天桥印象博物馆": [
+    {
+      "file": "bj_vb_121054.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1014/0af2be80e69e20d6f6a0b1bc9250f9eb.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京牛栏山二锅头酒文化博物馆": [
+    {
+      "file": "bj_vb_121055.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/91a3f7439b4e40800e13f4a001577b09.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:石景山区石刻博物馆": [
+    {
+      "file": "bj_vb_121056.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/3b5ac7258491caec5e3d92a81cce1201.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京公交馆": [
+    {
+      "file": "bj_vb_121057.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/0615/966c78b029b8419f06457852b2d8702a.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京天元中医药博物馆": [
+    {
+      "file": "bj_vb_121058.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/564afd8976a840d868b2fc2504c3b24a.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:视障文化博物馆": [
+    {
+      "file": "bj_vb_121059.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2024/0729/fbed0285e377746084de753108f861ec.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:景泰蓝艺术博物馆": [
+    {
+      "file": "bj_vb_121060.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/0309/f6f3ee4943d4b3cca30272fd1babd7f3.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京六必居博物馆": [
+    {
+      "file": "bj_vb_121061.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2022/1024/413335cf6b9fb2233fdc69c0ff34e308.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京福履布鞋文化博物馆": [
+    {
+      "file": "bj_vb_121062.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/0f5743dee3f8be629bd1700c259afd2b.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国科学家博物馆": [
+    {
+      "file": "bj_vb_121063.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/0a06b93e73174e0bbd7bec7f60c9660c.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:全聚德博物馆": [
+    {
+      "file": "bj_vb_121064.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/34feb0c6a41a9901d2b2b80908fb197c.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:对外经贸博物馆": [
+    {
+      "file": "bj_vb_121065.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/9d735a71ce7f2d65004ebfb8b1c9aa36.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:瀛海文史馆": [
+    {
+      "file": "bj_vb_121066.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/d203af27359a9022b96663d20debdffa.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京舞蹈学院舞蹈博物馆": [
+    {
+      "file": "bj_vb_121067.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/bc6f397e69b6d8e0b8ab8c2da5b189b0.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市大兴区天宫院乡情文史馆": [
+    {
+      "file": "bj_vb_121068.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/3e6fd880e764abff2a3b5492fcc04f37.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京外国语大学校史馆、世界语言艺术博物馆": [
+    {
+      "file": "bj_vb_121069.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/d213f8e2381a8b2220d1cff573e68a74.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京宝翠宫翡翠博物馆": [
+    {
+      "file": "bj_vb_121070.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/c5af82893c513e09e32b25a7bba84a79.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:京东方历史展览馆": [
+    {
+      "file": "bj_vb_121071.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/13ba69b16dd6690b0e1ecb4785061cc6.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:水峪村生态博物馆": [
+    {
+      "file": "bj_vb_121072.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/0535a6544e813eec862793aa86ab0409.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京神州连环画博物馆": [
+    {
+      "file": "bj_vb_121073.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/93b13ee3512d4f7ab093645eb83425ed.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京果脯博物馆": [
+    {
+      "file": "bj_vb_121074.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/edaa2697e6bbe04e4ec728723707831f.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京市大兴区榆垡镇乡情文史馆": [
+    {
+      "file": "bj_vb_121076.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/8be80dcda9eeea32d79050b7d71644b3.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京遇见艺术博物馆": [
+    {
+      "file": "bj_vb_121077.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/54e635c22cc44b047805428dcbf9af58.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京神农农耕文化博物馆（中国农耕博物馆）": [
+    {
+      "file": "bj_vb_121078.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1117/42a86ed8d12c9d11fd748f4587c12bef.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:清华大学科学博物馆": [
+    {
+      "file": "bj_vb_121079.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1117/f66a5601340e42d794909f728679cbbd.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:平北抗日战争纪念馆": [
+    {
+      "file": "bj_vb_121080.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1117/e3cccc24c7bce1154467a4f151c6cd73.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:永定河文化博物馆": [
+    {
+      "file": "bj_vb_121081.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1117/904f65b55c9a3bf0fd8431df998f8448.jpeg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:圆明园展览馆": [
+    {
+      "file": "bj_vb_121082.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1117/d3e903592fd94a9b51c4a4cff07f2a2d.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中国法院博物馆": [
+    {
+      "file": "bj_vb_121083.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1117/ba17037b973a90b3d522098ab8cd3d7d.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京莱恩堡葡萄酒文化博物馆": [
+    {
+      "file": "5-1.webp",
+      "url": "https://aos-comment.amap.com/B0HKOHJ44L/comment/41ac04e258292d8d1b26765be0f98173_2048_2048_80.jpg"
+    },
+    {
+      "file": "5-0.webp",
+      "url": "https://store.is.autonavi.com/showpic/3c015878fb9354bb0000003376082897"
+    }
+  ],
+  "110100:平西抗日战争纪念馆": [
+    {
+      "file": "bj_vb_121085.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1118/20422733cdf126169417da91ac6e0963.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中关村村史馆": [
+    {
+      "file": "bj_vb_121086.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1118/8a366a46ff063000defd2a2ac43c22be.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:檀谷景区": [
+    {
+      "file": "bj_vb_121087.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2026/0709/c76cf8eef46f82c058f7aa0e1fe32413.png",
+      "provider": "北京旅游网"
+    }
+  ],
+  "460200:天涯海角": [
+    {
+      "file": "cn_460200_osm_node_2272220538.webp",
+      "url": "https://store.is.autonavi.com/showpic/ada6fa24ad7689b82012b8a55aa28f28"
+    }
+  ],
+  "460200:南山文化旅游区": [
+    {
+      "file": "cn_460200_osm_way_1300132266.webp",
+      "url": "https://store.is.autonavi.com/showpic/45d171d466a56146826dd96e3e5d8868"
+    }
+  ],
+  "460200:亚龙湾": [
+    {
+      "file": "cn_460200_osm_way_462460504.webp",
+      "url": "https://aos-comment.amap.com/B0FFGH6KOE/comment/content_media_external_images_media_24004_1731903299556_68963745.jpg"
+    }
+  ],
+  "460200:西岛": [
+    {
+      "file": "cn_460200_q15924984.webp",
+      "url": "https://store.is.autonavi.com/showpic/87a09a3725920326fd1a9bc65dd4344b"
+    }
+  ],
+  "460200:蜈支洲岛": [
+    {
+      "file": "cn_460200_q2595545.webp",
+      "url": "https://store.is.autonavi.com/showpic/7688396ecaaf94a5b94d475b2baede63"
+    }
+  ],
+  "460200:大东海": [
+    {
+      "file": "cn_460200_q9857467.webp",
+      "url": "https://store.is.autonavi.com/showpic/8b3a0aef4d494d510000002982134322"
+    }
+  ],
+  "310100:外滩": [
+    {
+      "file": "cn_310100_osm_node_11290954427.webp",
+      "url": "https://store.is.autonavi.com/showpic/979602e27511b1d60f296d840bcfdbb6"
+    }
+  ],
+  "310100:世纪公园": [
+    {
+      "file": "cn_310100_osm_relation_1919664.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/cf673112-ca06-4486-8c2d-7939c26b417e.jpg"
+    }
+  ],
+  "310100:上海博物馆东馆": [
+    {
+      "file": "cn_310100_osm_way_1034667864.webp",
+      "url": "https://store.is.autonavi.com/showpic/6446848db0d2b12a0000009539428249?type=pic"
+    }
+  ],
+  "310100:上海环球金融中心": [
+    {
+      "file": "cn_310100_osm_way_10691100.webp",
+      "url": "https://store.is.autonavi.com/showpic/135870cb7e2bdc300000002587816778?type=pic"
+    }
+  ],
+  "310100:曲水园": [
+    {
+      "file": "cn_310100_osm_way_1365318821.webp",
+      "url": "https://aos-comment.amap.com/B0015175F7/headerImg/content_media_external_images_media_323113_1658147783179_f7185a74.jpg"
+    }
+  ],
+  "310100:静安寺": [
+    {
+      "file": "cn_310100_osm_way_13981430.webp",
+      "url": "https://store.is.autonavi.com/showpic/9a0edf88a3c25c8021ebb17015aa4f0d"
+    }
+  ],
+  "310100:上海博物馆（人民广场馆）": [
+    {
+      "file": "cn_310100_osm_way_161090899.webp",
+      "url": "https://store.is.autonavi.com/showpic/6b1c45d09ba86c01bf61e5465a9c5285"
+    }
+  ],
+  "310100:上海中心大厦": [
+    {
+      "file": "cn_310100_osm_way_165792123.webp",
+      "url": "https://store.is.autonavi.com/showpic/a35c7fb8d43a6c6a65f6a0f524315dd4"
+    }
+  ],
+  "310100:上海野生动物园": [
+    {
+      "file": "cn_310100_osm_way_182969057.webp",
+      "url": "https://aos-comment.amap.com/B0L05ZSVA5/comment/content_media_external_file_1000213057_ss__1767142399180_56828118.jpg"
+    }
+  ],
+  "310100:古猗园": [
+    {
+      "file": "cn_310100_osm_way_183944730.webp",
+      "url": "https://store.is.autonavi.com/showpic/f3b1d6004265a7979b6cfc2026c9c47d"
+    }
+  ],
+  "310100:中华艺术宫": [
+    {
+      "file": "cn_310100_osm_way_206382288.webp",
+      "url": "https://store.is.autonavi.com/showpic/d9cb9750e2fddd83d41c5a48f31d6bc5"
+    }
+  ],
+  "310100:秋霞圃": [
+    {
+      "file": "cn_310100_osm_way_256155869.webp",
+      "url": "https://store.is.autonavi.com/showpic/995a59e34644f5f7dc3954cc65b64f19"
+    }
+  ],
+  "310100:武康大楼": [
+    {
+      "file": "cn_310100_osm_way_293434151.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/0c9fe8c8-713b-4802-8c7a-c72b13b60005.jpeg"
+    }
+  ],
+  "310100:上海当代艺术博物馆": [
+    {
+      "file": "cn_310100_osm_way_298132744.webp",
+      "url": "https://store.is.autonavi.com/showpic/127c572a4e5a63ec8b1982e5b09d0ab6"
+    }
+  ],
+  "310100:醉白池": [
+    {
+      "file": "cn_310100_osm_way_303267813.webp",
+      "url": "https://store.is.autonavi.com/showpic/6262633f941d9ac96e65c777e32590f9"
+    }
+  ],
+  "310100:中国共产党第一次全国代表大会会址": [
+    {
+      "file": "cn_310100_osm_way_372180467.webp",
+      "url": "https://store.is.autonavi.com/showpic/cd5e053098111b400000009522056682"
+    }
+  ],
+  "310100:共青森林公园": [
+    {
+      "file": "cn_310100_osm_way_39176862.webp",
+      "url": "https://store.is.autonavi.com/showpic/bb51d631a07e8898dde051dfa3ddba31"
+    }
+  ],
+  "310100:豫园": [
+    {
+      "file": "cn_310100_osm_way_40036584.webp",
+      "url": "https://store.is.autonavi.com/showpic/faeb0264854cd82fbb315cb2ccacea0f"
+    }
+  ],
+  "310100:上海海洋水族馆": [
+    {
+      "file": "cn_310100_osm_way_404676268.webp",
+      "url": "https://store.is.autonavi.com/showpic/e7ca7a8653534d020000006297368078?type=pic"
+    }
+  ],
+  "310100:龙华寺": [
+    {
+      "file": "cn_310100_osm_way_404694432.webp",
+      "url": "https://store.is.autonavi.com/showpic/b6ea7de3def130dc93884d08f080d2fb"
+    }
+  ],
+  "310100:上海自然博物馆": [
+    {
+      "file": "cn_310100_osm_way_425762388.webp",
+      "url": "https://store.is.autonavi.com/showpic/e16013b7d94bf2c8148acf843170a5b3"
+    }
+  ],
+  "310100:上海科技馆": [
+    {
+      "file": "cn_310100_osm_way_43927496.webp",
+      "url": "https://store.is.autonavi.com/showpic/6b9d8ad6ba07cfe9e718aa02062f74f8"
+    }
+  ],
+  "310100:上海动物园": [
+    {
+      "file": "cn_310100_osm_way_462007561.webp",
+      "url": "https://store.is.autonavi.com/showpic/a6ca325c1dba29613dae1b40e9346066"
+    }
+  ],
+  "310100:上海迪士尼乐园": [
+    {
+      "file": "cn_310100_osm_way_494725605.webp",
+      "url": "https://store.is.autonavi.com/showpic/252c77b0b75572e70000003599728510?type=pic"
+    }
+  ],
+  "310100:上海天文馆": [
+    {
+      "file": "cn_310100_osm_way_610744664.webp",
+      "url": "https://store.is.autonavi.com/showpic/718c5868f9ead7a8dd28e38b260cebe2"
+    }
+  ],
+  "310100:朱家角镇": [
+    {
+      "file": "cn_310100_q198220.webp",
+      "url": "https://store.is.autonavi.com/showpic/81bbfce5fcfab80856ce16b29acd09a7"
+    }
+  ],
+  "310100:东方明珠广播电视塔": [
+    {
+      "file": "cn_310100_q223207.webp",
+      "url": "https://store.is.autonavi.com/showpic/3f1c20fe363c2ed628733393c0f9d7c0"
+    }
+  ],
+  "310100:上海鲁迅纪念馆": [
+    {
+      "file": "cn_310100_q23180.webp",
+      "url": "https://store.is.autonavi.com/showpic/2800cda02a4c939db272fa68bd0a005f"
+    }
+  ],
+  "310100:金茂大厦": [
+    {
+      "file": "cn_310100_q80813.webp",
+      "url": "https://store.is.autonavi.com/showpic/945125586b521e7c4f9dcbd52c0f5643"
+    }
+  ],
+  "530700:玉龙雪山": [
+    {
+      "file": "cn_530700_osm_node_298460509.webp",
+      "url": "https://aos-comment.amap.com/B03780HQXM/comment/57F33F43_4642_4269_8D67_9A7070A850E8_L0_001_1440_108_1768230140475_52067294.jpg"
+    }
+  ],
+  "530700:白沙古镇": [
+    {
+      "file": "cn_530700_osm_way_1000077589.webp",
+      "url": "https://store.is.autonavi.com/showpic/eee4299d485c00aef3770e6a68a30103"
+    }
+  ],
+  "530700:丽江市博物院": [
+    {
+      "file": "cn_530700_osm_way_1019744036.webp",
+      "url": "https://store.is.autonavi.com/showpic/f1604b9884c396be0000005501450612?type=pic"
+    }
+  ],
+  "530700:丽江古城": [
+    {
+      "file": "cn_530700_osm_way_995072106.webp",
+      "url": "https://store.is.autonavi.com/showpic/32af1b552ecf66276bd13cb2479cec34"
+    }
+  ],
+  "530700:束河古镇": [
+    {
+      "file": "cn_530700_osm_way_995077673.webp",
+      "url": "https://store.is.autonavi.com/showpic/9196b3570203be7ec07ba065498c084a"
+    }
+  ],
+  "530700:丽江黑龙潭": [
+    {
+      "file": "cn_530700_q4920688.webp",
+      "url": "https://store.is.autonavi.com/showpic/b3cacb1af1211b81334b5b858edcdfae"
+    }
+  ],
+  "530700:玉水寨": [
+    {
+      "file": "cn_530700_q6121398.webp",
+      "url": "https://store.is.autonavi.com/showpic/5422ff8ff0a6f21839761032f930c57a"
+    }
+  ],
+  "650100:新疆国际大巴扎": [
+    {
+      "file": "cn_650100_osm_way_116303157.webp",
+      "url": "https://store.is.autonavi.com/showpic/79ee7dcd33574c8ab3da6f18bf5b5094"
+    }
+  ],
+  "650100:乌鲁木齐市博物馆": [
+    {
+      "file": "cn_650100_osm_way_1257368055.webp",
+      "url": "https://store.is.autonavi.com/showpic/fcfbb4cc08daaca60000000960774589?type=pic"
+    }
+  ],
+  "650100:新疆维吾尔自治区博物馆": [
+    {
+      "file": "cn_650100_osm_way_1422983169.webp",
+      "url": "https://store.is.autonavi.com/showpic/37da390d751c30200000007124768094?type=pic"
+    }
+  ],
+  "650100:柴窝堡湖": [
+    {
+      "file": "cn_650100_osm_way_25092004.webp",
+      "url": "https://aos-comment.amap.com/B0FFH0Y77D/comment/24e05af2-dd74-4101-ac65-cf74f47ae8ad.png"
+    }
+  ],
+  "650100:乌鲁木齐红山公园": [
+    {
+      "file": "cn_650100_osm_way_37417120.webp",
+      "url": "https://store.is.autonavi.com/showpic/aaece341c8ab80e20000009519954316?type=pic"
+    }
+  ],
+  "650100:天山大峡谷": [
+    {
+      "file": "cn_650100_q109346179.webp",
+      "url": "https://store.is.autonavi.com/showpic/bce590317c8bb583dbc8afe3e7b9c33c"
+    }
+  ],
+  "620100:兰州市博物馆": [
+    {
+      "file": "cn_620100_osm_node_4202838212.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/87731894-5095-4fd1-a518-e37d393b45a4.jpg"
+    }
+  ],
+  "620100:水车博览园": [
+    {
+      "file": "cn_620100_osm_relation_6674380.webp",
+      "url": "https://store.is.autonavi.com/showpic/b70ea22b819f6e20efe2fe6b96dcb8d4"
+    }
+  ],
+  "620100:甘肃省博物馆": [
+    {
+      "file": "cn_620100_osm_way_405352719.webp",
+      "url": "https://store.is.autonavi.com/showpic/f1ccaa1c407da167b6c836e9a98190af"
+    }
+  ],
+  "620100:白塔山公园": [
+    {
+      "file": "cn_620100_osm_way_409963603.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/10f08ed8-1f9e-4609-a3e3-53d20b1121ca.jpg"
+    }
+  ],
+  "620100:甘肃简牍博物馆": [
+    {
+      "file": "cn_620100_osm_way_914198530.webp",
+      "url": "https://store.is.autonavi.com/showpic/9faeee48d2250a120000008921508299?type=pic"
+    }
+  ],
+  "620100:中山桥": [
+    {
+      "file": "cn_620100_q197892.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/dce0c0eb-153a-4cf3-a962-d3f9bdc2cdef.jpg"
+    }
+  ],
+  "110100:北京艺术中心": [
+    {
+      "file": "bj_beijing_art_center.webp",
+      "url": "https://store.is.autonavi.com/showpic/baf91be2186a33490000002477878652?type=pic"
+    }
+  ],
+  "110100:北京城市图书馆": [
+    {
+      "file": "bj_city_library.webp",
+      "url": "https://store.is.autonavi.com/showpic/1ffdbd780883047c0000003260494057?type=pic"
+    }
+  ],
+  "110100:北京考古遗址博物馆（金中都水关遗址）": [
+    {
+      "file": "bj_fix_jinzhongdu.webp",
+      "url": "https://store.is.autonavi.com/showpic/c97b3de2b6cbcf4f8f9301bfedc999fc"
+    }
+  ],
+  "110100:琉璃渠景区": [
+    {
+      "file": "bj_fix_liuliqu.webp",
+      "url": "https://store.is.autonavi.com/showpic/86d5413ce575439b0000007756584681"
+    }
+  ],
+  "110100:延庆石刻博物馆": [
+    {
+      "file": "bj_fix_yanqing_stone.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/e8f8d7f0205f4a183e9f3a6b5f964d8d.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:城市绿心森林公园": [
+    {
+      "file": "bj_green_heart.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/809e5597-dbfe-44d3-bc93-768f440b6995.jpg"
+    }
+  ],
+  "110100:路县故城遗址博物馆": [
+    {
+      "file": "bj_luxian_museum.webp",
+      "url": "https://store.is.autonavi.com/showpic/00080edcbba2cf0d0000002671660942?type=pic"
+    }
+  ],
+  "110100:路县故城遗址公园": [
+    {
+      "file": "bj_luxian_park.webp",
+      "url": "https://store.is.autonavi.com/showpic/0fafef546850f6e00000006852944413?type=pic"
+    }
+  ],
+  "110100:明城墙东南角楼": [
+    {
+      "file": "bj_sub_mingwall_corner.webp",
+      "url": "https://aos-comment.amap.com/B0FFF64AJZ/comment/content_media_external_file_1000099574_ss__1763630251302_53976646.jpg"
+    }
+  ],
+  "110100:北京环球城市大道": [
+    {
+      "file": "bj_universal_citywalk.webp",
+      "url": "https://aos-comment.amap.com/B0IR453I12/comment/content_media_external_images_media_331924_ss__1769174403727_21726268.jpg"
+    }
+  ],
+  "110100:北京中国紫檀博物馆": [
+    {
+      "file": "bj_vb_117822.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2013/0628/20130628023102540.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:谷山村景区": [
+    {
+      "file": "bj_vb_120995.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1021/d7912e9193b6cc2be851216ad6b57be3.gif",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:斯普瑞斯奧特萊斯旅游区": [
+    {
+      "file": "bj_vb_120996.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1021/581d085967062ff4baa73d29adecb082.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:马栏旅游景区": [
+    {
+      "file": "bj_vb_120997.webp",
+      "url": "https://store.is.autonavi.com/showpic/d35663f34c8234772389029fe21ee2e9"
+    }
+  ],
+  "110100:北京百瑞谷景区": [
+    {
+      "file": "bj_vb_121000.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1021/13201fe87ec6943cdfb5701f65aa790a.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京莱恩堡国际酒庄景区": [
+    {
+      "file": "bj_vb_121001.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1021/96fcd3de93d62195b029faf1904ec2ad.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京呀路古热带植物园景区": [
+    {
+      "file": "bj_vb_121004.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1021/1d205332a24029fba271f193298a5049.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京古御道生态旅游景区": [
+    {
+      "file": "bj_vb_121005.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1021/c9b3e57d7e461f1f5783393b23e90bca.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:北京邑仕庄园国际酒庄景区": [
+    {
+      "file": "bj_vb_121006.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1021/a1e9e2fe72ed4360dd74feef35a02261.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:南苑森林湿地公园": [
+    {
+      "file": "bj_vb_121007.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1021/f715931908eb07860cb7976029255017.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:中华世纪坛艺术馆": [
+    {
+      "file": "bj_vb_121047.webp",
+      "url": "https://r1.visitbeijing.com.cn/vbj-s/2025/1114/7a7ed8f9cffcfa6e85fde46bd450519b.jpg",
+      "provider": "北京旅游网"
+    }
+  ],
+  "110100:温榆河公园（朝阳示范区）": [
+    {
+      "file": "bj_wenyu_chaoyang.webp",
+      "url": "https://store.is.autonavi.com/showpic/58d96e90f70fb1550000007327576445?type=pic"
+    }
+  ],
+  "110100:东城区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5670.webp",
+      "url": "https://aos-comment.amap.com/B000A721E4/comment/content_media_external_file_1000046464_ss__1758149135074_13218312.jpg"
+    }
+  ],
+  "110100:西城区图书馆（北址）": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5672.webp",
+      "url": "https://store.is.autonavi.com/showpic/cfbd6994e7f7cd590000001907154021?type=pic"
+    }
+  ],
+  "110100:西城区图书馆（南址）": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5674.webp",
+      "url": "https://store.is.autonavi.com/showpic/c6cf6e6dbdbef57ee842090cecbf83a2"
+    }
+  ],
+  "110100:西城区青少年儿童图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5676.webp",
+      "url": "https://store.is.autonavi.com/showpic/e8ef90d71a842e85d4ee594d8f00f01b"
+    }
+  ],
+  "110100:朝阳区图书馆劲松馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5678.webp",
+      "url": "https://aos-comment.amap.com/B000AA0PFF/comment/content_media_external_file_1000032497_ss__1748016168657_04449537.jpg"
+    }
+  ],
+  "110100:朝阳区图书馆小庄馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d567a.webp",
+      "url": "https://aos-comment.amap.com/B000A1360F/comment/0032c466a701bd58e8df0234f6aaac18_2048_2048_80.jpg"
+    }
+  ],
+  "110100:海淀区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d567c.webp",
+      "url": "https://store.is.autonavi.com/showpic/2c2661d414b650390000004178350790?type=pic"
+    }
+  ],
+  "110100:海淀区图书馆北馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d567e.webp",
+      "url": "https://store.is.autonavi.com/showpic/908fb5706f6526a20000003133934352?type=pic"
+    }
+  ],
+  "110100:丰台区图书馆北大地馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5680.webp",
+      "url": "https://aos-comment.amap.com/B000A844AB/comment/content_media_external_file_1000097840_ss__1760855328520_35700286.jpg"
+    }
+  ],
+  "110100:丰台区图书馆大红门馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5682.webp",
+      "url": "https://aos-comment.amap.com/B0HUJM05OI/comment/content_media_external_file_1000006929_ss__1754789384839_30775049.jpg"
+    }
+  ],
+  "110100:石景山图书馆少儿馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5684.webp",
+      "url": "https://aos-comment.amap.com/B000A1BF46/comment/3A5F57C7_943A_46F4_BBFC_A3C9912FE23D_L0_001_2016_1134_1725762039290_18350436.jpg"
+    }
+  ],
+  "110100:石景山区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5686.webp",
+      "url": "https://store.is.autonavi.com/showpic/59b423ac9152fda10000002991140180?type=pic"
+    }
+  ],
+  "110100:门头沟区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5688.webp",
+      "url": "https://store.is.autonavi.com/showpic/afc04a27459011850000000978662288?type=pic"
+    }
+  ],
+  "110100:房山区图书馆中心馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d568a.webp",
+      "url": "https://store.is.autonavi.com/showpic/d2202db3a4aeb7142096684818c065ed"
+    }
+  ],
+  "110100:房山区燕山图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d568c.webp",
+      "url": "https://aos-comment.amap.com/B000A34D46/comment/E7BA06A2_5776_42C2_9770_A2ADA55CB0C7_L0_001_2000_1500_1739786588798_73135228.jpg"
+    }
+  ],
+  "110100:通州区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d568e.webp",
+      "url": "https://store.is.autonavi.com/showpic/261afb16eef0854fe588393e11ad5f7e"
+    }
+  ],
+  "110100:顺义区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5690.webp",
+      "url": "https://aos-comment.amap.com/B0FFMET446/comment/content_media_external_file_1000035706_ss__1746259751156_27618586.jpg"
+    }
+  ],
+  "110100:昌平区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5692.webp",
+      "url": "https://aos-comment.amap.com/B0FFFAEOCA/comment/content_media_external_images_media_1000100426_ss__1731249056471_50962511.jpg"
+    }
+  ],
+  "110100:大兴区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5694.webp",
+      "url": "https://aos-comment.amap.com/B000A83UIU/comment/content_media_external_file_34922_1769154358788_24348682.jpg"
+    }
+  ],
+  "110100:怀柔区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5696.webp",
+      "url": "https://aos-comment.amap.com/B000A8798X/comment/E7705E7C_FB5C_49A4_8DCD_0B76AF7E872D_L0_001_1500_200_1764896586582_17258966.jpg"
+    }
+  ],
+  "110100:平谷区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d5698.webp",
+      "url": "https://aos-comment.amap.com/B000A7LGWJ/comment/9adf3d7b0f3ffc4b027233b5282b2598_2048_2048_80.jpg"
+    }
+  ],
+  "110100:密云区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d569a.webp",
+      "url": "https://aos-comment.amap.com/B000A7Q0AJ/comment/b3212586b68f47fb00db3075f3133a0a_2048_2048_80.jpg"
+    }
+  ],
+  "110100:延庆区图书馆": [
+    {
+      "file": "cn_110100_gov_66b066ffe4a9ed67df2d569c.webp",
+      "url": "https://store.is.autonavi.com/showpic/820228a8a4eceb3d89af4df5876e34ac"
+    }
+  ],
+  "320100:南京云锦博物馆": [
+    {
+      "file": "cn_320100_osm_node_1036715454.webp",
+      "url": "https://store.is.autonavi.com/showpic/f165067ca302b6d30d34dbea68d73f80"
+    }
+  ],
+  "320100:中华门": [
+    {
+      "file": "cn_320100_osm_relation_11308636.webp",
+      "url": "https://store.is.autonavi.com/showpic/d01ed623ad7bee9b488b220dfa0768fd"
+    }
+  ],
+  "320100:莫愁湖": [
+    {
+      "file": "cn_320100_osm_relation_18231223.webp",
+      "url": "https://store.is.autonavi.com/showpic/f5e9a31bd41bb02d1c80b1e561c6255e"
+    }
+  ],
+  "320100:中山陵": [
+    {
+      "file": "cn_320100_osm_relation_18303735.webp",
+      "url": "https://store.is.autonavi.com/showpic/46bf800a21c42453ff756fc2b77c710f"
+    }
+  ],
+  "320100:侵华日军南京大屠杀遇难同胞纪念馆": [
+    {
+      "file": "cn_320100_osm_relation_18416429.webp",
+      "url": "https://store.is.autonavi.com/showpic/5bece6e3e3e4e0203fe0f2962394a46d"
+    }
+  ],
+  "320100:玄武湖": [
+    {
+      "file": "cn_320100_osm_relation_2138994.webp",
+      "url": "https://aos-comment.amap.com/B0FFIW7DUI/comment/541A15C1_0C86_413A_B63A_2A7B2046D35F_L0_001_2000_133_1765464162057_63002766.jpg"
+    }
+  ],
+  "320100:灵谷寺": [
+    {
+      "file": "cn_320100_osm_way_1088448627.webp",
+      "url": "https://store.is.autonavi.com/showpic/30398af21636202303342b514bf2502c"
+    }
+  ],
+  "320100:南京市博物馆": [
+    {
+      "file": "cn_320100_osm_way_1094066480.webp",
+      "url": "https://store.is.autonavi.com/showpic/24503be6fec2d25fe2e4e6289d06a344"
+    }
+  ],
+  "320100:栖霞寺": [
+    {
+      "file": "cn_320100_osm_way_1243073749.webp",
+      "url": "https://aos-comment.amap.com/B00190D2L7/comment/20260305-8609c76922d50275981af966-9GS6VFWhlI99OnnfJeh1mb.jpg"
+    }
+  ],
+  "320100:夫子庙": [
+    {
+      "file": "cn_320100_osm_way_1531638749.webp",
+      "url": "https://store.is.autonavi.com/showpic/3a2282fdf985d8cc425e39b5b6db4d22"
+    }
+  ],
+  "320100:江宁织造博物馆": [
+    {
+      "file": "cn_320100_osm_way_205421877.webp",
+      "url": "https://store.is.autonavi.com/showpic/a9a67156485b3be90000000731984139?type=pic"
+    }
+  ],
+  "320100:南京博物院": [
+    {
+      "file": "cn_320100_osm_way_319998727.webp",
+      "url": "https://store.is.autonavi.com/showpic/6d9679442d9f514b78d55213b43d9417"
+    }
+  ],
+  "320100:明孝陵": [
+    {
+      "file": "cn_320100_osm_way_380923041.webp",
+      "url": "https://store.is.autonavi.com/showpic/5e0180074458603796c2c0b37efb83d6"
+    }
+  ],
+  "320100:阅江楼": [
+    {
+      "file": "cn_320100_osm_way_461035531.webp",
+      "url": "https://store.is.autonavi.com/showpic/7c4b2460baad95bc0000009512910421?type=pic"
+    }
+  ],
+  "320100:大报恩寺": [
+    {
+      "file": "cn_320100_osm_way_859565692.webp",
+      "url": "https://store.is.autonavi.com/showpic/263e131792d95c676bae3ee158dc67f9"
+    }
+  ],
+  "320100:瞻园": [
+    {
+      "file": "cn_320100_osm_way_91997298.webp",
+      "url": "https://store.is.autonavi.com/showpic/99e677a177e2e2fe88dfabf752afa9fc"
+    }
+  ],
+  "320100:梅园新村纪念馆": [
+    {
+      "file": "cn_320100_q10873186.webp",
+      "url": "https://store.is.autonavi.com/showpic/4d7a89b05e0157190000004692278846"
+    }
+  ],
+  "320100:牛首山": [
+    {
+      "file": "cn_320100_q122900031.webp",
+      "url": "https://aos-comment.amap.com/B00190AWWA/comment/173815570601_1738155708433_90294419.jpg"
+    }
+  ],
+  "320100:南京红山森林动物园": [
+    {
+      "file": "cn_320100_q6963658.webp",
+      "url": "https://store.is.autonavi.com/showpic/e374b77330d8eb1b55c92b9aafa33bba"
+    }
+  ],
+  "350200:菽庄花园": [
+    {
+      "file": "cn_350200_osm_node_11559674880.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/2803f14f-f6ae-4987-abfb-501a4ec20ae0.jpg"
+    }
+  ],
+  "350200:胡里山炮台": [
+    {
+      "file": "cn_350200_osm_node_3126479317.webp",
+      "url": "https://store.is.autonavi.com/showpic/b25b404c8207645b32d1b426e0b6df70"
+    }
+  ],
+  "350200:厦门博物馆": [
+    {
+      "file": "cn_350200_osm_way_168406230.webp",
+      "url": "https://store.is.autonavi.com/showpic/fac7e4eeaceb7b33ee2a4d85bf2b79f5"
+    }
+  ],
+  "350200:陈嘉庚纪念馆": [
+    {
+      "file": "cn_350200_osm_way_675481454.webp",
+      "url": "https://store.is.autonavi.com/showpic/854d6372bfd44455f31850a024d6a97f"
+    }
+  ],
+  "350200:日光岩": [
+    {
+      "file": "cn_350200_osm_way_905748511.webp",
+      "url": "https://store.is.autonavi.com/showpic/03e0a58ea2252d7e657a386555d5afeb"
+    }
+  ],
+  "350200:鼓浪屿": [
+    {
+      "file": "cn_350200_q1025339.webp",
+      "url": "https://store.is.autonavi.com/showpic/d411b5a583400f0ca631ec86a065cde9"
+    }
+  ],
+  "350200:南普陀寺": [
+    {
+      "file": "cn_350200_q2416831.webp",
+      "url": "https://store.is.autonavi.com/showpic/d9523753748f0cf2e26af8e5bffc8f89"
+    }
+  ],
+  "350200:厦门园林植物园": [
+    {
+      "file": "cn_350200_q74703619.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/353fd799-d49f-4143-a336-159dbc25aa92.jpg"
+    }
+  ],
+  "230100:黑龙江省博物馆": [
+    {
+      "file": "cn_230100_osm_node_13307608323.webp",
+      "url": "https://store.is.autonavi.com/showpic/ecafe202a3a37c5ddcd6f7752fb5b65a"
+    }
+  ],
+  "230100:东北虎林园": [
+    {
+      "file": "cn_230100_osm_way_221582261.webp",
+      "url": "https://store.is.autonavi.com/showpic/8d8123fa04ffa52a1908810472c11b14"
+    }
+  ],
+  "230100:哈尔滨伏尔加庄园": [
+    {
+      "file": "cn_230100_osm_way_248255805.webp",
+      "url": "https://store.is.autonavi.com/showpic/9909b315a56a85ae1f6ad35107a2ee02"
+    }
+  ],
+  "230100:圣索菲亚教堂": [
+    {
+      "file": "cn_230100_osm_way_338425563.webp",
+      "url": "https://store.is.autonavi.com/showpic/9017b04f94476397a6d48ddb8ca75b5a"
+    }
+  ],
+  "230100:哈尔滨文庙": [
+    {
+      "file": "cn_230100_osm_way_340774104.webp",
+      "url": "https://store.is.autonavi.com/showpic/54c8bfc89ca6247f955019a72012f092"
+    }
+  ],
+  "230100:哈尔滨冰雪大世界": [
+    {
+      "file": "cn_230100_osm_way_350536247.webp",
+      "url": "https://store.is.autonavi.com/showpic/e779c7eea389e6bedd3535c9c42a8b1e"
+    }
+  ],
+  "230100:侵华日军第七三一部队罪证陈列馆": [
+    {
+      "file": "cn_230100_osm_way_760963004.webp",
+      "url": "https://store.is.autonavi.com/showpic/de20d98d2410647216b674adc6d16ba3"
+    }
+  ],
+  "230100:中央大街": [
+    {
+      "file": "cn_230100_q10875064.webp",
+      "url": "https://aos-comment.amap.com/B0HKM7DBMB/comment/176915785406_1769157855220_40944803.jpg"
+    }
+  ],
+  "230100:太阳岛": [
+    {
+      "file": "cn_230100_q1960102.webp",
+      "url": "https://store.is.autonavi.com/showpic/000d226aa7c0615eac61789d8cf4e8dc"
+    }
+  ],
+  "532900:蝴蝶泉": [
+    {
+      "file": "cn_532901_osm_node_6604384494.webp",
+      "url": "https://store.is.autonavi.com/showpic/8b5f401ca9137827f301bbe2c00a0942"
+    }
+  ],
+  "532900:崇圣寺三塔": [
+    {
+      "file": "cn_532901_osm_node_7651326585.webp",
+      "url": "https://aos-comment.amap.com/B0HKLRTS6R/comment/2AC28DC1_B7AE_4297_9AD4_635C6F3F6261_L0_001_1600_120_1765986000869_93029871.jpg"
+    }
+  ],
+  "532900:大理白族自治州博物馆": [
+    {
+      "file": "cn_532901_osm_way_285050795.webp",
+      "url": "https://store.is.autonavi.com/showpic/539226a85b6ffc7c0000002466724733?type=pic"
+    }
+  ],
+  "532900:大理古城": [
+    {
+      "file": "cn_532901_osm_way_767449039.webp",
+      "url": "https://store.is.autonavi.com/showpic/7801eb119ee50c4f9c3ca7b4d17866ed"
+    }
+  ],
+  "532900:双廊": [
+    {
+      "file": "cn_532901_q10912007.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/61b17ac0-5c18-4dea-9034-464c4263952b.jpg"
+    }
+  ],
+  "210200:白玉山": [
+    {
+      "file": "cn_210200_osm_node_1769526854.webp",
+      "url": "https://aos-comment.amap.com/B0HDXH9XPX/comment/content_media_external_file_13762_1769046914786_11258481.jpg"
+    }
+  ],
+  "210200:东鸡冠山": [
+    {
+      "file": "cn_210200_osm_node_6467205115.webp",
+      "url": "https://store.is.autonavi.com/showpic/d0e111e1610016efd8bfb0e951260e46"
+    }
+  ],
+  "210200:大连博物馆": [
+    {
+      "file": "cn_210200_osm_relation_3486538.webp",
+      "url": "https://store.is.autonavi.com/showpic/eb01969e7e99cde26b94112b19572f53"
+    }
+  ],
+  "210200:大连老虎滩海洋公园": [
+    {
+      "file": "cn_210200_osm_way_1485203436.webp",
+      "url": "https://store.is.autonavi.com/showpic/b3418f614716037c0000003998586876?type=pic"
+    }
+  ],
+  "210200:旅顺博物馆": [
+    {
+      "file": "cn_210200_osm_way_202067280.webp",
+      "url": "https://store.is.autonavi.com/showpic/fbf5e69395e7693d0000003576322632?type=pic"
+    }
+  ],
+  "210200:大连自然博物馆": [
+    {
+      "file": "cn_210200_osm_way_491758384.webp",
+      "url": "https://store.is.autonavi.com/showpic/7a70e7d01c2762170000009624216450?type=pic"
+    }
+  ],
+  "210200:金石滩": [
+    {
+      "file": "cn_210200_q51606427.webp",
+      "url": "https://store.is.autonavi.com/showpic/8ee870b6cf12ffb21d0eff66d4efa2b5"
+    }
+  ],
+  "120100:天津之眼": [
+    {
+      "file": "11-2.webp",
+      "url": "https://store.is.autonavi.com/showpic/5d4c7b2b4a30fdb2f33c8d4925ecfafb"
+    },
+    {
+      "file": "11-1.webp",
+      "url": "https://store.is.autonavi.com/showpic/65ff6862032aafca4b325c033c497732"
+    },
+    {
+      "file": "11-0.webp",
+      "url": "https://store.is.autonavi.com/showpic/5aff6d3ff23183316cbf3705b47d2398"
+    }
+  ],
+  "120100:古文化街": [
+    {
+      "file": "cn_120100_osm_node_6138793749.webp",
+      "url": "https://aos-comment.amap.com/B0I1419U2R/comment/6e85c1d15fe95a0c1e385a834189457f_2048_2048_80.jpg"
+    }
+  ],
+  "120100:天津动物园": [
+    {
+      "file": "cn_120100_osm_relation_9464025.webp",
+      "url": "https://store.is.autonavi.com/showpic/0b72aee98b676552ed5122c0be609257"
+    }
+  ],
+  "120100:天津水上公园": [
+    {
+      "file": "cn_120100_osm_way_139109124.webp",
+      "url": "https://store.is.autonavi.com/showpic/36edbdbd11bf21af0000009386676330?type=pic"
+    }
+  ],
+  "120100:瓷房子": [
+    {
+      "file": "cn_120100_osm_way_300425536.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/3f36409c-8095-41a3-ae32-2f661142a871.jpg"
+    }
+  ],
+  "120100:天津博物馆": [
+    {
+      "file": "cn_120100_osm_way_468639182.webp",
+      "url": "https://store.is.autonavi.com/showpic/abc650f219f65099c11c966ef4c7290b"
+    }
+  ],
+  "120100:天津自然博物馆": [
+    {
+      "file": "cn_120100_osm_way_468639188.webp",
+      "url": "https://store.is.autonavi.com/showpic/2e31283b14f9a382eb5ac74531f11e57"
+    }
+  ],
+  "120100:天津美术馆": [
+    {
+      "file": "cn_120100_osm_way_468639192.webp",
+      "url": "https://store.is.autonavi.com/showpic/5a4df8d7ea3c67de0000005284232194?type=pic"
+    }
+  ],
+  "120100:周恩来邓颖超纪念馆": [
+    {
+      "file": "10-0.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/0bdf7d2e-fccc-4365-b2fb-2c62dcaa8681.jpg"
+    }
+  ],
+  "120100:国家海洋博物馆": [
+    {
+      "file": "cn_120100_osm_way_767786673.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/0899837c-c658-453f-8ffc-ce2ec8b87c9a.jpg"
+    }
+  ],
+  "120100:黄崖关长城": [
+    {
+      "file": "cn_120100_osm_way_90078907.webp",
+      "url": "https://store.is.autonavi.com/showpic/221eb757086acb9d206a4337383843cb"
+    }
+  ],
+  "120100:静园": [
+    {
+      "file": "cn_120100_osm_way_909516946.webp",
+      "url": "https://store.is.autonavi.com/showpic/f1fb4612aa1ea2c7e73fce294f2d3441"
+    }
+  ],
+  "120100:北疆博物院": [
+    {
+      "file": "cn_120100_osm_way_961053103.webp",
+      "url": "https://aos-comment.amap.com/B0FFFE0AQ5/comment/content_media_external_file_1000033505_ss__1766379249094_72898341.jpg"
+    }
+  ],
+  "120100:庆王府": [
+    {
+      "file": "cn_120100_q10940198.webp",
+      "url": "https://store.is.autonavi.com/showpic/d3b356a38271659eb93b8b1b79e390d6"
+    }
+  ],
+  "120100:意式风情区": [
+    {
+      "file": "cn_120100_q10940213.webp",
+      "url": "https://store.is.autonavi.com/showpic/3409b226b1455073e029b9b76b691ec5"
+    }
+  ],
+  "120100:五大道": [
+    {
+      "file": "cn_120100_q5455997.webp",
+      "url": "https://store.is.autonavi.com/showpic/643912a53602803ce2468298e321d97f"
+    }
+  ],
+  "120100:独乐寺": [
+    {
+      "file": "cn_120100_q822195.webp",
+      "url": "https://store.is.autonavi.com/showpic/ef3f4b0d1378cb220b23884f478bf972"
+    }
+  ],
+  "120100:盘山": [
+    {
+      "file": "9-0.webp",
+      "url": "https://store.is.autonavi.com/showpic/37d4ec19f803a55a280192f726de937d"
+    },
+    {
+      "file": "9-2.webp",
+      "url": "https://store.is.autonavi.com/showpic/dc41aba5476f2a16e8d1624bdd6924aa"
+    },
+    {
+      "file": "9-1.webp",
+      "url": "https://store.is.autonavi.com/showpic/75c53d6f6f7a4e5c4cb4f9205f02069b"
+    }
+  ],
+  "330200:宁波帮博物馆": [
+    {
+      "file": "cn_330200_osm_relation_20699490.webp",
+      "url": "https://store.is.autonavi.com/showpic/ff2bf91a275fa59bf50da22efd859954"
+    }
+  ],
+  "330200:宁波博物馆": [
+    {
+      "file": "cn_330200_osm_relation_21455454.webp",
+      "url": "https://store.is.autonavi.com/showpic/75adc47825a5b7663cda8c415b0866d7"
+    }
+  ],
+  "330200:东钱湖": [
+    {
+      "file": "cn_330200_osm_relation_2181204.webp",
+      "url": "https://aos-comment.amap.com/B023E0579Q/comment/content_media_external_file_1002_1755190643217_03426779.jpg"
+    }
+  ],
+  "330200:天童寺": [
+    {
+      "file": "cn_330200_osm_way_1232520241.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/f4a3dc14-07d5-44f0-a5ef-92a6b7d47f87.jpg"
+    }
+  ],
+  "330200:保国寺古建筑博物馆": [
+    {
+      "file": "cn_330200_osm_way_1267881435.webp",
+      "url": "https://store.is.autonavi.com/showpic/51af5d679a9b19e1890bcd81acfe0659"
+    }
+  ],
+  "330200:宁波老外滩": [
+    {
+      "file": "cn_330200_osm_way_232143558.webp",
+      "url": "https://store.is.autonavi.com/showpic/9b0dc21eaba3b7b6041823b9a07ebd29"
+    }
+  ],
+  "330200:天一阁博物院（天一阁馆区）": [
+    {
+      "file": "cn_330200_osm_way_329986705.webp",
+      "url": "https://store.is.autonavi.com/showpic/ce39be99711308347d06dc11025e198f"
+    }
+  ],
+  "330200:阿育王寺": [
+    {
+      "file": "cn_330200_osm_way_551793028.webp",
+      "url": "https://store.is.autonavi.com/showpic/7af10921957808c7fe0e2e7b03775de7"
+    }
+  ],
+  "440100:白云山": [
+    {
+      "file": "cn_440100_osm_node_12235170231.webp",
+      "url": "https://store.is.autonavi.com/showpic/1c7e7bc8501aacb9ba12c7d5e22a8ac0"
+    }
+  ],
+  "440100:中山纪念堂": [
+    {
+      "file": "cn_440100_osm_relation_8499873.webp",
+      "url": "https://store.is.autonavi.com/showpic/68ecc193916cc071b26e8298f69db274"
+    }
+  ],
+  "440100:华南国家植物园": [
+    {
+      "file": "cn_440100_osm_relation_9085554.webp",
+      "url": "https://aos-comment.amap.com/B00140UEO5/headerImg/content_media_external_images_media_48645_1658624233606_f4bcc2a5.jpg"
+    }
+  ],
+  "440100:广州起义烈士陵园": [
+    {
+      "file": "cn_440100_osm_way_119029067.webp",
+      "url": "https://store.is.autonavi.com/showpic/8364dc2f5310e32090a01257b0b15594"
+    }
+  ],
+  "440100:六榕寺": [
+    {
+      "file": "cn_440100_osm_way_146674393.webp",
+      "url": "https://store.is.autonavi.com/showpic/a5af71c60b302a5d99248f74cf27af78"
+    }
+  ],
+  "440100:余荫山房": [
+    {
+      "file": "cn_440100_osm_way_1523898842.webp",
+      "url": "https://store.is.autonavi.com/showpic/d85a0fbf796737939db7497e94409899"
+    }
+  ],
+  "440100:广东省博物馆": [
+    {
+      "file": "cn_440100_osm_way_240896442.webp",
+      "url": "https://store.is.autonavi.com/showpic/85fc1a6f904ebab3df6f6346f32aaacb"
+    }
+  ],
+  "440100:越秀公园": [
+    {
+      "file": "cn_440100_osm_way_255622888.webp",
+      "url": "https://store.is.autonavi.com/showpic/69714ab65134025e3a74f26263e3bdfc"
+    }
+  ],
+  "440100:长隆欢乐世界": [
+    {
+      "file": "cn_440100_osm_way_292110019.webp",
+      "url": "https://store.is.autonavi.com/showpic/d2355fbef3fc3b5c00c8fbc5e247dec1"
+    }
+  ],
+  "440100:长隆野生动物世界": [
+    {
+      "file": "cn_440100_osm_way_297264709.webp",
+      "url": "https://store.is.autonavi.com/showpic/a918f102ea95db24dba028144b854df0"
+    }
+  ],
+  "440100:广州动物园": [
+    {
+      "file": "cn_440100_osm_way_34374887.webp",
+      "url": "https://store.is.autonavi.com/showpic/434b282dfe2068bde70198b6c0c77147"
+    }
+  ],
+  "440100:光孝寺": [
+    {
+      "file": "cn_440100_osm_way_361874090.webp",
+      "url": "https://store.is.autonavi.com/showpic/b4f16c0904bd126141868b995da4183a"
+    }
+  ],
+  "440100:陈家祠": [
+    {
+      "file": "cn_440100_osm_way_520935699.webp",
+      "url": "https://store.is.autonavi.com/showpic/332da6ade7e477350000000742884572?type=pic"
+    }
+  ],
+  "440100:广州塔": [
+    {
+      "file": "cn_440100_osm_way_584204634.webp",
+      "url": "https://store.is.autonavi.com/showpic/548caf7e81c63a843faae5d1a9be968c"
+    }
+  ],
+  "440100:宝墨园": [
+    {
+      "file": "cn_440100_osm_way_604400712.webp",
+      "url": "https://store.is.autonavi.com/showpic/02702c0273b03ec78dac88b74de5c524"
+    }
+  ],
+  "440100:广州博物馆": [
+    {
+      "file": "cn_440100_osm_way_682108182.webp",
+      "url": "https://store.is.autonavi.com/showpic/763ced1ef37e15907ae0acf4cc70cc61"
+    }
+  ],
+  "440100:黄埔军校旧址": [
+    {
+      "file": "cn_440100_q11177237.webp",
+      "url": "https://store.is.autonavi.com/showpic/ffa860717b6438760000003042404751?type=pic"
+    }
+  ],
+  "440100:南越王博物院（王墓展区）": [
+    {
+      "file": "cn_440100_q1507198.webp",
+      "url": "https://store.is.autonavi.com/showpic/c6a1944fda30c9d301dcdb7f6d2c163f"
+    }
+  ],
+  "410200:清明上河园": [
+    {
+      "file": "cn_410200_osm_relation_9905330.webp",
+      "url": "https://store.is.autonavi.com/showpic/d14ec5efe0d916d7315deda2dd6eed73"
+    }
+  ],
+  "410200:中国翰园": [
+    {
+      "file": "cn_410200_osm_relation_9905548.webp",
+      "url": "https://store.is.autonavi.com/showpic/a29d3b3e3c401e2e1700860b0e0112c3"
+    }
+  ],
+  "410200:开封包公祠": [
+    {
+      "file": "cn_410200_osm_relation_9908520.webp",
+      "url": "https://aos-comment.amap.com/B017A007A5/headerImg/e0b015174ea8bde1eea5f87dbbf44613_2048_2048_80.jpg"
+    }
+  ],
+  "410200:开封府": [
+    {
+      "file": "cn_410200_osm_relation_9921656.webp",
+      "url": "https://store.is.autonavi.com/showpic/17352aadd0171ea30a8376e43a7d0ec1"
+    }
+  ],
+  "410200:禹王台": [
+    {
+      "file": "cn_410200_osm_relation_9947766.webp",
+      "url": "https://aos-comment.amap.com/B017A01AG0/comment/content_media_external_file_1000789395_ss__1763611747103_43445134.jpg"
+    }
+  ],
+  "410200:山陕甘会馆": [
+    {
+      "file": "cn_410200_osm_way_1354198809.webp",
+      "url": "https://store.is.autonavi.com/showpic/6d7b4587346d56720000002893752780?type=pic"
+    }
+  ],
+  "410200:大相国寺": [
+    {
+      "file": "cn_410200_osm_way_712582306.webp",
+      "url": "https://store.is.autonavi.com/showpic/26c36b9dad0044767d255ff6a4630fb3"
+    }
+  ],
+  "410200:开封博物馆": [
+    {
+      "file": "cn_410200_osm_way_715895936.webp",
+      "url": "https://store.is.autonavi.com/showpic/8ccdf131f51cd9ba28c2290c196cf6b0"
+    }
+  ],
+  "410200:开封铁塔": [
+    {
+      "file": "cn_410200_q1561904.webp",
+      "url": "https://store.is.autonavi.com/showpic/ccf6e9e47073f653236e76b2230562e2"
+    }
+  ],
+  "410200:龙亭": [
+    {
+      "file": "cn_410200_q5305247.webp",
+      "url": "https://store.is.autonavi.com/showpic/49aad1ca5e17a5e21d891e43623e7a38"
+    }
+  ],
+  "510100:成都永陵": [
+    {
+      "file": "cn_510100_osm_node_4787165826.webp",
+      "url": "https://store.is.autonavi.com/showpic/17871a3598117f239c5c6eb24f6a5b7d"
+    }
+  ],
+  "510100:成都自然博物馆": [
+    {
+      "file": "cn_510100_osm_relation_17922125.webp",
+      "url": "https://aos-comment.amap.com/B0FFLA0FTW/headerImg/7ac4fcebc2888b8a9163887112e206d6_2048_2048_80.jpg"
+    }
+  ],
+  "510100:青羊宫": [
+    {
+      "file": "cn_510100_osm_relation_18440094.webp",
+      "url": "https://store.is.autonavi.com/showpic/3a705c47a0dccba3e7eb61b7b6599084"
+    }
+  ],
+  "510100:洛带古镇": [
+    {
+      "file": "cn_510100_osm_relation_20706127.webp",
+      "url": "https://aos-comment.amap.com/B001C8P5T0/headerImg/47AEC55B_6594_4DDA_AAB4_CA1566EE3530_L0_001__DSC4595_1657113976940_b4bd23f8.jpeg"
+    }
+  ],
+  "510100:安仁古镇": [
+    {
+      "file": "cn_510100_osm_way_1014072182.webp",
+      "url": "https://store.is.autonavi.com/showpic/e3bcbb9a093798140848035c45a4e91b"
+    }
+  ],
+  "510100:人民公园": [
+    {
+      "file": "cn_510100_osm_way_103295076.webp",
+      "url": "https://aos-comment.amap.com/B001C7X8QA/comment/57CB8B05_1E45_4134_9A2D_865DBEEE553B_L0_001_1179_86_1766480459732_07341334.jpg"
+    }
+  ],
+  "510100:四川科技馆": [
+    {
+      "file": "cn_510100_osm_way_239424429.webp",
+      "url": "https://store.is.autonavi.com/showpic/5f65993508b40c58bb19239c2bf87e89"
+    }
+  ],
+  "510100:成都动物园": [
+    {
+      "file": "cn_510100_osm_way_263043271.webp",
+      "url": "https://store.is.autonavi.com/showpic/27ef83d3e3330ecc7d2fbd0ab7cfe77a"
+    }
+  ],
+  "510100:杜甫草堂": [
+    {
+      "file": "cn_510100_osm_way_299409723.webp",
+      "url": "https://store.is.autonavi.com/showpic/afa4c7dfa19bb60e18618913136bda7d"
+    }
+  ],
+  "510100:青城山": [
+    {
+      "file": "cn_510100_osm_way_410202467.webp",
+      "url": "https://store.is.autonavi.com/showpic/185157771fafc3d60e4bc25c3272532a"
+    }
+  ],
+  "510100:建川博物馆聚落": [
+    {
+      "file": "cn_510100_osm_way_525168193.webp",
+      "url": "https://store.is.autonavi.com/showpic/f1e04e92ce7c9582a6d9d1f0d1b1dbe6"
+    }
+  ],
+  "510100:宽窄巷子": [
+    {
+      "file": "cn_510100_osm_way_588905842.webp",
+      "url": "https://store.is.autonavi.com/showpic/7e43472f5c2e8f610000009542298282?type=pic"
+    }
+  ],
+  "510100:文殊院": [
+    {
+      "file": "cn_510100_osm_way_660894418.webp",
+      "url": "https://store.is.autonavi.com/showpic/5651e33f9486e7100862d905161aa4b1"
+    }
+  ],
+  "510100:锦里": [
+    {
+      "file": "cn_510100_osm_way_837197354.webp",
+      "url": "https://store.is.autonavi.com/showpic/b0e7aa39e36c6ff50000006164088601?type=pic"
+    }
+  ],
+  "510100:成都博物馆": [
+    {
+      "file": "cn_510100_osm_way_929666443.webp",
+      "url": "https://store.is.autonavi.com/showpic/2f26f6db24cd260224f15cfe1060075c"
+    }
+  ],
+  "510100:成都大熊猫繁育研究基地": [
+    {
+      "file": "cn_510100_osm_way_941885688.webp",
+      "url": "https://store.is.autonavi.com/showpic/f8c5d8db0b8aa5fbbd3cd63202204c26"
+    }
+  ],
+  "510100:四川博物院": [
+    {
+      "file": "cn_510100_osm_way_968723544.webp",
+      "url": "https://store.is.autonavi.com/showpic/9844ec34e25766f924dc264d0e2c6bde"
+    }
+  ],
+  "510100:金沙遗址博物馆": [
+    {
+      "file": "cn_510100_q10564008.webp",
+      "url": "https://store.is.autonavi.com/showpic/a743d67a69cb8a438b27d027f87a7d06"
+    }
+  ],
+  "510100:成都武侯祠": [
+    {
+      "file": "cn_510100_q1069942.webp",
+      "url": "https://store.is.autonavi.com/showpic/d60e252c0c13b260465aeba6b146c832"
+    }
+  ],
+  "510100:都江堰": [
+    {
+      "file": "cn_510100_q824157.webp",
+      "url": "https://store.is.autonavi.com/showpic/31fab45390b5932dfa51a67dbf8548f4"
+    }
+  ],
+  "321000:个园": [
+    {
+      "file": "cn_321000_osm_node_2429845786.webp",
+      "url": "https://store.is.autonavi.com/showpic/38c755c1fb5d0d4f31c1c036d50cbc97"
+    }
+  ],
+  "321000:何园": [
+    {
+      "file": "cn_321000_osm_node_2430137178.webp",
+      "url": "https://store.is.autonavi.com/showpic/33c9ce2edc118f284a81319caa48418c"
+    }
+  ],
+  "321000:汪氏小苑": [
+    {
+      "file": "cn_321000_osm_node_2430289601.webp",
+      "url": "https://aos-comment.amap.com/B0202004A8/comment/content_media_external_file_323231_ss__1760793181829_85536409.jpg"
+    }
+  ],
+  "321000:中国大运河博物馆": [
+    {
+      "file": "cn_321000_osm_node_8926054841.webp",
+      "url": "https://store.is.autonavi.com/showpic/1952b8fec2e504303c9143b54d24e39e"
+    }
+  ],
+  "321000:大明寺": [
+    {
+      "file": "cn_321000_osm_way_1032432725.webp",
+      "url": "https://store.is.autonavi.com/showpic/afe310dbd105b94fdfb55bf10b814afa"
+    }
+  ],
+  "321000:瘦西湖": [
+    {
+      "file": "cn_321000_osm_way_235655875.webp",
+      "url": "https://aos-comment.amap.com/B0FFHOSW3U/comment/176546767362_1765467674685_05250726.jpg"
+    }
+  ],
+  "321000:东关街": [
+    {
+      "file": "cn_321000_q5295703.webp",
+      "url": "https://aos-comment.amap.com/BZATQK00Z8/comment/4772D5E7_EF66_46F6_A96A_F4D060ABC0AC_L0_001_1500_200_1744848173272_31050197.jpg"
+    }
+  ],
+  "320200:善卷洞": [
+    {
+      "file": "cn_320200_osm_node_13089007449.webp",
+      "url": "https://store.is.autonavi.com/showpic/e16002cca5e4637bbaea48517c5deee0"
+    }
+  ],
+  "320200:灵山大佛": [
+    {
+      "file": "cn_320200_osm_node_606957371.webp",
+      "url": "https://store.is.autonavi.com/showpic/4711a713a9f10d0ca2827bbeded3cf4a"
+    }
+  ],
+  "320200:鼋头渚": [
+    {
+      "file": "cn_320200_osm_way_1047447526.webp",
+      "url": "https://store.is.autonavi.com/showpic/920f2d13aa9882260000009613550086"
+    }
+  ],
+  "320200:寄畅园": [
+    {
+      "file": "cn_320200_osm_way_227770264.webp",
+      "url": "https://store.is.autonavi.com/showpic/b61094c50455893141c11ed74319d22c"
+    }
+  ],
+  "320200:蠡园": [
+    {
+      "file": "cn_320200_osm_way_229236463.webp",
+      "url": "https://store.is.autonavi.com/showpic/aebaaaf48146604dec3c61cabede4c45"
+    }
+  ],
+  "320200:惠山古镇": [
+    {
+      "file": "cn_320200_osm_way_298295071.webp",
+      "url": "https://store.is.autonavi.com/showpic/336f2b02e4430aff21dd88442bc8723c"
+    }
+  ],
+  "530100:大观楼": [
+    {
+      "file": "cn_530100_osm_way_1094543857.webp",
+      "url": "https://store.is.autonavi.com/showpic/e4dc0bdde09c57daa6dac91b11236b23"
+    }
+  ],
+  "530100:官渡古镇": [
+    {
+      "file": "cn_530100_osm_way_1354812529.webp",
+      "url": "https://store.is.autonavi.com/showpic/cae1ea2b8b81be8f0000003810200794"
+    }
+  ],
+  "530100:翠湖公园": [
+    {
+      "file": "cn_530100_osm_way_24044964.webp",
+      "url": "https://store.is.autonavi.com/showpic/b9eccbe76f618b7d0000009490606035?type=pic"
+    }
+  ],
+  "530100:昆明动物园": [
+    {
+      "file": "cn_530100_osm_way_35842505.webp",
+      "url": "https://store.is.autonavi.com/showpic/7cf142bb0c8050cef48a8b2e7d9f935d"
+    }
+  ],
+  "530100:云南民族村": [
+    {
+      "file": "cn_530100_osm_way_39585364.webp",
+      "url": "https://aos-comment.amap.com/B036706Y83/comment/B1484C2A_9B1B_46C8_BB8F_61685D8CD2E2_L0_001_2000_150_1768013697993_47290266.jpg"
+    }
+  ],
+  "330100:灵隐寺": [
+    {
+      "file": "cn_330100_osm_node_1218588822.webp",
+      "url": "https://store.is.autonavi.com/showpic/69e2dbe5322886d53ed57057e9ab5514"
+    }
+  ],
+  "330100:浙江自然博物院（杭州馆）": [
+    {
+      "file": "cn_330100_osm_node_1685123895.webp",
+      "url": "https://store.is.autonavi.com/showpic/0f2ee49568b5e2e40000003227628962?type=pic"
+    }
+  ],
+  "330100:郭庄": [
+    {
+      "file": "cn_330100_osm_node_4500306808.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/d201be6c-7691-479d-9f00-a21639884fff.jpg"
+    }
+  ],
+  "330100:虎跑梦泉": [
+    {
+      "file": "cn_330100_osm_node_4676431394.webp",
+      "url": "https://store.is.autonavi.com/showpic/d4944873868ee575aa2b10100b402fb0"
+    }
+  ],
+  "330100:浙江省博物馆（孤山馆区）": [
+    {
+      "file": "cn_330100_osm_node_775020312.webp",
+      "url": "https://store.is.autonavi.com/showpic/143d5609fdd06f9c78ce71fd952f5323"
+    }
+  ],
+  "330100:飞来峰": [
+    {
+      "file": "cn_330100_osm_node_9020762381.webp",
+      "url": "https://store.is.autonavi.com/showpic/37bf504afd01036f593e3f8366148cf3"
+    }
+  ],
+  "330100:中国茶叶博物馆": [
+    {
+      "file": "cn_330100_osm_relation_13237505.webp",
+      "url": "https://store.is.autonavi.com/showpic/9eae1941fded2b5843b67d28bfa4bfea"
+    }
+  ],
+  "330100:千岛湖": [
+    {
+      "file": "cn_330100_osm_relation_162908.webp",
+      "url": "https://store.is.autonavi.com/showpic/e255c7dedb040e028d57aa067c198e51"
+    }
+  ],
+  "330100:西湖": [
+    {
+      "file": "cn_330100_osm_relation_2308774.webp",
+      "url": "https://store.is.autonavi.com/showpic/cbfcd936353743108182141fbeddffe3"
+    }
+  ],
+  "330100:中国丝绸博物馆": [
+    {
+      "file": "cn_330100_osm_relation_8281187.webp",
+      "url": "https://store.is.autonavi.com/showpic/9f09bbad77f0bce30000002740722213?type=pic"
+    }
+  ],
+  "330100:南宋德寿宫遗址博物馆": [
+    {
+      "file": "cn_330100_osm_way_1387288543.webp",
+      "url": "https://store.is.autonavi.com/showpic/5ca5705d8e726d4dca640506ecac6aa1"
+    }
+  ],
+  "330100:六和塔": [
+    {
+      "file": "cn_330100_osm_way_159184108.webp",
+      "url": "https://store.is.autonavi.com/showpic/8ba96a47eda281e586c130e82ec44b10"
+    }
+  ],
+  "330100:雷峰塔": [
+    {
+      "file": "cn_330100_osm_way_229726934.webp",
+      "url": "https://store.is.autonavi.com/showpic/066347d344b0cb6c8c5e305627524037"
+    }
+  ],
+  "330100:良渚博物院": [
+    {
+      "file": "cn_330100_osm_way_433830824.webp",
+      "url": "https://store.is.autonavi.com/showpic/592e6dcb0f63f033e91cb29c3d03055c"
+    }
+  ],
+  "330100:岳王庙": [
+    {
+      "file": "cn_330100_osm_way_435906176.webp",
+      "url": "https://store.is.autonavi.com/showpic/dcec7853340aa6f4c142d297712a7056"
+    }
+  ],
+  "330100:胡雪岩故居": [
+    {
+      "file": "cn_330100_osm_way_489075428.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/5ef7df70-b49e-47d8-9507-12f5ac4d50c5.JPG"
+    }
+  ],
+  "330100:宋城": [
+    {
+      "file": "cn_330100_osm_way_525670492.webp",
+      "url": "https://store.is.autonavi.com/showpic/9049b4a8a814468691f78fea5493877a"
+    }
+  ],
+  "330100:杭州博物馆（南馆）": [
+    {
+      "file": "cn_330100_osm_way_61232073.webp",
+      "url": "https://store.is.autonavi.com/showpic/0e1b38f070c1fcfc580cf7c150ff6db9"
+    }
+  ],
+  "330100:良渚古城遗址": [
+    {
+      "file": "cn_330100_q15904183.webp",
+      "url": "https://store.is.autonavi.com/showpic/2853e8760a8c496b831b55d9d708a557"
+    }
+  ],
+  "450300:伏波山": [
+    {
+      "file": "cn_450300_osm_node_1618571712.webp",
+      "url": "https://store.is.autonavi.com/showpic/0f546fd2aa80a364a4c942d6a783d96d"
+    }
+  ],
+  "450300:象鼻山": [
+    {
+      "file": "cn_450300_osm_node_344461733.webp",
+      "url": "https://store.is.autonavi.com/showpic/879a7a11a18fcfb54a32beed23e37280"
+    }
+  ],
+  "450300:独秀峰": [
+    {
+      "file": "cn_450300_osm_node_5981119758.webp",
+      "url": "https://aos-comment.amap.com/B03050V6AH/comment/file_media_Photo_1085_IMG_1753346255_1016_IMG_20250724_163555_jpg_ss_2.jpg"
+    }
+  ],
+  "450300:芦笛岩": [
+    {
+      "file": "cn_450300_osm_way_1490016117.webp",
+      "url": "https://store.is.autonavi.com/showpic/066cc40e51a726bd4d3078a35f3796c2"
+    }
+  ],
+  "450300:靖江王城": [
+    {
+      "file": "cn_450300_osm_way_258909996.webp",
+      "url": "https://store.is.autonavi.com/showpic/897a529e69c80f2d6790c91210dab316"
+    }
+  ],
+  "450300:遇龙河": [
+    {
+      "file": "cn_450300_osm_way_269857410.webp",
+      "url": "https://store.is.autonavi.com/showpic/6a31adf141b92449d2307d25b5e522e4"
+    }
+  ],
+  "450300:叠彩山": [
+    {
+      "file": "cn_450300_q28831834.webp",
+      "url": "https://store.is.autonavi.com/showpic/aa4f497ac00fd0038fa3a7b403080ef8"
+    }
+  ],
+  "450300:七星公园": [
+    {
+      "file": "cn_450300_q6860293.webp",
+      "url": "https://store.is.autonavi.com/showpic/abf7a62da3a6e2e05d5fac537acf9d3d"
+    }
+  ],
+  "420100:江汉关博物馆": [
+    {
+      "file": "cn_420100_osm_node_6799539485.webp",
+      "url": "https://store.is.autonavi.com/showpic/f14ad46699888303206e1223b1e08786"
+    }
+  ],
+  "420100:湖北省博物馆": [
+    {
+      "file": "cn_420100_osm_way_363656371.webp",
+      "url": "https://store.is.autonavi.com/showpic/1cfe3d2992a7fd8df1a75628da94c442"
+    }
+  ],
+  "420100:武汉博物馆": [
+    {
+      "file": "cn_420100_osm_way_369445342.webp",
+      "url": "https://store.is.autonavi.com/showpic/f952cc0f066182710000003774024887?type=pic"
+    }
+  ],
+  "420100:晴川阁": [
+    {
+      "file": "cn_420100_osm_way_675321040.webp",
+      "url": "https://store.is.autonavi.com/showpic/abb976b537da5f0ebf34882a31d0ddbf"
+    }
+  ],
+  "420100:黄鹤楼": [
+    {
+      "file": "cn_420100_osm_way_81641900.webp",
+      "url": "https://store.is.autonavi.com/showpic/c7998c0d9c0515c8c78143cdf7617c12"
+    }
+  ],
+  "420100:武汉欢乐谷": [
+    {
+      "file": "cn_420100_osm_way_983925430.webp",
+      "url": "https://store.is.autonavi.com/showpic/7a6baaf362180a012f02891cd924998b"
+    }
+  ],
+  "420100:武汉动物园": [
+    {
+      "file": "cn_420100_osm_way_99465606.webp",
+      "url": "https://store.is.autonavi.com/showpic/e5a6e5e431477d926d750b2bd37f02ae"
+    }
+  ],
+  "420100:武汉植物园": [
+    {
+      "file": "cn_420100_q10874031.webp",
+      "url": "https://store.is.autonavi.com/showpic/13d9308f45fbbe8613a02812bf86f43d"
+    }
+  ],
+  "420100:古琴台": [
+    {
+      "file": "cn_420100_q10913488.webp",
+      "url": "https://store.is.autonavi.com/showpic/75f5a9f9ad32386fd72e7313daa561c8"
+    }
+  ],
+  "210100:清昭陵": [
+    {
+      "file": "cn_210100_osm_node_1005994065.webp",
+      "url": "https://store.is.autonavi.com/showpic/09aa070beca36a7db846dcc43d63368a"
+    }
+  ],
+  "210100:清福陵": [
+    {
+      "file": "cn_210100_osm_node_1006042947.webp",
+      "url": "https://store.is.autonavi.com/showpic/12d804955cbde98e124f34bc9827245b"
+    }
+  ],
+  "210100:中国工业博物馆": [
+    {
+      "file": "cn_210100_osm_node_1501190846.webp",
+      "url": "https://store.is.autonavi.com/showpic/0c378384330ede75f881fe79eb3cf10e"
+    }
+  ],
+  "210100:沈阳故宫": [
+    {
+      "file": "cn_210100_osm_relation_13632122.webp",
+      "url": "https://store.is.autonavi.com/showpic/f0471fbd66cf78a7fb929c1e02abbb3c"
+    }
+  ],
+  "210100:辽宁省博物馆": [
+    {
+      "file": "cn_210100_osm_relation_9571476.webp",
+      "url": "https://store.is.autonavi.com/showpic/69b47a220778f47ef1625f6e0bcee4d5"
+    }
+  ],
+  "210100:沈阳森林动物园": [
+    {
+      "file": "cn_210100_osm_way_1497842478.webp",
+      "url": "https://store.is.autonavi.com/showpic/dfa6f8bff597b2de8d1529a05e5f21c9"
+    }
+  ],
+  "210100:九一八历史博物馆": [
+    {
+      "file": "cn_210100_osm_way_153246747.webp",
+      "url": "https://store.is.autonavi.com/showpic/10bbcf96b88513e9cd46eff3e1446ba0"
+    }
+  ],
+  "210100:张学良旧居": [
+    {
+      "file": "cn_210100_osm_way_89705199.webp",
+      "url": "https://store.is.autonavi.com/showpic/2cd73a9a5e867c4c1a77f476214387cf"
+    }
+  ],
+  "210100:沈阳植物园": [
+    {
+      "file": "cn_210100_q17028819.webp",
+      "url": "https://store.is.autonavi.com/showpic/d73c872be6f81cc2edd0766eba8341eb"
+    }
+  ],
+  "350500:清源山": [
+    {
+      "file": "cn_350500_osm_node_5061900983.webp",
+      "url": "https://store.is.autonavi.com/showpic/0e2e1185b242201934a2fdbfca3c3eb4"
+    }
+  ],
+  "350500:崇武古城": [
+    {
+      "file": "cn_350500_osm_relation_12989707.webp",
+      "url": "https://store.is.autonavi.com/showpic/3c6d3837feca8f22dda88a69fd918d9b"
+    }
+  ],
+  "350500:泉州清净寺": [
+    {
+      "file": "cn_350500_osm_way_1309514758.webp",
+      "url": "https://store.is.autonavi.com/showpic/6afc468b623f2c899965b77d6225f442"
+    }
+  ],
+  "350500:泉州海外交通史博物馆": [
+    {
+      "file": "cn_350500_osm_way_1493331517.webp",
+      "url": "https://store.is.autonavi.com/showpic/0e6fe9393e0df7ec0000002477162864?type=pic"
+    }
+  ],
+  "350500:泉州天后宫": [
+    {
+      "file": "cn_350500_q11143136.webp",
+      "url": "https://store.is.autonavi.com/showpic/1fbb54eb963edd39ec4b05f988597882"
+    }
+  ],
+  "350500:泉州开元寺": [
+    {
+      "file": "cn_350500_q1721819.webp",
+      "url": "https://store.is.autonavi.com/showpic/cd969185dd291ef88a48b72f39d357a2"
+    }
+  ],
+  "350500:泉州洛阳桥": [
+    {
+      "file": "cn_350500_q1877576.webp",
+      "url": "https://store.is.autonavi.com/showpic/38e9658822a42a14fcee3d4be3cd026a"
+    }
+  ],
+  "350500:安平桥": [
+    {
+      "file": "cn_350500_q568461.webp",
+      "url": "https://store.is.autonavi.com/showpic/70f1b4426fbfd3b40000009211586749?type=pic"
+    }
+  ],
+  "410300:老君山": [
+    {
+      "file": "cn_410300_osm_node_6757700795.webp",
+      "url": "https://aos-comment.amap.com/B017B00WQI/comment/9EE6ECFD_CF39_4BC7_9350_E5C0B08019CC_L0_001_2000_150_1748733883185_98027716.jpg"
+    }
+  ],
+  "410300:二里头夏都遗址博物馆": [
+    {
+      "file": "cn_410300_osm_node_7940847952.webp",
+      "url": "https://store.is.autonavi.com/showpic/7f43e73c34ad371662a7c2846817241b"
+    }
+  ],
+  "410300:白马寺": [
+    {
+      "file": "cn_410300_osm_way_1028861022.webp",
+      "url": "https://store.is.autonavi.com/showpic/06cf4e5b9f5086fa9f6cd70dffc7651c"
+    }
+  ],
+  "410300:关林": [
+    {
+      "file": "cn_410300_osm_way_1449292975.webp",
+      "url": "https://aos-comment.amap.com/B0KDJU5M4F/comment/content_media_external_images_media_100004641_1740725738162_53649962.jpg"
+    }
+  ],
+  "410300:洛阳博物馆": [
+    {
+      "file": "cn_410300_osm_way_295599891.webp",
+      "url": "https://store.is.autonavi.com/showpic/25295da6d28adf1f9e16f70384ddd95f"
+    }
+  ],
+  "410300:隋唐洛阳城国家遗址公园": [
+    {
+      "file": "cn_410300_osm_way_364355807.webp",
+      "url": "https://store.is.autonavi.com/showpic/8544705d1d7005f961ae71d29d701cbf"
+    }
+  ],
+  "410300:龙门石窟": [
+    {
+      "file": "cn_410300_osm_way_422644818.webp",
+      "url": "https://store.is.autonavi.com/showpic/6a0c360aaf9bc273a827380fdd27874e"
+    }
+  ],
+  "410300:洛阳古墓博物馆": [
+    {
+      "file": "cn_410300_osm_way_978689464.webp",
+      "url": "https://store.is.autonavi.com/showpic/ca4d3e9ac2dd23ef87b75f31d886a0bc"
+    }
+  ],
+  "410300:龙潭大峡谷": [
+    {
+      "file": "cn_410300_q22101008.webp",
+      "url": "https://store.is.autonavi.com/showpic/b7a02d35823d4ae799f2269f4ff9313a"
+    }
+  ],
+  "370100:千佛山": [
+    {
+      "file": "cn_370100_osm_node_5689317274.webp",
+      "url": "https://aos-comment.amap.com/B0213071O8/comment/content_media_external_images_media_100002944_1743894808263_97007076.jpg"
+    }
+  ],
+  "370100:趵突泉": [
+    {
+      "file": "cn_370100_osm_node_5723485328.webp",
+      "url": "https://aos-comment.amap.com/B0KUBZUUE7/comment/content_media_external_file_1000009984_ss__1755855858100_02814255.jpg"
+    }
+  ],
+  "370100:大明湖": [
+    {
+      "file": "cn_370100_osm_relation_2616968.webp",
+      "url": "https://aos-comment.amap.com/B0KUBZMOI6/comment/D27C6CE4_98A3_46A0_B38E_46869D307777_L0_001_2016_1512_1726038243211_37394789.jpg"
+    }
+  ],
+  "370100:济南灵岩寺": [
+    {
+      "file": "cn_370100_osm_way_455885681.webp",
+      "url": "https://store.is.autonavi.com/showpic/2a735b8ae9a028d4bfbda08164ad5432"
+    }
+  ],
+  "370100:山东博物馆": [
+    {
+      "file": "cn_370100_osm_way_534728934.webp",
+      "url": "https://store.is.autonavi.com/showpic/b3a71d223bf685388c6eb5b038ce3a3e"
+    }
+  ],
+  "370100:济南市博物馆": [
+    {
+      "file": "cn_370100_osm_way_580716666.webp",
+      "url": "https://store.is.autonavi.com/showpic/f65b0f5d549877a90000003007430403?type=pic"
+    }
+  ],
+  "440300:深圳博物馆": [
+    {
+      "file": "cn_440300_osm_node_3829834370.webp",
+      "url": "https://store.is.autonavi.com/showpic/522cd5d50d6322200000006066374891?type=pic"
+    }
+  ],
+  "440300:中英街": [
+    {
+      "file": "cn_440300_osm_node_5600562843.webp",
+      "url": "https://store.is.autonavi.com/showpic/c17c427d66ea73e536e4ff9a4df674b6"
+    }
+  ],
+  "440300:梧桐山": [
+    {
+      "file": "cn_440300_osm_node_9131873008.webp",
+      "url": "https://store.is.autonavi.com/showpic/7020fc7cbbfd6b4c01b4b5849cfc18ee"
+    }
+  ],
+  "440300:何香凝美术馆": [
+    {
+      "file": "cn_440300_osm_relation_17068951.webp",
+      "url": "https://aos-comment.amap.com/B02F30248A/comment/e5e19c08fbaa352977926dfaddcccaee_2048_2048_80.jpg"
+    }
+  ],
+  "440300:世界之窗": [
+    {
+      "file": "cn_440300_osm_way_236402460.webp",
+      "url": "https://aos-comment.amap.com/B02F37V2O5/headerImg/603AB0AC_1D2C_495A_913C_15FE5150073C_L0_001_4032_3024__1656761134704_c42d0148.jpg"
+    }
+  ],
+  "440300:锦绣中华民俗村": [
+    {
+      "file": "cn_440300_osm_way_236402467.webp",
+      "url": "https://store.is.autonavi.com/showpic/139d215b52c31f62b039501a68598c9e"
+    }
+  ],
+  "440300:深圳野生动物园": [
+    {
+      "file": "cn_440300_osm_way_249696516.webp",
+      "url": "https://aos-comment.amap.com/B02F37V7IB/headerImg/a93537442b4e3ee2c9f4b1f337075608_2048_2048_80.jpg"
+    }
+  ],
+  "440300:仙湖植物园": [
+    {
+      "file": "cn_440300_osm_way_270859682.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/987cbe66-21d6-4af7-bdfe-beabeeea45d0.jpg"
+    }
+  ],
+  "440300:大鹏所城": [
+    {
+      "file": "cn_440300_osm_way_404249608.webp",
+      "url": "https://store.is.autonavi.com/showpic/1275abd0a1319dadc470f19c2cd36aca"
+    }
+  ],
+  "440300:莲花山公园": [
+    {
+      "file": "cn_440300_osm_way_41281446.webp",
+      "url": "https://store.is.autonavi.com/showpic/cc42a9755d8652f18fc1379d95657db4"
+    }
+  ],
+  "440300:深圳当代艺术与城市规划馆": [
+    {
+      "file": "cn_440300_osm_way_456331569.webp",
+      "url": "https://store.is.autonavi.com/showpic/b1d7e94d552a32fc7f08bc42bfeeeb03"
+    }
+  ],
+  "320500:山塘街": [
+    {
+      "file": "cn_320500_osm_node_5151296022.webp",
+      "url": "https://aos-comment.amap.com/BZAGQT023N/comment/content_media_external_images_media_14557_ss__1738917394265_86169347.jpg"
+    }
+  ],
+  "320500:苏州博物馆西馆": [
+    {
+      "file": "cn_320500_osm_relation_17918221.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/569de61f-d3a5-4f35-941e-e815c4936f98.jpg"
+    }
+  ],
+  "320500:金鸡湖": [
+    {
+      "file": "cn_320500_osm_relation_6819705.webp",
+      "url": "https://aos-comment.amap.com/BY0001P0LN/comment/1213FAED_FB6D_4A3C_A8E6_EFE905A286E4_L0_001_1500_200_1763021198904_81081096.jpg"
+    }
+  ],
+  "320500:艺圃": [
+    {
+      "file": "cn_320500_osm_way_206076966.webp",
+      "url": "https://store.is.autonavi.com/showpic/59c5139becf14a9df6d3edd6eb7790e2"
+    }
+  ],
+  "320500:退思园": [
+    {
+      "file": "cn_320500_osm_way_405399687.webp",
+      "url": "https://store.is.autonavi.com/showpic/66b20475fb0b23d32834317cd29d653a"
+    }
+  ],
+  "320500:留园": [
+    {
+      "file": "cn_320500_osm_way_420034522.webp",
+      "url": "https://store.is.autonavi.com/showpic/e5701b5b4f8cd37f85810f2427ccfa80"
+    }
+  ],
+  "320500:狮子林": [
+    {
+      "file": "cn_320500_osm_way_44679451.webp",
+      "url": "https://store.is.autonavi.com/showpic/256b59c1286f6b2f618b93130e609908"
+    }
+  ],
+  "320500:网师园": [
+    {
+      "file": "cn_320500_osm_way_44679452.webp",
+      "url": "https://store.is.autonavi.com/showpic/b9bec5c0095bb4ca969d8e0236573c4e"
+    }
+  ],
+  "320500:拙政园": [
+    {
+      "file": "cn_320500_osm_way_468359738.webp",
+      "url": "https://store.is.autonavi.com/showpic/ede1a1405804de918a4a852ad43c6e9a"
+    }
+  ],
+  "320500:耦园": [
+    {
+      "file": "cn_320500_osm_way_492151336.webp",
+      "url": "https://store.is.autonavi.com/showpic/83c1fec2d0aa02d4a72eed4b08cebda4"
+    }
+  ],
+  "320500:沧浪亭": [
+    {
+      "file": "cn_320500_osm_way_492154541.webp",
+      "url": "https://store.is.autonavi.com/showpic/327d5d3e941a67f1bb192cca556d91b8"
+    }
+  ],
+  "320500:环秀山庄": [
+    {
+      "file": "cn_320500_osm_way_492154599.webp",
+      "url": "https://store.is.autonavi.com/showpic/dac3d3e50da1144ca6ffa96dc3978896"
+    }
+  ],
+  "320500:苏州丝绸博物馆": [
+    {
+      "file": "cn_320500_osm_way_541249963.webp",
+      "url": "https://aos-comment.amap.com/B020001288/comment/content_media_external_file_16412_ss__1764291611669_39373184.jpg"
+    }
+  ],
+  "320500:苏州博物馆（本馆）": [
+    {
+      "file": "cn_320500_osm_way_542534202.webp",
+      "url": "https://store.is.autonavi.com/showpic/aced2ad6e6cebff9f83132f53195b0a5"
+    }
+  ],
+  "320500:盘门": [
+    {
+      "file": "cn_320500_osm_way_685088107.webp",
+      "url": "https://store.is.autonavi.com/showpic/794566de6c760ae40000000975322888?type=pic"
+    }
+  ],
+  "320500:寒山寺": [
+    {
+      "file": "cn_320500_osm_way_741882129.webp",
+      "url": "https://store.is.autonavi.com/showpic/92b0dc346f20a961cf5dc3a9f7f2be3f"
+    }
+  ],
+  "320500:同里镇": [
+    {
+      "file": "cn_320500_q1026454.webp",
+      "url": "https://store.is.autonavi.com/showpic/5dc31dd81934e7c52429a1c44ca45376"
+    }
+  ],
+  "320500:平江路": [
+    {
+      "file": "cn_320500_q11061092.webp",
+      "url": "https://store.is.autonavi.com/showpic/d0e55356d0974366ba01f5679f944e4e"
+    }
+  ],
+  "320500:甪直镇": [
+    {
+      "file": "cn_320500_q5977238.webp",
+      "url": "https://store.is.autonavi.com/showpic/546dae7ceed14d0553bcf4a872e2b1c8"
+    }
+  ],
+  "320500:木渎镇": [
+    {
+      "file": "cn_320500_q6112395.webp",
+      "url": "https://store.is.autonavi.com/showpic/8f7e829c521a5a49cfc0f54785e5051b"
+    }
+  ],
+  "320500:周庄": [
+    {
+      "file": "cn_320500_q61948.webp",
+      "url": "https://store.is.autonavi.com/showpic/c25463f31b94e681d96182971e40d73d"
+    }
+  ],
+  "320500:苏州御窑金砖博物馆": [
+    {
+      "file": "cn_320500_q97278087.webp",
+      "url": "https://store.is.autonavi.com/showpic/9a8bf4f1cdee38250000001576700025?type=pic"
+    }
+  ],
+  "630100:青海省博物馆": [
+    {
+      "file": "cn_630100_osm_way_55574906.webp",
+      "url": "https://store.is.autonavi.com/showpic/a5d223000f45b0e474d253cf59c495cb"
+    }
+  ],
+  "630100:西宁东关清真大寺": [
+    {
+      "file": "cn_630100_osm_way_586655549.webp",
+      "url": "https://store.is.autonavi.com/showpic/f4b89f56f5e07f394bf6a0100ba0ab72"
+    }
+  ],
+  "630100:塔尔寺": [
+    {
+      "file": "cn_630100_osm_way_957809791.webp",
+      "url": "https://store.is.autonavi.com/showpic/75acade37610ae8d4698ee29fcb7918b"
+    }
+  ],
+  "610100:青龙寺": [
+    {
+      "file": "cn_610100_osm_node_310338331.webp",
+      "url": "https://store.is.autonavi.com/showpic/eb219d268fb7138e198a69a5620f7119"
+    }
+  ],
+  "610100:翠华山": [
+    {
+      "file": "cn_610100_osm_node_3995724828.webp",
+      "url": "https://store.is.autonavi.com/showpic/2eeb1cfdfb230e0002f5915294f6a7ac"
+    }
+  ],
+  "610100:兴教寺": [
+    {
+      "file": "cn_610100_osm_node_5380926771.webp",
+      "url": "https://aos-comment.amap.com/B001D08X4V/comment/content_media_external_file_1000018952_ss__1771729981822_88558683.jpg"
+    }
+  ],
+  "610100:大唐芙蓉园": [
+    {
+      "file": "cn_610100_osm_relation_18399358.webp",
+      "url": "https://store.is.autonavi.com/showpic/40F18EC737C4455F8B85235F262C6124"
+    }
+  ],
+  "610100:西安城墙": [
+    {
+      "file": "cn_610100_osm_relation_3450809.webp",
+      "url": "https://store.is.autonavi.com/showpic/2e1e31967ad8581b8721203e322980cf"
+    }
+  ],
+  "610100:西安博物院": [
+    {
+      "file": "cn_610100_osm_way_1284311333.webp",
+      "url": "https://store.is.autonavi.com/showpic/cf8dfe78fc744751c8df581401c2264b"
+    }
+  ],
+  "610100:小雁塔": [
+    {
+      "file": "cn_610100_osm_way_1284311674.webp",
+      "url": "https://store.is.autonavi.com/showpic/7490ef39e96d35e0884c3d4eed459991"
+    }
+  ],
+  "610100:陕西历史博物馆（本馆）": [
+    {
+      "file": "cn_610100_osm_way_1419575277.webp",
+      "url": "https://store.is.autonavi.com/showpic/62a12f5596a19455be8bddea89f87bb3"
+    }
+  ],
+  "610100:大明宫": [
+    {
+      "file": "cn_610100_osm_way_152429838.webp",
+      "url": "https://store.is.autonavi.com/showpic/b8e2ab87ada50a64f4697ca58c527097"
+    }
+  ],
+  "610100:陕西自然博物馆": [
+    {
+      "file": "cn_610100_osm_way_254328019.webp",
+      "url": "https://store.is.autonavi.com/showpic/59d12cd9b78346a8c2788eb355eed2fb"
+    }
+  ],
+  "610100:西安钟楼": [
+    {
+      "file": "cn_610100_osm_way_254488435.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/3b525983-7154-4c03-9423-6683ecfef221.jpg"
+    }
+  ],
+  "610100:西安鼓楼": [
+    {
+      "file": "cn_610100_osm_way_254488437.webp",
+      "url": "https://store.is.autonavi.com/showpic/14b3471974cd21c8f2f867d25ac44c20"
+    }
+  ],
+  "610100:西安碑林博物馆": [
+    {
+      "file": "cn_610100_osm_way_256711574.webp",
+      "url": "https://store.is.autonavi.com/showpic/31b765e59af511398d4be0efcecd1598"
+    }
+  ],
+  "610100:西安秦岭野生动物园": [
+    {
+      "file": "cn_610100_osm_way_256930203.webp",
+      "url": "https://store.is.autonavi.com/showpic/8f3073cad950974728e4b79afe1e1fdf"
+    }
+  ],
+  "610100:大唐西市博物馆": [
+    {
+      "file": "cn_610100_osm_way_387810367.webp",
+      "url": "https://store.is.autonavi.com/showpic/90c64e82741c92fb41f9d7517de51fe9"
+    }
+  ],
+  "610100:秦始皇帝陵博物院（兵马俑博物馆）": [
+    {
+      "file": "cn_610100_osm_way_71235670.webp",
+      "url": "https://store.is.autonavi.com/showpic/e07a357ec99f0a020000000673158154"
+    }
+  ],
+  "610100:大雁塔": [
+    {
+      "file": "cn_610100_osm_way_92223044.webp",
+      "url": "https://store.is.autonavi.com/showpic/cd3e0cff14bb6aeb3d2b02936dff15ad"
+    }
+  ],
+  "610100:秦始皇陵": [
+    {
+      "file": "cn_610100_q910180.webp",
+      "url": "https://store.is.autonavi.com/showpic/3cb33e8e21148d500000000737270855?type=pic"
+    }
+  ],
+  "520100:甲秀楼": [
+    {
+      "file": "cn_520100_osm_way_1058249912.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/e3866bc8-15e5-4dac-9cd6-f3f57f250222.jpg"
+    }
+  ],
+  "520100:青岩古镇": [
+    {
+      "file": "cn_520100_osm_way_1090073644.webp",
+      "url": "https://store.is.autonavi.com/showpic/e815ba7447cdfc21ffd6f25e31ae60f2"
+    }
+  ],
+  "520100:黔灵山公园": [
+    {
+      "file": "cn_520100_osm_way_306468083.webp",
+      "url": "https://store.is.autonavi.com/showpic/1f7a8ad47f2b18c635ece1fe78b3e64e"
+    }
+  ],
+  "520100:天河潭": [
+    {
+      "file": "cn_520100_osm_way_359383997.webp",
+      "url": "https://store.is.autonavi.com/showpic/de520c513202a410a5e40be25a06adb8"
+    }
+  ],
+  "520100:贵州省博物馆": [
+    {
+      "file": "cn_520100_osm_way_671094641.webp",
+      "url": "https://store.is.autonavi.com/showpic/fc943e49e87e9344014a27ca04d9ea8e"
+    }
+  ],
+  "410100:河南博物院": [
+    {
+      "file": "cn_410100_osm_relation_10044713.webp",
+      "url": "https://store.is.autonavi.com/showpic/a841511758b1da7ea8cc808384911c7e"
+    }
+  ],
+  "410100:嵩山少林寺": [
+    {
+      "file": "cn_410100_osm_relation_19414193.webp",
+      "url": "https://store.is.autonavi.com/showpic/05a0a1d3a38831f24c23ead9f3e88fd0"
+    }
+  ],
+  "410100:康百万庄园": [
+    {
+      "file": "cn_410100_osm_way_1163044639.webp",
+      "url": "https://store.is.autonavi.com/showpic/aa89a819130c3809f04c5ac171332a27"
+    }
+  ],
+  "410100:嵩阳书院": [
+    {
+      "file": "cn_410100_osm_way_729254749.webp",
+      "url": "https://store.is.autonavi.com/showpic/e598d77176b8938197689da8e7b632f9"
+    }
+  ],
+  "410100:二七纪念塔": [
+    {
+      "file": "cn_410100_osm_way_730973930.webp",
+      "url": "https://store.is.autonavi.com/showpic/31decbefd2be65bed6a796dce458a10c"
+    }
+  ],
+  "410100:郑州园博园": [
+    {
+      "file": "cn_410100_osm_way_756789137.webp",
+      "url": "https://store.is.autonavi.com/showpic/16b005ead7b81830f0a02232e9969287"
+    }
+  ],
+  "410100:中岳庙": [
+    {
+      "file": "cn_410100_q1329558.webp",
+      "url": "https://store.is.autonavi.com/showpic/802da1ba1ac94dc00000009072952411?type=pic"
+    }
+  ],
+  "410100:郑州黄河文化公园": [
+    {
+      "file": "cn_410100_q15905062.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/4d333d06-9519-40f8-ad63-02ca99df4ac1.jpg"
+    }
+  ],
+  "410100:郑州博物馆（文翰街馆）": [
+    {
+      "file": "cn_410100_q15935528.webp",
+      "url": "https://store.is.autonavi.com/showpic/59dd04835cf29f690000003040810239?type=pic"
+    }
+  ],
+  "500100:鹅岭公园": [
+    {
+      "file": "cn_500100_osm_relation_20086809.webp",
+      "url": "https://store.is.autonavi.com/showpic/23a635a9a38e3c804c1cb7540c623f28"
+    }
+  ],
+  "500100:重庆科技馆": [
+    {
+      "file": "cn_500100_osm_relation_9817953.webp",
+      "url": "https://store.is.autonavi.com/showpic/898be2825d7c15c01a3ef28986a9611b"
+    }
+  ],
+  "500100:磁器口": [
+    {
+      "file": "cn_500100_osm_way_1242282393.webp",
+      "url": "https://aos-comment.amap.com/B00170IFE4/headerImg/770ffdfe9bb66b332cfd2a2f3bb50d48_2048_2048_80.jpg"
+    }
+  ],
+  "500100:长江索道": [
+    {
+      "file": "cn_500100_osm_way_129498052.webp",
+      "url": "https://store.is.autonavi.com/showpic/3fe140318e5d3c87c6c418d4d929fa22"
+    }
+  ],
+  "500100:南山植物园": [
+    {
+      "file": "cn_500100_osm_way_249650768.webp",
+      "url": "https://store.is.autonavi.com/showpic/0d66f662939501dcc4947e2e2e53c5d6"
+    }
+  ],
+  "500100:罗汉寺": [
+    {
+      "file": "cn_500100_osm_way_412612157.webp",
+      "url": "https://store.is.autonavi.com/showpic/d7d9bda0468b8f130000004532532694?type=pic"
+    }
+  ],
+  "500100:重庆动物园": [
+    {
+      "file": "cn_500100_osm_way_413053012.webp",
+      "url": "https://store.is.autonavi.com/showpic/4d16eddad8616fb0808b7199bbf1f546"
+    }
+  ],
+  "500100:白公馆": [
+    {
+      "file": "cn_500100_osm_way_583826939.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/ede2eb95-2572-466b-b500-d97eb5b053ce.jpg"
+    }
+  ],
+  "500100:渣滓洞": [
+    {
+      "file": "cn_500100_osm_way_734137015.webp",
+      "url": "https://store.is.autonavi.com/showpic/8c02c4ddbace2076d3c0d37633450e32"
+    }
+  ],
+  "500100:湖广会馆": [
+    {
+      "file": "cn_500100_osm_way_866088553.webp",
+      "url": "https://store.is.autonavi.com/showpic/b44117b134ac7b1d6dabee5d837c7642"
+    }
+  ],
+  "500100:重庆自然博物馆": [
+    {
+      "file": "cn_500100_osm_way_901715774.webp",
+      "url": "https://store.is.autonavi.com/showpic/78d6c8810137ea47fb03b1db627ff0a8"
+    }
+  ],
+  "500100:洪崖洞": [
+    {
+      "file": "cn_500100_osm_way_939578294.webp",
+      "url": "https://store.is.autonavi.com/showpic/dddae7ed2d49555495a7aa59588e02ae"
+    }
+  ],
+  "500100:重庆人民大礼堂": [
+    {
+      "file": "cn_500100_q10563872.webp",
+      "url": "https://store.is.autonavi.com/showpic/191763e2c1ad794a82aec43cb64baca5"
+    }
+  ],
+  "500100:重庆中国三峡博物馆": [
+    {
+      "file": "cn_500100_q10872783.webp",
+      "url": "https://store.is.autonavi.com/showpic/b67e8a164fe512c5cebc71ac71c65a8c"
+    }
+  ],
+  "500100:红岩革命纪念馆": [
+    {
+      "file": "cn_500100_q48889752.webp",
+      "url": "https://store.is.autonavi.com/showpic/d1dfccfe9a813238529a3850d8ce66eb"
+    }
+  ],
+  "500100:芙蓉洞": [
+    {
+      "file": "cn_500100_q5509697.webp",
+      "url": "https://store.is.autonavi.com/showpic/cdbdf3d57e145bc9b9d039f037652376"
+    }
+  ],
+  "500100:大足石刻": [
+    {
+      "file": "cn_500100_q651278.webp",
+      "url": "https://store.is.autonavi.com/showpic/f94b0c54eada345f0fc9a54c0b22c653"
+    }
+  ],
+  "500100:解放碑": [
+    {
+      "file": "cn_500100_q6683399.webp",
+      "url": "https://store.is.autonavi.com/showpic/3e5c41cec40e35e5675a47a7a326b3f4"
+    }
+  ],
+  "500100:武隆天生三桥": [
+    {
+      "file": "cn_500100_q7797661.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/d0c673e0-9e6e-4820-8c4e-4c93dab47274.jpg"
+    }
+  ],
+  "640100:水洞沟遗址": [
+    {
+      "file": "cn_640100_osm_way_1242824043.webp",
+      "url": "https://store.is.autonavi.com/showpic/b82517cba19c42bc0b3e24a5c1271305"
+    }
+  ],
+  "640100:宁夏博物馆": [
+    {
+      "file": "cn_640100_osm_way_334447456.webp",
+      "url": "https://store.is.autonavi.com/showpic/6099a9e9767228815702cba6a95c25dc"
+    }
+  ],
+  "640100:承天寺塔": [
+    {
+      "file": "cn_640100_osm_way_628248642.webp",
+      "url": "https://store.is.autonavi.com/showpic/2ab21b4bc65db8e90000006059920892?type=pic"
+    }
+  ],
+  "640100:西夏陵": [
+    {
+      "file": "cn_640100_q1069411.webp",
+      "url": "https://store.is.autonavi.com/showpic/8a7d66eb5c7a4ab45971a2fc5c9d4f4d"
+    }
+  ],
+  "640100:镇北堡西部影城": [
+    {
+      "file": "cn_640100_q15897600.webp",
+      "url": "https://store.is.autonavi.com/showpic/a32f00a86f3482a443254bafdc3b9245"
+    }
+  ],
+  "640100:贺兰山岩画": [
+    {
+      "file": "cn_640100_q20064097.webp",
+      "url": "https://store.is.autonavi.com/showpic/f8014104beac9d9b03529aeaa136f15d"
+    }
+  ],
+  "430100:爱晚亭": [
+    {
+      "file": "cn_430100_osm_node_4394591392.webp",
+      "url": "https://store.is.autonavi.com/showpic/79034628d6938eff6ae1b9c8e439194e"
+    }
+  ],
+  "430100:岳麓山": [
+    {
+      "file": "cn_430100_osm_node_7543658404.webp",
+      "url": "https://store.is.autonavi.com/showpic/6550dbaf306de76e79234b355c664346"
+    }
+  ],
+  "430100:长沙简牍博物馆": [
+    {
+      "file": "cn_430100_osm_relation_7082008.webp",
+      "url": "https://aos-comment.amap.com/B02DB030GI/comment/B8A84808_D866_460B_AE89_24B51740E4AE_L0_001_1439_66_1772262192622_17880746.jpg"
+    }
+  ],
+  "430100:李自健美术馆": [
+    {
+      "file": "cn_430100_osm_way_1272447369.webp",
+      "url": "https://store.is.autonavi.com/showpic/149b6a6202fa4ab2a65c8dc98db69bc1"
+    }
+  ],
+  "430100:谢子龙影像艺术馆": [
+    {
+      "file": "cn_430100_osm_way_1272447370.webp",
+      "url": "https://store.is.autonavi.com/showpic/8fbee99954e32c012bec318a21ff634e"
+    }
+  ],
+  "430100:湖南博物院": [
+    {
+      "file": "cn_430100_osm_way_269856520.webp",
+      "url": "https://store.is.autonavi.com/showpic/c807acf2618b39ba17a7b894177f9ee1"
+    }
+  ],
+  "430100:岳麓书院": [
+    {
+      "file": "cn_430100_osm_way_272516791.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/cc07110e-e554-4599-bc44-b0721dbb510f.jpg"
+    }
+  ],
+  "430100:长沙博物馆": [
+    {
+      "file": "cn_430100_osm_way_466202947.webp",
+      "url": "https://aos-cdn-image.amap.com/sns/ugccomment/bae389d2-97d5-44a9-aa25-8de53ed28d33.jpg"
+    }
+  ],
+  "430100:天心阁": [
+    {
+      "file": "cn_430100_osm_way_481120086.webp",
+      "url": "https://store.is.autonavi.com/showpic/a94247d6112145ec635b0fd687a32b9b"
+    }
+  ],
+  "430100:湖南省科学技术馆": [
+    {
+      "file": "cn_430100_osm_way_492256968.webp",
+      "url": "https://aos-comment.amap.com/B02DB0TJBO/comment/content_media_external_file_1015_1753262454152_00276602.jpg"
+    }
+  ],
+  "370200:五四广场": [
+    {
+      "file": "cn_370200_osm_relation_14357232.webp",
+      "url": "https://store.is.autonavi.com/showpic/9df7c968c410f9be369ec14e659953a6"
+    }
+  ],
+  "370200:信号山公园": [
+    {
+      "file": "cn_370200_osm_way_154259225.webp",
+      "url": "https://store.is.autonavi.com/showpic/e723b2cf18254ae6b3417f87c53d403f"
+    }
+  ],
+  "370200:青岛德国总督楼旧址博物馆": [
+    {
+      "file": "cn_370200_osm_way_412996775.webp",
+      "url": "https://store.is.autonavi.com/showpic/0282a6e82da5b7ddd196319ec5b14a10"
+    }
+  ],
+  "370200:青岛市博物馆": [
+    {
+      "file": "cn_370200_osm_way_439263574.webp",
+      "url": "https://store.is.autonavi.com/showpic/4300655e3a85abba2fddc2526f3efa27"
+    }
+  ],
+  "370200:青岛啤酒博物馆": [
+    {
+      "file": "cn_370200_osm_way_554250276.webp",
+      "url": "https://store.is.autonavi.com/showpic/16879194ddbbf628f47f503b40335da6"
+    }
+  ],
+  "370200:青岛海底世界": [
+    {
+      "file": "cn_370200_osm_way_556464052.webp",
+      "url": "https://store.is.autonavi.com/showpic/5a29c9bdba082b6aa34233a5f3d54635"
+    }
+  ],
+  "370200:崂山": [
+    {
+      "file": "cn_370200_q1698782.webp",
+      "url": "https://store.is.autonavi.com/showpic/445899cdde087cefa1af357c6cd2d211"
+    }
+  ],
+  "370200:小青岛": [
+    {
+      "file": "cn_370200_q29638387.webp",
+      "url": "https://store.is.autonavi.com/showpic/d69e673e913d0dc1b805b25062caf5db"
+    }
+  ],
+  "341000:棠樾牌坊群": [
+    {
+      "file": "cn_341000_osm_node_10731878910.webp",
+      "url": "https://aos-comment.amap.com/B022F004MK/comment/7c08b1705b25b720a5dfff225f1f9e87_2048_2048_80.jpg"
+    }
+  ],
+  "341000:西递": [
+    {
+      "file": "cn_341000_osm_node_8431654085.webp",
+      "url": "https://store.is.autonavi.com/showpic/fdedb4b59dcd4c078171f00d351f5f77"
+    }
+  ],
+  "341000:宏村": [
+    {
+      "file": "cn_341000_osm_node_8431964966.webp",
+      "url": "https://store.is.autonavi.com/showpic/7857e4b3b591c1a6f434689a3bbeac51"
+    }
+  ],
+  "341000:黄山": [
+    {
+      "file": "cn_341000_osm_way_1462063710.webp",
+      "url": "https://store.is.autonavi.com/showpic/d05de63ae9b99cd7dc9e1c47160d97c7"
     }
   ]
 }

@@ -86,6 +86,7 @@ export class TripsService {
     return this.repository.mutate(ownerId, id, input.expectedRevision, async (current) => {
       const next = structuredClone(current);
       if (input.title !== undefined) next.title = input.title;
+      if (input.dailyBudget !== undefined) next.dailyBudget = input.dailyBudget;
       if (input.planningInput) {
         const cityId = input.planningInput.cityId ?? current.planningInput.cityId;
         await this.catalog.assertCityExists(cityId);
@@ -177,13 +178,18 @@ export class TripsService {
       if (expected.size)
         throw new ApiError('INVALID_SCHEDULE', '安排需覆盖所有已选景点且不能重复', 422);
 
-      const next = { ...current, days: structuredClone(days) };
+      // 保存旧行程的手动调整时一并启用自由时间，读取行程不改变已有日程。
+      const next: Trip = {
+        ...current,
+        planningInput: { ...current.planningInput, scheduleMode: 'free' },
+        days: structuredClone(days),
+      };
       assertActivitiesFit(next);
       await this.checkSchedule(
         {
           ...current,
           planningInput: {
-            ...current.planningInput,
+            ...next.planningInput,
             selectedPlaceIds: editedDays.flatMap((day) => day.items.map(({ placeId }) => placeId)),
           },
         },

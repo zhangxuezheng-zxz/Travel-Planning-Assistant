@@ -249,7 +249,7 @@ export class AmapClient {
   }
   async nearby(center: Coordinates, radiusKm = 10) {
     const radiusMeters = Math.min(50, Math.max(1, radiusKm)) * 1000;
-    const categories = { 景点: '110000', 美食: '050000', 住宿: '100000', 车站: '150500|150700' };
+    const categories = { 景点: '110000', 美食: '050000', 住宿: '100000' };
     const groups = await Promise.allSettled(
       Object.entries(categories).map(async ([kind, types], index) => {
         // Space category requests across the provider quota window.

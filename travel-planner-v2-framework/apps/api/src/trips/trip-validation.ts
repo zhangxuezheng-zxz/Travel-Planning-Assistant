@@ -39,6 +39,7 @@ export function patchInput(value: Record<string, unknown>): UpdateTripRequest {
   rejectUnknownFields(value, [
     'expectedRevision',
     'title',
+    'dailyBudget',
     'planningInput',
     'acknowledgeScheduleReset',
   ]);
@@ -46,6 +47,15 @@ export function patchInput(value: Record<string, unknown>): UpdateTripRequest {
     expectedRevision: revision(value.expectedRevision),
     acknowledgeScheduleReset: reset(value),
   };
+  if ('dailyBudget' in value) {
+    const amount = value.dailyBudget;
+    if (
+      amount !== null &&
+      (typeof amount !== 'number' || !Number.isInteger(amount) || amount < 1 || amount > 100000)
+    )
+      return bad('dailyBudget');
+    result.dailyBudget = amount;
+  }
   if ('title' in value) result.title = requiredString(value.title, 'title', 1, 120);
   if ('planningInput' in value) {
     const p = new JsonBodyPipe().transform(value.planningInput);
@@ -91,7 +101,8 @@ export function patchInput(value: Record<string, unknown>): UpdateTripRequest {
     }
     result.planningInput = input;
   }
-  if (!('title' in value) && !('planningInput' in value)) bad('title/planningInput');
+  if (!('title' in value) && !('dailyBudget' in value) && !('planningInput' in value))
+    bad('title/planningInput');
   return result;
 }
 export function selectionsInput(value: Record<string, unknown>): UpdateTripSelectionsRequest {

@@ -184,6 +184,29 @@ test(
     const countsBefore = Number((await pool.query('SELECT count(*) AS n FROM places')).rows[0].n);
     trip = await plan();
     let activity;
+    await t.test('单独修改或清空行程预算不重置安排、不写回账号偏好', async () => {
+      const me = async () =>
+        (await request('/users/me', undefined, token, 'GET')).body.travelPreferences;
+      const prefs = await me();
+      const change = (amount) =>
+        request(
+          '/trips/' + trip.id,
+          { expectedRevision: trip.revision, dailyBudget: amount },
+          token,
+          'PATCH',
+        );
+      for (const invalid of [0, -1, 3.5, '100', 100001])
+        assert.equal((await change(invalid)).status, 400);
+      for (const amount of [460, null]) {
+        const before = trip.days;
+        assert.equal((await change(amount)).status, 200);
+        trip = await fresh();
+        assert.equal(trip.dailyBudget, amount);
+        assert.equal(trip.status, 'planned');
+        assert.deepEqual(trip.days, before);
+        assert.deepEqual(await me(), prefs);
+      }
+    });
 
     await t.test('external search is scoped to owned planned trip and selected city', async () => {
       const result = await request(
@@ -473,25 +496,9 @@ test(
       assert.equal(added.body.items.length, before.length + 2);
       assert.equal(await pendingCount(), pendingBefore + 2);
       const identity = added.body.items.find((item) => item.id === 'suggested:identity');
-      const reminderUrl = '/trips/' + trip.id + '/packing-reminder';
-      const reminder = { enabled: true, remindAt: new Date(Date.now() + 120000).toISOString() };
-      assert.equal((await request(reminderUrl, reminder, other.accessToken, 'PATCH')).status, 404);
-      assert.equal(
-        (
-          await request(
-            reminderUrl,
-            { enabled: true, remindAt: '2000-01-01T00:00:00Z' },
-            token,
-            'PATCH',
-          )
-        ).status,
-        400,
-      );
-      const savedReminder = await request(reminderUrl, reminder, token, 'PATCH');
-      assert.equal(savedReminder.status, 200);
-      assert.deepEqual((await request(url, undefined, token, 'GET')).body.reminder, reminder);
+      assert.equal((await request(url, undefined, token, 'GET')).body.reminder, undefined);
       await request('/trips/' + trip.id + '/state', { packing: added.body.items }, token, 'PUT');
-      assert.deepEqual((await request(url, undefined, token, 'GET')).body.reminder, reminder);
+      assert.equal(await pendingCount(), pendingBefore + 2);
       assert.equal(identity.packed, false);
       assert.equal(
         (

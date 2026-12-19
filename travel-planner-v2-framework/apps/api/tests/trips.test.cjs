@@ -213,6 +213,7 @@ test('跨天移动保留其他日期的已确认路线，同时拒绝重复景�
     (error) => error.code === 'INVALID_SCHEDULE',
   );
   const saved = await service.updateSchedule('owner', ID, 1, moved);
+  assert.equal(saved.planningInput.scheduleMode, 'free');
   assert.deepEqual(saved.days, moved);
   assert.equal(saved.revision, 2);
 });

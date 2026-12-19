@@ -2,6 +2,7 @@ import { paceSettings } from '@travel/shared/recommendation-engine';
 export type Pace = 'relaxed' | 'standard' | 'intensive';
 export type Transport = 'walking' | 'transit' | 'driving';
 export interface PlanningDraft {
+  dailyBudget?: number | null;
   cityId: string;
   startDate: string;
   endDate: string;

@@ -10,66 +10,21 @@ export interface ProjectedPlace {
   y: number;
 }
 
-export interface KindCounts {
-  景点: number;
-  美食: number;
-  住宿: number;
-  车站: number;
-}
-
-export interface PlaceMarkerView {
-  type: 'poi';
+export interface PlaceMarkerView extends ProjectedPlace {
   key: string;
-  id: string;
-  name: string;
-  kind: Kind;
-  longitude: number;
-  latitude: number;
-  x: number;
-  y: number;
   size: number;
   selected: boolean;
 }
 
-export interface ClusterMarkerView {
-  type: 'cluster';
-  key: string;
-  longitude: number;
-  latitude: number;
-  x: number;
-  y: number;
-  count: number;
-  counts: KindCounts;
-  size: number;
-  memberIds: string[];
-}
-
-export type MapMarkerView = PlaceMarkerView | ClusterMarkerView;
-
 export const MARKER_VIEW_PADDING_PX = 64;
 export const SEARCH_CENTER_THRESHOLD_METERS = 200;
 
-/**
- * 缩小地图时图标分档变小；聚合是否发生由屏幕中心距决定，不写死 zoom。
- */
 export function markerSizeForZoom(zoom: number) {
-  if (zoom >= 15) return 32;
-  if (zoom >= 13) return 26;
-  return 22;
+  return zoom >= 16 ? 22 : zoom >= 13 ? 20 : 18;
 }
 
-export function clusterRadiusForZoom(zoom: number) {
-  return markerSizeForZoom(zoom) * 0.9;
-}
-
-export function clusterSizeForCount(count: number) {
-  if (count >= 10) return 46;
-  if (count >= 5) return 40;
-  return 34;
-}
-
-function emptyCounts(): KindCounts {
-  return { 景点: 0, 美食: 0, 住宿: 0, 车站: 0 };
+function spacingForZoom(zoom: number) {
+  return Math.max(30, Math.min(88, 48 * 2 ** ((15 - zoom) / 5)));
 }
 
 function insideViewport(place: ProjectedPlace, width: number, height: number, padding: number) {
@@ -81,10 +36,7 @@ function insideViewport(place: ProjectedPlace, width: number, height: number, pa
   );
 }
 
-/**
- * 把屏幕坐标上的点聚类：所有类别合并成多色簇，选中点永远不参与聚合。
- * 当前首页地图最多 75 个点，O(n²) 的同屏距离比较足够了。
- */
+// 选中点优先，随后按推荐列表的距离顺序保留真实地点，屏幕网格只用于快速避让。
 export function buildMapMarkers(
   places: ProjectedPlace[],
   {
@@ -100,96 +52,40 @@ export function buildMapMarkers(
     selectedId: string | null;
     padding?: number;
   },
-): MapMarkerView[] {
-  const markerSize = markerSizeForZoom(zoom);
-  const clusterRadius = clusterRadiusForZoom(zoom);
-  const visible = places.filter(
-    (place) => place.id === selectedId || insideViewport(place, width, height, padding),
-  );
-  const selected = visible.find((place) => place.id === selectedId);
-  const clusterable = visible.filter((place) => place.id !== selectedId);
-
-  const parent = clusterable.map((_, index) => index);
-  const find = (index: number): number => {
-    let root = index;
-    while (parent[root] !== root) root = parent[root];
-    while (parent[index] !== index) {
-      const next = parent[index];
-      parent[index] = root;
-      index = next;
-    }
-    return root;
-  };
-  const union = (left: number, right: number) => {
-    const leftRoot = find(left);
-    const rightRoot = find(right);
-    if (leftRoot !== rightRoot) parent[rightRoot] = leftRoot;
-  };
-
-  for (let left = 0; left < clusterable.length; left += 1) {
-    for (let right = left + 1; right < clusterable.length; right += 1) {
-      if (
-        Math.hypot(
-          clusterable[left].x - clusterable[right].x,
-          clusterable[left].y - clusterable[right].y,
-        ) <= clusterRadius
-      ) {
-        union(left, right);
+): PlaceMarkerView[] {
+  const size = markerSizeForZoom(zoom);
+  const spacing = spacingForZoom(zoom);
+  const cells = new Map<string, ProjectedPlace[]>();
+  const markers: PlaceMarkerView[] = [];
+  function show(point: ProjectedPlace) {
+    const x = Math.floor(point.x / spacing),
+      y = Math.floor(point.y / spacing);
+    for (let i = x - 1; i <= x + 1; i++) {
+      for (let j = y - 1; j <= y + 1; j++) {
+        const cell = cells.get(`${i}:${j}`);
+        if (
+          cell?.some((other) => (point.x - other.x) ** 2 + (point.y - other.y) ** 2 < spacing ** 2)
+        )
+          return;
       }
     }
+    const key = `${x}:${y}`;
+    const cell = cells.get(key) ?? [];
+    cell.push(point);
+    cells.set(key, cell);
+    markers.push({ ...point, key: 'poi:' + point.id, selected: point.id === selectedId, size });
   }
-
-  const groups = new Map<number, ProjectedPlace[]>();
-  clusterable.forEach((place, index) => {
-    const root = find(index);
-    const group = groups.get(root);
-    if (group) group.push(place);
-    else groups.set(root, [place]);
-  });
-
-  const views: MapMarkerView[] = [];
-  for (const group of groups.values()) {
-    if (group.length === 1) {
-      const place = group[0];
-      views.push({
-        type: 'poi',
-        key: `poi:${place.id}`,
-        ...place,
-        size: markerSize,
-        selected: false,
-      });
-      continue;
-    }
-    const counts = emptyCounts();
-    for (const place of group) counts[place.kind] += 1;
-    const memberIds = group.map((place) => place.id).sort();
-    const average = (values: number[]) =>
-      values.reduce((total, value) => total + value, 0) / values.length;
-    views.push({
-      type: 'cluster',
-      key: `cluster:${memberIds.join(',')}`,
-      longitude: average(group.map((place) => place.longitude)),
-      latitude: average(group.map((place) => place.latitude)),
-      x: average(group.map((place) => place.x)),
-      y: average(group.map((place) => place.y)),
-      count: group.length,
-      counts,
-      size: clusterSizeForCount(group.length),
-      memberIds,
-    });
+  const selected = places.find((p) => p.id === selectedId);
+  if (selected) show(selected);
+  // 缓冲区中的点不应挤掉屏幕内的地点。
+  const buffer: ProjectedPlace[] = [];
+  for (const p of places) {
+    if (p.id === selectedId) continue;
+    if (insideViewport(p, width, height, 0)) show(p);
+    else if (insideViewport(p, width, height, padding)) buffer.push(p);
   }
-
-  if (selected) {
-    views.push({
-      type: 'poi',
-      key: `poi:${selected.id}`,
-      ...selected,
-      size: markerSize,
-      selected: true,
-    });
-  }
-
-  return views.sort((left, right) => left.key.localeCompare(right.key));
+  buffer.forEach(show);
+  return markers;
 }
 
 /** GCJ-02 经度/纬度点的球面距离，用于判断是否值得重新搜索周边。 */
@@ -212,4 +108,19 @@ export function shouldSearchAfterPan(
   thresholdMeters = SEARCH_CENTER_THRESHOLD_METERS,
 ) {
   return distanceMeters(previous, next) >= thresholdMeters;
+}
+
+// 2D 地图，优先用 SDK 当前分辨率，首次加载时按墨卡托投影计算。
+export function mapScale(zoom: number, latitude: number, resolution?: number) {
+  const metersPerPixel =
+    resolution && resolution > 0 && Number.isFinite(resolution)
+      ? resolution
+      : (40075016.686 * Math.cos((latitude * Math.PI) / 180)) / (256 * 2 ** zoom);
+  const max = metersPerPixel * 94;
+  const base = 10 ** Math.floor(Math.log10(max));
+  const meters = base * (max >= 5 * base ? 5 : max >= 2 * base ? 2 : 1);
+  return {
+    width: Math.round(meters / metersPerPixel),
+    label: meters >= 1000 ? `${meters / 1000} 公里` : `${meters} 米`,
+  };
 }

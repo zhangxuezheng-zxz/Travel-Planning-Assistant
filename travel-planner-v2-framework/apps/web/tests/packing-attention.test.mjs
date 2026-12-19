@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -8,12 +9,13 @@ const source = readFileSync(
 );
 const mod = { exports: {} };
 new Function(
+  'require',
   'module',
   'exports',
   ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText,
-)(mod, mod.exports);
+)(createRequire(import.meta.url), mod, mod.exports);
 const { packingAttention } = mod.exports;
 test('行李红点只统计未结束的已规划行程；北京时间跨日后自动排除旧清单', () => {
   const trip = {

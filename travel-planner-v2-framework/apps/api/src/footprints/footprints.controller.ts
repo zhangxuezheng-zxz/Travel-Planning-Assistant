@@ -1,3 +1,5 @@
+import { DatabaseService } from '../database/database.service';
+import { assertMediaAllowed } from '../users/media-consent';
 import {
   BadRequestException,
   Body,
@@ -35,7 +37,10 @@ import {
 
 @Controller('footprints')
 export class FootprintsController {
-  constructor(private readonly footprints: FootprintsService) {}
+  constructor(
+    private readonly footprints: FootprintsService,
+    private readonly database: DatabaseService,
+  ) {}
 
   @Get()
   @UseGuards(AuthGuard)
@@ -85,6 +90,7 @@ export class FootprintsController {
     @UploadedFiles() files: UploadedMedia[] = [],
   ): Promise<FootprintEntry> {
     const input = validateFootprintInput(body, files.length > 0);
+    if (files.length) await assertMediaAllowed(this.database, user.userId);
     assertUploadTotalSize(files);
     const uploads = files.map((file) => validateUpload(file));
     return this.footprints.create(user.userId, input, files, uploads);
@@ -164,6 +170,7 @@ export class FootprintsController {
   ) {
     const existing = await this.footprints.getById(user.userId, entryId);
     const update = validateFootprintUpdate(body, files.length > 0, existing);
+    if (files.length) await assertMediaAllowed(this.database, user.userId);
     assertUploadTotalSize(files);
     const uploads = files.map((file) => validateUpload(file));
     return this.footprints.update(user.userId, entryId, update, files, uploads);

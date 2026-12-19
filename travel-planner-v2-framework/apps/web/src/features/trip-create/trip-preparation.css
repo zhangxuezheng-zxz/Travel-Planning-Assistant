@@ -1,134 +1,95 @@
-/* 出发提醒与行李清单（TripPreparation）的样式。 */
-
 .trip-preparation {
-  margin-top: 20px;
-  padding: 16px;
+  margin-top: 14px;
+  padding: 12px;
   border: 1px solid var(--trip-line);
-  border-radius: 15px;
+  border-radius: 12px;
   background: var(--trip-surface);
+  color: var(--trip-text);
+  font-size: 13px;
 }
-
 .trip-preparation h3 {
-  margin: 0 0 12px;
-  color: var(--trip-text);
-  font-size: 15px;
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
 }
-
-.prep-check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--trip-muted);
-  font-size: 12px;
-}
-
-.prep-check input {
-  accent-color: var(--trip-action);
-}
-
-.prep-block {
-  margin-top: 12px;
-}
-
-.prep-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.prep-row label {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--trip-muted);
-  font-size: 12px;
-}
-
-.prep-row input[type='time'] {
-  padding: 6px 8px;
-  border: 1px solid var(--trip-line);
-  border-radius: 10px;
-  color: var(--trip-text);
-  font-size: 12px;
-}
-
-.prep-caption {
-  margin: 0 0 8px;
-  color: var(--trip-muted);
-  font-size: 11px;
-}
-
-.prep-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.prep-list li {
-  border-bottom: 1px solid var(--trip-line);
-  padding-bottom: 6px;
-}
-
-.prep-list li:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
+.prep-check,
+.prep-field,
 .prep-list label {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
-  color: var(--trip-muted);
-  font-size: 12px;
+  min-height: 36px;
 }
-
-.prep-list input {
-  margin-top: 3px;
+.prep-check,
+.prep-field {
+  justify-content: space-between;
+}
+.trip-preparation input[type='checkbox'] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
   accent-color: var(--trip-action);
 }
-
-.prep-list span {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.prep-field :is(input, select) {
+  width: 46%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 6px;
+  border: 1px solid var(--trip-line);
+  border-radius: 7px;
+  background: var(--trip-surface);
+  color: inherit;
+  font: inherit;
 }
-
-.prep-list strong {
-  color: var(--trip-text);
-  font-size: 12px;
+.prep-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding-top: 6px;
 }
-
+.prep-caption,
 .prep-list small {
   color: var(--trip-muted);
-  font-size: 10px;
+  font-size: 12px;
+  margin: 0;
   line-height: 1.5;
 }
-
-.prep-list li.done strong {
-  color: var(--trip-muted);
-  text-decoration: line-through;
+.prep-list {
+  margin: 0;
+  list-style: none;
+  padding: 0;
 }
-
-.prep-export {
-  margin-top: 10px;
-  padding: 8px 12px;
-  border: 1px solid var(--trip-line);
-  border-radius: 10px;
-  background: var(--trip-surface);
+.prep-list li {
+  border-top: 1px solid var(--trip-line);
+  padding: 7px 0;
+}
+.prep-list label span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.prep-list strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.prep-list .done strong {
+  text-decoration: line-through;
   color: var(--trip-muted);
-  font-size: 12px;
+}
+.prep-export {
+  border: 1px solid var(--trip-line);
+  background: var(--trip-surface);
+  color: var(--trip-action);
+  min-height: 35px;
+  border-radius: 8px;
   cursor: pointer;
 }
-
 .prep-message {
-  margin: 10px 0 0;
-  color: #9b3b32;
-  font-size: 11px;
+  margin: 6px 0;
+  color: var(--color-danger, #963632);
+  font-size: 12px;
 }
 
 /* 只读查看模式下的行程标题 */
@@ -158,34 +119,4 @@
   color: var(--green-dark);
   font-size: 11px;
   cursor: pointer;
-}
-
-.prep-field {
-  display: grid;
-  gap: 5px;
-  color: var(--trip-muted, #56685a);
-  font-size: 12px;
-}
-.prep-field input,
-.prep-field select {
-  min-height: 36px;
-  padding: 6px 8px;
-  border: 1px solid var(--trip-line, #dce4d3);
-  border-radius: 8px;
-  background: var(--trip-surface, #fff);
-  color: var(--trip-text, #263b30);
-  font: inherit;
-}
-.trip-preparation .prep-block {
-  display: grid;
-  gap: 10px;
-}
-.trip-preparation .prep-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 10px;
-  margin: 0;
-}
-.trip-preparation .prep-list {
-  margin-top: 2px;
 }

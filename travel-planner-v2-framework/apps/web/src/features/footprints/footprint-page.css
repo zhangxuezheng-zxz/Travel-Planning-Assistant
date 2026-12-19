@@ -980,24 +980,12 @@ button.media-cross {
 }
 .memory-editor .memory-writing {
   display: grid;
-  gap: 6px;
-  border-top: 1px solid var(--color-border);
-  padding-top: 12px;
+  min-width: 0;
+  gap: 16px;
 }
-.memory-editor .memory-writing > :is(input, textarea) {
-  border: 0;
-  background: transparent;
-  padding: 6px 2px;
-  color: inherit;
-  font: inherit;
-}
-.memory-editor .memory-writing > .memory-entry-title-input {
-  font-size: 18px;
-  font-weight: 500;
-}
-.memory-editor .memory-writing > textarea {
-  line-height: 1.7;
+.memory-editor .memory-writing textarea {
   resize: vertical;
+  line-height: 1.65;
 }
 .memory-editor :is(input, textarea, button, summary):focus-visible {
   outline: 2px solid var(--color-brand);
@@ -1357,4 +1345,171 @@ button.media-cross {
   font: inherit;
   font-size: 13px;
   color: var(--color-text);
+}
+
+/* 写回忆与编辑回忆使用相同的控件、主题色和用户字号。 */
+.memory-editor .footprint-form,
+.memory-drawer
+  .memory-editor
+  .footprint-form
+  :is(label, legend, small, span, input, textarea, button, summary, h2, p, strong),
+.memory-drawer-title .memory-edit-actions button {
+  font-family: var(--app-font);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+.memory-editor .footprint-form {
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 6px;
+  gap: 18px;
+}
+.memory-editor .footprint-form :is(label, legend, h2, .footprint-tags-heading) {
+  font-weight: 600;
+  color: var(--color-text);
+}
+.memory-editor .footprint-form :is(input:not([type='file']), textarea) {
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 0;
+  background: var(--color-surface-muted);
+  border: 1px solid var(--control-border);
+  border-radius: 11px;
+  color: var(--color-text);
+  padding: 10px 12px;
+  font-weight: 400;
+}
+.memory-editor .footprint-form :is(input:not([type='file']), textarea):focus {
+  background: var(--color-surface);
+  border-color: var(--color-brand);
+  outline: 2px solid var(--color-brand-soft);
+}
+.memory-editor .footprint-form .footprint-tag-controls {
+  max-width: none;
+  gap: 8px;
+}
+.memory-editor .footprint-form .place-search {
+  gap: 8px;
+}
+.memory-editor
+  .footprint-form
+  :is(
+    .footprint-tag-controls button,
+    .memory-upload,
+    .place-search > button,
+    .footprint-actions button
+  ),
+.memory-drawer-title .memory-edit-actions :is(.memory-edit-save, .memory-edit-cancel) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 11px;
+  white-space: nowrap;
+  background: var(--color-brand);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.memory-editor .footprint-form .memory-upload {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.memory-editor .memory-upload input {
+  width: 100%;
+  left: 0;
+  top: 0;
+}
+.memory-editor .footprint-form button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.memory-editor .footprint-form .footprint-actions {
+  gap: 10px;
+  padding-block: 10px;
+}
+.memory-editor .footprint-form .footprint-actions button {
+  flex: 1;
+}
+.memory-editor .footprint-form .footprint-actions button.secondary-button,
+.memory-drawer-title .memory-edit-actions .memory-edit-cancel {
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+}
+.memory-editor .footprint-form .footprint-actions button.primary-button {
+  flex: 2;
+}
+.memory-editor .memory-attachments,
+.memory-editor .coordinate-fields {
+  min-width: 0;
+}
+.memory-editor .footprint-form .memory-coordinates {
+  margin-top: 10px;
+}
+.memory-editor .footprint-form :is(.memory-attachment-heading small, legend small) {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.memory-scroll:has(.memory-editor) {
+  padding-bottom: 0;
+  scroll-padding-bottom: 78px;
+}
+.memory-editor .footprint-form .footprint-message {
+  margin: 0 0 15px;
+}
+
+.memory-atlas .memory-drawer {
+  min-height: min(134px, 100%);
+  max-height: 100%;
+}
+.memory-atlas .memory-filter {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.memory-atlas .memory-filter > button {
+  grid-column: 1/-1;
+}
+.memory-drawer-title > div:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.memory-drawer-title > .memory-drawer-actions {
+  flex: none;
+}
+.memory-scroll {
+  min-height: 0;
+}
+@media (max-height: 500px) {
+  .memory-atlas .memory-drawer:has(.memory-editor) {
+    height: 100% !important;
+  }
+  .memory-editor .footprint-actions {
+    position: static;
+  }
+  .memory-atlas .memory-grip {
+    height: 20px;
+  }
+  .memory-atlas .memory-drawer-title {
+    padding-bottom: 4px;
+  }
+}
+
+.memory-drawer-title:has(.memory-edit-actions) {
+  flex-wrap: wrap;
+}
+.memory-drawer-title .memory-edit-actions {
+  margin-inline-start: auto;
+}
+.memory-atlas .memory-drawer-title h1 {
+  font-size: clamp(20px, var(--text-page), 26px);
+}
+.memory-atlas .memory-drawer-title:has(.memory-edit-actions) h1 {
+  font-size: clamp(18px, var(--text-page), 22px);
+}
+.memory-atlas .memory-drawer-title .memory-edit-actions button {
+  font-size: clamp(14px, var(--text-body), 18px);
+  min-height: 40px;
 }

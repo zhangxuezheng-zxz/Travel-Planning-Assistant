@@ -262,7 +262,11 @@ export function transitSummary(route: RouteResult | undefined) {
   );
 }
 
-export function navigationUrl(place: Place, transport: BPlaces.RouteMode, from?: Place) {
+export function navigationUrl(
+  place: Pick<Place, 'name' | 'coordinates'>,
+  transport: BPlaces.RouteMode,
+  from?: Place,
+) {
   if (!place.coordinates || (from && !from.coordinates)) return null;
   const { longitude, latitude } = place.coordinates;
   const mode = { walking: 'walk', driving: 'car', transit: 'bus', cycling: 'ride' }[transport];

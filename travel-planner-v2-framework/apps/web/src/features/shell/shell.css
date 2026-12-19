@@ -1245,17 +1245,22 @@
 }
 .trip-save-notification {
   position: fixed;
-  z-index: 15;
-  bottom: calc(100px + env(safe-area-inset-bottom));
+  z-index: 100;
+  bottom: calc(var(--app-frame-top, 0px) + var(--nav-height) + 14px);
   left: 50%;
   transform: translateX(-50%);
   background: var(--color-brand, #35644f);
   color: white;
   padding: 10px 16px;
   border-radius: 10px;
-  max-width: 85vw;
+  width: max-content;
+  max-width: min(85vw, 340px);
+  box-sizing: border-box;
+  max-height: min(32dvh, 200px);
+  line-height: 1.55;
+  overflow: auto;
+  white-space: normal;
   overflow-wrap: anywhere;
-  pointer-events: none;
 }
 .app-shell {
   font-size: var(--text-body);
@@ -1376,6 +1381,7 @@
 /* 鎵嬫満鐢诲箙锛氬浐瀹?390脳844 鐨勮璁℃锛屾闈㈠眳涓睍绀猴紝绉诲姩绔摵婊°€?*/
 .app-shell {
   --app-width: 390px;
+  --nav-height: max(76px, calc(56px + env(safe-area-inset-bottom)));
   --app-height: 844px;
   --app-frame-top: max(0px, calc((100dvh - var(--app-height)) / 2));
   display: flex;
@@ -1404,10 +1410,10 @@
 
 .app-shell > .bottom-nav {
   position: static;
-  flex: 0 0 76px;
+  flex: 0 0 var(--nav-height);
   width: 100%;
   max-width: none;
-  height: 76px;
+  height: var(--nav-height);
   left: auto;
   bottom: auto;
   transform: none;
@@ -1420,7 +1426,7 @@
 
 .app-shell:has(.trip-detail) > .bottom-nav {
   position: static;
-  height: 76px;
+  height: var(--nav-height);
   inset: auto;
   width: 100%;
 }
@@ -1444,12 +1450,14 @@
   position: fixed;
   z-index: 9;
   right: auto;
-  bottom: calc(var(--app-frame-top) + 76px);
+  bottom: calc(var(--app-frame-top) + var(--nav-height));
   left: 50%;
   display: flex;
   flex-direction: column;
   width: min(100vw, var(--app-width));
-  max-height: calc(100dvh - 2 * var(--app-frame-top) - 86px - env(safe-area-inset-top));
+  max-height: calc(
+    100dvh - 2 * var(--app-frame-top) - var(--nav-height) - 10px - env(safe-area-inset-top)
+  );
   margin: 0;
   padding: 10px var(--page-gutter) calc(8px + env(safe-area-inset-bottom));
   overflow: hidden;
@@ -1480,8 +1488,9 @@
   flex: 0 0 auto;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 600px), (max-height: 500px) and (max-width: 960px) {
   .app-shell {
+    --app-width: 100vw;
     --app-frame-top: 0px;
     width: 100vw;
     height: 100dvh;
@@ -1529,5 +1538,56 @@
 @media (max-width: 600px) {
   .app-shell {
     padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* 横屏和软键盘挤压可用高度时，给正文留出滚动空间。 */
+@media (max-height: 500px) and (max-width: 960px) {
+  .app-shell {
+    --nav-height: calc(48px + env(safe-area-inset-bottom));
+    --page-gutter: 16px;
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  .app-shell > .bottom-nav {
+    padding: 2px 2px calc(2px + env(safe-area-inset-bottom));
+  }
+  .app-shell .bottom-nav .nav-item {
+    gap: 2px;
+    padding: 0;
+    min-width: 0;
+  }
+  .app-shell .bottom-nav .nav-icon,
+  .app-shell .bottom-nav .nav-item.active .nav-icon {
+    height: 23px;
+    width: 36px;
+  }
+  .app-shell .bottom-nav svg {
+    width: 19px;
+    height: 19px;
+  }
+  .explore-chat {
+    padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+}
+@media (max-height: 500px) and (min-width: 540px) {
+  .app-shell .bottom-nav .nav-item {
+    flex-direction: row;
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .app-shell
+    :is(
+      input:not([type='checkbox'], [type='radio'], [type='file'], [type='range']),
+      select,
+      textarea
+    ):focus {
+    font-size: max(16px, var(--text-body));
+    scroll-margin-block: 16px;
+  }
+  .app-shell :is(input, textarea, select) {
+    max-width: 100%;
+    min-width: 0;
   }
 }

@@ -2,9 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadAmap } from '../footprints/map-adapter';
 import {
   buildMapMarkers,
+  mapScale,
   shouldSearchAfterPan,
-  type ClusterMarkerView,
-  type MapMarkerView,
   type PlaceMarkerView,
   type ProjectedPlace,
 } from './map-model';
@@ -16,18 +15,18 @@ const paths: Record<Kind, string> = {
   住宿: 'M3 5v15m18-7v7M3 16h18v-4a2 2 0 00-2-2h-7v6M5 10a2 2 0 104 0 2 2 0 10-4 0z',
   车站: 'M5 4h14v13H5zM5 11h14M7 18l-2 3m12-3 2 3',
 };
-const KINDS: Kind[] = ['景点', '美食', '住宿', '车站'];
 const PANEL_PADDING_PX = 64;
 
 export function HomeIcon({ kind }: { kind: Kind }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="20"
-      height="20"
+      data-kind={kind}
+      width="18"
+      height="18"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth="1.55"
       strokeLinejoin="round"
       strokeLinecap="round"
       aria-hidden="true"
@@ -44,44 +43,11 @@ type MarkerInstance = InstanceType<SDK['Marker']>;
 interface MarkerEntry {
   marker: MarkerInstance;
   element: HTMLButtonElement;
-  type: MapMarkerView['type'];
-}
-
-interface ProgrammaticTarget extends Point {
-  zoom?: number;
-}
-
-function reachedTarget(map: MapInstance, target: ProgrammaticTarget) {
-  const center = map.getCenter();
-  return (
-    Math.abs(center.getLng() - target.longitude) < 0.0002 &&
-    Math.abs(center.getLat() - target.latitude) < 0.0002 &&
-    (target.zoom === undefined || Math.abs(map.getZoom() - target.zoom) < 0.05)
-  );
+  view: PlaceMarkerView;
 }
 
 function pinSvg(kind: Kind) {
-  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[kind]}"/></svg>`;
-}
-
-function clusterLabel(view: ClusterMarkerView) {
-  const details = KINDS.filter((kind) => view.counts[kind] > 0)
-    .map((kind) => `${kind} ${view.counts[kind]}`)
-    .join('、');
-  return `${view.count} 个地点${details ? `（${details}）` : ''}，点击放大`;
-}
-
-function clusterSegment(view: ClusterMarkerView) {
-  const circumference = 2 * Math.PI * 16;
-  let offset = 0;
-  return KINDS.filter((kind) => view.counts[kind] > 0)
-    .map((kind) => {
-      const length = (view.counts[kind] / view.count) * circumference;
-      const segment = `<circle class="explore-cluster-seg" data-kind="${kind}" cx="22" cy="22" r="16" fill="none" stroke-width="6" stroke-linecap="butt" stroke-dasharray="${length} ${circumference - length}" stroke-dashoffset="${-offset}"/>`;
-      offset += length;
-      return segment;
-    })
-    .join('');
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[kind]}"/></svg>`;
 }
 
 function createPinElement(view: PlaceMarkerView) {
@@ -94,16 +60,6 @@ function createPinElement(view: PlaceMarkerView) {
   button.setAttribute('aria-label', view.name);
   button.setAttribute('aria-pressed', String(view.selected));
   button.innerHTML = pinSvg(view.kind);
-  return button;
-}
-
-function createClusterElement(view: ClusterMarkerView) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'explore-cluster';
-  button.style.setProperty('--cluster-size', `${view.size}px`);
-  button.setAttribute('aria-label', clusterLabel(view));
-  button.innerHTML = `<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="explore-cluster-back" cx="22" cy="22" r="20"/><g transform="rotate(-90 22 22)">${clusterSegment(view)}</g></svg><span class="explore-cluster-count">${view.count}</span>`;
   return button;
 }
 
@@ -131,7 +87,7 @@ export default function ExploreMap({
     [attempt, retry] = useState(0);
   const markers = useRef(new Map<string, MarkerEntry>());
   const frame = useRef<number | null>(null);
-  const programmaticTarget = useRef<ProgrammaticTarget | null>(null);
+  const ruler = useRef<HTMLDivElement>(null);
   const itemsRef = useRef(items);
   const selectedRef = useRef(selected);
   const onSelectRef = useRef(onSelect);
@@ -157,9 +113,6 @@ export default function ExploreMap({
           scrollWheel: true,
           touchZoom: true,
         });
-        sdk.plugin(['AMap.Scale'], () => {
-          if (active && map) map.addControl(new sdk.Scale());
-        });
         setLive({ sdk, map });
       })
       .catch(() => {
@@ -183,6 +136,12 @@ export default function ExploreMap({
     const height = el.current.clientHeight;
     if (!width || !height) return;
     const zoom = live.map.getZoom();
+    if (ruler.current) {
+      const scale = mapScale(zoom, live.map.getCenter().getLat(), live.map.getResolution?.());
+      const width = scale.width + 'px';
+      if (ruler.current.style.width !== width) ruler.current.style.width = width;
+      if (ruler.current.textContent !== scale.label) ruler.current.textContent = scale.label;
+    }
     const points: ProjectedPlace[] = itemsRef.current.map((item) => {
       const pixel = live.map.lngLatToContainer([item.longitude, item.latitude]);
       return {
@@ -209,58 +168,37 @@ export default function ExploreMap({
       markers.current.delete(key);
     }
     for (const view of views) {
-      let entry = markers.current.get(view.key);
-      if (entry && entry.type !== view.type) {
+      const entry = markers.current.get(view.key);
+      if (entry) {
+        const old = entry.view;
+        const samePosition = old.longitude === view.longitude && old.latitude === view.latitude;
+        if (samePosition && old.kind === view.kind && old.name === view.name) {
+          if (old.size !== view.size)
+            entry.element.style.setProperty('--pin-size', `${view.size}px`);
+          if (old.selected !== view.selected) {
+            entry.element.setAttribute('aria-pressed', String(view.selected));
+            entry.marker.setzIndex(view.selected ? 180 : 110);
+          }
+          entry.view = view;
+          continue;
+        }
         entry.marker.setMap(null);
         markers.current.delete(view.key);
-        entry = undefined;
       }
-      if (entry) {
-        if (view.type === 'poi') {
-          entry.element.dataset.kind = view.kind;
-          entry.element.setAttribute('aria-label', view.name);
-          entry.element.setAttribute('aria-pressed', String(view.selected));
-          entry.element.style.setProperty('--pin-size', `${view.size}px`);
-          entry.marker.setzIndex(view.selected ? 180 : 110);
-        }
-        continue;
-      }
-      if (view.type === 'poi') {
-        const element = createPinElement(view);
-        element.onclick = (event) => {
-          event.stopPropagation();
-          onSelectRef.current(view.id);
-        };
-        const marker = new live.sdk.Marker({
-          position: [view.longitude, view.latitude],
-          content: element,
-          anchor: 'center',
-          zIndex: view.selected ? 180 : 110,
-          title: view.name,
-          map: live.map,
-        });
-        markers.current.set(view.key, { marker, element, type: 'poi' });
-      } else {
-        const element = createClusterElement(view);
-        element.onclick = (event) => {
-          event.stopPropagation();
-          const targetZoom = Math.min(19, Math.ceil(live.map.getZoom()) + 2);
-          programmaticTarget.current = {
-            longitude: view.longitude,
-            latitude: view.latitude,
-            zoom: targetZoom,
-          };
-          live.map.setZoomAndCenter(targetZoom, [view.longitude, view.latitude], true);
-        };
-        const marker = new live.sdk.Marker({
-          position: [view.longitude, view.latitude],
-          content: element,
-          anchor: 'center',
-          zIndex: 150,
-          map: live.map,
-        });
-        markers.current.set(view.key, { marker, element, type: 'cluster' });
-      }
+      const element = createPinElement(view);
+      element.onclick = (event) => {
+        event.stopPropagation();
+        onSelectRef.current(view.id);
+      };
+      const marker = new live.sdk.Marker({
+        position: [view.longitude, view.latitude],
+        content: element,
+        anchor: 'center',
+        zIndex: view.selected ? 180 : 110,
+        title: view.name,
+        map: live.map,
+      });
+      markers.current.set(view.key, { marker, element, view });
     }
   }, [live]);
 
@@ -280,45 +218,26 @@ export default function ExploreMap({
   useEffect(() => {
     if (!live) return;
     const { map } = live;
-    let zooming = false;
-    let lastZoomEnd = 0;
-    const handleZoomStart = () => {
-      zooming = true;
-    };
-    const handleZoomEnd = () => {
-      zooming = false;
-      lastZoomEnd = Date.now();
-      scheduleMarkers();
-    };
-    const handleMoveEnd = () => {
-      scheduleMarkers();
-      if (zooming || Date.now() - lastZoomEnd < 400) return;
-      const target = programmaticTarget.current;
-      if (target) {
-        programmaticTarget.current = null;
-        if (reachedTarget(map, target)) return;
-      }
-      const callback = onCenterChangeRef.current;
-      if (!callback) return;
+    // 只有用户拖动结束才发起周边查询。缩放、定位和选点移动都只更新视口。
+    const afterDrag = () => {
       const center = map.getCenter();
       const next = { longitude: center.getLng(), latitude: center.getLat() };
-      if (!shouldSearchAfterPan(searchPointRef.current, next)) return;
-      callback(next);
+      if (shouldSearchAfterPan(searchPointRef.current, next)) onCenterChangeRef.current?.(next);
     };
-
-    map.on('moveend', handleMoveEnd);
-    map.on('zoomstart', handleZoomStart);
-    map.on('zoomend', handleZoomEnd);
+    const events = ['zoomchange', 'zoomend', 'moveend'] as const;
+    for (const event of events) map.on(event, scheduleMarkers);
+    map.on('dragend', afterDrag);
+    const resize = new ResizeObserver(scheduleMarkers);
+    if (el.current) resize.observe(el.current);
     return () => {
-      map.off('moveend', handleMoveEnd);
-      map.off('zoomstart', handleZoomStart);
-      map.off('zoomend', handleZoomEnd);
+      resize.disconnect();
+      for (const event of events) map.off(event, scheduleMarkers);
+      map.off('dragend', afterDrag);
     };
   }, [live, scheduleMarkers]);
 
   useEffect(() => {
     if (!live) return;
-    programmaticTarget.current = { ...center, zoom: 15 };
     live.map.setZoomAndCenter(15, [center.longitude, center.latitude], true);
   }, [live, center]);
 
@@ -340,16 +259,13 @@ export default function ExploreMap({
   useEffect(() => {
     const current = items.find((place) => place.id === selected);
     if (!live || !current) return;
-    programmaticTarget.current = {
-      longitude: current.longitude,
-      latitude: current.latitude,
-    };
     live.map.setCenter([current.longitude, current.latitude]);
   }, [live, items, selected]);
 
   return (
     <div className="explore-map">
       <div ref={el} className="explore-canvas" aria-label="附近地点地图" />
+      {live && <div ref={ruler} className="explore-scale" aria-label="当前地图比例尺" />}
       {live && userLocation && (
         <button
           type="button"
@@ -357,7 +273,7 @@ export default function ExploreMap({
           aria-label="回到我的位置"
           title="回到我的位置"
           onClick={() => {
-            programmaticTarget.current = { ...userLocation, zoom: 16 };
+            onCenterChangeRef.current?.(userLocation);
             live.map.setZoomAndCenter(16, [userLocation.longitude, userLocation.latitude], true);
           }}
         >

@@ -2,6 +2,7 @@ import type { PublicUser, TravelPreferences } from '@travel/shared';
 import { defaultPreferences, paceLabels, themeLabels, transportLabels } from './travel-preferences';
 
 interface OnboardingDraft {
+  guideSeen?: boolean;
   step: number;
   preferences: TravelPreferences;
 }
@@ -32,6 +33,7 @@ export function readOnboardingDraft(
       return fallback;
     return {
       step: value.step,
+      guideSeen: value.guideSeen === true || value.step > 0,
       preferences: {
         ...fallback.preferences,
         themes: prefs.themes,

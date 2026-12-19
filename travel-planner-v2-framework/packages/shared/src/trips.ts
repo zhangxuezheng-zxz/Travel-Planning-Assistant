@@ -26,6 +26,8 @@ export interface ScheduleDay {
   items: ScheduleItem[];
 }
 export interface Trip {
+  /** 本次行程的人均每日预算，单位为元。 */
+  dailyBudget?: number | null;
   /** 行程列表中已加入清单但尚未装好的物品数量。 */
   packingPendingCount?: number;
   id: string;
@@ -67,6 +69,7 @@ export interface CreateTripRequest {
   cityId: string;
 }
 export interface UpdateTripRequest {
+  dailyBudget?: number | null;
   expectedRevision: number;
   title?: string;
   planningInput?: Partial<Omit<DraftPlanningInput, 'selectedPlaceIds'>>;
@@ -151,7 +154,6 @@ export interface TripStateDocument {
   stays: TripStay[];
   staysRevision: number;
   packing: TripPackingItem[];
-  packingReminder?: import('./packing.js').PackingReminder;
   /** 出发提醒设置；尚未配置时为 null。 */
   reminders: ReminderSettings | null;
 }

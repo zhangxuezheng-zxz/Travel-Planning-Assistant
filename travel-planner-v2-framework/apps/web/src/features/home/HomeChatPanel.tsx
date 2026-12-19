@@ -1,3 +1,5 @@
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { useEffect, useRef, useState } from 'react';
 import type { ChatMessage, ChatNotice, Place, Trip } from '@travel/shared';
 import { ApiError, type ApiClient } from '../../lib/api-client';
@@ -139,22 +141,36 @@ function Conversation({
       <div className="chat-scroll-area">
         <div className="chat-messages" ref={listRef} aria-live="polite">
           {messages.length === 0 ? (
-            <p className="chat-hint">
-              {trip
-                ? '可以问我哪天安排较紧，或在哪一站附近吃饭。'
-                : '问我「景点推荐」「美食推荐」，聊聊想去的地方。'}
-            </p>
+            <p className="chat-hint">{trip ? '这趟旅程，想先聊哪一天？' : '这次想去哪儿？'}</p>
           ) : (
             messages.map((message, index) => (
               <div
                 key={index}
                 className={message.role === 'user' ? 'chat-turn is-user' : 'chat-turn'}
               >
-                <p
-                  className={`chat-message ${message.role === 'user' ? 'is-user' : 'is-assistant'}`}
-                >
-                  {message.text}
-                </p>
+                {message.role === 'user' ? (
+                  <p className="chat-message is-user">{message.text}</p>
+                ) : (
+                  <div className="chat-message is-assistant chat-markdown">
+                    <Markdown
+                      remarkPlugins={[remarkGfm]}
+                      skipHtml
+                      components={{
+                        a: ({ href, children }) =>
+                          href && /^https?:\/\//i.test(href) ? (
+                            <a href={href} target="_blank" rel="noopener noreferrer">
+                              {children}
+                            </a>
+                          ) : (
+                            <>{children}</>
+                          ),
+                        img: ({ alt }) => <>{alt}</>,
+                      }}
+                    >
+                      {message.text}
+                    </Markdown>
+                  </div>
+                )}
                 {message.degraded && <p className="chat-note">{FALLBACK_NOTE}</p>}
                 {message.notices?.map((notice) => (
                   <p key={notice.code} className="chat-note">
@@ -215,7 +231,7 @@ function Conversation({
           type="text"
           value={input}
           aria-label="向旅行助手提问"
-          placeholder="想去哪儿？说说你的计划"
+          placeholder="说说你的旅行计划"
           maxLength={2000}
           disabled={pending}
           onChange={(event) => setInput(event.target.value)}

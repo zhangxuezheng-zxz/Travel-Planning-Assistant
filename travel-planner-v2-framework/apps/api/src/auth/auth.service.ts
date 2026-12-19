@@ -1,4 +1,5 @@
-import { Injectable } from '@nestjs/common';
+import { MediaStorageService } from '../footprints/media-storage.service';
+import { Injectable, Logger } from '@nestjs/common';
 import {
   createHmac,
   randomBytes,
@@ -32,6 +33,7 @@ export class AuthService {
     private readonly database: DatabaseService,
     private readonly config: ConfigService,
     private readonly verification: VerificationService,
+    private readonly media: MediaStorageService,
   ) {}
 
   private validatePassword(password: string): void {
@@ -165,6 +167,52 @@ export class AuthService {
       [claims.jti, claims.sub],
     );
     return result.rowCount ? claims.sub : null;
+  }
+
+  async restore(token: string): Promise<LoginResponse | null> {
+    const claims = this.readToken(token);
+    if (!claims) return null;
+    const result = await this.database.query<AccountRow & { expires_at: Date }>(
+      `SELECT ${ACCOUNT_COLUMNS},
+         (SELECT expires_at FROM auth_sessions WHERE id = $1 AND user_id = $2 AND expires_at > now()) AS expires_at
+       FROM users WHERE id = $2 AND email_verified_at IS NOT NULL`,
+      [claims.jti, claims.sub],
+    );
+    const row = result.rows[0];
+    if (!row?.expires_at) return null;
+    return { user: publicUser(row), accessToken: token, expiresAt: row.expires_at.toISOString() };
+  }
+
+  async deleteAccount(userId: string, currentPassword: string) {
+    await this.verification.limit('security-user', userId, 12);
+    const keys = await this.database.transaction(async (client) => {
+      await this.confirmPassword(client, userId, currentPassword);
+      // Lock parent rows before collecting media. The cleanup queue survives account deletion.
+      await client.query('SELECT id FROM footprint_entries WHERE owner_id=$1 FOR UPDATE', [userId]);
+      const pending = await client.query<{ storage_key: string }>(
+        `INSERT INTO footprint_media_cleanup (storage_key)
+           SELECT storage_key FROM footprint_media WHERE owner_id=$1
+           UNION SELECT storage_key FROM media_assets WHERE owner_id=$1
+         ON CONFLICT (storage_key) DO NOTHING RETURNING storage_key`,
+        [userId],
+      );
+      // journal_media references media_assets with RESTRICT, so release these links first.
+      await client.query('DELETE FROM journal_entries WHERE owner_id=$1', [userId]);
+      await client.query('DELETE FROM users WHERE id=$1', [userId]);
+      return pending.rows;
+    });
+    // Only remove files after commit. Failed items remain in the existing retry queue.
+    for (const { storage_key: key } of keys) {
+      try {
+        await this.media.delete(key);
+        await this.database.query('DELETE FROM footprint_media_cleanup WHERE storage_key=$1', [
+          key,
+        ]);
+      } catch {
+        Logger.warn('Account media cleanup queued for retry', AuthService.name);
+      }
+    }
+    return { message: '账号已注销，所有设备的登录均已失效。' };
   }
 
   async logout(token: string): Promise<{ message: string }> {

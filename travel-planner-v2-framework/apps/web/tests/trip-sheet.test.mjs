@@ -31,3 +31,9 @@ test('吸附高度以地图实际区域计算，在窄屏与横屏保留顶部�
     assert.equal(snapSheet('half', 10, 0.01, heights.half, heights), 'half');
   }
 });
+
+test('短横屏把标题和日期放在一排，留出行程滚动区域', () => {
+  const heights = sheetHeightsFor(312, true);
+  assert.equal(heights.expanded, 252);
+  assert.equal(snapSheet('half', 40, 0.2, heights.half, heights), 'expanded');
+});

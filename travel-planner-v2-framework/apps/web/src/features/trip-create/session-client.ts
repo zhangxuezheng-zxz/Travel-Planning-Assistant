@@ -8,10 +8,17 @@ import type {
 import { TripApiError } from './trip-draft-client';
 // 仅供独立入口使用，正式软件可直接注入现有登录状态。
 export function createSessionClient(fetcher: typeof fetch = fetch) {
-  async function request<T>(path: string, body?: unknown, token?: string): Promise<T> {
+  async function request<T>(
+    path: string,
+    body?: unknown,
+    token?: string,
+    remember?: boolean,
+  ): Promise<T> {
     const response = await fetcher(`/api${path}`, {
       method: body === undefined ? 'GET' : 'POST',
       headers: {
+        ...(remember === undefined ? {} : { 'X-Remember-Device': remember ? 'yes' : 'no' }),
+        ...(path === '/auth/restore' ? { 'X-Restore-Session': '1' } : {}),
         ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
@@ -28,10 +35,22 @@ export function createSessionClient(fetcher: typeof fetch = fetch) {
     return data as T;
   }
   return {
-    login: (email: string, password: string) =>
-      request<LoginResponse>('/auth/login', { email, password }),
-    register: (email: string, password: string, displayName: string, code: string) =>
-      request<LoginResponse>('/auth/register', { email, password, displayName, code }),
+    restore: () => request<{ session: LoginResponse | null }>('/auth/restore', {}),
+    login: (email: string, password: string, remember = false) =>
+      request<LoginResponse>('/auth/login', { email, password }, undefined, remember),
+    register: (
+      email: string,
+      password: string,
+      displayName: string,
+      code: string,
+      remember = false,
+    ) =>
+      request<LoginResponse>(
+        '/auth/register',
+        { email, password, displayName, code },
+        undefined,
+        remember,
+      ),
     code: (channel: ContactChannel, target: string, purpose: VerificationPurpose) =>
       request<VerificationResponse>('/auth/code', { channel, target, purpose }),
     verifyEmail: (email: string, password: string, code: string) =>

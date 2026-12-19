@@ -5,6 +5,15 @@ import { TripApiError } from './trip-draft-client';
 import './trip-stays.css';
 import { nextStayDate } from './trip-stays';
 
+function stayDates(start: string, end: string) {
+  const nights = Math.round((Date.parse(end) - Date.parse(start)) / 86400000);
+  const format = (date: string) =>
+    start.slice(0, 4) === end.slice(0, 4)
+      ? `${Number(date.slice(5, 7))}月${Number(date.slice(8))}日`
+      : date;
+  return `${format(start)} – ${format(end)} · ${nights} 晚`;
+}
+
 export default function TripStayPanel({
   trip,
   api,
@@ -13,7 +22,6 @@ export default function TripStayPanel({
   onLocate,
   loadError,
   onReload,
-  onPlan,
   editRequest,
 }: {
   trip: Trip;
@@ -23,7 +31,6 @@ export default function TripStayPanel({
   onLocate: (id: string) => void;
   loadError: string;
   onReload: () => void;
-  onPlan?: () => void;
   editRequest?: { id: string; version: number; referenceName?: string };
 }) {
   const [editing, setEditing] = useState<string | null>(null);
@@ -154,23 +161,6 @@ export default function TripStayPanel({
   }
   return (
     <div className="trip-stays">
-      <details className="trip-stay-help">
-        <summary>住宿填写说明</summary>
-        <ol className="trip-stay-steps" aria-label="设置酒店的步骤">
-          <li>
-            <strong>选日期</strong>
-            <span>填写入住与退房日期，中途换酒店可分段添加。</span>
-          </li>
-          <li>
-            <strong>定位酒店</strong>
-            <span>输入酒店名后，点选下方搜索结果；只填写文字无法计算路线。</span>
-          </li>
-          <li>
-            <strong>保存并更新安排</strong>
-            <span>保存后更新每日路线，景点会结合酒店和交通就近安排。</span>
-          </li>
-        </ol>
-      </details>
       {loadError && (
         <div role="alert">
           {loadError}{' '}
@@ -179,57 +169,60 @@ export default function TripStayPanel({
           </button>
         </div>
       )}
-      {value.items.length === 0 && (
-        <p className="trip-stays-empty">还没有安排住宿，先记下旅途中落脚的地方。</p>
-      )}
-      <div className="trip-stays-list">
-        {value.items.map((stay) => (
-          <article key={stay.id} className="trip-stay-entry">
-            <span className="trip-stay-eyebrow">
-              {stay.checkInDate && stay.checkOutDate
-                ? `${stay.checkInDate} — ${stay.checkOutDate} · ${Math.round((Date.parse(stay.checkOutDate) - Date.parse(stay.checkInDate)) / 86400000)} 晚`
-                : '原有住宿 · 待补日期'}
-            </span>
-            <h4>{stay.name}</h4>
-            <p>{stay.address || '未填写详细地址'}</p>
-            <small>{stay.location ? '已定位到高德地点' : '仅保存文字，尚未定位'}</small>
-            <div className="trip-stay-entry-actions">
-              {stay.location && (
-                <button type="button" onClick={() => onLocate(stay.id)}>
-                  地图查看
+      {value.items.length > 0 && (
+        <div className="trip-stays-list">
+          {value.items.map((stay) => (
+            <article key={stay.id} className="trip-stay-entry">
+              <span className="trip-stay-eyebrow">
+                {stay.checkInDate && stay.checkOutDate
+                  ? stayDates(stay.checkInDate, stay.checkOutDate)
+                  : '原有住宿 · 待补日期'}
+              </span>
+              <h4 className="stay-scroll" tabIndex={0} title={stay.name}>
+                {stay.name}
+              </h4>
+              <p className="stay-scroll" tabIndex={0} title={stay.address}>
+                {stay.address || '未填写详细地址'}
+              </p>
+              <small>{stay.location ? '已定位到高德地点' : '仅保存文字，尚未定位'}</small>
+              <div className="trip-stay-entry-actions">
+                {stay.location && (
+                  <button type="button" onClick={() => onLocate(stay.id)}>
+                    地图查看
+                  </button>
+                )}
+                <button type="button" disabled={busy} onClick={() => edit(stay)}>
+                  编辑
                 </button>
-              )}
-              <button type="button" disabled={busy} onClick={() => edit(stay)}>
-                编辑
-              </button>
-              <button type="button" disabled={busy} onClick={() => setDeleting(stay.id)}>
-                删除
-              </button>
-            </div>
-            {deleting === stay.id && (
-              <div className="trip-stay-delete" role="group" aria-label={`确认删除${stay.name}`}>
-                <p>删除这段住宿？景点和其他安排会保留。</p>
-                <button type="button" disabled={busy} onClick={() => void remove(stay.id)}>
-                  确认删除
-                </button>
-                <button type="button" disabled={busy} onClick={() => setDeleting(null)}>
-                  取消
+                <button type="button" disabled={busy} onClick={() => setDeleting(stay.id)}>
+                  删除
                 </button>
               </div>
-            )}
-          </article>
-        ))}
-      </div>
+              {deleting === stay.id && (
+                <div className="trip-stay-delete" role="group" aria-label={`确认删除${stay.name}`}>
+                  <p>删除这段住宿？景点和其他安排会保留。</p>
+                  <button type="button" disabled={busy} onClick={() => void remove(stay.id)}>
+                    确认删除
+                  </button>
+                  <button type="button" disabled={busy} onClick={() => setDeleting(null)}>
+                    取消
+                  </button>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
       <form
         ref={editor}
         className="trip-tools-form trip-stay-editor"
         onSubmit={(event) => void save(event)}
       >
-        <h4>{editing ? '编辑住宿' : '添加一段住宿'}</h4>
+        {value.items.length > 0 && <h4>{editing ? '编辑住宿' : '添加一段住宿'}</h4>}
         {editing && editRequest?.referenceName && (
           <p className="trip-tool-note">
             当天参考点：{editRequest.referenceName}
-            。可据此搜索附近酒店，点选真实地点并保存，再重新规划比较实际交通。更换酒店不会自动修改原行程时间。
+            。更换酒店不会自动修改原行程时间。
           </p>
         )}
         <div className="trip-stay-dates">
@@ -282,7 +275,7 @@ export default function TripStayPanel({
             value={address}
             maxLength={255}
             disabled={busy}
-            placeholder="也可以先保存地址，稍后定位"
+            placeholder="选填，可按地址搜索"
             onChange={(e) => {
               setAddress(e.target.value);
               setQuery(e.target.value);
@@ -313,9 +306,9 @@ export default function TripStayPanel({
             ))}
           </ul>
         )}
-        <p className="trip-tool-note">
-          {poiId ? '已选择高德地点' : '未选择地图地点，将仅保存住宿文字。'}
-        </p>
+        {(name.trim() || address.trim()) && (
+          <p className="trip-tool-note">{poiId ? '已选择高德地点' : '未定位，仅保存文字。'}</p>
+        )}
         {poiId && (
           <button
             type="button"
@@ -348,20 +341,6 @@ export default function TripStayPanel({
           </p>
         )}
       </form>
-      {value.items.some((stay) => stay.location) && onPlan && (
-        <div className="trip-stay-next">
-          <strong>酒店已定位，接下来更新每天的路线</strong>
-          <p>换酒店当天从前一晚的住处出发。更新前会请你确认，现有安排不会直接被替换。</p>
-          <button
-            type="button"
-            className="workspace-primary"
-            disabled={busy || !!loadError}
-            onClick={onPlan}
-          >
-            按酒店更新行程 →
-          </button>
-        </div>
-      )}
     </div>
   );
 }

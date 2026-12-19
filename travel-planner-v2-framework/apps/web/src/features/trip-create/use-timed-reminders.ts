@@ -1,125 +1,111 @@
 import { useEffect } from 'react';
-import type { TripList, TripStateDocument, TransportTicket } from '@travel/shared';
-import { ticketReminders } from '@travel/shared/trip-logistics';
 import type { ApiClient } from '../../lib/api-client';
-import { buildPackingReminder, packingAttention } from './packing-reminder';
-import {
-  buildReminders,
-  readReminderSettings,
-  shanghaiDate,
-  shiftDate,
-  type TripReminder,
-} from './trip-reminders';
+import type { TripReminder } from './trip-reminders';
+
+export type Switches = {
+  save: boolean;
+  timed: boolean;
+  email: boolean;
+  media: boolean | null;
+  location: boolean;
+};
+export type Settings = Switches & {
+  configured: boolean;
+  emailReady: boolean;
+  emailConfigured: boolean;
+};
+export type ReminderFeed = {
+  settings: Settings;
+  packing: Record<string, number>;
+  due: TripReminder[];
+};
+
 export function useTimedReminders(
   client: ApiClient,
   userId: string,
   notify: (message: string) => void,
-  onPackingPending?: (pending: boolean) => void,
+  receive: (feed: ReminderFeed | null) => void,
 ) {
   useEffect(() => {
     let active = true,
       busy = false,
-      loaded = 0;
-    let generation = 0;
-    let schedule: TripReminder[] = [];
+      refreshNeeded = false;
     const key = `travel:timed-reminders:${userId}`;
+    const seenKey = key + ':seen';
+    let seen: Record<string, number> = {};
+    try {
+      seen = JSON.parse(localStorage.getItem(seenKey) || '{}') ?? {};
+    } catch {
+      /* 缓存不可用时只在本次会话去重 */
+    }
     async function check() {
-      if (busy || document.hidden) return;
+      if (document.hidden || !active) return;
+      if (busy) {
+        refreshNeeded = true;
+        return;
+      }
       busy = true;
       try {
-        const version = generation;
-        const now = Date.now();
-        if (now - loaded > 300000) {
-          const upcoming: TripReminder[] = [];
-          let packingPending = false;
-          for (let page = 1; ; page++) {
-            const result = await client.request<TripList>(`/trips?page=${page}&pageSize=100`);
-            if (!active) return;
-            for (const trip of result.items) {
-              if (packingAttention(trip, new Date(now)) > 0) packingPending = true;
-              const { startDate, endDate, transportMode, themes } = trip.planningInput;
-              if (trip.status !== 'planned' || !startDate || !endDate) continue;
-              const state = await client.request<TripStateDocument>(`/trips/${trip.id}/state`);
-              if (!active) return;
-              const tickets = await client.request<{ items: TransportTicket[] }>(
-                `/trips/${trip.id}/transport-tickets`,
-              );
-              if (!active) return;
-              upcoming.push(...ticketReminders(trip.id, tickets.items));
-              const settings = readReminderSettings(state.reminders, transportMode);
-              const packing = buildPackingReminder(
-                trip.id,
-                trip.title,
-                state.packing,
-                state.packingReminder,
-              );
-              if (packing) upcoming.push(packing);
-              upcoming.push(
-                ...buildReminders(
-                  {
-                    id: trip.id,
-                    destination: trip.title,
-                    startDate,
-                    endDate,
-                    transport: transportMode,
-                    themes,
-                  },
-                  settings,
-                ).filter(
-                  (r) =>
-                    (r.kind !== 'packing' ||
-                      (!state.packingReminder?.remindAt &&
-                        state.packing.some((item) => !item.packed))) &&
-                    localStorage.getItem(key) === 'on' &&
-                    startDate <= shiftDate(shanghaiDate(), 181) &&
-                    endDate >= shanghaiDate() &&
-                    !settings.completed.includes(r.id),
-                ),
-              );
-            }
-            if (page * result.pageSize >= result.total || !result.items.length) break;
+        const feed = await client.request<ReminderFeed>('/users/me/reminders');
+        if (!active || refreshNeeded) return;
+        if (!feed.settings.configured) {
+          const legacy: Partial<Switches> = {};
+          try {
+            const timed = localStorage.getItem(key);
+            const saved = localStorage.getItem(`travel:save-notifications:${userId}`);
+            if (timed !== null) legacy.timed = timed === 'on';
+            if (saved !== null) legacy.save = saved === 'on';
+          } catch {
+            /* 只迁移账号专属的提醒设置，不沿用共享设备上的隐私授权 */
           }
-          schedule = upcoming;
-          loaded = version === generation ? now : 0;
-          if (active && version === generation) onPackingPending?.(packingPending);
+          if (Object.keys(legacy).length)
+            feed.settings = await client.request<Settings>('/users/me/settings', {
+              method: 'PATCH',
+              body: legacy,
+            });
         }
-        if (!active || version !== generation) return;
-        const seenKey = `${key}:seen`;
-        const seen: Record<string, number> = JSON.parse(localStorage.getItem(seenKey) || '{}');
-        const due = schedule.filter((r) => {
-          const age = now - Date.parse(r.due);
-          return age >= 0 && age < (r.kind === 'packing' ? 86400000 : 3600000) && !seen[r.id];
-        });
-        if (due.length) {
-          for (const r of due) seen[r.id] = now;
-          localStorage.setItem(
-            seenKey,
-            JSON.stringify(
-              Object.fromEntries(Object.entries(seen).filter(([, v]) => now - v < 86400000)),
-            ),
-          );
-          notify(due.map((r) => `${r.title} · ${r.detail}`).join('；'));
+        if (!active || refreshNeeded) return;
+        if (!feed.settings.timed) feed.due = [];
+        receive(feed);
+        if (document.hidden) return;
+        const now = Date.now();
+        const fresh = feed.due.filter((r) => !seen[r.id]);
+        if (!fresh.length) return;
+        for (const r of fresh) seen[r.id] = now;
+        seen = Object.fromEntries(Object.entries(seen).filter(([, v]) => now - v < 86400000));
+        try {
+          localStorage.setItem(seenKey, JSON.stringify(seen));
+        } catch {
+          /* 内存仍可去重 */
         }
+        const first = fresh[0];
+        const summary = first.title + ' · ' + first.detail;
+        notify(
+          fresh.length > 1
+            ? `有 ${fresh.length} 条出行提醒，请在「行程」查看`
+            : Array.from(summary).length <= 60
+              ? summary
+              : `${Array.from(first.title).slice(0, 32).join('')} · 请在「行程」查看详情`,
+        );
       } catch {
-        /* Retry on the next foreground check. */
+        if (active && !refreshNeeded) receive(null);
       } finally {
         busy = false;
+        if (refreshNeeded) {
+          refreshNeeded = false;
+          void check();
+        }
       }
     }
-    function refresh() {
-      generation++;
-      loaded = 0;
-      void check();
-    }
     void check();
-    const timer = setInterval(() => void check(), 30000);
-    document.addEventListener('visibilitychange', refresh);
-    window.addEventListener('travel-reminders-changed', refresh);
+    const timer = setInterval(check, 30000);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('travel-reminders-changed', check);
     return () => {
       active = false;
       clearInterval(timer);
-      document.removeEventListener('visibilitychange', refresh);
-      window.removeEventListener('travel-reminders-changed', refresh);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('travel-reminders-changed', check);
     };
-  }, [client, userId, notify, onPackingPending]);
+  }, [client, userId, notify, receive]);
 }

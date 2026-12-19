@@ -81,11 +81,18 @@ interface AmapRouteService {
 
 interface AmapMap {
   on(event: 'click', handler: (event: AmapClickEvent) => void): void;
-  on(event: 'moveend' | 'zoomstart' | 'zoomend', handler: () => void): void;
+  on(
+    event: 'moveend' | 'zoomstart' | 'zoomend' | 'zoomchange' | 'dragend',
+    handler: () => void,
+  ): void;
   off(event: 'click', handler: (event: AmapClickEvent) => void): void;
-  off(event: 'moveend' | 'zoomstart' | 'zoomend', handler: () => void): void;
+  off(
+    event: 'moveend' | 'zoomstart' | 'zoomend' | 'zoomchange' | 'dragend',
+    handler: () => void,
+  ): void;
   getCenter(): { getLng(): number; getLat(): number };
   getZoom(): number;
+  getResolution?(): number;
   lngLatToContainer(lnglat: [number, number]): AmapPixel;
   addControl(control: unknown): void;
   setCenter(center: [number, number]): void;

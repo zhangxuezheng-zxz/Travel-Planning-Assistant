@@ -38,5 +38,6 @@ export function tripPreferenceDefaults(value?: TravelPreferences) {
     themes: prefs.themes.map((item) => plannerThemeLabels[item]),
     pace: prefs.pace,
     transport: prefs.transportMode,
+    dailyBudget: prefs.dailyBudget,
   };
 }

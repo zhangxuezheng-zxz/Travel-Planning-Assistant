@@ -348,6 +348,9 @@
   overflow: hidden;
   background: var(--color-surface-muted, #e9ede5);
 }
+.explore-canvas {
+  isolation: isolate;
+}
 .explore-canvas,
 .explore-map-status {
   position: absolute;
@@ -368,13 +371,11 @@
 }
 .explore-position {
   display: block;
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
   background: #285a9b;
-  border: 3px solid white;
-  outline: 3px solid #aec8e4;
-  border-radius: 50%;
-  box-shadow: 0 2px 10px rgb(20 44 76 / 35%);
+  clip-path: polygon(95% 5%, 63% 95%, 47% 53%, 5% 37%);
 }
 .explore-recenter {
   position: absolute;
@@ -396,110 +397,86 @@
   backdrop-filter: blur(8px);
 }
 .explore-recenter-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 12px;
+  height: 12px;
   background: #285a9b;
-  box-shadow: 0 0 0 2px #aec8e4;
+  clip-path: polygon(95% 5%, 63% 95%, 47% 53%, 5% 37%);
 }
 .explore-home {
-  --explore-kind-sight: #1f8a4c;
-  --explore-kind-food: #a66a16;
-  --explore-kind-stay: #2f6db5;
+  --explore-kind-sight: #08724d;
+  --explore-kind-food: #bb420d;
+  --explore-kind-stay: #245bc1;
   --explore-kind-station: #6b7280;
 }
 .explore-pin {
   position: relative;
   display: grid;
   place-items: center;
-  box-sizing: border-box;
-  width: var(--pin-size, 32px);
-  height: var(--pin-size, 32px);
-  padding: 0;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  background: var(--explore-kind-sight);
-  color: #fff;
-  cursor: pointer;
-}
-.explore-pin::before,
-.explore-cluster::before {
-  content: '';
-  position: absolute;
-  inset: calc((var(--pin-size, 32px) - 44px) / 2);
-  border-radius: 50%;
-}
-.explore-pin svg {
-  width: 58%;
-  height: 58%;
-}
-.explore-pin[data-kind='景点'] {
-  background: var(--explore-kind-sight);
-}
-.explore-pin[data-kind='美食'] {
-  background: var(--explore-kind-food);
-}
-.explore-pin[data-kind='住宿'] {
-  background: var(--explore-kind-stay);
-}
-.explore-pin[data-kind='车站'] {
-  background: var(--explore-kind-station);
-}
-.explore-pin[aria-pressed='true'] {
-  outline: 3px solid #25302b;
-  outline-offset: 2px;
-}
-.explore-cluster {
-  --cluster-size: 34px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: var(--cluster-size);
-  height: var(--cluster-size);
+  background: transparent;
+  color: var(--explore-kind-sight);
+  width: var(--pin-size);
+  height: var(--pin-size);
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: #25302b;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1;
+  border-radius: 0;
   cursor: pointer;
 }
-.explore-cluster::before {
-  inset: calc((var(--cluster-size) - 44px) / 2);
+.explore-pin::before {
+  content: '';
+  position: absolute;
+  inset: calc((var(--pin-size) - 36px) / 2);
 }
-.explore-cluster svg {
-  display: block;
+.explore-pin svg {
   width: 100%;
   height: 100%;
-  overflow: visible;
+  filter: drop-shadow(1px 0 white) drop-shadow(-1px 0 white) drop-shadow(0 1px white)
+    drop-shadow(0 -1px white);
 }
-.explore-cluster-back {
-  fill: #fff;
+.explore-home [data-kind='景点'] {
+  color: var(--explore-kind-sight);
 }
-.explore-cluster-seg {
-  stroke-width: 6;
+.explore-home [data-kind='美食'] {
+  color: var(--explore-kind-food);
 }
-.explore-cluster-seg[data-kind='景点'] {
-  stroke: var(--explore-kind-sight);
+.explore-home [data-kind='住宿'] {
+  color: var(--explore-kind-stay);
 }
-.explore-cluster-seg[data-kind='美食'] {
-  stroke: var(--explore-kind-food);
+.explore-home [data-kind='车站'] {
+  color: var(--explore-kind-station);
 }
-.explore-cluster-seg[data-kind='住宿'] {
-  stroke: var(--explore-kind-stay);
+.explore-pin[aria-pressed='true'] svg {
+  transform: scale(1.12);
+  stroke-width: 1.8;
 }
-.explore-cluster-seg[data-kind='车站'] {
-  stroke: var(--explore-kind-station);
-}
-.explore-cluster-count {
+.explore-pin[aria-pressed='true']::after {
+  content: '';
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  bottom: -6px;
+  width: 62%;
+  height: 3px;
+  background: currentColor;
+  box-shadow: 0 0 0 1px white;
+}
+.explore-scale {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: #ffffffe6;
+  color: #172d38;
+  pointer-events: none;
+  line-height: 18px;
+  text-align: center;
+  font-size: 11px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.explore-scale:after {
+  display: block;
+  content: '';
+  height: 5px;
+  border: 2px solid currentColor;
+  border-top: 0;
 }
 .explore-selection {
   flex-wrap: wrap;
@@ -573,7 +550,111 @@
   padding: 6px;
 }
 .explore-catalog {
-  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  color: var(--color-text);
+  padding: 8px 2px;
+  cursor: pointer;
+}
+.explore-catalog svg {
+  flex: none;
+}
+.explore-catalog span {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--color-brand);
+}
+.explore-paging {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.explore-collapse {
+  margin-left: auto;
+}
+.explore-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--color-border);
+}
+.explore-list li button {
+  min-width: 0;
+  flex: 1;
+  border-bottom: 0;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.explore-list li button > small {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.explore-navigate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 3px;
+  flex: none;
+  padding-inline: 4px;
+  font-weight: 600;
+  color: var(--color-brand);
+  text-decoration: none;
+  font-size: 13px;
+}
+.explore-selection > div {
+  flex: 1 1 120px;
+}
+.city-place-dialog {
+  --trip-text: var(--color-text);
+  --trip-muted: var(--color-text-muted);
+  --trip-line: var(--color-border);
+  --trip-action: var(--color-brand);
+  --trip-selection: var(--color-brand-soft);
+  --trip-surface: var(--color-surface);
+  width: min(460px, calc(100vw - 28px));
+  max-height: 85dvh;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+.city-place-dialog::backdrop {
+  background: #0c201d66;
+}
+.city-place-dialog.trip-detail .trip-place-card {
+  --trip-inline-card: 0;
+  max-height: 85dvh;
+  margin: 0;
+  border: 0;
+}
+.city-place-dialog.trip-detail .trip-place-card-header {
+  background: var(--color-brand-soft);
+  box-shadow: inset 3px 0 var(--color-brand);
+}
+.city-place-dialog.trip-detail .trip-map-info-close {
+  background: transparent;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+}
+.city-place-dialog .trip-text-button {
+  background: none;
+  border: none;
+  color: var(--color-brand);
+  cursor: pointer;
 }
 .explore-more {
   border: 0;
@@ -752,15 +833,22 @@
   gap: 8px;
 }
 .explore-home .explore-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   flex: 1;
+  white-space: nowrap;
   padding: 6px 0;
   background: var(--color-surface);
   border-radius: 30px;
   color: var(--color-text);
 }
 .explore-home .explore-filters button[aria-pressed='true'] {
-  background: var(--color-brand);
-  color: white;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+  box-shadow: inset 0 0 0 1.5px var(--color-brand);
+  font-weight: 600;
 }
 .app-shell .explore-home .explore-chat {
   background: linear-gradient(165deg, #d4eee9 0, #edf6f8 145px, #f6f9fb);
@@ -804,7 +892,7 @@
   transition: height 0.26s cubic-bezier(0.2, 0.78, 0.28, 1);
 }
 .app-shell .explore-chat[data-open='true'] {
-  height: calc(100dvh - 2 * var(--app-frame-top) - 110px);
+  height: calc(100dvh - 2 * var(--app-frame-top) - var(--nav-height) - 34px);
 }
 .app-shell .explore-chat[data-moving='true'] {
   transition: none;
@@ -847,13 +935,6 @@
   width: 27px;
   height: 27px;
   border-radius: 50%;
-}
-.assistant-handle svg {
-  margin-left: auto;
-  color: var(--color-brand-strong);
-}
-.explore-chat[data-open='true'] .assistant-handle svg {
-  transform: rotate(180deg);
 }
 .assistant-content {
   display: flex;
@@ -969,4 +1050,94 @@
 }
 .assistant-content .chat-panel:has(.chat-trip-list) .chat-trip-picker {
   margin-top: 0;
+}
+
+.assistant-content .chat-markdown {
+  white-space: normal;
+  line-height: 1.7;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.chat-markdown :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 1.08em;
+  line-height: 1.45;
+  margin: 1em 0 0.4em;
+}
+.chat-markdown :is(p, ul, ol, blockquote, pre, table) {
+  margin: 0.55em 0;
+}
+.chat-markdown :is(ul, ol) {
+  padding-left: 1.5em;
+}
+.chat-markdown ul {
+  list-style: disc;
+}
+.chat-markdown ol {
+  list-style: decimal;
+}
+.chat-markdown li + li {
+  margin-top: 0.25em;
+}
+.chat-markdown :is(li, p) {
+  white-space: pre-line;
+}
+.chat-markdown > :first-child {
+  margin-top: 0;
+}
+.chat-markdown > :last-child {
+  margin-bottom: 0;
+}
+.chat-markdown blockquote {
+  border-left: 3px solid var(--color-brand);
+  padding-left: 0.7em;
+}
+.chat-markdown a {
+  color: var(--color-brand);
+  text-decoration: underline;
+}
+.chat-markdown table,
+.chat-markdown pre {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.chat-markdown :is(td, th) {
+  padding: 0.35em 0.55em;
+  border: 1px solid var(--color-border);
+  min-width: 5em;
+}
+.chat-markdown :is(th, code, pre) {
+  background: var(--color-brand-soft);
+  padding: 0.15em 0.3em;
+}
+.chat-markdown pre {
+  padding: 0.75em;
+}
+
+.app-shell .explore-chat {
+  padding-bottom: 8px;
+}
+@media (max-height: 500px) and (max-width: 960px) {
+  .app-shell .explore-chat[data-open='false'] {
+    height: 96px;
+  }
+  .app-shell .explore-chat[data-open='true'] {
+    height: calc(100dvh - var(--nav-height) - 10px);
+  }
+  .explore-chat .assistant-handle {
+    height: 38px;
+    padding-top: 8px;
+    font-size: 14px;
+  }
+  .app-shell .explore-chat {
+    padding-block: 4px 6px;
+  }
+  .assistant-grip {
+    top: 3px;
+  }
+  .app-shell .explore-home {
+    padding-bottom: 112px;
+  }
 }

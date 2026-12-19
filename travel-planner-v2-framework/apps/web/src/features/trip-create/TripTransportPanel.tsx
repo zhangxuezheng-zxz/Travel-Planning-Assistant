@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react';
+import { useTripAlerts, useAccount } from '../shell/account-settings';
+import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import type { Trip, TransportTicket, TransportTicketInput } from '@travel/shared';
 import type { TripDraftApi } from './trip-draft-client';
 import { tripErrorMessage } from './trip-errors';
@@ -46,11 +47,19 @@ export default function TripTransportPanel({
   onReload: () => void;
   loadError: string;
 }) {
+  const alerts = useTripAlerts(trip.id);
+  const account = useAccount();
   const [editor, setEditor] = useState<TransportTicketInput | null>(null);
   const [editing, setEditing] = useState<string | undefined>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [deleting, setDeleting] = useState<string | null>(null);
+  const heading = useRef<HTMLElement>(null);
+  const editingTicket = editor !== null;
+  useLayoutEffect(() => {
+    heading.current?.scrollIntoView({ block: 'nearest' });
+  }, [editingTicket]);
+
   function change(patch: Partial<TransportTicketInput>) {
     setEditor((value) => (value ? { ...value, ...patch } : value));
   }
@@ -72,41 +81,29 @@ export default function TripTransportPanel({
   async function save(event: FormEvent) {
     event.preventDefault();
     if (!editor) return;
-    if (
-      await perform(
-        () => api.saveTransportTicket(trip.id, editor, editing),
-        '交通票已保存。请查看每日时间约束，有冲突可重新规划。',
-      )
-    ) {
+    if (await perform(() => api.saveTransportTicket(trip.id, editor, editing), '交通票已保存。')) {
       setEditor(null);
       setEditing(undefined);
     }
   }
   return (
     <section className="trip-transport" aria-label="我的交通票">
-      <header className="trip-transport-header">
-        <div>
-          <span className="trip-transport-eyebrow">TRANSPORT</span>
-          <h3>车票与航班</h3>
-        </div>
-        <button
-          type="button"
-          disabled={busy || !!loadError}
-          onClick={() => {
-            setEditor(fresh(trip));
-            setEditing(undefined);
-            setMessage('');
-          }}
-        >
-          ＋ 添加交通票
-        </button>
+      <header ref={heading} className="trip-transport-header">
+        <h3>车票与航班</h3>
+        {!editor && (
+          <button
+            type="button"
+            disabled={busy || !!loadError}
+            onClick={() => {
+              setEditor(fresh(trip));
+              setEditing(undefined);
+              setMessage('');
+            }}
+          >
+            ＋ 添加交通票
+          </button>
+        )}
       </header>
-      <p className="trip-transport-note">
-        <span className="trip-transport-note-mark" aria-hidden="true">
-          i
-        </span>
-        <span>保存实际票面时间，安排会预留进出站和接驳时间。所有时间均为北京时间。</span>
-      </p>
       {loadError && (
         <p role="alert">
           {loadError}{' '}
@@ -115,69 +112,78 @@ export default function TripTransportPanel({
           </button>
         </p>
       )}
-      {!tickets.length && !loadError && (
-        <div className="trip-transport-empty">
-          <span className="trip-transport-empty-icon" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="26"
-              height="26"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M5 17V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v10H5zM5 12h14m-12 5v3m10-3v3M8 15h.01M16 15h.01" />
-            </svg>
-          </span>
-          <strong>还没有交通票</strong>
-          <span>记下去程、返程或中途接驳，出发前提醒你。</span>
-        </div>
+      {account?.settings?.timed === false && (
+        <p className="reminder-paused">定时提醒已暂停，请在「我的 → 消息通知」开启。</p>
       )}
-      <div className="trip-transport-list">
-        {tickets.map((ticket) => (
-          <article className="trip-ticket" key={ticket.id} data-completed={ticket.completed}>
-            <header>
-              <span>
-                {ticket.type === 'train' ? '火车' : '航班'} · {roles[ticket.role]}
-              </span>
-              <strong>{ticket.number}</strong>
-            </header>
-            <div className="trip-ticket-route">
-              <div>
-                <time>{transportTime(ticket.departureAt)}</time>
-                <b>{ticket.departureStation}</b>
+      {!editor && tickets.length > 0 && (
+        <div className="trip-transport-list">
+          {tickets.map((ticket) => (
+            <article className="trip-ticket" key={ticket.id} data-completed={ticket.completed}>
+              <header>
+                <span>
+                  {ticket.type === 'train' ? '火车' : '航班'} · {roles[ticket.role]}
+                </span>
+                <strong>
+                  {ticket.number}
+                  {alerts.due.some((r) =>
+                    r.id.startsWith(`${trip.id}:transport:${ticket.id}:`),
+                  ) && <i className="trip-alert-dot" aria-hidden="true" />}
+                </strong>
+              </header>
+              <div className="trip-ticket-route">
+                <div>
+                  <time>{transportTime(ticket.departureAt)}</time>
+                  <b>{ticket.departureStation}</b>
+                </div>
+                <span aria-hidden="true">→</span>
+                <div>
+                  <time>{transportTime(ticket.arrivalAt)}</time>
+                  <b>{ticket.arrivalStation}</b>
+                </div>
               </div>
-              <span aria-hidden="true">→</span>
-              <div>
-                <time>{transportTime(ticket.arrivalAt)}</time>
-                <b>{ticket.arrivalStation}</b>
-              </div>
-            </div>
-            <p>
-              接驳预留 {ticket.bufferMinutes} 分钟 ·{' '}
-              {ticket.completed
-                ? '已完成行程'
-                : ticket.reminderCompleted
-                  ? '提醒已完成'
-                  : ticket.reminderEnabled
-                    ? '出发前 ' + ticket.reminderLeadMinutes + ' 分钟提醒'
-                    : '提醒已关闭'}
-            </p>
-            <div className="trip-ticket-actions">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  setEditor(inputFor(ticket));
-                  setEditing(ticket.id);
-                  setMessage('');
-                }}
-              >
-                编辑
-              </button>
-              {ticket.reminderEnabled && !ticket.reminderCompleted && !ticket.completed && (
+              <p>
+                接驳预留 {ticket.bufferMinutes} 分钟 ·{' '}
+                {ticket.completed
+                  ? '已完成行程'
+                  : ticket.reminderCompleted
+                    ? '提醒已完成'
+                    : ticket.reminderEnabled
+                      ? account?.settings?.timed === false
+                        ? '提醒已暂停'
+                        : '出发前 ' + ticket.reminderLeadMinutes + ' 分钟提醒'
+                      : '提醒已关闭'}
+              </p>
+              <div className="trip-ticket-actions">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    setEditor(inputFor(ticket));
+                    setEditing(ticket.id);
+                    setMessage('');
+                  }}
+                >
+                  编辑
+                </button>
+                {ticket.reminderEnabled && !ticket.reminderCompleted && !ticket.completed && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      void perform(
+                        () =>
+                          api.saveTransportTicket(
+                            trip.id,
+                            { ...inputFor(ticket), reminderCompleted: true },
+                            ticket.id,
+                          ),
+                        '提醒已完成，不再触发。',
+                      )
+                    }
+                  >
+                    完成提醒
+                  </button>
+                )}
                 <button
                   type="button"
                   disabled={busy}
@@ -186,62 +192,45 @@ export default function TripTransportPanel({
                       () =>
                         api.saveTransportTicket(
                           trip.id,
-                          { ...inputFor(ticket), reminderCompleted: true },
+                          { ...inputFor(ticket), completed: !ticket.completed },
                           ticket.id,
                         ),
-                      '提醒已完成，不再触发。',
+                      ticket.completed ? '已恢复待出发状态。' : '已完成，不再触发出发提醒。',
                     )
                   }
                 >
-                  完成提醒
+                  {ticket.completed ? '恢复待出发' : '标记已出行'}
                 </button>
-              )}
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() =>
-                  void perform(
-                    () =>
-                      api.saveTransportTicket(
-                        trip.id,
-                        { ...inputFor(ticket), completed: !ticket.completed },
-                        ticket.id,
-                      ),
-                    ticket.completed ? '已恢复待出发状态。' : '已完成，不再触发出发提醒。',
-                  )
-                }
-              >
-                {ticket.completed ? '恢复待出发' : '标记已出行'}
-              </button>
-              <button type="button" disabled={busy} onClick={() => setDeleting(ticket.id)}>
-                删除
-              </button>
-            </div>
-            {deleting === ticket.id && (
-              <div className="trip-ticket-delete">
-                <p>删除这张票及其出发提醒？已有景点安排会保留。</p>
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() =>
-                    void perform(
-                      () => api.removeTransportTicket(trip.id, ticket.id, ticket.revision),
-                      '交通票与提醒已删除。',
-                    ).then((ok) => {
-                      if (ok) setDeleting(null);
-                    })
-                  }
-                >
-                  确认删除
-                </button>
-                <button type="button" disabled={busy} onClick={() => setDeleting(null)}>
-                  取消
+                <button type="button" disabled={busy} onClick={() => setDeleting(ticket.id)}>
+                  删除
                 </button>
               </div>
-            )}
-          </article>
-        ))}
-      </div>
+              {deleting === ticket.id && (
+                <div className="trip-ticket-delete">
+                  <p>删除这张票及其出发提醒？已有景点安排会保留。</p>
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() =>
+                      void perform(
+                        () => api.removeTransportTicket(trip.id, ticket.id, ticket.revision),
+                        '交通票与提醒已删除。',
+                      ).then((ok) => {
+                        if (ok) setDeleting(null);
+                      })
+                    }
+                  >
+                    确认删除
+                  </button>
+                  <button type="button" disabled={busy} onClick={() => setDeleting(null)}>
+                    取消
+                  </button>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
       {editor && (
         <form className="trip-tools-form trip-ticket-editor" onSubmit={(event) => void save(event)}>
           <h4>{editing ? '编辑交通票' : '添加交通票'}</h4>
@@ -338,7 +327,7 @@ export default function TripTransportPanel({
               onChange={(e) => change({ arrivalAt: e.target.value + ':00+08:00' })}
             />
           </label>
-          <small>夜间车次请填写实际到达日期，支持跨日、跨月和跨年。</small>
+          <small>请按北京时间填写，跨日行程请核对到达日期。</small>
           <label>
             进出站与接驳预留（分钟）
             <input
@@ -400,9 +389,6 @@ export default function TripTransportPanel({
           {message}
         </p>
       )}
-      <p className="trip-tool-note">
-        页面打开时检查提醒；完成、关闭或删除后取消提醒。当前不发送短信，也不提供关页后的系统推送。
-      </p>
     </section>
   );
 }

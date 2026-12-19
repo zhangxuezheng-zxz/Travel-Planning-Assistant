@@ -1,21 +1,19 @@
 .trip-transport {
-  padding: 18px;
-  color: var(--color-text, var(--ink, #20372e));
+  color: var(--trip-text);
+  font-size: 13px;
 }
 .trip-transport-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px;
 }
-.trip-transport-eyebrow {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: var(--color-text-muted);
-}
-.trip-transport-header h3 {
-  margin: 5px 0;
-  font-size: 19px;
+.trip-transport-header h3,
+.trip-ticket-editor h4 {
+  font-weight: 600;
+  margin: 0;
+  font-size: 14px;
 }
 .trip-transport button {
   font: inherit;
@@ -35,70 +33,18 @@
   background: var(--color-brand);
   border-color: var(--color-brand);
 }
-.trip-transport-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 12px 0 16px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--color-brand-soft);
-  color: var(--color-brand-strong);
-  font-size: 12px;
-  line-height: 1.7;
-}
-.trip-transport-note-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  margin-top: 1px;
-  border-radius: 50%;
-  background: var(--color-brand);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-}
-.trip-transport-empty {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 24px 15px;
-  margin: 14px 0;
-  text-align: center;
-  background: var(--color-surface-muted);
-  border: 1px dashed var(--color-border);
-  border-radius: 14px;
-  color: var(--color-text-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-.trip-transport-empty strong {
-  color: var(--color-text);
-  font-size: 14px;
-  font-weight: 600;
-}
-.trip-transport-empty-icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 2px;
-  border-radius: 50%;
-  background: var(--color-brand-soft);
-  color: var(--color-brand);
-}
 .trip-transport-list {
   display: grid;
-  gap: 14px;
-  margin: 16px 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 10px 0 0;
 }
 .trip-ticket {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-surface);
   overflow: hidden;
+  overflow-wrap: anywhere;
   box-shadow: 0 3px 12px #283b2910;
 }
 .trip-ticket > header {
@@ -118,7 +64,7 @@
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   gap: 10px;
-  padding: 18px 14px;
+  padding: 10px;
   align-items: center;
 }
 .trip-ticket-route div:last-child {
@@ -144,14 +90,22 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 12px 14px;
+  margin: 8px;
 }
 .trip-ticket .trip-ticket-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
   border-top: 1px dashed var(--color-border);
   padding-top: 12px;
 }
-.trip-ticket-actions button {
+.trip-detail .trip-ticket .trip-ticket-actions button {
   font-size: 12px;
+  padding: 6px 3px;
+  min-height: 32px;
+}
+.trip-ticket-actions button:last-child:nth-child(odd) {
+  grid-column: 1/-1;
 }
 .trip-ticket[data-completed='true'] {
   opacity: 0.75;
@@ -164,7 +118,9 @@
   margin-right: 8px;
 }
 .trip-ticket-editor {
-  padding: 18px 0 0 !important;
+  margin-top: 10px;
+  padding: 10px 0 0;
+  grid-template-columns: minmax(0, 1fr);
   border-top: 1px solid var(--color-border);
 }
 .trip-ticket-editor small {
@@ -174,7 +130,7 @@
 }
 .trip-ticket-fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 .trip-ticket-editor input,
@@ -194,30 +150,8 @@
 .trip-ticket-feedback {
   font-size: 13px;
   line-height: 1.7;
-  padding: 12px;
-  background: var(--color-brand-soft);
-  border-radius: 7px;
-}
-.trip-logistics-bar {
-  margin: 10px 12px;
-  padding: 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-.trip-logistics-bar p {
-  margin: 0 0 8px;
-}
-.trip-logistics-bar button {
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-brand-strong);
-  padding: 7px 9px;
-  border-radius: 6px;
-  cursor: pointer;
-  margin-right: 6px;
+  margin: 6px 0 0;
+  color: var(--trip-muted);
 }
 .trip-day-logistics {
   font-size: 12px;
@@ -265,7 +199,24 @@
   .trip-ticket-fields {
     grid-template-columns: 1fr;
   }
-  .trip-transport {
-    padding: 14px;
-  }
+}
+
+.trip-ticket-editor label {
+  min-width: 0;
+}
+.trip-ticket-editor select {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--trip-line);
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+  background: var(--trip-surface);
+}
+.trip-ticket-editor .trip-ticket-actions {
+  margin: 0;
+}
+.trip-ticket-editor .trip-ticket-check input {
+  margin: 0;
+  accent-color: var(--trip-action);
 }

@@ -15,7 +15,6 @@ test('state defaults to empty shape and drops unknown fields', () => {
     stays: [],
     staysRevision: 0,
     packing: [],
-    packingReminder: { enabled: false, remindAt: null },
     reminders: null,
   });
   const state = normalize({

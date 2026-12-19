@@ -817,3 +817,299 @@
     transition: none;
   }
 }
+
+.welcome-guide {
+  max-width: 560px;
+  margin-inline: auto;
+}
+.welcome-guide h2 {
+  margin: 0;
+  font-size: clamp(21px, 4vw, 30px);
+  outline: none;
+}
+.welcome-guide ol {
+  padding: 0;
+  list-style: none;
+  margin: 18px 0 24px;
+}
+.welcome-guide li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e4e2d7;
+}
+.welcome-guide li > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  background: #e2eee7;
+  color: #126c65;
+  border-radius: 14px;
+}
+.welcome-guide li:nth-child(even) > span {
+  background: #f2e9d6;
+  color: #906127;
+}
+.welcome-guide svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 2;
+}
+.welcome-guide h3 {
+  font-size: 16px;
+  margin: 0 0 5px;
+  font-weight: 650;
+}
+.welcome-guide p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #54625c;
+  margin: 0;
+}
+.welcome-guide .onboarding-next {
+  width: 100%;
+  justify-content: center;
+  font-size: 16px;
+  border-radius: 14px;
+}
+.welcome-guide > p {
+  margin: 12px 0;
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .preference-onboarding {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .onboarding-story {
+    height: auto;
+    min-height: calc(74px + env(safe-area-inset-top));
+    padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-left)) 14px;
+    justify-content: center;
+  }
+  .preference-onboarding[data-guide='true'] .onboarding-story {
+    min-height: clamp(110px, 18dvh, 165px);
+  }
+  .onboarding-story-copy {
+    display: none;
+  }
+  [data-guide='true'] .onboarding-story-copy {
+    display: block;
+  }
+  .onboarding-story h1 {
+    font-size: 22px;
+    margin: 12px 0 0;
+    line-height: 1.35;
+  }
+  .onboarding-story-copy p,
+  .onboarding-section-label,
+  .onboarding-theme-top > span:first-child {
+    display: none;
+  }
+  .onboarding-brand > span:last-child {
+    font-size: 11px;
+  }
+  .onboarding-panel {
+    padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+      max(16px, env(safe-area-inset-left));
+  }
+  .onboarding-topbar {
+    min-height: 48px;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .onboarding-topbar > span {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .onboarding-topbar button {
+    gap: 5px;
+    flex: none;
+    color: var(--color-brand-strong);
+    min-height: 44px;
+  }
+  .onboarding-content {
+    padding: 14px 0 8px;
+  }
+  .welcome-guide ol {
+    margin: 6px 0 16px;
+  }
+  .welcome-guide li {
+    padding: 12px 0;
+    gap: 12px;
+  }
+  .welcome-guide li > span {
+    flex-basis: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .welcome-guide svg {
+    width: 26px;
+    height: 26px;
+  }
+  .welcome-guide h3 {
+    font-size: 15px;
+    margin-bottom: 3px;
+  }
+  .welcome-guide p {
+    font-size: 13px;
+  }
+  .onboarding-heading h2 {
+    font-size: 21px;
+    margin: 0 0 4px;
+  }
+  .onboarding-heading p {
+    font-size: 13px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .onboarding-progress {
+    margin-bottom: 14px;
+  }
+  .onboarding-progress li {
+    font-size: 12px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .onboarding-progress li::after {
+    margin: 0 5px;
+  }
+  .onboarding-choice-hint {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .onboarding-theme-grid {
+    gap: 8px;
+  }
+  .onboarding-theme {
+    padding: 11px;
+    min-height: 105px;
+  }
+  .onboarding-theme::before {
+    right: 0;
+    width: 75px;
+    height: 75px;
+    box-shadow: none;
+  }
+  .onboarding-theme-top {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+  }
+  .onboarding-theme-art {
+    width: 32px;
+    height: 32px;
+    margin: 0 0 6px;
+  }
+  .onboarding-theme-name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .onboarding-theme-caption {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .onboarding-option {
+    padding: 12px;
+    gap: 10px;
+    min-height: 94px;
+  }
+  .onboarding-option-art {
+    width: 39px;
+    height: 39px;
+    padding: 6px;
+  }
+  .onboarding-option-text > strong {
+    font-size: 16px;
+  }
+  .onboarding-option-text > span:last-child,
+  .onboarding-option-title {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .onboarding-summary {
+    margin-top: 14px;
+    padding-top: 12px;
+    gap: 8px;
+  }
+  .onboarding-summary-label,
+  .onboarding-summary p,
+  .onboarding-summary p > span {
+    font-size: 12px;
+  }
+  .onboarding-footer {
+    padding: 10px 0;
+    gap: 8px;
+  }
+  .onboarding-footer > div:first-child {
+    font-size: 12px;
+  }
+  .onboarding-actions {
+    gap: 12px;
+  }
+  .onboarding-next,
+  .onboarding-back {
+    font-size: 15px;
+    min-height: 46px;
+    border-radius: 12px;
+    gap: 8px;
+    padding: 12px;
+  }
+  .onboarding-switch-account {
+    font-size: 12px;
+    min-height: 42px;
+    margin-top: 6px;
+  }
+}
+@media (max-width: 480px) {
+  .onboarding-footer > div:first-child {
+    display: none;
+  }
+  .onboarding-theme,
+  .onboarding-option {
+    scroll-margin-bottom: 90px;
+  }
+}
+
+@media (max-width: 480px) and (max-height: 730px) {
+  .onboarding-theme-caption,
+  .onboarding-summary,
+  .onboarding-heading p {
+    display: none;
+  }
+  .onboarding-theme {
+    min-height: 76px;
+    padding: 9px 10px;
+  }
+  .onboarding-theme-art {
+    width: 29px;
+    height: 29px;
+  }
+  .onboarding-option {
+    min-height: 80px;
+    padding: 9px;
+  }
+  .onboarding-option-text > strong {
+    font-size: 15px;
+  }
+  .onboarding-option-list {
+    gap: 8px;
+  }
+  .onboarding-progress {
+    margin-bottom: 8px;
+  }
+  .onboarding-content {
+    padding-top: 10px;
+  }
+  .onboarding-story {
+    min-height: 54px;
+    padding-block: max(10px, env(safe-area-inset-top)) 10px;
+  }
+  .onboarding-choices {
+    margin-top: 8px;
+  }
+}

@@ -25,8 +25,8 @@ export default function TripPlaceCard({
   directions,
   previous,
   next,
-  conflicts,
-  moveDates,
+  conflicts = [],
+  moveDates = [],
   onMove,
   onReviewChanges,
   booking,
@@ -36,18 +36,18 @@ export default function TripPlaceCard({
   onClose,
 }: {
   place: Place;
-  visit: { date: string; dayNumber: number; startTime?: string; durationMinutes: number };
+  visit?: { date: string; dayNumber: number; startTime?: string; durationMinutes: number };
   directions: string | null;
   previous?: Neighbor;
   next?: Neighbor;
-  conflicts: VisitConflict[];
-  moveDates: { date: string; number: number }[];
+  conflicts?: VisitConflict[];
+  moveDates?: { date: string; number: number }[];
   onMove?: (date: string) => void;
   onReviewChanges?: () => void;
   booking?: BookingStatus;
-  bookedForAnotherDate: boolean;
-  onBookingChange: (status: BookingStatus | '') => void;
-  onSelect: (id: string) => void;
+  bookedForAnotherDate?: boolean;
+  onBookingChange?: (status: BookingStatus | '') => void;
+  onSelect?: (id: string) => void;
   onClose: () => void;
 }) {
   const card = useRef<HTMLElement>(null);
@@ -57,7 +57,7 @@ export default function TripPlaceCard({
   const [moveDate, setMoveDate] = useState('');
   const visitInfo = getBeijingVisitInfo(place.id);
   const overview = visitInfo?.overview ?? place.description;
-  const hours = visitInfo && groupVisitHours(visitInfo.hours, visit.date);
+  const hours = visitInfo && groupVisitHours(visitInfo.hours, visit?.date ?? '');
   const ticket = visitInfo?.booking;
 
   useEffect(() => {
@@ -94,19 +94,23 @@ export default function TripPlaceCard({
       }}
     >
       <header className="trip-place-card-header">
-        <p className="trip-place-card-visit">
-          <span>
-            第 {visit.dayNumber} 天 · <time dateTime={visit.date}>{visit.date}</time>
-          </span>
-          <span>
-            {visit.startTime && (
-              <>
-                <time dateTime={visit.startTime}>{visit.startTime}</time> ·{' '}
-              </>
-            )}
-            {visit.startTime ? `游览 ${visit.durationMinutes} 分钟` : '时间待调整'}
-          </span>
-        </p>
+        {visit ? (
+          <p className="trip-place-card-visit">
+            <span>
+              第 {visit.dayNumber} 天 · <time dateTime={visit.date}>{visit.date}</time>
+            </span>
+            <span>
+              {visit.startTime && (
+                <>
+                  <time dateTime={visit.startTime}>{visit.startTime}</time> ·{' '}
+                </>
+              )}
+              {visit.startTime ? `游览 ${visit.durationMinutes} 分钟` : '时间待调整'}
+            </span>
+          </p>
+        ) : (
+          <p className="trip-place-card-visit">城市特色 · {place.category}</p>
+        )}
         <h3 id={titleId}>{place.name}</h3>
         <div className="trip-place-card-meta">
           {place.address && (
@@ -216,27 +220,29 @@ export default function TripPlaceCard({
             {booking !== 'booked' && bookedForAnotherDate && (
               <p className="trip-booking-note">该景点有其他日期的预约标记，请核对票面日期。</p>
             )}
-            <label>
-              预约状态
-              <select
-                value={booking ?? ''}
-                onChange={(event) => {
-                  try {
-                    onBookingChange(event.target.value as BookingStatus | '');
-                    setBookingFeedback('已保存预约标记');
-                  } catch {
-                    setBookingFeedback('浏览器暂时无法保存预约标记。');
-                  }
-                }}
-              >
-                <option value="">未标记</option>
-                {Object.entries(bookingLabels).map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {onBookingChange && (
+              <label>
+                预约状态
+                <select
+                  value={booking ?? ''}
+                  onChange={(event) => {
+                    try {
+                      onBookingChange(event.target.value as BookingStatus | '');
+                      setBookingFeedback('已保存预约标记');
+                    } catch {
+                      setBookingFeedback('浏览器暂时无法保存预约标记。');
+                    }
+                  }}
+                >
+                  <option value="">未标记</option>
+                  {Object.entries(bookingLabels).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             {bookingFeedback && <p role="status">{bookingFeedback}</p>}
           </details>
         </div>
@@ -300,7 +306,7 @@ export default function TripPlaceCard({
             )}
           </div>
         )}
-        {(previous || next) && (
+        {onSelect && (previous || next) && (
           <nav className="trip-place-card-neighbors" aria-label="切换景点">
             <button
               type="button"

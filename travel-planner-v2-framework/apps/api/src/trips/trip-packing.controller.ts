@@ -18,7 +18,6 @@ import { JsonBodyPipe, rejectUnknownFields, requiredString } from '../common/jso
 import { ApiError } from '../common/api-error';
 import { uuid } from './trip-validation';
 import { TripPackingService } from './trip-packing.service';
-import { packingReminderInput } from './packing-reminder';
 
 export function packingAddInput(body: Record<string, unknown>): AddPackingItems {
   rejectUnknownFields(body, ['suggestionIds', 'label']);
@@ -44,14 +43,6 @@ export function packingAddInput(body: Record<string, unknown>): AddPackingItems 
 @UseGuards(AuthGuard)
 export class TripPackingController {
   constructor(private readonly packing: TripPackingService) {}
-  @Patch('packing-reminder')
-  reminder(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('tripId') id: string,
-    @Body(new JsonBodyPipe()) body: Record<string, unknown>,
-  ) {
-    return this.packing.saveReminder(user.userId, uuid(id, 'tripId'), packingReminderInput(body));
-  }
   @Get('packing-suggestions')
   @Header('Cache-Control', 'private, no-store')
   suggestions(@CurrentUser() user: AuthenticatedUser, @Param('tripId') id: string) {

@@ -1,3 +1,4 @@
+import { useAccount } from '../shell/account-settings';
 import { locateDevice } from '../../lib/device-preferences';
 import { generatePlan, scheduleGroups } from '@travel/shared/recommendation-engine';
 import type { Destination, PlanningInput, Proposal, ScheduleDay } from '@travel/shared';
@@ -26,6 +27,58 @@ const dayDate = new Intl.DateTimeFormat('zh-CN', {
   weekday: 'short',
   timeZone: 'UTC',
 });
+function chineseDate(value: string) {
+  if (!value) return '年　月　日';
+  const [year, month, day] = value.split('-');
+  return `${year}年${Number(month)}月${Number(day)}日`;
+}
+
+function TripDateField({
+  label,
+  value,
+  min,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  min?: string;
+  onChange: (value: string) => void;
+}) {
+  // 保留系统日历、日期约束和 ISO 提交值，展示文本不依赖设备区域设置。
+  return (
+    <label className="field-label">
+      {label}
+      <span className="trip-date-input">
+        <span aria-hidden="true">{chineseDate(value)}</span>
+        <input
+          type="date"
+          lang="zh-CN"
+          aria-label={label}
+          value={value}
+          min={min}
+          onChange={(event) => onChange(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (
+              (event.key === 'Enter' || event.key === ' ') &&
+              'showPicker' in event.currentTarget
+            ) {
+              event.preventDefault();
+              event.currentTarget.click();
+            }
+          }}
+          onClick={(event) => {
+            try {
+              event.currentTarget.showPicker?.();
+            } catch {
+              /* 支持系统原生点击操作。 */
+            }
+          }}
+        />
+      </span>
+    </label>
+  );
+}
+
 function scheduleDateRange(start: string, end: string) {
   const [year, month, day] = start.split('-').map(Number);
   const [endYear, endMonth, endDay] = end.split('-').map(Number);
@@ -141,6 +194,7 @@ export interface TripCreateResult {
     themes: string[];
     pace: PlanningDraft['pace'];
     transportMode: PlanningDraft['transport'];
+    dailyBudget?: number | null;
     selectedPlaceIds: string[];
   };
   trip: LocalTrip;
@@ -158,6 +212,7 @@ export interface NewTripPageProps {
   onPrepareProposal?: (draft: PlanningDraft) => Promise<Proposal>;
   onComplete?: (result: TripCreateResult) => void | Promise<void>;
   initialState?: PlannerState;
+  preferenceDefaults?: Pick<PlanningDraft, 'themes' | 'pace' | 'transport' | 'dailyBudget'>;
   initialView?: 'wizard' | 'trip';
   onAcceptRecommendation?: (input: {
     proposal: Proposal;
@@ -196,6 +251,7 @@ export default function NewTripPage({
   onPrepareProposal,
   onComplete,
   initialState,
+  preferenceDefaults,
   initialView = 'wizard',
   onAcceptRecommendation,
 
@@ -217,6 +273,16 @@ export default function NewTripPage({
   const byId = new Map(places.map((place) => [place.id, place]));
   const [initial] = useState(() => initialState ?? storage.load());
   const [draft, setDraft] = useState(initial.draft);
+  const budgetInvalid =
+    draft.dailyBudget != null &&
+    (!Number.isInteger(draft.dailyBudget) || draft.dailyBudget < 1 || draft.dailyBudget > 100000);
+  const samePreferences =
+    preferenceDefaults &&
+    draft.pace === preferenceDefaults.pace &&
+    draft.transport === preferenceDefaults.transport &&
+    (draft.dailyBudget ?? null) === (preferenceDefaults.dailyBudget ?? null) &&
+    draft.themes.length === preferenceDefaults.themes.length &&
+    draft.themes.every((theme) => preferenceDefaults.themes.includes(theme));
   const [planningTitle, setPlanningTitle] = useState(initial.trip?.title ?? initialTitle);
   const [trip, setTrip] = useState<LocalTrip | null>(() => {
     const initialTrip = initial.trip;
@@ -262,6 +328,7 @@ export default function NewTripPage({
   const [cityQuery, setCityQuery] = useState(city.name);
   const [locationMsg, setLocationMsg] = useState('');
 
+  const autoLocate = useAccount()?.autoLocate;
   const cityTouched = useRef(false);
   const [cityFocused, setCityFocused] = useState(false);
   const [cityProvinceId, setCityProvinceId] = useState<string | null>(null);
@@ -272,7 +339,13 @@ export default function NewTripPage({
   );
   const activeCityGroup = cityGroups.find((group) => group.province.id === cityProvinceId);
   useEffect(() => {
-    if (!onCityChange || !reverseGeocode || locationAttempted?.current || !navigator.geolocation)
+    if (
+      !autoLocate ||
+      !onCityChange ||
+      !reverseGeocode ||
+      locationAttempted?.current ||
+      !navigator.geolocation
+    )
       return;
     let active = true;
     const timer = window.setTimeout(() => {
@@ -303,7 +376,7 @@ export default function NewTripPage({
       active = false;
       window.clearTimeout(timer);
     };
-  }, [cities, city.id, locationAttempted, onCityChange, reverseGeocode]);
+  }, [autoLocate, cities, city.id, locationAttempted, onCityChange, reverseGeocode]);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(true);
   const saveInFlight = useRef(false);
@@ -378,7 +451,7 @@ export default function NewTripPage({
   }, [view]);
 
   async function saveRemoteDraft() {
-    if (!onSaveDraft || savingDraft) return;
+    if (!onSaveDraft || savingDraft || budgetInvalid) return;
     setSavingDraft(true);
     setDraftSaveMessage('');
     try {
@@ -426,7 +499,7 @@ export default function NewTripPage({
     });
   }
   async function next() {
-    if (generating) return;
+    if (generating || budgetInvalid) return;
     if (cityQuery.trim() !== city.name) {
       setError('请从搜索结果选择目的地城市。');
       return;
@@ -546,6 +619,7 @@ export default function NewTripPage({
             themes: trip.themes,
             pace: trip.pace,
             transportMode: trip.transport,
+            dailyBudget: draft.dailyBudget,
             selectedPlaceIds: trip.days.flatMap((day) => day.placeIds),
           },
           trip,
@@ -677,218 +751,280 @@ export default function NewTripPage({
                 </button>
               </header>
               <div className="wizard-body quick-create">
-                {onAcceptRecommendation && (
-                  <label className="field-label">
-                    行程名称
-                    <input
-                      value={planningTitle}
-                      maxLength={120}
-                      onChange={(event) => setPlanningTitle(event.target.value)}
-                    />
+                <section className="plan-section plan-basics" aria-label="目的地与日期">
+                  {onAcceptRecommendation && (
+                    <label className="field-label">
+                      行程名称
+                      <input
+                        value={planningTitle}
+                        maxLength={120}
+                        onChange={(event) => setPlanningTitle(event.target.value)}
+                      />
+                    </label>
+                  )}
+                  <label className="field-label" htmlFor="city">
+                    目的地
                   </label>
-                )}
-                <label className="field-label" htmlFor="city">
-                  目的地
-                </label>
-                <input
-                  id="city"
-                  className={cityTouched.current ? '' : 'located-city'}
-                  type="search"
-                  disabled={!onCityChange}
-                  placeholder="输入城市名称"
-                  value={cityQuery}
-                  onFocus={(event) => {
-                    cityTouched.current = true;
-                    setCityFocused(true);
-                    event.target.select();
-                  }}
-                  onChange={(event) => {
-                    setCityQuery(event.target.value);
-                    setCityFocused(true);
-                    setLocationMsg('');
-                  }}
-                />
-                {cityFocused && (
-                  <div className="city-results city-results-hierarchy">
-                    {cityQuery.trim() && cityQuery.trim() !== city.name ? (
-                      cityMatches.length ? (
-                        cityMatches.map(renderCityOption)
-                      ) : (
-                        <p className="city-results-empty">没有匹配的城市</p>
-                      )
-                    ) : activeCityGroup ? (
-                      <>
-                        <button
-                          type="button"
-                          className="city-results-back"
-                          onClick={() => setCityProvinceId(null)}
-                        >
-                          ← 返回省份
-                        </button>
-                        <p className="city-results-title">{activeCityGroup.province.name}</p>
-                        {activeCityGroup.cities.map(renderCityOption)}
-                      </>
-                    ) : cityGroups.length ? (
-                      cityGroups.map((group) => (
-                        <button
-                          key={group.province.id}
-                          type="button"
-                          className="city-province-button"
-                          onClick={() => setCityProvinceId(group.province.id)}
-                        >
-                          <span>{group.province.name}</span>
-                          <small>{group.cities.length} 个城市</small>
-                        </button>
-                      ))
-                    ) : (
-                      cities.slice(0, 30).map(renderCityOption)
-                    )}
-                    <button
-                      type="button"
-                      className="city-results-close"
-                      onClick={() => {
-                        setCityQuery(city.name);
-                        setCityFocused(false);
-                        setCityProvinceId(null);
-                      }}
-                    >
-                      收起
-                    </button>
-                  </div>
-                )}
-                {locationMsg && <small role="status">{locationMsg}</small>}
-                <div className="date-fields">
-                  <label className="field-label">
-                    出发日期
-                    <input
-                      type="date"
-                      value={draft.startDate}
-                      onChange={(e) => patch({ startDate: e.target.value })}
-                    />
-                  </label>
-                  <span className="date-separator" aria-hidden="true">
-                    —
-                  </span>
-                  <label className="field-label">
-                    返程日期
-                    <input
-                      type="date"
-                      value={draft.endDate}
-                      min={draft.startDate || undefined}
-                      onChange={(e) => patch({ endDate: e.target.value })}
-                    />
-                  </label>
-                </div>
-                <fieldset>
-                  <legend>行程节奏</legend>
-                  <div className="theme-options">
-                    {paceOptions.map((option) => (
-                      <button
-                        key={option.value}
-                        className={draft.pace === option.value ? 'theme selected' : 'theme'}
-                        aria-pressed={draft.pace === option.value}
-                        onClick={() => patch({ pace: option.value })}
-                      >
-                        {option.name}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-                <fieldset>
-                  <legend>旅行偏好（可多选）</legend>
-                  <div className="theme-options">
-                    {(Object.keys(themeLabels) as (keyof typeof themeLabels)[]).map((key) => {
-                      const value = plannerThemeLabels[key];
-                      const active = draft.themes.includes(value);
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          aria-pressed={active}
-                          className={active ? 'theme selected' : 'theme'}
-                          onClick={() =>
-                            patch({
-                              themes: active
-                                ? draft.themes.filter((theme) => theme !== value)
-                                : [...draft.themes, value],
-                            })
-                          }
-                        >
-                          {themeLabels[key]}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-                <label className="field-label" htmlFor="place-query">
-                  {query.trim() ? '搜索景点' : '推荐景点'}
-                </label>
-                <div className="search">
                   <input
-                    id="place-query"
+                    id="city"
+                    className={cityTouched.current ? '' : 'located-city'}
                     type="search"
-                    placeholder={`搜索${city.name}的景点`}
-                    value={query}
-                    onChange={(e) => {
-                      sequence.current++;
-                      setQuery(e.target.value);
-                      setOnlineIds([]);
-                      setSearching(false);
-                      setSearchStatus('');
+                    disabled={!onCityChange}
+                    placeholder="输入城市名称"
+                    value={cityQuery}
+                    onFocus={(event) => {
+                      cityTouched.current = true;
+                      setCityFocused(true);
+                      event.target.select();
                     }}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' && !e.nativeEvent.isComposing) void searchOnline();
+                    onChange={(event) => {
+                      setCityQuery(event.target.value);
+                      setCityFocused(true);
+                      setLocationMsg('');
                     }}
                   />
-                  {onOnlineSearch && (
-                    <button
-                      className="secondary"
-                      disabled={!query.trim() || searching}
-                      onClick={() => void searchOnline()}
-                    >
-                      {searching ? '搜索中…' : '联网搜索'}
-                    </button>
-                  )}
-                </div>
-                {searchStatus && <small role="status">{searchStatus}</small>}
-                {selected.length > 0 && (
-                  <div className="theme-options" aria-label="已选景点">
-                    {selected.map((p) => (
+                  {cityFocused && (
+                    <div className="city-results city-results-hierarchy">
+                      {cityQuery.trim() && cityQuery.trim() !== city.name ? (
+                        cityMatches.length ? (
+                          cityMatches.map(renderCityOption)
+                        ) : (
+                          <p className="city-results-empty">没有匹配的城市</p>
+                        )
+                      ) : activeCityGroup ? (
+                        <>
+                          <button
+                            type="button"
+                            className="city-results-back"
+                            onClick={() => setCityProvinceId(null)}
+                          >
+                            ← 返回省份
+                          </button>
+                          <p className="city-results-title">{activeCityGroup.province.name}</p>
+                          {activeCityGroup.cities.map(renderCityOption)}
+                        </>
+                      ) : cityGroups.length ? (
+                        cityGroups.map((group) => (
+                          <button
+                            key={group.province.id}
+                            type="button"
+                            className="city-province-button"
+                            onClick={() => setCityProvinceId(group.province.id)}
+                          >
+                            <span>{group.province.name}</span>
+                            <small>{group.cities.length} 个城市</small>
+                          </button>
+                        ))
+                      ) : (
+                        cities.slice(0, 30).map(renderCityOption)
+                      )}
                       <button
-                        className="theme selected"
-                        key={p.id}
-                        onClick={() => toggle(p.id)}
-                        aria-label={`移除${p.name}`}
+                        type="button"
+                        className="city-results-close"
+                        onClick={() => {
+                          setCityQuery(city.name);
+                          setCityFocused(false);
+                          setCityProvinceId(null);
+                        }}
                       >
-                        {p.name} ×
+                        收起
+                      </button>
+                    </div>
+                  )}
+                  {locationMsg && <small role="status">{locationMsg}</small>}
+                  <div className="date-fields">
+                    <TripDateField
+                      label="出发日期"
+                      value={draft.startDate}
+                      onChange={(startDate) => patch({ startDate })}
+                    />
+                    <span className="date-separator" aria-hidden="true">
+                      →
+                    </span>
+                    <TripDateField
+                      label="返程日期"
+                      value={draft.endDate}
+                      min={draft.startDate || undefined}
+                      onChange={(endDate) => patch({ endDate })}
+                    />
+                  </div>
+                </section>
+                <section className="plan-section plan-preferences" aria-label="行程偏好">
+                  <div className="preference-origin">
+                    <strong>本次旅行偏好</strong>
+                    {preferenceDefaults && (
+                      <button
+                        type="button"
+                        disabled={samePreferences}
+                        onClick={() =>
+                          patch({ ...preferenceDefaults, themes: [...preferenceDefaults.themes] })
+                        }
+                      >
+                        {samePreferences ? '已用我的偏好' : '恢复我的偏好'}
+                      </button>
+                    )}
+                  </div>
+                  <p className="preference-copy">修改只对本次行程生效，不会更改「我的」设置。</p>
+                  <fieldset className="pace-field">
+                    <legend>行程节奏</legend>
+                    <div className="theme-options">
+                      {paceOptions.map((option) => (
+                        <button
+                          key={option.value}
+                          className={draft.pace === option.value ? 'theme selected' : 'theme'}
+                          aria-pressed={draft.pace === option.value}
+                          onClick={() => patch({ pace: option.value })}
+                        >
+                          {option.name}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <fieldset>
+                    <legend>旅行偏好（可多选）</legend>
+                    <div className="theme-options">
+                      {(Object.keys(themeLabels) as (keyof typeof themeLabels)[]).map((key) => {
+                        const value = plannerThemeLabels[key];
+                        const active = draft.themes.includes(value);
+                        return (
+                          <button
+                            key={key}
+                            type="button"
+                            aria-pressed={active}
+                            className={active ? 'theme selected' : 'theme'}
+                            onClick={() =>
+                              patch({
+                                themes: active
+                                  ? draft.themes.filter((theme) => theme !== value)
+                                  : [...draft.themes, value],
+                              })
+                            }
+                          >
+                            {themeLabels[key]}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                  <fieldset className="pace-field">
+                    <legend>交通方式</legend>
+                    <div className="theme-options">
+                      {(Object.keys(transportLabels) as PlanningDraft['transport'][]).map(
+                        (mode) => (
+                          <button
+                            key={mode}
+                            type="button"
+                            className={draft.transport === mode ? 'theme selected' : 'theme'}
+                            aria-pressed={draft.transport === mode}
+                            onClick={() => patch({ transport: mode })}
+                          >
+                            {transportLabels[mode]}
+                          </button>
+                        ),
+                      )}
+                    </div>
+                  </fieldset>
+                  <label className="trip-budget">
+                    每日预算（元 / 人）
+                    <input
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={100000}
+                      step={1}
+                      placeholder="选填"
+                      value={draft.dailyBudget ?? ''}
+                      aria-invalid={budgetInvalid}
+                      onChange={(event) =>
+                        patch({
+                          dailyBudget:
+                            event.target.value === '' ? null : Number(event.target.value),
+                        })
+                      }
+                    />
+                  </label>
+                  {budgetInvalid && (
+                    <p role="alert" className="error">
+                      请输入 1 至 100000 之间的整数，或留空。
+                    </p>
+                  )}
+                </section>
+                <section className="plan-section plan-sights" aria-label="选择景点">
+                  <div className="plan-sights-heading">
+                    <label className="field-label" htmlFor="place-query">
+                      {query.trim() ? '搜索景点' : '推荐景点'}
+                    </label>
+                    {selected.length > 0 && (
+                      <span aria-live="polite">已选 {selected.length} 处</span>
+                    )}
+                  </div>
+                  <div className="search">
+                    <input
+                      id="place-query"
+                      type="search"
+                      placeholder={`搜索${city.name}的景点`}
+                      value={query}
+                      onChange={(e) => {
+                        sequence.current++;
+                        setQuery(e.target.value);
+                        setOnlineIds([]);
+                        setSearching(false);
+                        setSearchStatus('');
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.nativeEvent.isComposing) void searchOnline();
+                      }}
+                    />
+                    {onOnlineSearch && (
+                      <button
+                        className="secondary"
+                        disabled={!query.trim() || searching}
+                        onClick={() => void searchOnline()}
+                      >
+                        {searching ? '搜索中…' : '联网搜索'}
+                      </button>
+                    )}
+                  </div>
+                  {searchStatus && <small role="status">{searchStatus}</small>}
+                  {selected.length > 0 && (
+                    <div className="theme-options" aria-label="已选景点">
+                      {selected.map((p) => (
+                        <button
+                          className="theme selected"
+                          key={p.id}
+                          onClick={() => toggle(p.id)}
+                          aria-label={`移除${p.name}`}
+                        >
+                          {p.name} ×
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <div className="quick-places">
+                    {visible.map((p) => (
+                      <button
+                        key={p.id}
+                        aria-pressed={draft.selectedPlaceIds.includes(p.id)}
+                        onClick={() => toggle(p.id)}
+                      >
+                        <span>
+                          {p.name}
+                          <small>{p.address}</small>
+                        </span>
+                        <b>{draft.selectedPlaceIds.includes(p.id) ? '✓' : '＋'}</b>
                       </button>
                     ))}
                   </div>
-                )}
-                <div className="quick-places">
-                  {visible.map((p) => (
-                    <button
-                      key={p.id}
-                      aria-pressed={draft.selectedPlaceIds.includes(p.id)}
-                      onClick={() => toggle(p.id)}
-                    >
-                      <span>
-                        {p.name}
-                        <small>{p.address}</small>
-                      </span>
-                      <b>{draft.selectedPlaceIds.includes(p.id) ? '✓' : '＋'}</b>
-                    </button>
-                  ))}
-                </div>
-                {!visible.length && !searchStatus && (
-                  <small>
-                    {query
-                      ? '本地目录未找到，可点击联网搜索。'
-                      : input.themes.length
-                        ? '暂无匹配偏好的景点，可调整偏好或直接搜索。'
-                        : '输入想去的景点名称进行搜索。'}
-                  </small>
-                )}
+                  {!visible.length && !searchStatus && (
+                    <small>
+                      {query
+                        ? '本地目录未找到，可点击联网搜索。'
+                        : input.themes.length
+                          ? '暂无匹配偏好的景点，可调整偏好或直接搜索。'
+                          : '输入想去的景点名称进行搜索。'}
+                    </small>
+                  )}
+                </section>
                 {error && (
                   <p id="wizard-error" className="error" role="alert">
                     {error}
@@ -908,7 +1044,7 @@ export default function NewTripPage({
                 {onSaveDraft && !onAcceptRecommendation && (
                   <button
                     className="secondary"
-                    disabled={savingDraft}
+                    disabled={savingDraft || budgetInvalid}
                     onClick={() => void saveRemoteDraft()}
                   >
                     {savingDraft ? '保存中…' : '保存草稿'}
@@ -928,7 +1064,9 @@ export default function NewTripPage({
                 )}
                 <button
                   className="primary"
-                  disabled={generating || (!!onPrepareProposal && preparedKey !== draftKey)}
+                  disabled={
+                    budgetInvalid || generating || (!!onPrepareProposal && preparedKey !== draftKey)
+                  }
                   onClick={() => void next()}
                 >
                   {generating
@@ -1139,7 +1277,7 @@ export default function NewTripPage({
                                     >
                                       {trip.days.map((target, targetIndex) => (
                                         <option key={target.date} value={target.date}>
-                                          第 {targetIndex + 1} 天 · {target.date.slice(5)}
+                                          第 {targetIndex + 1} 天 · {chineseDate(target.date)}
                                         </option>
                                       ))}
                                     </select>

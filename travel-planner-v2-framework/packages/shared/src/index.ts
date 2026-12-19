@@ -15,7 +15,6 @@ export type {
   PackingWeather,
   PackingSuggestions,
   PackingList,
-  PackingReminder,
   AddPackingItems,
 } from './packing.js';
 

@@ -12,6 +12,12 @@ async function fixture() {
   const { AuthService } = require('../dist/auth/auth.service.js');
   const { MediaService } = require('../dist/media/media.service.js');
   const app = await createApp({ logger: false });
+  const { DatabaseService } = require('../dist/database/database.service.js');
+  app.get(DatabaseService).query = async (sql, params) => {
+    assert.match(sql, /user_settings/);
+    assert.deepEqual(params, ['owner-id']);
+    return { rowCount: 1 };
+  };
   app.get(AuthService).verifyAccessToken = async (token) =>
     token === 'owner-token' ? 'owner-id' : null;
   app.get(MediaService).upload = async (ownerId, file, upload) => ({

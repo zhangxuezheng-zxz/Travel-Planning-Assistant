@@ -192,3 +192,59 @@ test('自由模式可修改单个景点时长并顺延后续景点', () => {
   assert.equal(days[0].items[1].startTime, '10:15');
   assert.throws(() => changeStopDuration(trip, '2026-12-01', 'a', 10), /15–720/);
 });
+
+test('自由调整使用每站的开始时间与时长，保留原有路程和空档', () => {
+  const trip = fixture();
+  trip.planningInput.scheduleMode = 'free';
+  trip.activities = [];
+  trip.days[0].items = [item('a'), { ...item('b', 1, '11:00'), travelTimeSource: 'provider' }];
+  trip.days[1].items = [];
+  const order = trip.days.map((day) => ({
+    date: day.date,
+    placeIds: day.items.map((i) => i.placeId),
+  }));
+  const changed = new Set([order[0].date]);
+  const preview = (starts, durations = { a: 45 }) =>
+    previewScheduleChanges(trip, places, order, changed, durations, starts);
+  const shifted = preview({ a: '08:30' });
+  assert.deepEqual(
+    shifted.days[0].items.map((i) => i.startTime),
+    ['08:30', '10:15'],
+  );
+  assert.equal(shifted.days[0].items[1].travelTimeSource, 'provider');
+  assert.equal(shifted.days[1], trip.days[1]);
+  const edited = preview({ a: '08:30', b: '14:00' }, { a: 45, b: 75 });
+  assert.equal(edited.timeError, '');
+  assert.equal(edited.days[0].items[1].startTime, '14:00');
+  assert.equal(edited.days[0].items[1].durationMinutes, 75);
+  assert.match(preview({ a: '08:30', b: '09:59' }).timeError, /10:00/);
+  assert.match(preview({ a: '' }).timeError, /开始时间/);
+  assert.match(preview({ b: '23:30' }).timeError, /超出当天/);
+  assert.match(preview({}, { a: 0 }).timeError, /游览时长/);
+  assert.equal(trip.days[0].items[1].startTime, '11:00');
+});
+
+test('跨天后保留指定时间与时长，识别目标日的固定活动冲突', () => {
+  const trip = fixture();
+  trip.planningInput.scheduleMode = 'free';
+  const order = [
+    { date: trip.days[0].date, placeIds: ['a', 'b'] },
+    { date: trip.days[1].date, placeIds: [] },
+  ];
+  const preview = (start) =>
+    previewScheduleChanges(
+      trip,
+      places,
+      order,
+      new Set(order.map((day) => day.date)),
+      { b: 75 },
+      { b: start },
+    );
+  const result = preview('14:00');
+  assert.equal(result.timeError, '');
+  assert.deepEqual(result.days[1].items, []);
+  assert.equal(result.days[0].items[1].startTime, '14:00');
+  assert.equal(result.days[0].items[1].durationMinutes, 75);
+  assert.deepEqual(result.activityConflicts, []);
+  assert.deepEqual(preview('11:00').activityConflicts, ['activity']);
+});

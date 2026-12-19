@@ -3,16 +3,18 @@ import type { ContactChannel, PublicUser, VerificationResponse } from '@travel/s
 import type { ApiClient } from '../../lib/api-client';
 import VerificationCode from './VerificationCode';
 
-type Operation = 'email' | 'phone' | 'password' | 'remove-phone';
+type Operation = 'email' | 'phone' | 'password' | 'remove-phone' | 'delete';
 export default function AccountSecurity({
   user,
   client,
   onSignOut,
+  onAccountDeleted,
   onBack,
 }: {
   user: PublicUser;
   client: ApiClient;
   onSignOut: () => void;
+  onAccountDeleted: (message: string) => void;
   onBack: () => void;
 }) {
   const [operation, setOperation] = useState<Operation | null>(null);
@@ -40,6 +42,14 @@ export default function AccountSecurity({
     try {
       if (operation === 'password' && newPassword !== confirmation)
         throw new Error('两次输入的新密码不一致');
+      if (operation === 'delete') {
+        if (confirmation !== '注销账号') throw new Error('请输入“注销账号”以确认。');
+        const result = await client.request<{ message: string }>('/auth/delete-account', {
+          body: { currentPassword: password, confirmation },
+        });
+        onAccountDeleted(result.message);
+        return;
+      }
       const result = await client.request<{ message: string }>(
         operation === 'password'
           ? '/auth/password'
@@ -89,6 +99,7 @@ export default function AccountSecurity({
                 phone: user.phone ? '更换手机' : '绑定手机',
                 password: '修改登录密码',
                 'remove-phone': '解绑手机号',
+                delete: '注销账号',
               }[operation]
             : '账号安全'}
         </h1>
@@ -122,15 +133,27 @@ export default function AccountSecurity({
               解绑手机号<span>›</span>
             </button>
           )}
+          <button className="me-row danger-link" onClick={() => open('delete')}>
+            注销账号<span>›</span>
+          </button>
         </div>
       )}
       {operation && (
         <form className="profile-form" onSubmit={(event) => void save(event)}>
-          <p className="profile-hint">
-            {operation === 'remove-phone'
-              ? '解绑后只能使用邮箱登录和找回账号。'
-              : '更换联系方式或修改密码后，所有设备需重新登录。'}
-          </p>
+          {operation === 'delete' ? (
+            <div className="delete-warning">
+              <strong>将永久注销 {user.email}</strong>
+              <p>
+                你的行程、足迹、回忆、照片和视频将被删除，所有设备都会退出登录。此操作无法撤销。
+              </p>
+            </div>
+          ) : (
+            <p className="profile-hint">
+              {operation === 'remove-phone'
+                ? '解绑后只能使用邮箱登录和找回账号。'
+                : '更换联系方式或修改密码后，所有设备需重新登录。'}
+            </p>
+          )}
           <fieldset disabled={busy}>
             {(operation === 'email' || operation === 'phone') && (
               <>
@@ -162,13 +185,27 @@ export default function AccountSecurity({
               <input
                 type="password"
                 required
-                autoFocus={operation === 'password' || operation === 'remove-phone'}
+                autoFocus={
+                  operation === 'password' || operation === 'remove-phone' || operation === 'delete'
+                }
                 autoComplete="current-password"
                 maxLength={128}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
               />
             </label>
+            {operation === 'delete' && (
+              <label>
+                输入“注销账号”以确认
+                <input
+                  required
+                  autoComplete="off"
+                  value={confirmation}
+                  onChange={(e) => setConfirmation(e.target.value)}
+                  placeholder="注销账号"
+                />
+              </label>
+            )}
             {operation === 'password' && (
               <>
                 <label>
@@ -207,8 +244,20 @@ export default function AccountSecurity({
             <button type="button" disabled={busy} onClick={() => open(null)}>
               取消
             </button>
-            <button type="submit" disabled={busy}>
-              {busy ? '正在保存…' : '确认并重新登录'}
+            <button
+              type="submit"
+              className={operation === 'delete' ? 'delete-confirm' : undefined}
+              disabled={
+                busy || (operation === 'delete' && (confirmation !== '注销账号' || !password))
+              }
+            >
+              {operation === 'delete'
+                ? busy
+                  ? '正在注销…'
+                  : '永久注销账号'
+                : busy
+                  ? '正在保存…'
+                  : '确认并重新登录'}
             </button>
           </div>
         </form>

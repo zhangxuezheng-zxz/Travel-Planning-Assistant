@@ -1,3 +1,4 @@
+import { MediaStorageService } from '../footprints/media-storage.service';
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '../config/config.module';
 import { DatabaseModule } from '../database/database.module';
@@ -10,7 +11,13 @@ import { VerificationService } from './verification.service';
 @Module({
   imports: [ConfigModule, DatabaseModule],
   controllers: [AuthController],
-  providers: [AuthService, AuthGuard, VerificationService, VerificationDeliveryService],
+  providers: [
+    MediaStorageService,
+    AuthService,
+    AuthGuard,
+    VerificationService,
+    VerificationDeliveryService,
+  ],
   exports: [AuthService, AuthGuard],
 })
 export class AuthModule {}

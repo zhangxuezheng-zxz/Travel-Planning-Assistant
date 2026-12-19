@@ -358,7 +358,71 @@ function ticketReminders(tripId, tickets) {
       };
     });
 }
+function shiftDate(date, days) {
+  return new Date(Date.parse(`${date}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
+}
+function buildReminders(trip, settings) {
+  if (
+    !settings.enabled ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(trip.startDate) ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(trip.endDate)
+  )
+    return [];
+  const result = [];
+  const add = (kind, date, time, title, detail) => {
+    const due = new Date(`${date}T${time}:00+08:00`).toISOString();
+    result.push({ id: `${trip.id}:${kind}:${due}`, title, due, detail, kind, tripId: trip.id });
+  };
+  if (settings.train) {
+    add(
+      'ticket-out',
+      shiftDate(trip.startDate, -14),
+      settings.saleTime,
+      `${trip.destination}之旅 · 去程火车票`,
+      '按通常 15 天预售期（含出发当日）推算；具体起售时间以 12306 和出发站为准。',
+    );
+    add(
+      'ticket-back',
+      shiftDate(trip.endDate, -14),
+      settings.saleTime,
+      `${trip.destination}之旅 · 返程火车票`,
+      '返程车票也按返程日期单独计算，请核对出发站起售时间。',
+    );
+  }
+  if (settings.flight) {
+    add(
+      'flight-ticket-out',
+      shiftDate(trip.startDate, -settings.flightTicketLeadDays),
+      settings.saleTime,
+      `${trip.destination}之旅 · 去程机票`,
+      `按你设置的提前 ${settings.flightTicketLeadDays} 天提醒；航班销售时间以航空公司为准。`,
+    );
+    add(
+      'flight-ticket-back',
+      shiftDate(trip.endDate, -settings.flightTicketLeadDays),
+      settings.saleTime,
+      `${trip.destination}之旅 · 返程机票`,
+      `按你设置的提前 ${settings.flightTicketLeadDays} 天提醒；请核对返程航班时间。`,
+    );
+    const checkIn = new Date(
+      new Date(`${trip.startDate}T${settings.departureTime}:00+08:00`).getTime() -
+        settings.checkInLeadMinutes * 60000,
+    );
+    result.push({
+      id: `${trip.id}:flight-checkin:${checkIn.toISOString()}`,
+      tripId: trip.id,
+      kind: 'flight-checkin',
+      title: `${trip.destination}之旅 · 核对值机与登机`,
+      due: checkIn.toISOString(),
+      detail: `计划 ${settings.departureTime} 起飞，提前 ${settings.checkInLeadMinutes} 分钟提醒；请以航空公司公布的值机、托运和登机截止时间为准。`,
+    });
+  }
+  return result.sort((first, second) => first.due.localeCompare(second.due));
+}
+
 module.exports = {
+  buildReminders,
+  shiftDate,
   distance,
   journeyMinutes,
   spatialGroups,

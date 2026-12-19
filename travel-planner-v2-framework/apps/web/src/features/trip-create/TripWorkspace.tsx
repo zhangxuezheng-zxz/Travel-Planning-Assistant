@@ -20,7 +20,6 @@ import { createTripDraftApi, fromServerTrip, type TripDraftApi } from './trip-dr
 import { tripErrorMessage } from './trip-errors';
 import './trip-workspace.css';
 import TripListRow from './TripListRow';
-import { packingAttention } from './packing-reminder';
 import { notifyHost, tripEntryKey, type TripEntry, type TripHostEvents } from './host-integration';
 
 // 正式软件只需注入当前用户和取 token 的函数；登录页、导航仍由宿主负责。
@@ -59,6 +58,7 @@ function validCachedState(value: PlannerState, places: Place[], cityId: string):
     typeof draft.startDate !== 'string' ||
     typeof draft.endDate !== 'string' ||
     !validIds(draft.selectedPlaceIds) ||
+    (draft.dailyBudget != null && !Number.isInteger(draft.dailyBudget)) ||
     !['relaxed', 'standard', 'intensive'].includes(draft.pace) ||
     !['walking', 'transit', 'driving'].includes(draft.transport) ||
     !Array.isArray(draft.themes) ||
@@ -144,6 +144,8 @@ function TripEditor({
   ownerId,
   locationAttempted,
   preferences,
+  fresh,
+  cityDraft,
   onBack,
   places,
   city,
@@ -159,12 +161,14 @@ function TripEditor({
   locationAttempted: { current: boolean };
   ownerId: string;
   preferences?: TravelPreferences;
+  fresh?: boolean;
+  cityDraft?: PlannerState['draft'];
   onBack: () => void;
   places: Place[];
   city: Destination;
   cities: Destination[];
   provinces: Destination[];
-  onCityChange: (city: Destination, resource?: Trip | null) => void;
+  onCityChange: (city: Destination, resource: Trip | null, draft: PlannerState['draft']) => void;
   events: TripHostEvents;
 }) {
   const [allowReset, setAllowReset] = useState(initialStep === 3);
@@ -186,11 +190,19 @@ function TripEditor({
   );
   const [initial] = useState(() => {
     const serverState = resource ? fromServerTrip(resource) : emptyState(city.id, preferences);
+    // 切换城市时只清空旧城市的景点，本次偏好不依赖浏览器存储。
+    if (cityDraft)
+      return { draft: { ...cityDraft, cityId: city.id, selectedPlaceIds: [] }, trip: null };
     // 仅恢复同一用户、同一资源和同一版本的未提交输入，不覆盖较新的服务端版本。
     try {
       const cached = JSON.parse(
         sessionStorage.getItem(`travel:editing:${ownerId}:${resource?.id ?? 'new'}`) ?? 'null',
       );
+      // 从列表点新建时重新取账号偏好。刷新或切换城市仍保留本次修改。
+      if (!resource && fresh && cached?.state?.draft) {
+        cached.state.draft = { ...cached.state.draft, ...tripPreferenceDefaults(preferences) };
+        cached.state.trip = null;
+      }
       if (!resource && cached?.state?.draft && cached.state.draft.cityId !== city.id) {
         const previous = cached.state.draft;
         const carried = {
@@ -200,6 +212,8 @@ function TripEditor({
             startDate: previous.startDate,
             endDate: previous.endDate,
             pace: previous.pace,
+            transport: previous.transport,
+            dailyBudget: previous.dailyBudget ?? null,
             themes: previous.themes,
           },
         };
@@ -248,6 +262,7 @@ function TripEditor({
         })
       }
       city={{ id: city.id, name: city.name }}
+      preferenceDefaults={tripPreferenceDefaults(preferences)}
       initialState={initial}
       initialTitle={resource?.title}
       pageTitle={
@@ -265,7 +280,7 @@ function TripEditor({
       onCityChange={
         readOnly || resource?.status === 'planned'
           ? undefined
-          : (next) => onCityChange(next, flow.getCurrentTrip())
+          : (next) => onCityChange(next, flow.getCurrentTrip() ?? null, lastState.current.draft)
       }
       reverseGeocode={resource ? undefined : api.reverseGeocode}
       initialView={readOnly && resource?.status === 'planned' ? 'trip' : 'wizard'}
@@ -433,6 +448,8 @@ export default function TripWorkspace({
   const [refresh, setRefresh] = useState(0);
   const [editor, setEditor] = useState<{
     resource: Trip | null;
+    fresh?: boolean;
+    cityDraft?: PlannerState['draft'];
     readOnly?: boolean;
     initialStep?: number;
   } | null>(null);
@@ -594,26 +611,26 @@ export default function TripWorkspace({
       active = false;
     };
   }, [api, otherCityIds]);
-  const placeNames = useMemo(
-    () => new Map([...otherPlaces, ...(places ?? [])].map((place) => [place.id, place.name])),
+  const coverPlaces = useMemo(
+    () => new Map([...otherPlaces, ...(places ?? [])].map((place) => [place.id, place])),
     [places, otherPlaces],
   );
   const [remote, setRemote] = useState(new Map<string, RemotePhoto[]>());
   const [failed, setFailed] = useState(new Set<string>());
-  const { covers, missing } = useMemo(
-    () => assignCovers(list?.items ?? [], cities, placeNames, remote, failed),
-    [list, cities, placeNames, remote, failed],
+  const { covers, galleries, missing } = useMemo(
+    () => assignCovers(list?.items ?? [], cities, coverPlaces, remote, failed),
+    [list, cities, coverPlaces, remote, failed],
   );
   const pendingPhotos = useRef(new Set<string>());
   useEffect(() => {
     if (!api.coverOptions || detailId || editor) return;
-    for (const item of missing) {
+    for (const { trip: item, placeIds } of missing) {
       if (pendingPhotos.current.size >= 2) break;
       const key = selectionKey(item);
       if (pendingPhotos.current.has(key)) continue;
       pendingPhotos.current.add(key);
       void api
-        .coverOptions(item.id, AbortSignal.timeout(9000))
+        .coverOptions(item.id, AbortSignal.timeout(9000), placeIds)
         .catch(() => [])
         .then((options) => {
           pendingPhotos.current.delete(key);
@@ -685,7 +702,7 @@ export default function TripWorkspace({
     }
   }
   const onCityChange = useCallback(
-    (next: Destination, resource?: Trip | null) => {
+    (next: Destination, resource: Trip | null, cityDraft: PlannerState['draft']) => {
       const request = ++requestId.current;
       setOpening(true);
       setError('');
@@ -699,8 +716,8 @@ export default function TripWorkspace({
               planningInput: { cityId: next.id },
             });
             if (request !== requestId.current) return;
-            setEditor({ resource: updated });
-          }
+            setEditor({ resource: updated, cityDraft });
+          } else setEditor({ resource: null, cityDraft });
           setCity(next);
           setPlaces(catalog);
           setOpening(false);
@@ -761,6 +778,8 @@ export default function TripWorkspace({
           locationAttempted={locationAttempted}
           ownerId={user.id}
           preferences={user.travelPreferences}
+          fresh={editor.fresh}
+          cityDraft={editor.cityDraft}
           onBack={
             editor.resource?.status === 'planned' ? () => openDetails(editor.resource!.id) : back
           }
@@ -788,7 +807,7 @@ export default function TripWorkspace({
             disabled={opening || loading || !places || !city || !!deletion}
             onClick={() => {
               requestedEntry.current = 'new';
-              setEditor({ resource: null });
+              setEditor({ resource: null, fresh: true });
               notifyHost(onNavigate, { view: 'new' });
             }}
           >
@@ -833,23 +852,16 @@ export default function TripWorkspace({
               </p>
             )}
             <div className="journey-list" data-trip-sort-list>
-              {list?.items.some((trip) => packingAttention(trip) > 0) && (
-                <p className="journey-packing-explainer">
-                  <strong>出发前，别忘了整理行李</strong>
-                  标有“未装好”的行程还有待打包物品，进入行程后点“查看行李”。全部勾选后红点消失。
-                </p>
-              )}
               {pageTrips.map((trip, pageIndex) => {
                 const index = activeIds.indexOf(trip.id);
                 return (
                   <TripListRow
                     key={trip.id}
                     trip={trip}
-                    photo={covers.get(trip.id)}
+                    photos={galleries.get(trip.id) ?? []}
                     onPhotoError={(src) => setFailed((old) => new Set(old).add(src))}
                     number={(page - 1) * journeyPageSize + pageIndex + 1}
                     city={cities.find((item) => item.id === trip.planningInput.cityId)?.name}
-                    names={placeNames}
                     disabled={opening || !!deletion}
                     confirming={deletion?.id === trip.id}
                     deleting={deleting}

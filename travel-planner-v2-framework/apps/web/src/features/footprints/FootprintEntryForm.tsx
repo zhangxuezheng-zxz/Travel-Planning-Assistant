@@ -1,4 +1,5 @@
-import { locateDevice, allowMedia } from '../../lib/device-preferences';
+import { useAccount } from '../shell/account-settings';
+import { locateDevice } from '../../lib/device-preferences';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import type { FootprintEntry, FootprintPlaceSearchResult } from '@travel/shared';
@@ -80,25 +81,33 @@ export default function FootprintEntryForm({
     ];
   });
   const selectedPlace = selectedPlaces[0];
-  const [locationMessage, setLocationMessage] = useState(editing ? '' : '正在获取当前位置…');
+  const [locationMessage, setLocationMessage] = useState('');
   const [title, setTitle] = useState(editing?.title ?? '');
   const [text, setText] = useState(editing?.text ?? '');
   const [tags, setTags] = useState<string[]>(editing?.tags ?? []);
   const [tagDraft, setTagDraft] = useState('');
+  const account = useAccount();
   const [files, setFiles] = useState<File[]>([]);
   const [removedMediaIds, setRemovedMediaIds] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
 
+  const autoLocate = account?.autoLocate;
   useEffect(() => {
-    if (editing) return;
+    if (editing || locationOverridden.current) return;
+    if (!autoLocate) {
+      setLocationMessage('请搜索地点或手动填写位置。');
+      return;
+    }
+    let active = true;
+    setLocationMessage('正在获取当前位置…');
     if (!navigator.geolocation) {
       setLocationMessage('浏览器不支持自动定位，请手动填写经纬度或搜索地点。');
       return;
     }
     locateDevice(
       ({ coords }) => {
-        if (locationOverridden.current) return;
+        if (!active || locationOverridden.current) return;
         setLongitude(String(coords.longitude));
         setLatitude(String(coords.latitude));
         setCoordinateSystem('WGS-84');
@@ -106,10 +115,16 @@ export default function FootprintEntryForm({
         setSelectedPlaces([]);
         setLocationMessage('已使用当前位置。');
       },
-      (error) => setLocationMessage(describeGeolocationError(error)),
+      (error) =>
+        active &&
+        !locationOverridden.current &&
+        setLocationMessage(describeGeolocationError(error)),
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 },
     );
-  }, []);
+    return () => {
+      active = false;
+    };
+  }, [autoLocate, editing]);
 
   async function searchPlaces() {
     setPlaceSearchMessage('');
@@ -263,26 +278,31 @@ export default function FootprintEntryForm({
     <section className="memory-editor" aria-label="回忆内容">
       <form id="footprint-entry-form" className="footprint-form" onSubmit={submit}>
         <div className="memory-writing">
-          <input
-            className="memory-entry-title-input"
-            aria-label="回忆标题（可选）"
-            placeholder="标题（可选）"
-            value={title}
-            maxLength={120}
-            onChange={(event) => setTitle(event.target.value)}
-          />
-          <textarea
-            aria-label="回忆正文（可选）"
-            placeholder="写下旅途中想记住的事……"
-            rows={4}
-            maxLength={10000}
-            value={text}
-            onChange={(event) => setText(event.target.value)}
-          />
+          <label>
+            标题（可选）
+            <input
+              className="memory-entry-title-input"
+              aria-label="回忆标题（可选）"
+              placeholder="给这段回忆起个标题"
+              value={title}
+              maxLength={120}
+              onChange={(event) => setTitle(event.target.value)}
+            />
+          </label>
+          <label>
+            正文（可选）
+            <textarea
+              aria-label="回忆正文（可选）"
+              placeholder="写下旅途中想记住的事……"
+              rows={4}
+              maxLength={10000}
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+            />
+          </label>
           <div className="footprint-tags-input">
             <div className="footprint-tags-heading">
               <span>标签</span>
-              <small>（行程关联会自动带上行程名标签）</small>
             </div>
             <div className="footprint-tag-editor">
               {tags.map((tag) => (
@@ -300,7 +320,7 @@ export default function FootprintEntryForm({
               <div className="footprint-tag-controls">
                 <input
                   aria-label="添加足迹标签"
-                  placeholder={tags.length ? '继续添加标签' : '输入标签，如：蜜月、北京、美食'}
+                  placeholder={tags.length ? '继续添加标签' : '例如：北京、美食'}
                   value={tagDraft}
                   maxLength={20}
                   onChange={(event) => setTagDraft(event.target.value)}
@@ -347,7 +367,7 @@ export default function FootprintEntryForm({
             <input
               type="file"
               onClick={(event) => {
-                if (!allowMedia()) event.preventDefault();
+                if (!account?.allowMedia()) event.preventDefault();
               }}
               disabled={busy}
               multiple
@@ -507,9 +527,9 @@ export default function FootprintEntryForm({
             </div>
             <small>
               {locationSource === 'searched'
-                ? '已按地图坐标记录该地点，无需手动填写坐标。'
+                ? '已记录地图坐标。'
                 : locationSource === 'automatic'
-                  ? '已按当前位置（GPS）记录，服务端会自动转换地图坐标。'
+                  ? '已记录当前位置（GPS）。'
                   : '手动填写的经纬度按 GPS 原始坐标保存。'}
             </small>
           </details>

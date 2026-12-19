@@ -125,10 +125,14 @@ export function createRecommendationFlow(
       }
     }
     if (current?.status === 'planned') {
-      if (current.title !== result.trip.title)
+      if (
+        current.title !== result.trip.title ||
+        (draft.dailyBudget !== undefined && current.dailyBudget !== draft.dailyBudget)
+      )
         current = await api.update(current.id, {
           expectedRevision: current.revision,
           title: result.trip.title,
+          dailyBudget: draft.dailyBudget,
         });
     } else {
       if (!draftSaved) await save({ title: result.trip.title, draft });

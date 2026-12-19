@@ -1,8 +1,8 @@
 export type SheetState = 'collapsed' | 'half' | 'expanded';
 type SheetHeights = Record<SheetState, number>;
 
-export function sheetHeightsFor(viewportHeight: number): SheetHeights {
-  const expanded = Math.max(88, viewportHeight - 112);
+export function sheetHeightsFor(viewportHeight: number, compact = false): SheetHeights {
+  const expanded = Math.max(88, viewportHeight - (compact ? 60 : 112));
   return {
     collapsed: 88,
     half: Math.max(88, Math.min(viewportHeight * 0.48, expanded)),

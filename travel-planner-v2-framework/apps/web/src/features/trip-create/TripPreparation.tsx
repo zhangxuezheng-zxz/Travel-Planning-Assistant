@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useTripAlerts } from '../shell/account-settings';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import type { ReminderSettings, TransportMode, TripStateDocument } from '@travel/shared';
 import {
   buildReminders,
-  calendarFile,
+  downloadReminders,
   defaultReminderSettings,
   deleteLegacyReminderSettings,
   readLegacyReminderSettings,
@@ -27,7 +28,6 @@ export interface TripPreparationProps {
   destination: string;
   startDate: string;
   endDate: string;
-  themes: string[];
   transport: TransportMode;
   getState?: () => Promise<TripStateDocument>;
   saveState?: (patch: Partial<TripStateDocument>) => Promise<TripStateDocument>;
@@ -40,19 +40,23 @@ export default function TripPreparation({
   destination,
   startDate,
   endDate,
-  themes,
   transport,
   getState,
   saveState,
   isUniqueLegacyOwner,
 }: TripPreparationProps) {
+  const alerts = useTripAlerts(tripId);
   const trip: ReminderTrip = useMemo(
-    () => ({ id: tripId, destination, startDate, endDate, themes, transport }),
-    [tripId, destination, startDate, endDate, themes, transport],
+    () => ({ id: tripId, destination, startDate, endDate }),
+    [tripId, destination, startDate, endDate],
   );
   const [settings, setSettings] = useState<ReminderSettings>(() =>
     defaultReminderSettings(transport),
   );
+  const [loading, setLoading] = useState(!!getState);
+  const queue = useRef(Promise.resolve());
+  const latest = useRef(0);
+  const confirmed = useRef<ReminderSettings | null>(null);
   const [message, setMessage] = useState('');
   const reminders = useMemo(() => buildReminders(trip, settings), [trip, settings]);
 
@@ -61,6 +65,7 @@ export default function TripPreparation({
   useEffect(() => {
     if (!getState) return;
     let active = true;
+    setLoading(true);
     getState()
       .then(async (state) => {
         if (!active) return;
@@ -87,6 +92,7 @@ export default function TripPreparation({
         try {
           await saveState({ reminders: legacy });
           deleteLegacyReminderSettings(destination, startDate);
+          window.dispatchEvent(new Event('travel-reminders-changed'));
           if (active) setSettings(legacy);
         } catch (error) {
           console.warn('出行提醒迁移失败，已保留旧数据', error);
@@ -96,7 +102,13 @@ export default function TripPreparation({
       .catch((error) => {
         console.warn('读取出行提醒失败，回退旧数据', error);
         const legacy = readLegacyReminderSettings(destination, startDate, transport);
-        if (active) setSettings(legacy ?? defaultReminderSettings(transport));
+        if (active) {
+          setSettings(legacy ?? defaultReminderSettings(transport));
+          setMessage('未能读取最新提醒设置，请重新打开出发工具。');
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
     return () => {
       active = false;
@@ -107,11 +119,21 @@ export default function TripPreparation({
     setSettings(next);
     setMessage('');
     if (!saveState) return;
-    void saveState({ reminders: next })
-      .then(() => window.dispatchEvent(new Event('travel-reminders-changed')))
-      .catch(() => {
-        setMessage('提醒保存失败，请检查网络后重试。');
-      });
+    // 输入时间或天数时保留焦点，按编辑顺序写入，避免旧响应覆盖新值。
+    const version = ++latest.current;
+    confirmed.current ??= settings;
+    queue.current = queue.current.then(async () => {
+      try {
+        await saveState({ reminders: next });
+        confirmed.current = next;
+        window.dispatchEvent(new Event('travel-reminders-changed'));
+      } catch {
+        if (version === latest.current) {
+          setSettings(confirmed.current ?? settings);
+          setMessage('提醒保存失败，请检查网络后重试。');
+        }
+      }
+    });
   }
 
   function exportCalendar() {
@@ -123,81 +145,89 @@ export default function TripPreparation({
       setMessage('没有未来的待办提醒可导出，请检查日期或提醒设置。');
       return;
     }
-    const url = URL.createObjectURL(
-      new Blob([calendarFile(remaining)], { type: 'text/calendar;charset=utf-8' }),
-    );
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = `${destination}-出行提醒.ics`;
-    anchor.click();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadReminders(remaining, `${destination}-出行提醒.ics`);
     setMessage('');
   }
 
+  const train = settings.enabled && settings.train;
+  const flight = settings.enabled && settings.flight;
+  function toggle(nextTrain: boolean, nextFlight: boolean) {
+    update({ ...settings, enabled: nextTrain || nextFlight, train: nextTrain, flight: nextFlight });
+  }
   return (
-    <section className="trip-preparation" aria-label="出发提醒设置">
+    <section className="trip-preparation" aria-label="购票与值机提醒">
+      <h3>
+        购票与值机提醒
+        {alerts.due.some((r) => reminders.some((item) => item.id === r.id)) && (
+          <i className="trip-alert-dot" aria-hidden="true" />
+        )}
+      </h3>
       <label className="prep-check">
-        <span>启用本次出发提醒</span>
+        铁路购票提醒
         <input
+          disabled={loading}
           type="checkbox"
-          checked={settings.enabled}
-          onChange={(event) => update({ ...settings, enabled: event.target.checked })}
+          checked={train}
+          onChange={(e) => toggle(e.target.checked, flight)}
         />
       </label>
-
-      {settings.enabled && (
+      <label className="prep-check">
+        航班购票与值机提醒
+        <input
+          disabled={loading}
+          type="checkbox"
+          checked={flight}
+          onChange={(e) => toggle(train, e.target.checked)}
+        />
+      </label>
+      {(train || flight) && (
         <div className="prep-block">
-          <label className="prep-check">
+          <label className="prep-field">
+            购票提醒时间
             <input
-              type="checkbox"
-              checked={settings.train}
-              onChange={(event) => update({ ...settings, train: event.target.checked })}
+              disabled={loading}
+              type="time"
+              value={settings.saleTime}
+              onChange={(e) => {
+                if (e.target.value) update({ ...settings, saleTime: e.target.value });
+              }}
             />
-            铁路购票提醒
           </label>
-          {settings.train && (
-            <label className="prep-field">
-              火车票开售提醒时间
-              <input
-                type="time"
-                value={settings.saleTime}
-                onChange={(event) => {
-                  if (event.target.value) update({ ...settings, saleTime: event.target.value });
-                }}
-              />
-            </label>
-          )}
-
-          <label className="prep-check">
-            <input
-              type="checkbox"
-              checked={settings.flight}
-              onChange={(event) => update({ ...settings, flight: event.target.checked })}
-            />
-            航班购票与值机提醒
-          </label>
-          {settings.flight && (
-            <div className="prep-row">
+          {flight && (
+            <>
               <label className="prep-field">
-                机票购买提醒提前天数
+                机票提前天数
                 <input
+                  disabled={loading}
                   type="number"
                   min={1}
                   max={180}
                   value={settings.flightTicketLeadDays}
-                  onChange={(event) => {
-                    const days = Number(event.target.value);
+                  onChange={(e) => {
+                    const days = Number(e.target.value);
                     if (Number.isInteger(days) && days >= 1 && days <= 180)
                       update({ ...settings, flightTicketLeadDays: days });
                   }}
                 />
               </label>
               <label className="prep-field">
-                值机与登机核对提醒提前
+                计划起飞时间
+                <input
+                  disabled={loading}
+                  type="time"
+                  value={settings.departureTime}
+                  onChange={(e) => {
+                    if (e.target.value) update({ ...settings, departureTime: e.target.value });
+                  }}
+                />
+              </label>
+              <label className="prep-field">
+                提前提醒值机
                 <select
+                  disabled={loading}
                   value={settings.checkInLeadMinutes}
-                  onChange={(event) =>
-                    update({ ...settings, checkInLeadMinutes: Number(event.target.value) })
+                  onChange={(e) =>
+                    update({ ...settings, checkInLeadMinutes: Number(e.target.value) })
                   }
                 >
                   {[60, 90, 120, 180, 240].map((minutes) => (
@@ -207,73 +237,56 @@ export default function TripPreparation({
                   ))}
                 </select>
               </label>
-            </div>
+            </>
           )}
-
-          <div className="prep-row">
-            <label className="prep-field">
-              计划出发时间
-              <input
-                type="time"
-                value={settings.departureTime}
-                onChange={(event) => {
-                  if (event.target.value)
-                    update({ ...settings, departureTime: event.target.value });
-                }}
-              />
-            </label>
-            <label className="prep-field">
-              出发提醒提前
-              <select
-                value={settings.departureLeadHours}
-                onChange={(event) =>
-                  update({ ...settings, departureLeadHours: Number(event.target.value) })
-                }
-              >
-                {[1, 2, 3, 4].map((hours) => (
-                  <option key={hours} value={hours}>
-                    {hours} 小时
-                  </option>
+          {train && <p className="prep-caption">铁路起售时间为估算，以 12306 为准。</p>}
+          {flight && <p className="prep-caption">值机与登机时间以航空公司通知为准。</p>}
+          {reminders.length > 0 && (
+            <>
+              <ul className="prep-list">
+                {reminders.map((reminder) => (
+                  <li
+                    key={reminder.id}
+                    className={settings.completed.includes(reminder.id) ? 'done' : ''}
+                  >
+                    <label>
+                      <input
+                        disabled={loading}
+                        type="checkbox"
+                        aria-description={
+                          alerts.due.some((r) => r.id === reminder.id)
+                            ? '提醒时间已到，勾选后标为完成'
+                            : undefined
+                        }
+                        checked={settings.completed.includes(reminder.id)}
+                        onChange={() =>
+                          update({
+                            ...settings,
+                            completed: settings.completed.includes(reminder.id)
+                              ? settings.completed.filter((id) => id !== reminder.id)
+                              : [...settings.completed, reminder.id],
+                          })
+                        }
+                      />
+                      <span>
+                        <strong>
+                          {reminder.title}
+                          {alerts.due.some((r) => r.id === reminder.id) && (
+                            <i className="trip-alert-dot" aria-hidden="true" />
+                          )}
+                        </strong>
+                        <small>{reminderDate(reminder.due)}</small>
+                      </span>
+                    </label>
+                  </li>
                 ))}
-              </select>
-            </label>
-          </div>
+              </ul>
 
-          <p className="trip-tool-note">
-            铁路按通常 15 天预售期估算。航班值机、托运与登机截止时间以承运航空公司通知为准。
-          </p>
-          <ul className="prep-list">
-            {reminders.map((reminder) => (
-              <li
-                key={reminder.id}
-                className={settings.completed.includes(reminder.id) ? 'done' : ''}
-              >
-                <label>
-                  <input
-                    type="checkbox"
-                    checked={settings.completed.includes(reminder.id)}
-                    onChange={() =>
-                      update({
-                        ...settings,
-                        completed: settings.completed.includes(reminder.id)
-                          ? settings.completed.filter((id) => id !== reminder.id)
-                          : [...settings.completed, reminder.id],
-                      })
-                    }
-                  />
-                  <span>
-                    <strong>{reminder.title}</strong>
-                    <small>{reminderDate(reminder.due)}</small>
-                    <small>{reminder.detail}</small>
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
-
-          <button type="button" className="prep-export" onClick={exportCalendar}>
-            导出日历提醒 .ics
-          </button>
+              <button type="button" className="prep-export" onClick={exportCalendar}>
+                导出日历提醒
+              </button>
+            </>
+          )}
         </div>
       )}
 

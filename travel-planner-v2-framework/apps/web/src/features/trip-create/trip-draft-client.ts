@@ -14,7 +14,6 @@ import type {
   PackingSuggestions,
   PackingList,
   AddPackingItems,
-  PackingReminder,
   TripFootprintsOverview,
   TripFootprintsSyncResult,
   TransportTicket,
@@ -90,7 +89,6 @@ export interface TripDraftApi {
   ): Promise<{ items: TransportTicket[] }>;
   getPackingSuggestions(id: string, signal?: AbortSignal): Promise<PackingSuggestions>;
   getPacking(id: string): Promise<PackingList>;
-  savePackingReminder(id: string, settings: PackingReminder): Promise<PackingList>;
   addPacking(id: string, input: AddPackingItems): Promise<PackingList>;
   updatePacking(id: string, itemId: string, packed: boolean): Promise<PackingList>;
   removePacking(id: string, itemId: string): Promise<PackingList>;
@@ -118,7 +116,11 @@ export interface TripDraftApi {
 
   create(input: CreateTripRequest): Promise<Trip>;
   get(id: string): Promise<Trip>;
-  coverOptions?(id: string, signal: AbortSignal): Promise<{ url: string; placeId: string }[]>;
+  coverOptions?(
+    id: string,
+    signal: AbortSignal,
+    placeIds?: string[],
+  ): Promise<{ url: string; placeId: string }[]>;
   list(page?: number, pageSize?: number): Promise<TripList>;
   update(id: string, input: UpdateTripRequest): Promise<Trip>;
   setSelections(id: string, input: UpdateTripSelectionsRequest): Promise<Trip>;
@@ -297,8 +299,6 @@ export function createTripDraftApi(options: {
     getPackingSuggestions: (id, signal) =>
       request(resource(id) + '/packing-suggestions', 'GET', undefined, signal),
     getPacking: (id) => request(resource(id) + '/packing-items'),
-    savePackingReminder: (id, settings) =>
-      request(resource(id) + '/packing-reminder', 'PATCH', settings),
     addPacking: (id, input) => request(resource(id) + '/packing-items', 'POST', input),
     updatePacking: (id, itemId, packed) =>
       request(resource(id) + '/packing-items/' + encodeURIComponent(itemId), 'PATCH', { packed }),
@@ -356,8 +356,10 @@ export function createTripDraftApi(options: {
     syncFootprints: (id) => request(resource(id) + '/footprints', 'POST'),
     create: (input) => request('/trips', 'POST', input),
     get: (id) => request(resource(id)),
-    coverOptions: (id, signal) =>
-      request(resource(id) + '/cover-options', 'GET', undefined, signal),
+    coverOptions: (id, signal, placeIds) => {
+      const query = placeIds?.length ? '?placeIds=' + encodeURIComponent(placeIds.join(',')) : '';
+      return request(resource(id) + '/cover-options' + query, 'GET', undefined, signal);
+    },
     list: (page = 1, pageSize = 20) => request(`/trips?page=${page}&pageSize=${pageSize}`),
     update: (id, input) => request(resource(id), 'PATCH', input),
     setSelections: (id, input) => request(`${resource(id)}/selections`, 'PUT', input),
@@ -382,6 +384,7 @@ export function toDraftPlanningInput(
     themes: [...new Set(draft.themes.map((theme) => themeMap[theme]!))].sort(),
     pace: draft.pace,
     transportMode: draft.transport,
+    scheduleMode: 'free',
   };
 }
 export class DraftSaveError extends Error {
@@ -410,6 +413,7 @@ export async function savePlanningDraft(
     current = await api.update(current.id, {
       expectedRevision: current.revision,
       title,
+      dailyBudget: draft.dailyBudget,
       planningInput,
       acknowledgeScheduleReset,
     });
@@ -443,6 +447,7 @@ export function fromServerTrip(trip: Trip) {
     throw new Error('当前页面暂不支持此主题，请扩展主题目录后加载');
   return {
     draft: {
+      dailyBudget: trip.dailyBudget ?? null,
       cityId: trip.planningInput.cityId,
       startDate: trip.planningInput.startDate ?? '',
       endDate: trip.planningInput.endDate ?? '',

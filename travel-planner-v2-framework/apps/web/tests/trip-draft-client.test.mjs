@@ -73,6 +73,7 @@ test('保存草稿按返回版本依次提交，不发送本地 days', async () 
   const saved = await savePlanningDraft(api, draft, '北京');
   assert.equal(saved.revision, 3);
   assert.deepEqual(calls[1].planningInput.themes, ['history']);
+  assert.equal(calls[1].planningInput.scheduleMode, 'free');
   assert.equal(calls[1].planningInput.startDate, null);
   assert.equal(calls[1].expectedRevision, 1);
   assert.equal(calls[2].expectedRevision, 2);
@@ -126,6 +127,7 @@ test('恢复已规划行程保留日期、每日顺序、名称并复制数组',
   const resource = {
     status: 'planned',
     title: '已保存的北京行程',
+    dailyBudget: 550,
     updatedAt: '2026-11-02T01:00:00Z',
     planningInput: {
       ...toDraftPlanningInput(draft),
@@ -137,6 +139,7 @@ test('恢复已规划行程保留日期、每日顺序、名称并复制数组',
   };
   const state = fromServerTrip(resource);
   assert.equal(state.trip.title, resource.title);
+  assert.equal(state.draft.dailyBudget, 550);
   assert.deepEqual(state.trip.days[0].placeIds, ['q', 'p']);
   state.draft.selectedPlaceIds.pop();
   assert.equal(resource.planningInput.selectedPlaceIds.length, 2);

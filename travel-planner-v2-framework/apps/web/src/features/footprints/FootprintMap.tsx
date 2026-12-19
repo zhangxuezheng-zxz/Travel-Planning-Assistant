@@ -147,12 +147,9 @@ export default function FootprintMap({
           {sdkNotice}
         </p>
       )}
-      {!loading && !errorMessage && sdkState === 'ready' && markers.length > 0 && (
+      {!loading && !errorMessage && sdkState === 'ready' && unmappedCount > 0 && (
         <p className="footprint-map-hint">
-          点击地图上的标记选择位置，点击空白处可拾取坐标。
-          {unmappedCount > 0
-            ? `另有 ${unmappedCount} 个位置只有原始 WGS-84 坐标，未绘制在底图上。`
-            : ''}
+          有 {unmappedCount} 个位置只有原始 GPS 坐标，未显示在地图上。
         </p>
       )}
 

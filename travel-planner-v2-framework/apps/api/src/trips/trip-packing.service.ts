@@ -14,8 +14,6 @@ import { readStays } from './trip-stays.data';
 import { normalize } from './trip-state.service';
 import { PackingWeatherService } from './packing-weather.service';
 import { buildPackingSuggestions } from './packing-rules';
-import { readPackingReminder } from './packing-reminder';
-import type { PackingReminder } from '@travel/shared' with { 'resolution-mode': 'import' };
 
 @Injectable()
 export class TripPackingService {
@@ -71,7 +69,6 @@ export class TripPackingService {
     );
     return {
       items: normalize(result.rows[0]?.state).packing,
-      reminder: normalize(result.rows[0]?.state).packingReminder,
     };
   }
   async add(owner: string, id: string, input: AddPackingItems) {
@@ -118,9 +115,6 @@ export class TripPackingService {
       return current.map((item) => (item.id === itemId ? { ...item, packed } : item));
     });
   }
-  saveReminder(owner: string, id: string, reminder: PackingReminder) {
-    return this.change(owner, id, (items) => items, undefined, reminder);
-  }
   async remove(owner: string, id: string, itemId: string) {
     return this.change(owner, id, (current) => {
       if (!current.some((item) => item.id === itemId))
@@ -133,7 +127,6 @@ export class TripPackingService {
     id: string,
     update: (items: TripPackingItem[]) => TripPackingItem[],
     revision?: number,
-    reminder?: PackingReminder,
   ): Promise<PackingList> {
     return this.db.transaction(async (client) => {
       const trip = (
@@ -159,13 +152,12 @@ export class TripPackingService {
       const next = {
         ...state,
         packing: items,
-        packingReminder: reminder ?? readPackingReminder(state.packingReminder),
       };
       await client.query(
         'UPDATE trip_state SET state=$3::jsonb,updated_at=NOW() WHERE trip_id=$1 AND owner_id=$2',
         [id, owner, JSON.stringify(next)],
       );
-      return { items, reminder: next.packingReminder };
+      return { items };
     });
   }
 }

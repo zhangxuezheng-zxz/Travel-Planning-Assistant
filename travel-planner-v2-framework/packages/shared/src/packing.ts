@@ -29,11 +29,6 @@ export interface PackingSuggestions {
 }
 export interface PackingList {
   items: TripPackingItem[];
-  reminder: PackingReminder;
-}
-export interface PackingReminder {
-  enabled: boolean;
-  remindAt: string | null;
 }
 export interface AddPackingItems {
   suggestionIds?: string[];

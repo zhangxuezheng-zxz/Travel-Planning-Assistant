@@ -5,7 +5,6 @@ import { FootprintsService } from '../footprints/footprints.service';
 import { ApiError } from '../common/api-error';
 import { DatabaseService } from '../database/database.service';
 import { readStays } from './trip-stays.data';
-import { readPackingReminder } from './packing-reminder';
 import type { TripStay } from '@travel/shared' with { 'resolution-mode': 'import' };
 import type { ReminderSettings, StayLocation } from '@travel/shared' with {
   'resolution-mode': 'import',
@@ -40,9 +39,6 @@ export interface TripState {
   stays: TripStay[];
   staysRevision: number;
   packing: TripPackingItem[];
-  packingReminder: import('@travel/shared', {
-    with: { 'resolution-mode': 'import' },
-  }).PackingReminder;
   /** 出发提醒设置；尚未配置时为 null。 */
   reminders: ReminderSettings | null;
 }
@@ -77,7 +73,6 @@ function emptyState(): TripState {
     stays: [],
     staysRevision: 0,
     packing: [],
-    packingReminder: { enabled: false, remindAt: null },
     reminders: null,
   };
 }
@@ -314,7 +309,6 @@ export function normalize(raw: unknown): TripState {
     }
   }
   state.reminders = readReminders(value.reminders, false);
-  state.packingReminder = readPackingReminder(value.packingReminder);
   return state;
 }
 
@@ -333,7 +327,6 @@ export function merge(current: TripState, body: unknown): TripState {
     stays: current.stays,
     staysRevision: current.staysRevision,
     packing: [...current.packing],
-    packingReminder: current.packingReminder,
     reminders: current.reminders,
   };
 

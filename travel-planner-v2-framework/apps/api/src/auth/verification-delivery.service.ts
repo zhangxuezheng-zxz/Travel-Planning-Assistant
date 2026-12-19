@@ -36,25 +36,12 @@ export class VerificationDeliveryService {
     if (settings.mode === 'local') return;
     try {
       if (channel === 'email') {
-        const transport = nodemailer.createTransport({
-          host: settings.smtpHost,
-          port: settings.smtpPort,
-          secure: settings.smtpSecure,
-          requireTLS: !settings.smtpSecure,
-          auth: settings.smtpUser
-            ? { user: settings.smtpUser, pass: settings.smtpPassword }
-            : undefined,
-          connectionTimeout: 5000,
-          greetingTimeout: 5000,
-          socketTimeout: 10000,
-        });
-        const result = await transport.sendMail({
-          from: settings.smtpFrom,
-          to: { address: target, name: '' },
-          subject: '随心行 · 验证码',
-          text: `你的验证码是 ${code}，5 分钟内有效。请勿向他人透露。如果不是本人操作，请忽略此邮件。`,
-        });
-        if (!result.accepted?.length) throw new Error('Delivery refused');
+        await sendPlainEmail(
+          settings,
+          target,
+          '随心行 · 验证码',
+          `你的验证码是 ${code}，5 分钟内有效。请勿向他人透露。如果不是本人操作，请忽略此邮件。`,
+        );
       } else {
         const client = new sms.v20210111.Client({
           credential: { secretId: settings.smsSecretId, secretKey: settings.smsSecretKey },
@@ -75,4 +62,29 @@ export class VerificationDeliveryService {
       throw new ApiError('DELIVERY_FAILED', '验证码发送失败，请稍后重试或联系管理员', 503);
     }
   }
+}
+
+export async function sendPlainEmail(
+  settings: ConfigService['values']['verification'],
+  target: string,
+  subject: string,
+  text: string,
+) {
+  const transport = nodemailer.createTransport({
+    host: settings.smtpHost,
+    port: settings.smtpPort,
+    secure: settings.smtpSecure,
+    requireTLS: !settings.smtpSecure,
+    auth: settings.smtpUser ? { user: settings.smtpUser, pass: settings.smtpPassword } : undefined,
+    connectionTimeout: 5000,
+    greetingTimeout: 5000,
+    socketTimeout: 10000,
+  });
+  const result = await transport.sendMail({
+    from: settings.smtpFrom,
+    to: { address: target, name: '' },
+    subject,
+    text,
+  });
+  if (!result.accepted?.length) throw new Error('Delivery refused');
 }

@@ -40,8 +40,16 @@ export class TripsController {
     private readonly chatContext: TripChatContextService,
   ) {}
   @Get(':id/cover-options')
-  coverOptions(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {
-    return this.covers.options(user.userId, uuid(id, 'id'));
+  coverOptions(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id') id: string,
+    @Query('placeIds') placeIds?: string,
+  ) {
+    const requested =
+      typeof placeIds === 'string'
+        ? placeIds.split(',', 6).map((value) => uuid(value, 'placeId'))
+        : undefined;
+    return this.covers.options(user.userId, uuid(id, 'id'), requested);
   }
   @Get(':id/state')
   getState(@CurrentUser() user: AuthenticatedUser, @Param('id') id: string) {

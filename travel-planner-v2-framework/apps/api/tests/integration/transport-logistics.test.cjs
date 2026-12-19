@@ -102,6 +102,7 @@ test(
     );
     assert.equal(result.status, 201);
     let trip = result.body;
+    assert.equal(trip.planningInput.scheduleMode, 'free');
     result = await request(
       '/trips/' + trip.id,
       {

@@ -53,6 +53,7 @@ test('首次偏好草稿恢复步骤和选择，账号之间隔离，完成后�
   saveOnboardingDraft(storage, user.id, draft);
   const restored = readOnboardingDraft(storage, user);
   assert.equal(restored.step, 2);
+  assert.equal(restored.guideSeen, true);
   assert.deepEqual(restored.preferences.themes, ['art', 'nature']);
   assert.equal(restored.preferences.dailyBudget, 300, '草稿不覆盖服务器上的预算');
   assert.equal(readOnboardingDraft(storage, { ...user, id: 'second' }).step, 0);
@@ -109,13 +110,17 @@ test('旅行偏好映射到新行程的六类主题且不修改账号数据', ()
     themes: ['历史文化', '艺术设计', '老街与在地体验'],
     pace: 'relaxed',
     transport: 'walking',
+    dailyBudget: 300,
   });
+  defaults.dailyBudget = 800;
+  assert.equal(prefs.dailyBudget, 300);
   defaults.themes.pop();
   assert.equal(prefs.themes.length, 3);
   assert.deepEqual(tripPreferenceDefaults(), {
     themes: [],
     pace: 'standard',
     transport: 'transit',
+    dailyBudget: null,
   });
 });
 

@@ -36,8 +36,18 @@ const transports: { id: TravelPreferences['transportMode']; caption: string; det
   { id: 'walking', caption: '用脚步认识一座城', detail: '喜欢近距离探索，慢慢走、细细看。' },
   { id: 'driving', caption: '方向盘在自己手里', detail: '适合自驾出游，行程以驾车方式规划。' },
 ];
+const guideStops = [
+  ['landmark', '新建第一份行程', '在「行程」点「＋新建行程」，选城市、日期和景点，生成每日路线。'],
+  [
+    'walking',
+    '安排好每一天',
+    '选择日期就能添加景点或活动。打开右上角的工具管理车票和行李，红点提示待办。',
+  ],
+  ['local', '发现附近的好去处', '在「旅行助手」搜索城市、查看附近推荐，也可以直接问 AI。'],
+  ['art', '把故事留在地图上', '打开「足迹」，点「写回忆」记录地点、照片和旅途见闻。'],
+] as const;
 const steps = ['旅行兴趣', '旅行节奏', '出行方式'];
-const titles = ['什么样的风景，会让你心动？', '这次旅行，你想走多快？', '用你喜欢的方式，出发。'];
+const titles = ['喜欢什么样的风景？', '喜欢怎样的节奏？', '出门习惯怎么走？'];
 const descriptions = [
   '选几个你喜欢的主题，让第一份行程更合你的心意。',
   '没有标准答案，按自己舒服的节奏来。',
@@ -63,6 +73,7 @@ export default function PreferenceOnboarding({
     }
   });
   const [step, setStep] = useState(initialDraft.step);
+  const [guide, setGuide] = useState(!initialDraft.guideSeen);
   const [preferences, setPreferences] = useState(initialDraft.preferences);
   const [saving, setSaving] = useState(false);
   const [skipping, setSkipping] = useState(false);
@@ -74,19 +85,18 @@ export default function PreferenceOnboarding({
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
+  }, [step, guide]);
   useEffect(() => {
     try {
-      saveOnboardingDraft(sessionStorage, user.id, { step, preferences });
+      saveOnboardingDraft(sessionStorage, user.id, { step, preferences, guideSeen: !guide });
     } catch {
       /* 浏览器可能禁用 sessionStorage；仍保留当前页面内的选择。 */
     }
-  }, [user.id, step, preferences]);
+  }, [user.id, step, preferences, guide]);
 
   function go(next: number) {
     setStep(next);
     setError('');
-    requestAnimationFrame(() => heading.current?.focus());
   }
   function toggleTheme(theme: Theme) {
     setPreferences((current) => ({
@@ -124,7 +134,7 @@ export default function PreferenceOnboarding({
   }
 
   return (
-    <main className="preference-onboarding">
+    <main className="preference-onboarding" data-guide={guide}>
       <aside className="onboarding-story" aria-label="欢迎开始旅行">
         <img
           className={`onboarding-scene ${step === 1 ? '' : 'is-visible'}`}
@@ -176,158 +186,197 @@ export default function PreferenceOnboarding({
           </button>
         </header>
         <div className="onboarding-content">
-          <ol className="onboarding-progress" aria-label="设置进度">
-            {steps.map((label, i) => (
-              <li
-                key={label}
-                className={i <= step ? 'is-reached' : ''}
-                aria-current={i === step ? 'step' : undefined}
+          {guide ? (
+            <section className="welcome-guide" aria-label="新手引导">
+              <h2 tabIndex={-1} ref={heading}>
+                第一趟旅行，从这里开始
+              </h2>
+              <ol>
+                {guideStops.map(([icon, title, body]) => (
+                  <li key={icon}>
+                    <span>
+                      <TravelIcon name={icon} />
+                    </span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <button
+                type="button"
+                className="onboarding-next"
+                disabled={saving}
+                onClick={() => {
+                  setError('');
+                  setGuide(false);
+                }}
               >
-                <span>{i < step ? '✓' : `0${i + 1}`}</span>
-                <span>{label}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="onboarding-heading" key={step}>
-            <span className="onboarding-section-label">
-              YOUR TRAVEL PROFILE <span>0{step + 1} / 03</span>
-            </span>
-            <h2 ref={heading} tabIndex={-1}>
-              {titles[step]}
-            </h2>
-            <p>{descriptions[step]}</p>
-          </div>
-
-          <fieldset className="onboarding-choices" disabled={saving}>
-            <legend className="onboarding-sr-only">
-              {steps[step]}
-              {step === 0 ? '，可多选' : '，单选'}
-            </legend>
-            {step === 0 ? (
-              <>
-                <div className="onboarding-choice-hint">
-                  <span>随心选择，可以多选</span>
-                  <span role="status" aria-live="polite">
-                    {selected.length ? `已选 ${selected.length} 项` : '还没有想法？也可以直接继续'}
-                  </span>
-                </div>
-                <div className="onboarding-theme-grid">
-                  {themes.map(({ id, caption, tag }, i) => (
-                    <label
-                      key={id}
-                      className={`onboarding-theme onboarding-theme--${id} ${selected.includes(id) ? 'is-selected' : ''}`}
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selected.includes(id)}
-                        onChange={() => toggleTheme(id)}
-                      />
-                      <span className="onboarding-theme-top">
-                        <span>
-                          {`0${i + 1}`} / {tag}
-                        </span>
-                        <span className="onboarding-check" aria-hidden="true">
-                          {selected.includes(id) ? '✓' : ''}
-                        </span>
-                      </span>
-                      <span className="onboarding-theme-art">
-                        <TravelIcon name={id} />
-                      </span>
-                      <span className="onboarding-theme-name">{themeLabels[id]}</span>
-                      <span className="onboarding-theme-caption">{caption}</span>
-                    </label>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <div className="onboarding-option-list">
-                {(step === 1 ? paces : transports).map(({ id, caption, detail }, i) => {
-                  const checked =
-                    step === 1 ? preferences.pace === id : preferences.transportMode === id;
-                  return (
-                    <label key={id} className={`onboarding-option ${checked ? 'is-selected' : ''}`}>
-                      <input
-                        type="radio"
-                        name={step === 1 ? 'pace' : 'transport'}
-                        value={id}
-                        checked={checked}
-                        onChange={() =>
-                          setPreferences((current) =>
-                            step === 1
-                              ? { ...current, pace: id as TravelPreferences['pace'] }
-                              : {
-                                  ...current,
-                                  transportMode: id as TravelPreferences['transportMode'],
-                                },
-                          )
-                        }
-                      />
-                      <span className="onboarding-option-art">
-                        <TravelIcon name={id} />
-                      </span>
-                      <span className="onboarding-option-text">
-                        <span className="onboarding-option-title">
-                          {step === 1
-                            ? paceLabels[id as keyof typeof paceLabels]
-                            : transportLabels[id as keyof typeof transportLabels]}
-                          <span>{`0${i + 1}`}</span>
-                        </span>
-                        <strong>{caption}</strong>
-                        <span>{detail}</span>
-                      </span>
-                      <span className="onboarding-radio" aria-hidden="true" />
-                    </label>
-                  );
-                })}
+                设置旅行偏好<span aria-hidden="true">→</span>
+              </button>
+              <p>偏好会用于新行程，以后也能在「我的」里修改。</p>
+            </section>
+          ) : (
+            <>
+              <ol className="onboarding-progress" aria-label="设置进度">
+                {steps.map((label, i) => (
+                  <li
+                    key={label}
+                    className={i <= step ? 'is-reached' : ''}
+                    aria-current={i === step ? 'step' : undefined}
+                  >
+                    <span>{i < step ? '✓' : `0${i + 1}`}</span>
+                    <span>{label}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="onboarding-heading" key={step}>
+                <span className="onboarding-section-label">
+                  YOUR TRAVEL PROFILE <span>0{step + 1} / 03</span>
+                </span>
+                <h2 ref={heading} tabIndex={-1}>
+                  {titles[step]}
+                </h2>
+                <p>{descriptions[step]}</p>
               </div>
-            )}
-          </fieldset>
 
-          <div className="onboarding-summary" aria-label="当前偏好摘要">
-            <span className="onboarding-summary-label">你的旅行底色</span>
-            <p>
-              {selected.length
-                ? selected.map((id) => themeLabels[id]).join(' · ')
-                : '保留好奇，不设边界'}
-              <span>
-                {paceLabels[preferences.pace]}
-                <i aria-hidden="true">/</i>
-                {transportLabels[preferences.transportMode]}
-              </span>
-            </p>
-          </div>
+              <fieldset className="onboarding-choices" disabled={saving}>
+                <legend className="onboarding-sr-only">
+                  {steps[step]}
+                  {step === 0 ? '，可多选' : '，单选'}
+                </legend>
+                {step === 0 ? (
+                  <>
+                    <div className="onboarding-choice-hint">
+                      <span>随心选择，可以多选</span>
+                      <span role="status" aria-live="polite">
+                        {selected.length ? `已选 ${selected.length} 项` : '可以直接继续'}
+                      </span>
+                    </div>
+                    <div className="onboarding-theme-grid">
+                      {themes.map(({ id, caption, tag }, i) => (
+                        <label
+                          key={id}
+                          className={`onboarding-theme onboarding-theme--${id} ${selected.includes(id) ? 'is-selected' : ''}`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={selected.includes(id)}
+                            onChange={() => toggleTheme(id)}
+                          />
+                          <span className="onboarding-theme-top">
+                            <span>
+                              {`0${i + 1}`} / {tag}
+                            </span>
+                            <span className="onboarding-check" aria-hidden="true">
+                              {selected.includes(id) ? '✓' : ''}
+                            </span>
+                          </span>
+                          <span className="onboarding-theme-art">
+                            <TravelIcon name={id} />
+                          </span>
+                          <span className="onboarding-theme-name">{themeLabels[id]}</span>
+                          <span className="onboarding-theme-caption">{caption}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <div className="onboarding-option-list">
+                    {(step === 1 ? paces : transports).map(({ id, caption, detail }, i) => {
+                      const checked =
+                        step === 1 ? preferences.pace === id : preferences.transportMode === id;
+                      return (
+                        <label
+                          key={id}
+                          className={`onboarding-option ${checked ? 'is-selected' : ''}`}
+                        >
+                          <input
+                            type="radio"
+                            name={step === 1 ? 'pace' : 'transport'}
+                            value={id}
+                            checked={checked}
+                            onChange={() =>
+                              setPreferences((current) =>
+                                step === 1
+                                  ? { ...current, pace: id as TravelPreferences['pace'] }
+                                  : {
+                                      ...current,
+                                      transportMode: id as TravelPreferences['transportMode'],
+                                    },
+                              )
+                            }
+                          />
+                          <span className="onboarding-option-art">
+                            <TravelIcon name={id} />
+                          </span>
+                          <span className="onboarding-option-text">
+                            <span className="onboarding-option-title">
+                              {step === 1
+                                ? paceLabels[id as keyof typeof paceLabels]
+                                : transportLabels[id as keyof typeof transportLabels]}
+                              <span>{`0${i + 1}`}</span>
+                            </span>
+                            <strong>{caption}</strong>
+                            <span>{detail}</span>
+                          </span>
+                          <span className="onboarding-radio" aria-hidden="true" />
+                        </label>
+                      );
+                    })}
+                  </div>
+                )}
+              </fieldset>
+
+              <div className="onboarding-summary" aria-label="当前偏好摘要">
+                <span className="onboarding-summary-label">你的旅行底色</span>
+                <p>
+                  {selected.length
+                    ? selected.map((id) => themeLabels[id]).join(' · ')
+                    : '保留好奇，不设边界'}
+                  <span>
+                    {paceLabels[preferences.pace]}
+                    <i aria-hidden="true">/</i>
+                    {transportLabels[preferences.transportMode]}
+                  </span>
+                </p>
+              </div>
+            </>
+          )}
           {error && (
             <p className="onboarding-error" role="alert">
               {error} 当前选择已保留，可以重试。
             </p>
           )}
-          <footer className="onboarding-footer">
-            <div>
-              <span className="onboarding-footer-note">偏好会用于新行程的默认设置</span>
-              <span>之后可在「我的」中随时修改</span>
-            </div>
-            <div className="onboarding-actions">
-              {step > 0 && (
+          {!guide && (
+            <footer className="onboarding-footer">
+              <div>
+                <span className="onboarding-footer-note">偏好会用于新行程的默认设置</span>
+              </div>
+              <div className="onboarding-actions">
+                {step > 0 && (
+                  <button
+                    className="onboarding-back"
+                    type="button"
+                    disabled={saving}
+                    onClick={() => go(step - 1)}
+                  >
+                    上一步
+                  </button>
+                )}
                 <button
-                  className="onboarding-back"
+                  className="onboarding-next"
                   type="button"
                   disabled={saving}
-                  onClick={() => go(step - 1)}
+                  onClick={() => (step < 2 ? go(step + 1) : void finish())}
                 >
-                  上一步
+                  {saving ? '正在保存…' : step === 2 ? '开启我的旅程' : '下一步'}
+                  <span aria-hidden="true">→</span>
                 </button>
-              )}
-              <button
-                className="onboarding-next"
-                type="button"
-                disabled={saving}
-                onClick={() => (step < 2 ? go(step + 1) : void finish())}
-              >
-                {saving ? '正在保存…' : step === 2 ? '开启我的旅程' : '下一步'}
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </footer>
+              </div>
+            </footer>
+          )}
           <button
             className="onboarding-switch-account"
             type="button"

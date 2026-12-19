@@ -520,7 +520,11 @@ test('nearby uses the requested radius and drops places outside it', async () =>
     ],
   });
   const result = await client.nearby({ longitude: 120, latitude: 30 }, 10);
-  assert.equal(calls.length, 4);
+  assert.deepEqual(calls.map((url) => url.searchParams.get('types')).sort(), [
+    '050000',
+    '100000',
+    '110000',
+  ]);
   assert.ok(calls.every((url) => url.searchParams.get('radius') === '10000'));
   assert.ok(calls.every((url) => url.searchParams.get('offset') === '25'));
   assert.deepEqual(

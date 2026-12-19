@@ -435,42 +435,43 @@
   --trip-swipe-background: var(--trip-surface, #fffaf4);
 }
 
-.trip-stop-editor {
+.trip-detail .trip-stop-editor {
+  display: grid;
   min-width: 0;
-  margin: 0 9px 6px 33px;
+  gap: 7px;
+  margin: 3px 0 12px;
+  border: 1px solid var(--trip-line);
+  border-radius: 14px;
+  padding: 8px 12px 12px;
+  background: var(--color-surface-muted);
+  font: inherit;
+  font-size: 14px;
 }
 .trip-stop-edit-bar,
-.trip-order-arrows {
+.trip-order-arrows,
+.trip-stop-day-field,
+.trip-stop-time-line {
   display: flex;
   align-items: center;
+  gap: 6px;
 }
-.trip-stop-edit-bar {
-  flex-wrap: wrap;
+.trip-stop-edit-bar,
+.trip-stop-day-field {
   justify-content: space-between;
-  gap: 0 8px;
 }
-.trip-detail .trip-stop-edit-toggle,
+.trip-stop-edit-bar > span {
+  font-weight: 600;
+}
 .trip-detail .trip-order-arrows button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 5px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
+  display: grid;
+  place-items: center;
   color: var(--trip-action);
-  font-size: 13px;
-}
-.trip-stop-edit-toggle span {
-  margin-inline-start: 4px;
-  color: var(--trip-muted);
-}
-.trip-stop-edit-toggle[aria-expanded='true'] span {
-  transform: rotate(180deg);
-}
-.trip-detail .trip-order-arrows button {
-  width: 44px;
+  border-radius: 9px;
+  padding: 0;
+  width: 34px;
+  min-height: 34px;
+  background: var(--trip-surface);
+  border: 1px solid var(--trip-line);
 }
 .trip-order-arrows svg {
   width: 18px;
@@ -479,68 +480,60 @@
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
-.trip-detail :is(.trip-stop-edit-toggle, .trip-order-arrows button):hover:not(:disabled) {
-  background: var(--trip-selection);
-}
-.trip-stop-edit-fields:not([hidden]) {
+.trip-stop-edit-fields {
   display: grid;
-  gap: 5px;
-  padding: 2px 0 10px 5px;
-}
-.trip-stop-duration,
-.trip-stop-day-field {
-  display: flex;
-  align-items: center;
-  gap: 4px;
   min-width: 0;
-  color: var(--trip-muted);
-  font-size: 13px;
-  white-space: nowrap;
-}
-.trip-stop-duration label {
-  display: flex;
-  align-items: center;
-  gap: 2px;
+  gap: 10px;
 }
 .trip-stop-edit-fields :is(input, select) {
-  min-height: 29px;
-  padding: 2px 5px;
-  border: 1px solid var(--trip-line);
-  border-radius: 7px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 1px solid var(--control-border, var(--trip-line));
   background: var(--trip-surface);
   color: var(--trip-text);
   font: inherit;
+  font-variant-numeric: tabular-nums;
+  border-radius: 9px;
 }
-.trip-stop-duration input {
-  width: 3ch;
-  padding-inline: 2px;
+.trip-stop-time-line {
+  white-space: nowrap;
+  justify-content: space-between;
+  min-width: 0;
+}
+.trip-stop-time-line input[type='time'] {
+  flex: 1 1 112px;
+  max-width: 134px;
+  text-align: center;
+}
+.trip-stop-time-line input[type='number'] {
+  flex: 1 1 48px;
+  max-width: 84px;
   text-align: center;
   appearance: textfield;
 }
-.trip-stop-duration input::-webkit-inner-spin-button {
+.trip-stop-time-line input::-webkit-inner-spin-button {
   appearance: none;
 }
-.trip-detail .trip-stop-duration button {
-  min-width: 44px;
-  min-height: 36px;
-  margin-inline-start: auto;
-  padding: 0 4px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--trip-action);
-  font: inherit;
-  white-space: nowrap;
-}
 .trip-stop-day-field select {
-  flex: 0 1 auto;
-  min-width: 0;
-  max-width: calc(100% - 56px);
-  margin-inline-start: auto;
+  max-width: 70%;
+  flex: 1;
 }
-
+@media (max-width: 380px) {
+  .trip-detail .trip-stop-editor {
+    padding: 6px 7px 10px;
+    font-size: 13px;
+  }
+  .trip-stop-time-line {
+    gap: 3px;
+  }
+  .trip-stop-time-line input {
+    padding-inline: 2px;
+  }
+}
 .trip-detail button:disabled {
   cursor: default;
 }
@@ -1427,49 +1420,8 @@ body:has(.app-shell .trip-detail) {
 .trip-detail-section-header:has(.trip-agenda-sheet-toggle) .trip-sheet-summary {
   padding-inline-end: 58px;
 }
-.trip-logistics-bar > summary {
-  cursor: pointer;
-  color: var(--trip-action);
-  font-weight: 600;
-}
-.trip-logistics-bar > summary small {
-  color: #9d5a40;
-  font-size: 11px;
-  font-weight: 400;
-}
-.trip-logistics-bar[open] > summary {
-  margin-bottom: 10px;
-}
 .trip-detail-agenda.sheet-collapsed .trip-agenda-days {
   visibility: hidden;
-}
-.trip-detail .trip-day-start {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin: 6px 9px 12px;
-}
-.trip-day-start label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--trip-muted);
-  font-size: 12px;
-}
-.trip-detail .trip-day-start input {
-  max-width: 120px;
-  padding: 5px 7px;
-  border: 1px solid var(--trip-line);
-  border-radius: var(--radius-sm);
-  color: var(--trip-text);
-  background: var(--trip-surface);
-  font: inherit;
-}
-.trip-detail .trip-day-start button {
-  padding: 6px 10px;
-  border-radius: var(--radius-sm);
-  font-size: 12px;
 }
 .trip-detail .trip-detail-tools {
   position: absolute;
@@ -1654,41 +1606,6 @@ body:has(.app-shell .trip-detail) {
 .trip-mode-picker button[aria-pressed='true'] {
   background: var(--color-brand-strong);
   color: white;
-}
-
-.trip-schedule-mode {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.6rem;
-  margin: 0.6rem 0;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--trip-line);
-  border-radius: 0.6rem;
-  background: color-mix(in srgb, var(--trip-action) 7%, var(--trip-surface));
-}
-.trip-schedule-mode span {
-  font-weight: 600;
-  color: var(--trip-text);
-}
-.trip-schedule-mode small {
-  flex-basis: 100%;
-  color: var(--trip-muted);
-}
-.trip-stop-quick-duration {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-left: 0.4rem;
-  color: var(--color-text-muted);
-  font-size: 0.82rem;
-  white-space: nowrap;
-}
-.trip-stop-quick-duration input {
-  width: 4.2rem;
-  padding: 0.2rem 0.3rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.35rem;
 }
 
 .trip-detail .trip-cover,
@@ -1908,16 +1825,6 @@ body:has(.app-shell .trip-detail) {
   right: auto;
   max-width: calc(100% - 24px);
 }
-.trip-detail .trip-agenda-days .trip-logistics-bar {
-  margin: 8px 15px;
-  border: 0;
-  border-radius: 13px;
-  background: var(--color-surface-muted);
-  padding: 12px;
-}
-.trip-detail .trip-agenda-days .trip-logistics-bar > summary {
-  font-size: 14px;
-}
 .trip-detail .voyage-start {
   margin: 8px 10px;
   font-size: 13px;
@@ -1973,7 +1880,7 @@ body:has(.app-shell .trip-detail) {
   flex-shrink: 0;
 }
 .trip-detail .trip-agenda-days[data-single='true'] > .trip-order-controls {
-  order: 1;
+  order: -1;
 }
 .trip-detail .trip-agenda-days .voyage-add-stay {
   font-size: 13px;
@@ -2039,9 +1946,6 @@ body:has(.app-shell .trip-detail) {
   border: 0;
   backdrop-filter: blur(10px);
   border-radius: 16px;
-}
-.trip-detail .trip-agenda-days .trip-logistics-bar {
-  background: var(--color-brand-soft);
 }
 .trip-detail .trip-sheet-grip .trip-detail-section-header {
   padding-block: 6px 10px;
@@ -2204,29 +2108,12 @@ body:has(.app-shell .trip-detail) {
   flex-direction: column-reverse;
   margin: 0 0 8px;
 }
-.trip-detail .day-options {
-  border-top: 1px solid var(--trip-line);
-  margin-top: 12px;
-  font-size: 13px;
-}
-.trip-detail .day-options > summary {
-  cursor: pointer;
-  color: var(--trip-action);
-  padding: 13px 2px;
-  font-weight: 600;
-}
-.trip-detail .day-options .trip-day-start {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.trip-detail .day-options .trip-adjust-actions {
+.trip-detail .trip-day-adjustment .trip-adjust-actions {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
 }
-.trip-detail .day-options .trip-adjust-actions button {
+.trip-detail .trip-day-adjustment .trip-adjust-actions button {
   font-size: 13px;
   padding: 6px 10px;
 }
@@ -2263,184 +2150,158 @@ body:has(.app-shell .trip-detail) {
   }
 }
 
-/* 全程规划设置：卡片化面板，统一与其他行程页面的圆角与间距。 */
-.trip-detail .trip-logistics-bar,
-.trip-detail .trip-agenda-days .trip-logistics-bar {
-  margin: 14px 12px;
-  padding: 0;
-  border: 1px solid var(--trip-line);
-  border-radius: 16px;
+.trip-detail .trip-map-stage:has(.voyage-route-only) .trip-map-overview {
+  top: max(182px, calc(env(safe-area-inset-top) + 170px));
+}
+
+.trip-detail .trip-agenda-days .trip-order-controls[data-editing='true'] {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  justify-content: flex-end;
   background: var(--trip-surface);
-  box-shadow: 0 4px 16px rgb(20 35 30 / 6%);
-  overflow: hidden;
-  font-size: 12px;
-  line-height: 1.7;
-}
-.trip-detail .trip-logistics-bar > summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 14px;
   margin: 0;
-  color: var(--trip-text);
-  font-size: 13px;
-  font-weight: 600;
-  list-style: none;
-  cursor: pointer;
-}
-.trip-detail .trip-logistics-bar > summary::-webkit-details-marker {
-  display: none;
-}
-.trip-detail .trip-logistics-bar > summary::after {
-  content: '';
-  flex: 0 0 auto;
-  width: 7px;
-  height: 7px;
-  margin-left: auto;
-  border-right: 1.5px solid var(--trip-muted);
-  border-bottom: 1.5px solid var(--trip-muted);
-  transform: rotate(45deg);
-  transition: transform 160ms ease-out;
-}
-.trip-detail .trip-logistics-bar[open] > summary {
-  margin: 0;
+  padding: 8px 14px;
   border-bottom: 1px solid var(--trip-line);
 }
-.trip-detail .trip-logistics-bar[open] > summary::after {
-  transform: rotate(-135deg);
-}
-.trip-detail .trip-logistics-badge {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-warning) 12%, var(--trip-surface));
-  color: var(--color-warning);
-  font-size: 11px;
-  font-weight: 500;
-}
-.trip-detail .trip-logistics-body {
-  display: grid;
-  gap: 12px;
-  padding: 14px;
-}
-.trip-detail .trip-logistics-body > p {
+.trip-order-controls .trip-order-error {
+  flex: 1 0 100%;
   margin: 0;
-  color: var(--trip-muted);
-}
-.trip-detail .trip-logistics-body > p[role='alert'] {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--color-danger) 8%, var(--trip-surface));
-  color: var(--color-danger);
-}
-.trip-detail .trip-logistics-body > p[role='status'] {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--color-warning) 10%, var(--trip-surface));
-  color: var(--trip-text);
-}
-.trip-detail .trip-logistics-body .trip-replan-status {
-  margin: 0;
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid var(--trip-line);
-  background: var(--trip-selection);
-  color: var(--trip-text);
-}
-.trip-detail .trip-logistics-bar .trip-schedule-mode {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: 4px 8px;
-  margin: 0;
-  padding: 12px;
-  border: 1px solid var(--trip-line);
-  border-radius: 12px;
-  background: var(--color-surface-muted);
-}
-.trip-detail .trip-logistics-bar .trip-schedule-mode input {
-  margin: 3px 0 0;
-  accent-color: var(--trip-action);
-}
-.trip-detail .trip-logistics-bar .trip-schedule-mode span {
-  color: var(--trip-text);
-  font-weight: 600;
-}
-.trip-detail .trip-logistics-bar .trip-schedule-mode small {
-  grid-column: 2;
-  color: var(--trip-muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-.trip-detail .trip-logistics-bar .trip-setup-shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-}
-.trip-detail .trip-logistics-bar .trip-setup-shortcuts button,
-.trip-detail .trip-logistics-bar .trip-logistics-confirm-actions button,
-.trip-detail .trip-logistics-bar .trip-logistics-primary {
-  min-height: 40px;
-  margin: 0;
-  padding: 8px 12px;
-  border: 1px solid var(--trip-line);
-  border-radius: 10px;
-  background: var(--trip-surface);
-  color: var(--trip-action);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-.trip-detail .trip-logistics-bar .trip-setup-shortcuts button {
-  flex: 1 1 auto;
-}
-.trip-detail .trip-logistics-bar .trip-logistics-primary {
-  width: 100%;
-  min-height: 44px;
-  border-color: var(--trip-action);
-  border-radius: 12px;
-  background: var(--trip-action);
-  color: #fff;
   font-size: 13px;
-  font-weight: 600;
 }
-.trip-detail .trip-logistics-bar .trip-logistics-primary:disabled {
-  opacity: 0.5;
-  cursor: default;
+.trip-detail .trip-agenda-days:has(.trip-order-controls[data-editing='true']) {
+  scroll-padding-top: 90px;
 }
-.trip-detail .trip-logistics-confirm {
+.trip-detail .trip-traffic-summary {
   display: grid;
-  gap: 10px;
-  padding: 12px;
-  border: 1px solid var(--trip-line);
-  border-radius: 12px;
-  background: var(--trip-selection);
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.5;
 }
-.trip-detail .trip-logistics-confirm p {
-  margin: 0;
-  color: var(--trip-muted);
-  font-size: 12px;
-}
-.trip-detail .trip-logistics-confirm-actions {
+.trip-detail .trip-traffic-total,
+.trip-detail .trip-route-comparison {
   display: flex;
+  align-items: center;
+  gap: 4px 10px;
   flex-wrap: wrap;
-  gap: 8px;
 }
-.trip-detail .trip-logistics-confirm-actions > button {
-  flex: 1 1 auto;
+.trip-detail .trip-traffic-total {
+  justify-content: space-between;
 }
-.trip-detail .trip-logistics-confirm-actions > .trip-logistics-primary {
-  flex-basis: 100%;
-}
-.trip-detail .trip-logistics-hint {
-  margin: 0;
+.trip-detail .trip-route-comparison {
   color: var(--trip-muted);
-  font-size: 11px;
-  line-height: 1.65;
 }
-@media (prefers-reduced-motion: reduce) {
-  .trip-detail .trip-logistics-bar > summary::after {
-    transition: none;
+.trip-detail .trip-change-preview {
+  font-size: 13px;
+  gap: 6px;
+  line-height: 1.55;
+}
+.trip-detail .trip-change-preview > div {
+  align-items: baseline;
+  column-gap: 10px;
+}
+.trip-detail .trip-change-preview .trip-text-button {
+  padding: 0;
+  min-height: 0;
+}
+
+.trip-detail .trip-alert-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: 6px;
+  border-radius: 50%;
+  flex: none;
+  vertical-align: middle;
+  background: #d5443b;
+  box-shadow: 0 0 0 1.5px var(--trip-surface, #fff);
+}
+.trip-detail .trip-tools-rail button {
+  position: relative;
+}
+.trip-detail :is(.trip-map-tools-toggle, .trip-tools-rail button) > .trip-alert-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+.trip-detail :is(.trip-preparation, .trip-tools-panel, .reminder-paused) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 工具和工具内容分别滚动，最下方的行李入口始终可以到达。 */
+.trip-detail .trip-detail-tools {
+  bottom: 10px;
+  pointer-events: none;
+}
+.trip-detail .trip-tools-rail,
+.trip-detail .trip-tools-panel {
+  max-height: 100%;
+  pointer-events: auto;
+}
+.trip-detail .trip-tools-rail {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+@media (max-height: 500px) {
+  .trip-detail .trip-agenda-days .trip-order-controls[data-editing='true'] {
+    position: static;
+  }
+  .trip-detail .trip-agenda-days:has(.trip-order-controls[data-editing='true']) {
+    scroll-padding-top: 0;
+  }
+  .trip-detail .trip-sheet-handle {
+    height: 20px;
+  }
+  .trip-detail .trip-sheet-grip .trip-detail-section-header {
+    padding: 0 12px 5px;
+    min-height: 42px;
+  }
+  .trip-detail .trip-sheet-grip .trip-detail-section-header h2 {
+    font-size: 15px;
+  }
+  .trip-detail .trip-sheet-grip .trip-sheet-summary {
+    margin: 0;
+  }
+  .trip-detail .trip-tools-panel {
+    padding: 10px;
+  }
+  .trip-detail .trip-tools-heading {
+    top: -10px;
+  }
+  .trip-detail .trip-tools-rail button {
+    min-height: 44px;
+  }
+  @container suixin (min-width:520px) {
+    .trip-detail .trip-cover {
+      inset: 8px auto auto 10px;
+      width: 40%;
+    }
+    .trip-detail .trip-map-dates {
+      inset: 11px 64px auto calc(40% + 18px);
+    }
+    .trip-detail .trip-map-tools-toggle {
+      inset: 8px 10px auto auto;
+    }
+    .trip-detail .trip-detail-tools {
+      top: 58px;
+      bottom: 6px;
+      width: 108px;
+    }
+    .trip-detail .trip-tools-rail {
+      grid-template-columns: 1fr 1fr;
+    }
+    .trip-detail .trip-detail-agenda {
+      max-height: calc(100% - 60px);
+    }
+    .trip-detail .trip-sheet-grip .trip-detail-section-header > div:first-child {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .trip-detail .trip-sheet-grip .trip-detail-section-header {
+      min-height: 35px;
+    }
   }
 }

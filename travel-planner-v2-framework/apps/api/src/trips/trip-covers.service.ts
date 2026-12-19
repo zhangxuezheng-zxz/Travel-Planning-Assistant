@@ -11,7 +11,9 @@ interface Poi {
 }
 
 export function matchingPhotos(place: Place, pois: Poi[]) {
-  const normalize = (name: string) => name.replace(/\s|[（(][^）)]*[）)]/g, '');
+  // 保留括号里的分馆和站点名称，避免把“豫园(地铁站)”或另一馆区当作景点。
+  const normalize = (name: string) =>
+    name.replace(/[（(](?:暂停开放|暂停营业|装修中|临时关闭)[）)]/g, '').replace(/[\s（）()]/g, '');
   const name = normalize(place.name);
   for (const poi of pois) {
     const candidate = normalize(poi.name);
@@ -46,22 +48,40 @@ export class TripCoversService {
     private readonly config: ConfigService,
   ) {}
 
-  async options(ownerId: string, id: string) {
+  async options(ownerId: string, id: string, requested?: string[]) {
     const trip = await this.trips.get(ownerId, id);
     const { cityId, selectedPlaceIds } = trip.planningInput;
     if (!this.config.values.amapWebServiceKey || !selectedPlaceIds.length) return [];
+    // 只允许查询当前行程内的景点，按客户端给出的代表性顺序补图。
+    const selected = new Set(selectedPlaceIds);
+    const candidates = [...new Set(requested ?? selectedPlaceIds)]
+      .filter((placeId) => selected.has(placeId))
+      .slice(0, 6);
+    if (!candidates.length) return [];
     const [city, places] = await Promise.all([
       this.places.getCity(cityId),
-      this.places.getPlaces(selectedPlaceIds.slice(0, 3)),
+      this.places.getPlaces(candidates),
     ]);
     if (!city) return [];
-    for (const placeId of selectedPlaceIds.slice(0, 3)) {
-      const place = places.find((p) => p.id === placeId && p.cityId === cityId);
-      if (!place) continue;
-      const urls = await this.lookup(place, city.adcode);
-      if (urls.length) return urls.map((url) => ({ url, placeId }));
+    const options: { url: string; placeId: string }[] = [];
+    let found = 0;
+    for (let start = 0; start < candidates.length && found < 3;) {
+      const batch = candidates.slice(start, start + 3 - found);
+      start += batch.length;
+      const groups = await Promise.all(
+        batch.map(async (placeId) => {
+          const place = places.find((p) => p.id === placeId && p.cityId === cityId);
+          if (!place) return [];
+          const urls = await this.lookup(place, city.adcode);
+          return urls.map((url) => ({ url, placeId }));
+        }),
+      );
+      for (const group of groups) {
+        if (group.length) found++;
+        options.push(...group);
+      }
     }
-    return [];
+    return options;
   }
 
   private lookup(place: Place, code: string) {

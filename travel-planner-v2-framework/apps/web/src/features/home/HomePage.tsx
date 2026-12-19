@@ -1,5 +1,6 @@
-import { locateDevice, permission } from '../../lib/device-preferences';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useAccount } from '../shell/account-settings';
+import { locateDevice } from '../../lib/device-preferences';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Destination, PageResult, Place } from '@travel/shared';
 import type { ApiClient } from '../../lib/api-client';
 import { wgs84ToGcj02 } from '../../lib/coords';
@@ -9,6 +10,37 @@ import { distanceLabel, type NearbyPlace, type Point } from './nearby';
 import AssistantSheet from './AssistantSheet';
 import HomeChatPanel from './HomeChatPanel';
 import './home.css';
+import { navigationUrl } from '../trip-create/trip-map-routes';
+const CityPlaceDialog = lazy(() => import('./CityPlaceDialog'));
+const FIRST_COUNT = 4;
+const MORE_COUNT = 10;
+function Navigate({ place }: { place: NearbyPlace }) {
+  const href = navigationUrl(
+    {
+      name: place.name,
+      coordinates: {
+        longitude: place.longitude,
+        latitude: place.latitude,
+        coordinateSystem: 'GCJ-02',
+      },
+    },
+    'walking',
+  );
+  return (
+    <a
+      className="explore-navigate"
+      href={href ?? undefined}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`导航到${place.name}`}
+    >
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="currentColor">
+        <path d="M21 3 3 10.5l7.8 2.7L13.5 21z" />
+      </svg>
+      导航
+    </a>
+  );
+}
 const filters = ['全部', '景点', '美食', '住宿'] as const;
 type ExploreMode = 'nearby' | 'city';
 const CITY_RADIUS_KM = 50;
@@ -36,6 +68,8 @@ export default function HomePage({ client }: HomePageProps) {
     [retry, setRetry] = useState(0);
   const [filter, setFilter] = useState<(typeof filters)[number]>('全部'),
     [selected, select] = useState<string | null>(null);
+  // 仅在本次首页内复用近期成功的周边结果，返回定位点时无需等待外部搜索。
+  const nearbyCache = useRef(new Map<string, { items: NearbyPlace[]; expires: number }>());
   const attempt = useRef(0);
   const [manual, setManual] = useState(false);
   const [mode, setMode] = useState<ExploreMode>('nearby');
@@ -70,6 +104,7 @@ export default function HomePage({ client }: HomePageProps) {
     setLocating(false);
     setLocationMsg(message);
   }
+  const autoLocate = useAccount()?.autoLocate;
   const locate = useCallback(() => {
     const id = ++attempt.current;
     if (!window.isSecureContext) {
@@ -132,11 +167,11 @@ export default function HomePage({ client }: HomePageProps) {
   }, [client]);
   useEffect(() => {
     // 只有用户之前允许过定位才自动定位；否则先把城市搜索交给用户，避免每次打开都被权限弹窗和失败信息打扰。
-    if (permission('location') === 'yes') locate();
+    if (autoLocate) locate();
     return () => {
       attempt.current++;
     };
-  }, [locate]);
+  }, [locate, autoLocate]);
   useEffect(() => {
     let active = true;
     async function loadDestinations(level: 'province' | 'city') {
@@ -188,16 +223,31 @@ export default function HomePage({ client }: HomePageProps) {
     };
   }, [cityId, client]);
   useEffect(() => {
+    setResultLimit(FIRST_COUNT);
     if (!point) return;
     let active = true;
     const radiusKm = mode === 'city' ? CITY_RADIUS_KM : NEARBY_RADIUS_KM;
+    const cache = nearbyCache.current;
+    const key = `${radiusKm}:${point.longitude.toFixed(4)}:${point.latitude.toFixed(4)}`;
+    const cached = cache.get(key);
+    if (cached && cached.expires > Date.now()) {
+      setItems(cached.items);
+      setSearchMsg('');
+      return;
+    }
+    const controller = new AbortController();
     setSearchMsg(mode === 'city' ? '正在查找城市地点…' : '正在查找附近地点…');
     client
       .request<{ items: NearbyPlace[]; failed: boolean }>('/home/explore', {
+        signal: controller.signal,
         body: { coordinates: { ...point, coordinateSystem: 'GCJ-02' }, radiusKm },
       })
       .then((r) => {
         if (active) {
+          if (!r.failed) {
+            cache.set(key, { items: r.items, expires: Date.now() + 120000 });
+            if (cache.size > 8) cache.delete(cache.keys().next().value!);
+          }
           setItems(r.items);
           select((previous) =>
             previous && r.items.some((place) => place.id === previous) ? previous : null,
@@ -210,17 +260,21 @@ export default function HomePage({ client }: HomePageProps) {
       });
     return () => {
       active = false;
+      controller.abort();
     };
   }, [client, point, retry, mode]);
   const visible = useMemo(
-    () => items.filter((p) => p.kind !== '车站' && (filter === '全部' || p.kind === filter)),
+    () =>
+      items
+        .filter((p) => p.kind !== '车站' && (filter === '全部' || p.kind === filter))
+        .sort((a, b) => a.distance - b.distance),
     [items, filter],
   );
   const current = visible.find((p) => p.id === selected),
     city = cities.find((c) => c.id === cityId),
     locatedCity = cities.find((c) => c.id === locatedId);
-  const stations = items.filter((p) => p.kind === '车站');
-  const [allResults, setAllResults] = useState(false);
+  const [resultLimit, setResultLimit] = useState(FIRST_COUNT);
+  const [catalogPlace, setCatalogPlace] = useState<Place | null>(null);
   const [expanded, setExpanded] = useState(false);
   const choose = useCallback((id: string) => {
     select(id);
@@ -241,7 +295,10 @@ export default function HomePage({ client }: HomePageProps) {
       <header className="explore-header">
         <h1>旅行助手</h1>
         <button onClick={locate} title="使用当前位置" disabled={locating}>
-          ◎ {locating ? '定位中…' : locatedCity?.name || location || '定位当前位置'}
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M21 3 3 10.5l7.8 2.7L13.5 21z" />
+          </svg>{' '}
+          {locating ? '定位中…' : locatedCity?.name || location || '定位当前位置'}
         </button>
       </header>
       {locationMsg && (
@@ -299,10 +356,11 @@ export default function HomePage({ client }: HomePageProps) {
                 key={f}
                 onClick={() => {
                   setFilter(f);
-                  setAllResults(false);
+                  setResultLimit(FIRST_COUNT);
                   select(null);
                 }}
               >
+                {f !== '全部' && <HomeIcon kind={f} />}
                 {f}
               </button>
             ))}
@@ -327,21 +385,11 @@ export default function HomePage({ client }: HomePageProps) {
                   {distanceLabel(current.distance)}
                 </p>
               </div>
+              <Navigate place={current} />
               <button aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
                 {expanded ? '收起详情' : '地点详情'}
               </button>
-              {expanded && (
-                <p className="explore-address">
-                  {current.address || '暂无详细地址'} ·{' '}
-                  <a
-                    target="_blank"
-                    rel="noreferrer"
-                    href={`https://uri.amap.com/marker?position=${current.longitude},${current.latitude}&name=${encodeURIComponent(current.name)}&coordinate=gaode`}
-                  >
-                    在高德查看
-                  </a>
-                </p>
-              )}
+              {expanded && <p className="explore-address">{current.address || '暂无详细地址'}</p>}
             </section>
           )}
           <section className="explore-section">
@@ -359,7 +407,7 @@ export default function HomePage({ client }: HomePageProps) {
             )}
             {visible.length ? (
               <ul className="explore-list">
-                {(allResults ? visible : visible.slice(0, 4)).map((p) => (
+                {visible.slice(0, resultLimit).map((p) => (
                   <li key={p.id}>
                     <button
                       aria-pressed={selected === p.id}
@@ -379,6 +427,7 @@ export default function HomePage({ client }: HomePageProps) {
                           : distanceLabel(p.distance)}
                       </small>
                     </button>
+                    <Navigate place={p} />
                   </li>
                 ))}
               </ul>
@@ -393,24 +442,27 @@ export default function HomePage({ client }: HomePageProps) {
                 </p>
               )
             )}
-            {visible.length > 4 && (
-              <button className="explore-more" onClick={() => setAllResults(!allResults)}>
-                {allResults ? '收起地点' : `查看全部 ${visible.length} 个地点`}
-              </button>
+            {visible.length > FIRST_COUNT && (
+              <div className="explore-paging">
+                {visible.length > resultLimit && (
+                  <button
+                    className="explore-more"
+                    onClick={() => setResultLimit((n) => n + MORE_COUNT)}
+                  >
+                    查看更多
+                  </button>
+                )}
+                {resultLimit > FIRST_COUNT && (
+                  <button
+                    className="explore-more explore-collapse"
+                    onClick={() => setResultLimit(FIRST_COUNT)}
+                  >
+                    收起
+                  </button>
+                )}
+              </div>
             )}
           </section>
-          <details className="explore-module">
-            <summary>当地出行</summary>
-            {stations.length ? (
-              stations.map((p) => (
-                <p key={p.id}>
-                  {p.name} · 直线{distanceLabel(p.distance)}
-                </p>
-              ))
-            ) : (
-              <p>{point ? '暂无附近站点信息。' : '开启定位后可查看附近公交和地铁站。'}</p>
-            )}
-          </details>
           <details className="explore-module">
             <summary>城市特色</summary>
             <div className="explore-city-inline">
@@ -431,13 +483,25 @@ export default function HomePage({ client }: HomePageProps) {
             </div>
             {catalogMsg && <p role="status">{catalogMsg}</p>}
             {places.map((p) => (
-              <details className="explore-catalog" key={p.id}>
-                <summary>{p.name}</summary>
-                <p>{[p.description, p.address].filter(Boolean).join(' · ') || p.category}</p>
-              </details>
+              <button
+                type="button"
+                className="explore-catalog"
+                key={p.id}
+                onClick={() => setCatalogPlace(p)}
+                aria-haspopup="dialog"
+              >
+                <HomeIcon kind="景点" />
+                <strong>{p.name}</strong>
+                <span>查看介绍 ›</span>
+              </button>
             ))}
           </details>
         </>
+      )}
+      {catalogPlace && (
+        <Suspense fallback={<p role="status">正在读取景点介绍…</p>}>
+          <CityPlaceDialog place={catalogPlace} onClose={() => setCatalogPlace(null)} />
+        </Suspense>
       )}
       <AssistantSheet>
         <HomeChatPanel

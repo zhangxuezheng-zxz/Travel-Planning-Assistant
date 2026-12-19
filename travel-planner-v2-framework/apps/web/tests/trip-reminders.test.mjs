@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,12 +12,15 @@ const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const mod = { exports: {} };
-new Function('module', 'exports', compiled)(mod, mod.exports);
+new Function('require', 'module', 'exports', compiled)(
+  createRequire(import.meta.url),
+  mod,
+  mod.exports,
+);
 const {
   buildReminders,
   defaultReminderSettings,
   deleteLegacyReminderSettings,
-  packingSuggestions,
   readLegacyReminderSettings,
   readReminderSettings,
 } = mod.exports;
@@ -30,7 +34,7 @@ const trip = {
   transport: 'transit',
 };
 
-test('航班提醒按用户设定生成购票、值机与出发时间', () => {
+test('航班提醒只生成购票和值机，避免与交通票和打包提醒重复', () => {
   const reminders = buildReminders(trip, {
     enabled: true,
     train: false,
@@ -44,17 +48,26 @@ test('航班提醒按用户设定生成购票、值机与出发时间', () => {
   });
   const ticket = reminders.find((item) => item.kind === 'flight-ticket-out');
   const checkIn = reminders.find((item) => item.kind === 'flight-checkin');
-  const departure = reminders.find((item) => item.kind === 'departure');
+  assert.deepEqual(
+    reminders.map((item) => item.kind),
+    ['flight-ticket-out', 'flight-ticket-back', 'flight-checkin'],
+  );
   assert.equal(ticket?.due, '2027-05-11T00:00:00.000Z');
   assert.equal(checkIn?.due, '2027-06-10T03:30:00.000Z');
-  assert.equal(departure?.due, '2027-06-10T03:30:00.000Z');
   assert.match(checkIn?.detail ?? '', /航空公司/);
 });
 
-test('目的地行李建议使用出发月份和自然主题', () => {
-  const items = packingSuggestions(trip);
-  assert.ok(items.some((item) => item.id === 'sun'));
-  assert.ok(items.some((item) => item.id === 'mosquito'));
+test('关闭购票和值机后不生成通用待办，日历只导出所选提醒', () => {
+  const settings = defaultReminderSettings('walking');
+  assert.deepEqual(buildReminders(trip, settings), []);
+  const reminders = buildReminders(trip, { ...settings, train: true });
+  assert.deepEqual(
+    reminders.map((item) => item.kind),
+    ['ticket-out', 'ticket-back'],
+  );
+  const calendar = mod.exports.calendarFile(reminders);
+  assert.doesNotMatch(calendar, /出发前整理|准备出发/);
+  assert.equal(calendar.match(/BEGIN:VEVENT/g).length, 2);
 });
 
 test('默认提醒按交通方式决定是否默认开启铁路购票', () => {

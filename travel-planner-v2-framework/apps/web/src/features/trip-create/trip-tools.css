@@ -50,6 +50,7 @@
   width: min(322px, calc(100cqw - 90px));
   max-height: calc(100% - 20px);
   overflow-y: auto;
+  scroll-padding-block: 48px 16px;
   padding: 14px;
   border: 1px solid var(--trip-line);
   border-radius: 10px;
@@ -58,6 +59,12 @@
 }
 
 .trip-detail .trip-tools-heading {
+  position: sticky;
+  top: -14px;
+  z-index: 3;
+  background: var(--trip-surface);
+  padding-top: 8px;
+  margin-top: -8px;
   align-items: center;
   gap: 8px;
   margin-bottom: 11px;
@@ -97,20 +104,6 @@
   gap: 4px;
   font-size: 13px;
   font-weight: 500;
-}
-
-/* 出发提醒的勾选框：覆盖 .trip-tools-form label 的 grid，让文字与勾选框同一行、勾选框跟在文字后面。 */
-.trip-tools-form label.prep-check {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 400;
-}
-
-.trip-tools-form label.prep-check input[type='checkbox'] {
-  flex: 0 0 auto;
-  margin: 0;
 }
 
 .trip-tools-form :is(input:not([type='checkbox']), textarea) {
@@ -403,7 +396,7 @@
   line-height: 1.55;
 }
 
-/* 工具面板标题：出发的大标题下用小字说明“出发提醒” */
+/* 工具面板标题 */
 .trip-tools-heading {
   display: flex;
   align-items: flex-start;
@@ -416,11 +409,6 @@
   gap: 2px;
   min-width: 0;
 }
-.trip-detail .trip-tools-form > .trip-preparation {
-  margin-top: 0;
-  padding: 0;
-  border: 0;
-  border-top: 0;
-  border-radius: 0;
-  background: transparent;
+.trip-detail .trip-tools-panel > .trip-preparation {
+  padding-inline: 0;
 }

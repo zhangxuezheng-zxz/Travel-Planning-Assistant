@@ -1,4 +1,14 @@
-import { Body, Controller, Header, Headers, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Header,
+  Headers,
+  HttpCode,
+  Post,
+  Req,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
 import type { ContactChannel } from '@travel/shared' with { 'resolution-mode': 'import' };
 import { ApiError } from '../common/api-error';
 import { JsonBodyPipe, rejectUnknownFields, requiredString } from '../common/json-body.pipe';
@@ -7,6 +17,29 @@ import { AuthGuard } from './auth.guard';
 import { CurrentUser } from './current-user.decorator';
 import type { AuthenticatedUser } from './auth.types';
 import { VerificationService } from './verification.service';
+
+interface CookieResponse {
+  cookie(name: string, value: string, options: Record<string, unknown>): void;
+}
+const deviceCookie = 'travel_device';
+function rememberedToken(cookieHeader?: string) {
+  return (
+    cookieHeader
+      ?.split(';')
+      .map((s) => s.trim())
+      .find((s) => s.startsWith(deviceCookie + '='))
+      ?.slice(deviceCookie.length + 1) ?? ''
+  );
+}
+function setDevice(response: CookieResponse, session?: { accessToken: string; expiresAt: string }) {
+  response.cookie(deviceCookie, session?.accessToken ?? '', {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    path: '/api/auth',
+    maxAge: session ? Math.max(0, Date.parse(session.expiresAt) - Date.now()) : 0,
+  });
+}
 
 interface RequestAddress {
   ip?: string;
@@ -58,15 +91,20 @@ export class AuthController {
   async register(
     @Body(new JsonBodyPipe()) body: Record<string, unknown>,
     @Req() request: RequestAddress,
+    @Headers('x-remember-device') remember: string | undefined,
+    @Res({ passthrough: true }) response: CookieResponse,
   ) {
     rejectUnknownFields(body, ['email', 'password', 'displayName', 'code']);
     await this.protect(request);
-    return this.auth.register(
+    const session = await this.auth.register(
       requiredString(body.email, 'email', 3, 320),
       requiredString(body.password, 'password', 12, 128),
       requiredString(body.displayName, 'displayName', 1, 80),
       requiredString(body.code, 'code', 6, 6),
     );
+    if (remember === 'yes' || remember === 'no')
+      setDevice(response, remember === 'yes' ? session : undefined);
+    return session;
   }
 
   @Post('login')
@@ -75,13 +113,18 @@ export class AuthController {
   async login(
     @Body(new JsonBodyPipe()) body: Record<string, unknown>,
     @Req() request: RequestAddress,
+    @Headers('x-remember-device') remember: string | undefined,
+    @Res({ passthrough: true }) response: CookieResponse,
   ) {
     rejectUnknownFields(body, ['email', 'password']);
     await this.protect(request);
-    return this.auth.login(
+    const session = await this.auth.login(
       requiredString(body.email, 'email', 3, 320),
       requiredString(body.password, 'password', 1, 128),
     );
+    if (remember === 'yes' || remember === 'no')
+      setDevice(response, remember === 'yes' ? session : undefined);
+    return session;
   }
 
   @Post('verify-email')
@@ -117,11 +160,54 @@ export class AuthController {
     );
   }
 
+  @Post('restore')
+  @Header('Cache-Control', 'no-store')
+  @HttpCode(200)
+  async restore(
+    @Headers('cookie') cookies: string | undefined,
+    @Headers('x-restore-session') requested: string | undefined,
+  ) {
+    if (requested !== '1') throw new ApiError('VALIDATION_ERROR', '无效的登录恢复请求', 400);
+    const session = await this.auth.restore(rememberedToken(cookies));
+    return { session };
+  }
+
+  @Post('delete-account')
+  @Header('Cache-Control', 'no-store')
+  @UseGuards(AuthGuard)
+  @HttpCode(200)
+  async deleteAccount(
+    @CurrentUser() user: AuthenticatedUser,
+    @Body(new JsonBodyPipe()) body: Record<string, unknown>,
+    @Req() request: RequestAddress,
+    @Headers('authorization') header: string | undefined,
+    @Headers('cookie') cookies: string | undefined,
+    @Res({ passthrough: true }) response: CookieResponse,
+  ) {
+    rejectUnknownFields(body, ['currentPassword', 'confirmation']);
+    if (body.confirmation !== '注销账号')
+      throw new ApiError('VALIDATION_ERROR', '请确认注销账号', 400);
+    await this.protect(request);
+    const result = await this.auth.deleteAccount(
+      user.userId,
+      requiredString(body.currentPassword, 'currentPassword', 1, 128),
+    );
+    if (header === 'Bearer ' + rememberedToken(cookies)) setDevice(response);
+    return result;
+  }
+
   @Post('logout')
   @Header('Cache-Control', 'no-store')
   @HttpCode(200)
-  async logout(@Headers('authorization') header?: string) {
-    return this.auth.logout(header?.startsWith('Bearer ') ? header.slice(7).trim() : '');
+  async logout(
+    @Headers('authorization') header: string | undefined,
+    @Headers('cookie') cookies: string | undefined,
+    @Res({ passthrough: true }) response: CookieResponse,
+  ) {
+    const token = header?.startsWith('Bearer ') ? header.slice(7).trim() : '';
+    const result = await this.auth.logout(token);
+    if (token && token === rememberedToken(cookies)) setDevice(response);
+    return result;
   }
 
   @Post('password')

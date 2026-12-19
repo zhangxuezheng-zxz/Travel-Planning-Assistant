@@ -9,13 +9,8 @@ const compiled = ts.transpileModule(source, {
 }).outputText;
 const mod = { exports: {} };
 new Function('module', 'exports', compiled)(mod, mod.exports);
-const {
-  buildMapMarkers,
-  clusterSizeForCount,
-  distanceMeters,
-  markerSizeForZoom,
-  shouldSearchAfterPan,
-} = mod.exports;
+const { buildMapMarkers, distanceMeters, markerSizeForZoom, mapScale, shouldSearchAfterPan } =
+  mod.exports;
 
 const place = (id, kind, x, y, longitude = 116 + x * 0.0001, latitude = 39 + y * 0.0001) => ({
   id,
@@ -29,68 +24,60 @@ const place = (id, kind, x, y, longitude = 116 + x * 0.0001, latitude = 39 + y *
 
 const options = { zoom: 15, width: 1000, height: 1000, selectedId: null };
 
-test('缩放只调整图标尺寸，聚合由屏幕距离决定', () => {
-  assert.equal(markerSizeForZoom(16), 32);
-  assert.equal(markerSizeForZoom(15), 32);
-  assert.equal(markerSizeForZoom(14), 26);
-  assert.equal(markerSizeForZoom(13), 26);
-  assert.equal(markerSizeForZoom(12), 22);
-
-  assert.equal(clusterSizeForCount(2), 34);
-  assert.equal(clusterSizeForCount(4), 34);
-  assert.equal(clusterSizeForCount(5), 40);
-  assert.equal(clusterSizeForCount(9), 40);
-  assert.equal(clusterSizeForCount(10), 46);
-});
-
-test('不同类别在屏幕重合时合并成一个多色簇', () => {
-  const views = buildMapMarkers(
-    [place('a', '景点', 10, 10), place('b', '美食', 20, 10), place('c', '住宿', 300, 300)],
-    options,
+test('仅显示真实地点，缩放逐级补点，坐标和优先顺序保持不变', () => {
+  const places = [
+    place('a', '景点', 10, 10),
+    place('b', '美食', 50, 10),
+    place('c', '住宿', 105, 10),
+    place('d', '美食', 10, 10),
+  ];
+  const at = (zoom) => buildMapMarkers(places, { ...options, zoom });
+  assert.deepEqual([12, 15, 17].map(markerSizeForZoom), [18, 20, 22]);
+  assert.deepEqual(
+    at(12).map((p) => p.id),
+    ['a', 'c'],
   );
-  const cluster = views.find((view) => view.type === 'cluster');
-  assert.deepEqual(cluster.counts, { 景点: 1, 美食: 1, 住宿: 0, 车站: 0 });
-  assert.equal(cluster.count, 2);
-  assert.equal(cluster.size, 34);
-  assert.deepEqual(cluster.memberIds, ['a', 'b']);
-  assert.equal(views.filter((view) => view.type === 'poi').length, 1);
-});
-
-test('选中点不参与聚合，单独显示并置顶', () => {
-  const views = buildMapMarkers(
-    [place('a', '景点', 10, 10), place('b', '美食', 20, 10), place('c', '住宿', 30, 10)],
-    { ...options, selectedId: 'a' },
+  assert.deepEqual(
+    at(17).map((p) => p.id),
+    ['a', 'b', 'c'],
   );
-  const selected = views.find((view) => view.type === 'poi' && view.selected);
-  assert.equal(selected.id, 'a');
-  const clusters = views.filter((view) => view.type === 'cluster');
-  assert.equal(clusters.length, 1);
-  assert.deepEqual(clusters[0].memberIds, ['b', 'c']);
-  assert.equal(clusters[0].counts.景点, 0);
-  assert.equal(clusters[0].counts.美食, 1);
-  assert.equal(clusters[0].counts.住宿, 1);
-});
-
-test('视口裁剪只留下视口与缓冲区内的点，选中点例外', () => {
-  const views = buildMapMarkers(
-    [
-      place('inside', '景点', 100, 100),
-      place('buffer', '美食', 460, 100),
-      place('outside', '住宿', 600, 100),
-      place('selected', '景点', 900, 900),
-    ],
-    { ...options, width: 400, height: 400, selectedId: 'selected' },
+  assert.equal(at(12)[0].longitude, places[0].longitude);
+  assert.ok(at(17).every((p) => !('count' in p)));
+  const projected = (zoom) =>
+    buildMapMarkers(
+      places.map((p) => ({ ...p, x: p.x * 2 ** (zoom - 15) })),
+      { ...options, zoom },
+    );
+  assert.deepEqual(
+    [14, 15, 16].map((z) => projected(z).length),
+    [1, 2, 3],
   );
-  const ids = views.flatMap((view) => (view.type === 'poi' ? [view.id] : view.memberIds));
-  assert.deepEqual(ids.sort(), ['buffer', 'inside', 'selected']);
 });
 
-test('缩小到一定程度后同样的屏幕间距会聚成簇', () => {
-  const points = [place('a', '景点', 0, 0), place('b', '美食', 25, 0)];
-  const at15 = buildMapMarkers(points, { ...options, zoom: 15 });
-  const at12 = buildMapMarkers(points, { ...options, zoom: 12 });
-  assert.equal(at15.filter((view) => view.type === 'cluster').length, 1);
-  assert.equal(at12.filter((view) => view.type === 'cluster').length, 0);
+test('选中密集地点后优先保留，缓冲区不遮挡屏幕内的地点', () => {
+  const points = [
+    place('buffer', '美食', -5, 20),
+    place('near', '住宿', 10, 20),
+    place('selected', '景点', 12, 20),
+    place('far', '美食', 1200, 20),
+  ];
+  assert.deepEqual(
+    buildMapMarkers(points, options).map((p) => p.id),
+    ['near'],
+  );
+  const result = buildMapMarkers(points, { ...options, selectedId: 'selected' });
+  assert.equal(result.length, 1);
+  assert.equal(result[0].id, 'selected');
+  assert.ok(result[0].selected);
+  assert.ok(buildMapMarkers(points, { ...options, selectedId: 'far' }).some((p) => p.id === 'far'));
+});
+
+test('比例尺依据当前分辨率和纬度换算，米和公里自动切换', () => {
+  assert.deepEqual(mapScale(12, 39, 20), { width: 50, label: '1 公里' });
+  assert.deepEqual(mapScale(16, 39, 1), { width: 50, label: '50 米' });
+  assert.equal(mapScale(15, 0).label, '200 米');
+  assert.equal(mapScale(15, 65).label, '100 米');
+  assert.deepEqual(mapScale(15, 39, 0), mapScale(15, 39));
 });
 
 test('拖动距离超过阈值才重新搜索，缩放本身不搜索', () => {

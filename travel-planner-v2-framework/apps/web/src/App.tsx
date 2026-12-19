@@ -22,6 +22,18 @@ function persist(session: LoginResponse | null) {
   }
 }
 
+function clearAccountCache(id: string) {
+  try {
+    for (const storage of [localStorage, sessionStorage]) {
+      for (const key of Object.keys(storage)) {
+        if (key.startsWith('travel:') && key.split(':').includes(id)) storage.removeItem(key);
+      }
+    }
+  } catch {
+    /* Storage may be unavailable */
+  }
+}
+
 export default function App() {
   const [session, setSession] = useState<LoginResponse | null>(null);
   const [checking, setChecking] = useState(true);
@@ -44,19 +56,27 @@ export default function App() {
     let active = true;
     async function restore() {
       try {
-        const saved = JSON.parse(
-          sessionStorage.getItem(SESSION_KEY) ?? 'null',
-        ) as LoginResponse | null;
+        let saved: LoginResponse | null = null;
+        try {
+          saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? 'null');
+        } catch {
+          /* Cookies can still work. */
+        }
+        let restored: LoginResponse | null = null;
         if (saved?.accessToken && Date.parse(saved.expiresAt) > Date.now()) {
-          const user = await auth.me(saved.accessToken);
-          if (active) {
-            setSession({ ...saved, user });
-            persist({ ...saved, user });
+          try {
+            restored = { ...saved, user: await auth.me(saved.accessToken) };
+          } catch (error) {
+            if (!(error instanceof Error && 'status' in error && error.status === 401)) throw error;
           }
-        } else persist(null);
+        }
+        if (!restored) restored = (await auth.restore()).session;
+        if (active) {
+          setSession(restored);
+          persist(restored);
+        }
       } catch {
-        persist(null);
-        if (active) setNotice('无法恢复登录状态，请重新登录；若连接失败，请检查后端服务。');
+        if (active) setNotice('暂时无法恢复登录，请检查网络后刷新重试。');
       } finally {
         if (active) setChecking(false);
       }
@@ -89,20 +109,49 @@ export default function App() {
     };
   }, [expiresAt]);
 
+  function finishSession(message: string, deleted = false) {
+    if (deleted && session) clearAccountCache(session.user.id);
+    persist(null);
+    setSession(null);
+    setNotice(message);
+    setTripEntry({ view: 'list' });
+    window.history.replaceState(null, '', '/');
+  }
+
+  useEffect(() => {
+    if (!session) return;
+    const receive = (event: StorageEvent) => {
+      if (event.key !== 'travel:signout' || !event.newValue) return;
+      const [id, action] = event.newValue.split(':');
+      if (id === session.user.id)
+        finishSession(action === 'deleted' ? '账号已注销。' : '已退出登录。', action === 'deleted');
+    };
+    window.addEventListener('storage', receive);
+    return () => window.removeEventListener('storage', receive);
+  }, [session]);
+
+  function notifyTabs(action: 'deleted' | 'logout') {
+    try {
+      localStorage.setItem('travel:signout', `${session?.user.id}:${action}:${Date.now()}`);
+      localStorage.removeItem('travel:signout');
+    } catch {
+      /* Server invalidation still applies. */
+    }
+  }
   async function signOut() {
     if (!token || signingOut) return;
     setSigningOut(true);
     try {
       await auth.logout(token);
-      persist(null);
-      setSession(null);
-      setTripEntry({ view: 'list' });
+      notifyTabs('logout');
+      let message = '已退出登录。';
       try {
-        setNotice(sessionStorage.getItem('travel:auth-notice') || '已退出登录。');
+        message = sessionStorage.getItem('travel:auth-notice') || message;
         sessionStorage.removeItem('travel:auth-notice');
       } catch {
-        setNotice('已退出登录。');
+        /* Optional notice */
       }
+      finishSession(message);
     } catch {
       // 服务器尚未确认撤销，保留界面供重试。
       setNotice('退出未完成，无法连接服务器，请稍后重试。');
@@ -164,6 +213,10 @@ export default function App() {
           onNavigate={navigateTrip}
           onSignOut={() => {
             void signOut();
+          }}
+          onAccountDeleted={(message) => {
+            notifyTabs('deleted');
+            finishSession(message, true);
           }}
           onUserUpdated={(user) => {
             setSession((current) => {
