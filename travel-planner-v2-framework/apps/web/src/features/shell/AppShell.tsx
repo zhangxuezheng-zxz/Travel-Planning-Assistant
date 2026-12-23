@@ -5,6 +5,9 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { PublicUser } from '@travel/shared';
 import type { ApiClient } from '../../lib/api-client';
 import type { TripEntry } from '../trip-create/host-integration';
+import IntroTour, { introTabs, type LocationStatus } from '../tour/IntroTour';
+import { TourContext } from '../tour/TourContext';
+import { needsTour, rememberTour, type Stage } from '../tour/tour';
 import './shell.css';
 
 const FootprintPage = lazy(() => import('../footprints/FootprintPage'));
@@ -69,8 +72,38 @@ export default function AppShell({
   onAccountDeleted,
   onUserUpdated,
 }: AppShellProps) {
-  // 默认落在「行程」而不是占位页，保证一登录就看见真实内容。
-  const [tab, setTab] = useState<ShellTab>('trips');
+  const [activeTab, setTab] = useState<ShellTab>('trips');
+  const [intro, setIntro] = useState<number | null>(() =>
+    (!entry || entry.view === 'list') && needsTour(user.id, 'intro') ? 0 : null,
+  );
+  const [tripPending, setTripPending] = useState(() => needsTour(user.id, 'trip'));
+  const [location, setLocation] = useState<LocationStatus>('idle');
+  // 通过直达链接打开编辑器或行程时，不让入门引导改变目标页面。
+  const guiding = intro !== null && (!entry || entry.view === 'list');
+  const tab = guiding ? introTabs[intro] : activeTab;
+  function finishIntro(stay: boolean) {
+    rememberTour(user.id, 'intro');
+    setTab(stay ? tab : 'trips');
+    setIntro(null);
+  }
+  function finishTrip() {
+    rememberTour(user.id, 'trip');
+    setTripPending(false);
+  }
+  function replay(stage: Stage) {
+    if (stage === 'intro') {
+      if (entry && entry.view !== 'list') onNavigate?.({ view: 'list' });
+      setIntro(0);
+    } else {
+      rememberTour(user.id, 'trip', false);
+      setTripPending(true);
+      setTab('trips');
+      if (entry?.view !== 'detail') {
+        if (entry && entry.view !== 'list') onNavigate?.({ view: 'list' });
+        setMessage('打开已生成的行程，即可重看引导。');
+      }
+    }
+  }
 
   useEffect(() => {
     try {
@@ -101,89 +134,102 @@ export default function AppShell({
   }
   return (
     <AccountContext.Provider value={account}>
-      <div className="app-shell">
-        <div className="app-main">
-          <Suspense fallback={<PageFallback />}>
-            {tab === 'trips' && (
-              <TripWorkspace
-                key={user.id}
-                user={user}
-                getAccessToken={getAccessToken}
-                onSaved={(trip) => saved(`已保存行程「${trip.title}」`)}
-                onDraftSaved={() => saved('行程草稿已保存')}
-                embedded
-                entry={entry}
-                onNavigate={onNavigate}
-                onOpenProfile={() => setTab('profile')}
-                onSignOut={onSignOut}
-              />
-            )}
+      <TourContext.Provider value={{ tripPending: tripPending && !guiding, finishTrip, replay }}>
+        <div className="app-shell">
+          <div className="app-main">
+            <Suspense fallback={<PageFallback />}>
+              {tab === 'trips' && (
+                <TripWorkspace
+                  key={user.id}
+                  user={user}
+                  getAccessToken={getAccessToken}
+                  onSaved={(trip) => saved(`已保存行程「${trip.title}」`)}
+                  onDraftSaved={() => saved('行程草稿已保存')}
+                  embedded
+                  entry={entry}
+                  onNavigate={onNavigate}
+                  onOpenProfile={() => setTab('profile')}
+                  onSignOut={onSignOut}
+                />
+              )}
 
-            {tab === 'profile' && (
-              <ProfilePage
-                onAccountDeleted={onAccountDeleted}
-                user={user}
-                client={client}
-                onSignOut={onSignOut}
-                onUpdated={onUserUpdated}
-              />
-            )}
+              {tab === 'profile' && (
+                <ProfilePage
+                  onAccountDeleted={onAccountDeleted}
+                  user={user}
+                  client={client}
+                  onSignOut={onSignOut}
+                  onUpdated={onUserUpdated}
+                />
+              )}
 
-            {tab === 'home' && <HomePage client={client} />}
+              {tab === 'home' && <HomePage client={client} onLocationStatus={setLocation} />}
 
-            {tab === 'footprints' && (
-              <FootprintPage client={client} user={user} onProfile={() => setTab('profile')} />
-            )}
-          </Suspense>
-        </div>
-
-        {message && (
-          <div role="status" className="trip-save-notification">
-            {message}
+              {tab === 'footprints' && (
+                <FootprintPage client={client} user={user} onProfile={() => setTab('profile')} />
+              )}
+              {guiding && (
+                <IntroTour
+                  key={intro}
+                  index={intro}
+                  location={location}
+                  move={setIntro}
+                  finish={finishIntro}
+                />
+              )}
+            </Suspense>
           </div>
-        )}
-        <nav className="bottom-nav" aria-label="主导航">
-          {SHELL_TABS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={`nav-item ${tab === item.id ? 'active' : ''}`}
-              aria-current={tab === item.id ? 'page' : undefined}
-              aria-label={
-                item.id === 'profile' && settingsPending
-                  ? '我的，设置需要处理'
-                  : item.id === 'trips' && pending
-                    ? '行程，有待处理的提醒'
-                    : item.label
-              }
-              title={item.id === 'trips' && pending ? '进入行程查看行李或出发提醒' : item.label}
-              onClick={() => {
-                setTab(item.id);
-                if (item.id === 'trips')
-                  window.dispatchEvent(new Event('travel-reminders-changed'));
-              }}
-            >
-              <span className="nav-icon" aria-hidden="true">
-                {((item.id === 'trips' && pending) ||
-                  (item.id === 'profile' && settingsPending)) && <i className="nav-packing-dot" />}
-                <svg
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.65"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d={item.icon} />
-                </svg>
-              </span>
-              {item.label}
-            </button>
-          ))}
-        </nav>
-      </div>
+
+          {message && !(entry?.view === 'detail' && tripPending) && (
+            <div role="status" className="trip-save-notification">
+              {message}
+            </div>
+          )}
+          <nav className="bottom-nav" aria-label="主导航">
+            {SHELL_TABS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`nav-item ${tab === item.id ? 'active' : ''}`}
+                aria-current={tab === item.id ? 'page' : undefined}
+                aria-label={
+                  item.id === 'profile' && settingsPending
+                    ? '我的，设置需要处理'
+                    : item.id === 'trips' && pending
+                      ? '行程，有待处理的提醒'
+                      : item.label
+                }
+                title={item.id === 'trips' && pending ? '进入行程查看行李或出发提醒' : item.label}
+                onClick={() => {
+                  setTab(item.id);
+                  if (item.id === 'trips')
+                    window.dispatchEvent(new Event('travel-reminders-changed'));
+                }}
+              >
+                <span className="nav-icon" aria-hidden="true">
+                  {((item.id === 'trips' && pending) ||
+                    (item.id === 'profile' && settingsPending)) && (
+                    <i className="nav-packing-dot" />
+                  )}
+                  <svg
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.65"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d={item.icon} />
+                  </svg>
+                </span>
+                {item.label}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </TourContext.Provider>
     </AccountContext.Provider>
   );
 }

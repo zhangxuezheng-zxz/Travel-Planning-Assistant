@@ -1275,8 +1275,7 @@
 }
 /* Shared type roles for the four main destinations. */
 .app-shell :is(.explore-header, .journeys, .memory-drawer-title, .wizard-header, .daily-nav) h1,
-.app-shell .me-page .profile-title,
-.app-shell .trip-detail .trip-cover h1 {
+.app-shell .me-page .profile-title {
   font-family: var(--app-font);
   font-size: var(--text-page);
   font-weight: 600;

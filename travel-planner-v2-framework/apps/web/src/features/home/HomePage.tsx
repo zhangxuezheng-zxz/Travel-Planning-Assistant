@@ -7,6 +7,7 @@ import { wgs84ToGcj02 } from '../../lib/coords';
 import ExploreMap, { HomeIcon } from './ExploreMap';
 import CitySearch from './CitySearch';
 import { distanceLabel, type NearbyPlace, type Point } from './nearby';
+import type { LocationStatus } from '../tour/IntroTour';
 import AssistantSheet from './AssistantSheet';
 import HomeChatPanel from './HomeChatPanel';
 import './home.css';
@@ -50,8 +51,9 @@ function samePoint(a: Point, b: Point) {
 }
 export interface HomePageProps {
   client: ApiClient;
+  onLocationStatus?: (status: LocationStatus) => void;
 }
-export default function HomePage({ client }: HomePageProps) {
+export default function HomePage({ client, onLocationStatus }: HomePageProps) {
   const [point, setPoint] = useState<Point | null>(null);
   const [mapCenter, setMapCenter] = useState<Point | null>(null);
   const [userLocation, setUserLocation] = useState<Point | null>(null);
@@ -74,6 +76,11 @@ export default function HomePage({ client }: HomePageProps) {
   const [manual, setManual] = useState(false);
   const [mode, setMode] = useState<ExploreMode>('nearby');
   const [locating, setLocating] = useState(false);
+  useEffect(() => {
+    onLocationStatus?.(
+      locating ? 'pending' : locationMsg ? 'failed' : userLocation ? 'found' : 'idle',
+    );
+  }, [locating, locationMsg, userLocation, onLocationStatus]);
   async function chooseCity(id: string) {
     const dest = cities.find((c) => c.id === id);
     if (!dest) return;
@@ -294,7 +301,7 @@ export default function HomePage({ client }: HomePageProps) {
     <main className="home-page explore-home">
       <header className="explore-header">
         <h1>旅行助手</h1>
-        <button onClick={locate} title="使用当前位置" disabled={locating}>
+        <button data-tour="locate" onClick={locate} title="使用当前位置" disabled={locating}>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
             <path d="M21 3 3 10.5l7.8 2.7L13.5 21z" />
           </svg>{' '}
@@ -344,7 +351,7 @@ export default function HomePage({ client }: HomePageProps) {
             <circle cx="36" cy="36" r="2.5" fill="white" />
           </svg>
           <h2>{locating ? '正在定位…' : '想去哪里？'}</h2>
-          <p>搜索城市，或使用当前位置探索附近。</p>
+          <p>定位后可查看附近推荐。无法定位时，可搜索城市。</p>
           {catalogMsg && <p role="status">{catalogMsg}</p>}
         </section>
       ) : (

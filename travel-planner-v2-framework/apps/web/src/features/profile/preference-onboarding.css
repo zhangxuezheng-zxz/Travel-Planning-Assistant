@@ -864,6 +864,7 @@
 }
 .welcome-guide p {
   font-size: 14px;
+  text-wrap: balance;
   line-height: 1.6;
   color: #54625c;
   margin: 0;

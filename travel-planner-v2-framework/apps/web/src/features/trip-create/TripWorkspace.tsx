@@ -617,7 +617,7 @@ export default function TripWorkspace({
   );
   const [remote, setRemote] = useState(new Map<string, RemotePhoto[]>());
   const [failed, setFailed] = useState(new Set<string>());
-  const { covers, galleries, missing } = useMemo(
+  const { galleries, missing } = useMemo(
     () => assignCovers(list?.items ?? [], cities, coverPlaces, remote, failed),
     [list, cities, coverPlaces, remote, failed],
   );
@@ -751,7 +751,6 @@ export default function TripWorkspace({
     return (
       <section className={`suixin-trips${embedded ? ' is-embedded' : ''}`}>
         <TripDetail
-          cover={covers.get(detailId)}
           key={detailId}
           id={detailId}
           api={api}
@@ -803,6 +802,7 @@ export default function TripWorkspace({
             </p>
           </div>
           <button
+            data-tour="create"
             className="workspace-primary"
             disabled={opening || loading || !places || !city || !!deletion}
             onClick={() => {

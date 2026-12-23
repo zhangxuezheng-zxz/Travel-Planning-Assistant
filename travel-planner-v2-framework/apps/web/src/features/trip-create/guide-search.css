@@ -1,0 +1,168 @@
+.trip-guide-form,
+.trip-guide-form label {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.trip-guide-form label {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.trip-guide-form input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 400 16px var(--app-font);
+}
+.trip-guide-actions,
+.trip-guide-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trip-guide-form .trip-guide-actions button,
+.guide-card .guide-copy {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  font: 500 14px var(--app-font);
+  color: var(--color-brand-strong);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.trip-guide-form .trip-guide-actions .workspace-primary {
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  color: white;
+}
+.trip-guide-form button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.trip-detail .trip-guide-shortcuts button {
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.trip-guide-form .guide-help {
+  justify-self: center;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-brand);
+  font-size: 13px;
+  cursor: pointer;
+}
+.guide-status {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-brand-strong);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.guide-dialog {
+  width: min(344px, 100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
+}
+.guide-dialog::backdrop {
+  background: rgb(13 30 37 / 52%);
+}
+.guide-card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+.guide-card h1,
+.guide-card h2 {
+  margin: 0;
+  font: 600 20px/1.4 var(--app-font);
+}
+.guide-card .guide-dismiss {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: 400 24px/1 var(--app-font);
+}
+.guide-symbol {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--color-brand-soft);
+  color: var(--color-brand-strong);
+  border-radius: 12px;
+  font-size: 24px;
+}
+.guide-card ol {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.guide-card li + li {
+  margin-top: 8px;
+}
+.guide-card li::marker {
+  color: var(--color-brand);
+  font-weight: 600;
+}
+.guide-keyword {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--color-surface-muted);
+  font-size: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+.guide-dialog .guide-card .guide-copy {
+  color: var(--color-surface);
+  background: var(--color-brand);
+}
+.guide-page {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--color-background);
+}
+.guide-page .guide-card {
+  width: min(100%, 384px);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+.guide-brand {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-brand);
+}

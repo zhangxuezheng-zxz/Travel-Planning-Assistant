@@ -373,13 +373,6 @@
 .trip-detail .trip-activity-card {
   padding: 16px;
 }
-.trip-cover-activities {
-  display: block;
-  font-size: 11px;
-  font-weight: 400;
-  color: var(--color-text-muted);
-  margin-top: 6px;
-}
 .trip-activity-card > .trip-stop-kind {
   margin: 0 0 10px;
 }

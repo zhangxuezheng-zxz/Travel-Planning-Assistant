@@ -1,4 +1,5 @@
-import { type ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
+import { TourContext } from '../tour/TourContext';
 const paths = {
   font: 'M3 19 9 4l6 15M5 14h8m3-4h6m-3 0v9',
   palette: 'M12 3a9 9 0 100 18c2 0 3-1 2-3s0-3 2-3h2c5 0 3-12-6-12zM7 10h1m3-3h1m4 2h1',
@@ -48,7 +49,7 @@ const helpTopics = [
   ],
   [
     '查找游玩攻略',
-    '在行程工具里输入景点名或攻略关键词，打开小红书搜索结果。在微信里或无法打开应用时，点「复制关键词」，再到小红书粘贴搜索。',
+    '在行程工具的「攻略」里输入关键词，点「去小红书搜索」。微信里没有打开时，按提示选择「在浏览器中打开」，再点一次搜索。也可以复制关键词，到小红书粘贴搜索。',
   ],
   [
     '住宿和交通',
@@ -73,11 +74,22 @@ const helpTopics = [
 ];
 
 export function UsageHelp() {
+  const tour = useContext(TourContext);
   return (
     <details className="usage-help">
-      <summary>
+      <summary data-tour="help">
         <RowLabel icon="help">使用帮助</RowLabel>
       </summary>
+      {tour && (
+        <div className="tour-replay">
+          <button type="button" onClick={() => tour.replay('intro')}>
+            重看新手引导
+          </button>
+          <button type="button" onClick={() => tour.replay('trip')}>
+            重看行程引导
+          </button>
+        </div>
+      )}
       {helpTopics.map(([title, text]) => (
         <details key={title}>
           <summary>{title}</summary>

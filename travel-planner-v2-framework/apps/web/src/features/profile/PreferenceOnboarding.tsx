@@ -11,47 +11,43 @@ import hangzhouCover from '../../assets/hangzhou-cover.jpg';
 import './preference-onboarding.css';
 
 const themes: { id: Theme; caption: string; tag: string }[] = [
-  { id: 'history', caption: '古建、博物馆与岁月的痕迹', tag: 'CULTURE' },
-  { id: 'nature', caption: '山野、湖泊与城市里的绿意', tag: 'NATURE' },
-  { id: 'landmark', caption: '去亲眼见见城市的代表作', tag: 'CITY' },
-  { id: 'art', caption: '美术馆、设计与有趣的展览', tag: 'ARTS' },
-  { id: 'family', caption: '适合一家人一起探索的地方', tag: 'TOGETHER' },
-  { id: 'local', caption: '街巷、早市与当地人的日常', tag: 'LOCAL' },
+  { id: 'history', caption: '古建筑、博物馆、名人故居', tag: 'CULTURE' },
+  { id: 'nature', caption: '山林、湖泊、城市公园', tag: 'NATURE' },
+  { id: 'landmark', caption: '标志性建筑、广场、观景台', tag: 'CITY' },
+  { id: 'art', caption: '美术馆、画廊、设计展', tag: 'ARTS' },
+  { id: 'family', caption: '动物园、科技馆、游乐园', tag: 'TOGETHER' },
+  { id: 'local', caption: '老街、早市、小吃摊', tag: 'LOCAL' },
 ];
 const paces: { id: TravelPreferences['pace']; caption: string; detail: string }[] = [
   {
     id: 'relaxed',
-    caption: '慢一点，也很好',
-    detail: '少赶路，多停留。给散步和临时起意留一点空白。',
+    caption: '每天少去几站',
+    detail: '每个景点多逛一会儿，途中留足休息时间。',
   },
-  { id: 'standard', caption: '刚刚好的充实', detail: '想看的风景与休息都有安排，节奏张弛有度。' },
+  { id: 'standard', caption: '游览和休息兼顾', detail: '景点之间留出短暂的休息时间。' },
   {
     id: 'intensive',
-    caption: '多看一点世界',
-    detail: '愿意早些出发，把一天留给更多值得去的地方。',
+    caption: '每天多逛几站',
+    detail: '行程更紧凑，景点之间的休息时间更短。',
   },
 ];
 const transports: { id: TravelPreferences['transportMode']; caption: string; detail: string }[] = [
-  { id: 'transit', caption: '跟着城市的脉络走', detail: '优先考虑公交、地铁等公共交通。' },
-  { id: 'walking', caption: '用脚步认识一座城', detail: '喜欢近距离探索，慢慢走、细细看。' },
-  { id: 'driving', caption: '方向盘在自己手里', detail: '适合自驾出游，行程以驾车方式规划。' },
+  { id: 'transit', caption: '坐公交或地铁', detail: '查看换乘路线和预计用时。' },
+  { id: 'walking', caption: '步行前往下一站', detail: '适合景点集中、距离较近的行程。' },
+  { id: 'driving', caption: '开车前往景点', detail: '按驾车路线估算路上用时。' },
 ];
 const guideStops = [
-  ['landmark', '新建第一份行程', '在「行程」点「＋新建行程」，选城市、日期和景点，生成每日路线。'],
-  [
-    'walking',
-    '安排好每一天',
-    '选择日期就能添加景点或活动。打开右上角的工具管理车票和行李，红点提示待办。',
-  ],
-  ['local', '发现附近的好去处', '在「旅行助手」搜索城市、查看附近推荐，也可以直接问 AI。'],
-  ['art', '把故事留在地图上', '打开「足迹」，点「写回忆」记录地点、照片和旅途见闻。'],
+  ['landmark', '规划路线', '在「行程」里点「新建行程」，选择城市、日期和景点。'],
+  ['walking', '调整行程', '选中日期，添加景点或活动。右上角菜单可管理车票和行李。'],
+  ['local', '查找附近的地点', '在「旅行助手」里定位，查找附近的景点、美食和住宿。'],
+  ['art', '记录足迹', '在「足迹」里点「写回忆」，为去过的地点添加照片和文字。'],
 ] as const;
 const steps = ['旅行兴趣', '旅行节奏', '出行方式'];
-const titles = ['喜欢什么样的风景？', '喜欢怎样的节奏？', '出门习惯怎么走？'];
+const titles = ['想逛哪些地方？', '喜欢哪种旅行节奏？', '景点之间怎么走？'];
 const descriptions = [
-  '选几个你喜欢的主题，让第一份行程更合你的心意。',
-  '没有标准答案，按自己舒服的节奏来。',
-  '作为新行程的默认选项，每次出发前都可以调整。',
+  '推荐景点时会参考你选的主题。',
+  '旅行节奏会影响每天的景点数量和休息时间。',
+  '规划路线时会按所选方式估算交通时间。',
 ];
 
 export default function PreferenceOnboarding({
@@ -152,36 +148,36 @@ export default function PreferenceOnboarding({
             行
           </span>
           <strong>{APP_NAME}</strong>
-          <span>把日子过成旅程</span>
+          <span>旅行规划助手</span>
         </div>
         <div className="onboarding-story-copy">
-          <span className="onboarding-small-title">A JOURNEY, YOUR WAY</span>
+          <span className="onboarding-small-title">旅行偏好</span>
           <h1>
-            把喜欢的风景，
+            想去哪儿，
             <br />
-            放进行程里。
+            怎么逛？
           </h1>
           <p>
-            不必照着别人的清单出发。
+            选择感兴趣的地点、旅行节奏和出行方式。
             <br />
-            从你的喜欢开始，找到自己的旅行方式。
+            新建行程时可单独调整。
           </p>
           <div className="onboarding-story-rule" />
           <span className="onboarding-story-caption">
-            {step === 1 ? '杭州 · 在湖山之间，慢下来' : '北京 · 在日落之前，遇见一座城'}
+            {step === 1 ? '杭州 · 西湖' : '北京 · 故宫'}
           </span>
         </div>
         <div className="onboarding-story-bottom">
-          <span>为下一次出发，留一点期待。</span>
+          <span>随时可在「我的」修改偏好</span>
           <span aria-hidden="true">{step === 1 ? '30° N · 120° E' : '40° N · 116° E'}</span>
         </div>
       </aside>
 
       <section className="onboarding-panel" aria-label="首次旅行偏好设置">
         <header className="onboarding-topbar">
-          <span>很高兴认识你，{user.displayName || '旅行者'}</span>
+          <span>你好，{user.displayName || '旅行者'}</span>
           <button type="button" disabled={saving} onClick={() => void finish(true)}>
-            {skipping ? '正在跳过…' : '暂时跳过'}
+            {skipping ? '正在跳过…' : '跳过设置'}
             <span aria-hidden="true">↗</span>
           </button>
         </header>
@@ -189,7 +185,7 @@ export default function PreferenceOnboarding({
           {guide ? (
             <section className="welcome-guide" aria-label="新手引导">
               <h2 tabIndex={-1} ref={heading}>
-                第一趟旅行，从这里开始
+                {APP_NAME}使用指南
               </h2>
               <ol>
                 {guideStops.map(([icon, title, body]) => (
@@ -215,7 +211,7 @@ export default function PreferenceOnboarding({
               >
                 设置旅行偏好<span aria-hidden="true">→</span>
               </button>
-              <p>偏好会用于新行程，以后也能在「我的」里修改。</p>
+              <p>新行程会沿用你的偏好。可在「我的」中修改。</p>
             </section>
           ) : (
             <>
@@ -249,9 +245,9 @@ export default function PreferenceOnboarding({
                 {step === 0 ? (
                   <>
                     <div className="onboarding-choice-hint">
-                      <span>随心选择，可以多选</span>
+                      <span>可多选，也可留空</span>
                       <span role="status" aria-live="polite">
-                        {selected.length ? `已选 ${selected.length} 项` : '可以直接继续'}
+                        已选 {selected.length} 项
                       </span>
                     </div>
                     <div className="onboarding-theme-grid">
@@ -330,11 +326,9 @@ export default function PreferenceOnboarding({
               </fieldset>
 
               <div className="onboarding-summary" aria-label="当前偏好摘要">
-                <span className="onboarding-summary-label">你的旅行底色</span>
+                <span className="onboarding-summary-label">当前偏好</span>
                 <p>
-                  {selected.length
-                    ? selected.map((id) => themeLabels[id]).join(' · ')
-                    : '保留好奇，不设边界'}
+                  {selected.length ? selected.map((id) => themeLabels[id]).join(' · ') : '不限主题'}
                   <span>
                     {paceLabels[preferences.pace]}
                     <i aria-hidden="true">/</i>
@@ -352,7 +346,7 @@ export default function PreferenceOnboarding({
           {!guide && (
             <footer className="onboarding-footer">
               <div>
-                <span className="onboarding-footer-note">偏好会用于新行程的默认设置</span>
+                <span className="onboarding-footer-note">新行程默认使用这些偏好</span>
               </div>
               <div className="onboarding-actions">
                 {step > 0 && (
@@ -371,7 +365,7 @@ export default function PreferenceOnboarding({
                   disabled={saving}
                   onClick={() => (step < 2 ? go(step + 1) : void finish())}
                 >
-                  {saving ? '正在保存…' : step === 2 ? '开启我的旅程' : '下一步'}
+                  {saving ? '正在保存…' : step === 2 ? '保存偏好' : '下一步'}
                   <span aria-hidden="true">→</span>
                 </button>
               </div>

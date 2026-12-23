@@ -21,6 +21,7 @@ import TripDayTimeline from './TripDayTimeline';
 import TripMap, { type TripPin } from './TripMap';
 import TripPlaceCard from './TripPlaceCard';
 import TripTools from './TripTools';
+import TripTour from '../tour/TripTour';
 import TripSwipeActions, { TripOrderNumber, TripSwipeButton } from './TripSwipeActions';
 import TripStayPanel from './TripStayPanel';
 import TripScenicAdjustment from './TripScenicAdjustment';
@@ -1006,6 +1007,18 @@ function TripSchedule({
   }
   return (
     <div className={`trip-detail-layout${toolsOpen ? ' has-tools' : ''}`} ref={layout}>
+      <TripTour
+        days={days}
+        date={date}
+        toolsOpen={toolsOpen}
+        collapsed={sheetState === 'collapsed'}
+        pins={pins.length}
+        openTools={setToolsOpen}
+        show={(next, collapsed) => {
+          showDay(next);
+          setSheetState(collapsed ? 'collapsed' : 'half');
+        }}
+      />
       {adjustDate && (
         <TripScenicAdjustment
           trip={trip}
@@ -1164,6 +1177,7 @@ function TripSchedule({
                   <button
                     type="button"
                     key={day.date}
+                    data-tour-day={day.date}
                     onClick={() => {
                       showDay(day.date);
                       agendaDays.current?.scrollTo({ top: 0 });
@@ -1867,6 +1881,7 @@ function TripSchedule({
             {days.map((day) => (
               <button
                 key={day.date}
+                data-tour-day={day.date}
                 type="button"
                 aria-pressed={date === day.date}
                 aria-label={`第 ${day.number} 天 ${day.date}`}
@@ -2290,7 +2305,6 @@ function TripSchedule({
 }
 
 export default function TripDetail({
-  cover,
   id,
   api,
   cities,
@@ -2301,7 +2315,6 @@ export default function TripDetail({
   editError,
   onSaved,
 }: {
-  cover?: import('./trip-photos').Cover;
   id: string;
   api: TripDraftApi;
   cities: Destination[];
@@ -2358,7 +2371,7 @@ export default function TripDetail({
 
   return (
     <main className="trip-workspace trip-detail">
-      <TripCover cover={cover} trip={trip} city={city} onBack={onBack} />
+      <TripCover trip={trip} city={city} onBack={onBack} />
       {editError && (
         <p className="workspace-error" role="alert">
           {editError}

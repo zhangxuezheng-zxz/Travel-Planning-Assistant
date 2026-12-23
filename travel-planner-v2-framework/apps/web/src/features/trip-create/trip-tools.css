@@ -26,7 +26,7 @@
   border: 1px solid transparent;
   border-radius: 7px;
   background: transparent;
-  color: #f0e5cf;
+  color: var(--trip-action);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.1;
@@ -320,57 +320,6 @@
 .trip-footprint-result .trip-tool-link {
   justify-self: start;
   margin-top: 4px;
-}
-
-.trip-guide-form {
-  display: grid;
-  gap: 8px;
-}
-
-.trip-guide-form label {
-  display: grid;
-  gap: 6px;
-  font-size: 13px;
-}
-
-.trip-guide-form input {
-  padding: 8px 10px;
-  border: 1px solid var(--trip-line);
-  border-radius: 8px;
-  background: var(--trip-surface);
-  color: var(--trip-ink);
-  font: inherit;
-}
-
-.trip-guide-shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.trip-guide-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.trip-detail .trip-tools-panel .trip-guide-copy {
-  border: 1px solid var(--trip-line);
-  background: transparent;
-  color: var(--trip-action);
-  cursor: pointer;
-}
-
-.trip-guide-shortcuts button {
-  padding: 5px 10px;
-  border: 1px solid var(--trip-line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--trip-action);
-  font-size: 12px;
-  cursor: pointer;
 }
 
 /* 交通面板的日期与概览提示 */

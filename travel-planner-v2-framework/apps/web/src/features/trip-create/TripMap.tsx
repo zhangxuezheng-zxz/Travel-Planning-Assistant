@@ -81,6 +81,7 @@ export default function TripMap({
       const element = document.createElement('button');
       element.type = 'button';
       element.className = 'trip-map-pin';
+      if (kind !== 'stay') element.dataset.tour = 'pin';
       element.style.backgroundColor = color;
       element.textContent = kind === 'stay' ? '住' : String(number);
       element.title = label;
