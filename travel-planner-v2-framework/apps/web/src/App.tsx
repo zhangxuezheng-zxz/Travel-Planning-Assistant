@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import type { LoginResponse } from '@travel/shared';
 import AppShell from './features/shell/AppShell';
 import AuthPage from './features/profile/AuthPage';
+import { resumeSession, startSession, type AppSession } from './features/tour/tour';
 import { createApiClient } from './lib/api-client';
 import { createSessionClient } from './features/trip-create/session-client';
 import {
@@ -13,7 +13,7 @@ import {
 const auth = createSessionClient();
 const PreferenceOnboarding = lazy(() => import('./features/profile/PreferenceOnboarding'));
 const SESSION_KEY = 'travel:integration-session';
-function persist(session: LoginResponse | null) {
+function persist(session: AppSession | null) {
   try {
     if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
     else sessionStorage.removeItem(SESSION_KEY);
@@ -35,7 +35,7 @@ function clearAccountCache(id: string) {
 }
 
 export default function App() {
-  const [session, setSession] = useState<LoginResponse | null>(null);
+  const [session, setSession] = useState<AppSession | null>(null);
   const [checking, setChecking] = useState(true);
   const [notice, setNotice] = useState('');
   const [signingOut, setSigningOut] = useState(false);
@@ -56,16 +56,16 @@ export default function App() {
     let active = true;
     async function restore() {
       try {
-        let saved: LoginResponse | null = null;
+        let saved: AppSession | null = null;
         try {
           saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) ?? 'null');
         } catch {
           /* Cookies can still work. */
         }
-        let restored: LoginResponse | null = null;
+        let restored: AppSession | null = null;
         if (saved?.accessToken && Date.parse(saved.expiresAt) > Date.now()) {
           try {
-            restored = { ...saved, user: await auth.me(saved.accessToken) };
+            restored = resumeSession(saved, await auth.me(saved.accessToken));
           } catch (error) {
             if (!(error instanceof Error && 'status' in error && error.status === 401)) throw error;
           }
@@ -166,7 +166,7 @@ export default function App() {
         正在检查登录状态…
       </main>
     );
-  if (session && session.user.onboardingCompleted === false)
+  if (session?.firstLogin && session.user.onboardingCompleted === false)
     return (
       <>
         {notice && (
@@ -207,6 +207,7 @@ export default function App() {
         <AppShell
           key={session.user.id}
           user={session.user}
+          firstLogin={session.firstLogin === true}
           getAccessToken={getAccessToken}
           client={apiClient}
           entry={tripEntry}
@@ -232,9 +233,10 @@ export default function App() {
   return (
     <AuthPage
       notice={notice}
-      onAuthenticated={(result) => {
-        persist(result);
-        setSession(result);
+      onAuthenticated={(result, source) => {
+        const current = startSession(result, source);
+        persist(current);
+        setSession(current);
         setNotice('');
       }}
     />

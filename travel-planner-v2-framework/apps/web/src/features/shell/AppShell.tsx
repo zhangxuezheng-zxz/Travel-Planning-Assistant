@@ -7,7 +7,7 @@ import type { ApiClient } from '../../lib/api-client';
 import type { TripEntry } from '../trip-create/host-integration';
 import IntroTour, { introTabs, type LocationStatus } from '../tour/IntroTour';
 import { TourContext } from '../tour/TourContext';
-import { needsTour, rememberTour, type Stage } from '../tour/tour';
+import type { Stage } from '../tour/tour';
 import './shell.css';
 
 const FootprintPage = lazy(() => import('../footprints/FootprintPage'));
@@ -43,6 +43,7 @@ export const SHELL_TABS: readonly { id: ShellTab; icon: string; label: string }[
 
 export interface AppShellProps {
   user: PublicUser;
+  firstLogin: boolean;
   getAccessToken: () => string | null | Promise<string | null>;
   /** 全站统一客户端，交给各页面复用。 */
   client: ApiClient;
@@ -64,6 +65,7 @@ function PageFallback() {
 
 export default function AppShell({
   user,
+  firstLogin,
   getAccessToken,
   client,
   entry,
@@ -74,20 +76,18 @@ export default function AppShell({
 }: AppShellProps) {
   const [activeTab, setTab] = useState<ShellTab>('trips');
   const [intro, setIntro] = useState<number | null>(() =>
-    (!entry || entry.view === 'list') && needsTour(user.id, 'intro') ? 0 : null,
+    firstLogin && (!entry || entry.view === 'list') ? 0 : null,
   );
-  const [tripPending, setTripPending] = useState(() => needsTour(user.id, 'trip'));
+  const [tripPending, setTripPending] = useState(firstLogin);
   const [location, setLocation] = useState<LocationStatus>('idle');
   // 通过直达链接打开编辑器或行程时，不让入门引导改变目标页面。
   const guiding = intro !== null && (!entry || entry.view === 'list');
   const tab = guiding ? introTabs[intro] : activeTab;
   function finishIntro(stay: boolean) {
-    rememberTour(user.id, 'intro');
     setTab(stay ? tab : 'trips');
     setIntro(null);
   }
   function finishTrip() {
-    rememberTour(user.id, 'trip');
     setTripPending(false);
   }
   function replay(stage: Stage) {
@@ -95,7 +95,6 @@ export default function AppShell({
       if (entry && entry.view !== 'list') onNavigate?.({ view: 'list' });
       setIntro(0);
     } else {
-      rememberTour(user.id, 'trip', false);
       setTripPending(true);
       setTab('trips');
       if (entry?.view !== 'detail') {

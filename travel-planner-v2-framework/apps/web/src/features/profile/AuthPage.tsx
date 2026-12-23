@@ -48,7 +48,7 @@ export default function AuthPage({
   onAuthenticated,
   notice = '',
 }: {
-  onAuthenticated: (session: LoginResponse) => void;
+  onAuthenticated: (session: LoginResponse, source: 'login' | 'register') => void;
   notice?: string;
 }) {
   const [stored] = useState(readStoredAuthForm);
@@ -92,7 +92,7 @@ export default function AuthPage({
       if (mode === 'login') {
         const result = await auth.login(target.trim(), password, remember);
         clearStoredAuthForm();
-        onAuthenticated(result);
+        onAuthenticated(result, 'login');
       } else if (mode === 'register') {
         const result = await auth.register(
           target.trim(),
@@ -102,7 +102,7 @@ export default function AuthPage({
           remember,
         );
         clearStoredAuthForm();
-        onAuthenticated(result);
+        onAuthenticated(result, 'register');
       } else if (mode === 'reset') {
         const result = await auth.resetPassword(channel, target.trim(), code, password);
         setMode('login');

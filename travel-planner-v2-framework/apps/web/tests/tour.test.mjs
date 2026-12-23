@@ -7,40 +7,39 @@ const source = readFileSync(new URL('../src/features/tour/tour.ts', import.meta.
 const { outputText } = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 });
-function setup(storage) {
-  const api = {};
-  new Function('exports', 'localStorage', outputText)(api, storage);
-  return api;
-}
+const api = {};
+new Function('exports', outputText)(api);
+const { startSession, resumeSession, placeTip } = api;
+const user = { id: 'one', onboardingCompleted: false };
+const session = { user, accessToken: 'example', expiresAt: '2030-01-01T00:00:00.000Z' };
 
-test('入门和行程引导按用户独立记录，重看其中一段不影响另一段', () => {
-  const cache = new Map();
-  const storage = {
-    getItem: (key) => cache.get(key),
-    setItem: (key, value) => cache.set(key, value),
-    removeItem: (key) => cache.delete(key),
-  };
-  const { needsTour, rememberTour } = setup(storage);
-  assert.equal(needsTour('one', 'intro'), true);
-  rememberTour('one', 'intro');
-  assert.equal(setup(storage).needsTour('one', 'intro'), false);
-  assert.equal(needsTour('one', 'trip'), true);
-  assert.equal(needsTour('two', 'intro'), true);
-  rememberTour('one', 'trip');
-  rememberTour('one', 'trip', false);
-  assert.equal(needsTour('one', 'trip'), true);
-  assert.equal(needsTour('one', 'intro'), false);
+test('只有注册成功后的自动登录开启引导，普通登录不依赖本机浏览记录', () => {
+  assert.equal(startSession(session, 'register').firstLogin, true);
+  for (const onboardingCompleted of [true, false, undefined]) {
+    const account = { ...user, onboardingCompleted };
+    const login = startSession({ ...session, user: account }, 'login');
+    assert.equal(login.firstLogin, false);
+    assert.equal(resumeSession(login, account).firstLogin, false);
+  }
 });
 
-test('存储不可访问时引导仍可进入和退出', () => {
-  const { needsTour, rememberTour } = setup(null);
-  assert.equal(needsTour('one', 'trip'), true);
-  assert.doesNotThrow(() => rememberTour('one', 'trip'));
-  assert.doesNotThrow(() => rememberTour('one', 'trip', false));
+test('旧版会话、切换账号和重新登录都不继承首次引导', () => {
+  const registration = startSession(session, 'register');
+  assert.equal(resumeSession(session, user).firstLogin, false);
+  assert.equal(resumeSession(registration, { ...user, id: 'two' }).firstLogin, false);
+  assert.equal(startSession(registration, 'login').firstLogin, false);
+});
+
+test('注册后偏好设置中途刷新可续填，完成或跳过后刷新不重启引导', () => {
+  const registration = startSession(session, 'register');
+  const resumed = resumeSession(registration, user);
+  assert.equal(resumed.firstLogin, true);
+  const ready = { ...user, onboardingCompleted: true };
+  assert.equal(resumeSession(resumed, ready).firstLogin, false);
+  assert.equal(resumeSession({ ...resumed, user: ready }, ready).firstLogin, false);
 });
 
 test('新手提示根据控件位置上下放置，箭头不会越过圆角', () => {
-  const { placeTip } = setup(null);
   for (const [width, height] of [
     [320, 568],
     [390, 844],
@@ -63,7 +62,6 @@ test('新手提示根据控件位置上下放置，箭头不会越过圆角', ()
 });
 
 test('展开右侧菜单后提示始终让开工具栏', () => {
-  const { placeTip } = setup(null);
   const rail = { x: 317, y: 63, width: 66, height: 355 };
   const card = { width: 285, height: 204 };
   const tip = placeTip({ width: 390, height: 844 }, card, rail, true);

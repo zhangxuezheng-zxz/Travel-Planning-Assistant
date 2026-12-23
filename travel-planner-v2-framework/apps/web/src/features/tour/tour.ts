@@ -1,26 +1,19 @@
+import type { LoginResponse, PublicUser } from '@travel/shared';
+
 export type Stage = 'intro' | 'trip';
 
-// 两段互不依赖。未完成的引导（例如中途刷新）不算已经看过。
-export function tourKey(userId: string, stage: Stage) {
-  return 'travel:tour:' + userId + ':' + stage;
+export type AppSession = LoginResponse & { firstLogin?: boolean };
+
+// 注册成功会直接登录。普通登录不根据设备上的历史记录推断账号是否为新用户。
+export function startSession(result: LoginResponse, source: 'register' | 'login'): AppSession {
+  return { ...result, firstLogin: source === 'register' };
 }
 
-export function needsTour(userId: string, stage: Stage) {
-  try {
-    return localStorage.getItem(tourKey(userId, stage)) !== 'seen';
-  } catch {
-    return true;
-  }
-}
-
-export function rememberTour(userId: string, stage: Stage, seen = true) {
-  try {
-    const key = tourKey(userId, stage);
-    if (seen) localStorage.setItem(key, 'seen');
-    else localStorage.removeItem(key);
-  } catch {
-    // 隐私模式下仍然保留当前登录会话内的进度。
-  }
+// 只允许同一注册会话在填写偏好时刷新续填。进入主界面后刷新不重启引导。
+export function resumeSession(saved: AppSession, user: PublicUser): AppSession {
+  const firstLogin =
+    saved.firstLogin === true && saved.user?.id === user.id && user.onboardingCompleted === false;
+  return { ...saved, user, firstLogin };
 }
 
 export interface Box {
